@@ -1,0 +1,4 @@
+API_ENVIRONMENT = staging
+API_BASE_URL = https:/$()/api.staging.beichen.app
+SWIFT_VERSION = 5.9
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
