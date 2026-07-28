@@ -1,0 +1,65 @@
+name: BeiChen
+options:
+  bundleIdPrefix: app.beichen
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  BASE_SDK: iphoneos
+  SWIFT_VERSION: "5.9"
+  TARGETED_DEVICE_FAMILY: "1,2"
+  IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+configs:
+  Debug: debug
+  Staging: debug
+  Release: release
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Staging: Config/Staging.xcconfig
+  Release: Config/Release.xcconfig
+targets:
+  BeiChen:
+    type: application
+    platform: iOS
+    sources:
+      - path: BeiChen
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios
+      PRODUCT_NAME: BeiChen
+      INFOPLIST_FILE: BeiChen/Info.plist
+      GENERATE_INFOPLIST_FILE: false
+      CURRENT_PROJECT_VERSION: 1
+      MARKETING_VERSION: 0.1.0
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_STYLE: Automatic
+      SWIFT_STRICT_CONCURRENCY: complete
+    scheme:
+      testTargets:
+        - BeiChenTests
+  BeiChenTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BeiChenTests
+    dependencies:
+      - target: BeiChen
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios.tests
+      GENERATE_INFOPLIST_FILE: true
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BeiChen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeiChen"
+      BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  BeiChen:
+    build:
+      targets:
+        BeiChen: all
+        BeiChenTests: [test]
+    test:
+      targets:
+        - BeiChenTests
+      config: Debug
+    run:
+      config: Debug

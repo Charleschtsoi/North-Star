@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Generate BeiChen.xcodeproj from project.yml (requires XcodeGen on macOS).
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if ! command -v xcodegen >/dev/null 2>&1; then
+  echo "XcodeGen is required. Install with: brew install xcodegen"
+  exit 1
+fi
+
+xcodegen generate
+echo "Generated BeiChen.xcodeproj — open with: open BeiChen.xcodeproj"

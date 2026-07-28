@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run unit tests
+        env:
+          APP_ENV: dev
+        run: pytest -q
+      - name: Ruff lint
+        run: ruff check app tests
+
+  ios-smoke:
+    name: iOS source smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Swift sources exist
+        run: |
+          set -euo pipefail
+          test -f ios/project.yml
+          test -f ios/BeiChen/BeiChenApp.swift
+          test -f ios/BeiChen/App/AppEnvironment.swift
+          test -f ios/BeiChen/Networking/APIClient.swift
+          test -f ios/BeiChen/Models/LocalUserProfile.swift
+          test -f ios/BeiChenTests/HealthResponseTests.swift
+          echo "SwiftUI scaffold files present (full xcodebuild runs on macOS)."
+      - name: Validate project.yml basics
+        run: |
+          grep -q 'iOS: "17.0"' ios/project.yml
+          grep -q 'BeiChen' ios/project.yml
