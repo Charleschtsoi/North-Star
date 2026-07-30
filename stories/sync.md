@@ -1,5 +1,19 @@
 # Spec sync log
 
+## 2026-07-30T16:05Z — Daily sync (NS-07 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-07](https://app.notion.com/p/3ab7161f1261813a8aa4e761874954f5) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
+- **Notion last edited (spec page):** unchanged (2026-07-28T09:06:03Z view; fetched 2026-07-30)
+- **NS-07 AC vs backlog:** identical — no updates required
+  - Given lat/lng + civil time → corrected true solar time
+  - Equation of time + longitude offset applied
+  - Timezone at birth handled (no DST mis-application for historical dates)
+  - Unit tests for known cities (e.g. Taipei, HK, Singapore)
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-07 (depends_on NS-05 ✅ completed)
+- **Notion status:** NS-07 → In progress
+- **Golden fixture note:** Alex HK 1992-07-18 14:05 @ 114.17°E — longitude component ≈ −23m (product narrative); full TST also applies Equation of Time
+
 ## 2026-07-30T09:25Z — Daily sync (NS-06 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-06](https://app.notion.com/p/3ab7161f12618142bcfcd76be7c42f00) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
