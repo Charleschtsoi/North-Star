@@ -19,6 +19,8 @@ RUN pip install --upgrade pip \
     && pip install -r requirements.txt
 
 COPY app ./app
+COPY alembic.ini ./alembic.ini
+COPY alembic ./alembic
 
 # Non-root user for Fargate
 RUN useradd --create-home --uid 10001 appuser \
