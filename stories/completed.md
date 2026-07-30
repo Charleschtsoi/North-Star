@@ -23,3 +23,9 @@
 - Branch: feat/NS-05 → merged to main (PR #3)
 - Files: backend/engine/calendar/lunar.py, backend/engine/tests/test_lunar.py, backend/engine/__init__.py, backend/engine/calendar/__init__.py, backend/requirements.txt, backend/requirements-dev.txt, backend/pytest.ini
 - Notes: Shared 農曆 module via 壽星天文曆 (`sxtwl`); 閏月 + round-trip 1900–2100; cross-validated vs sxtwl + zhdate. 45 lunar tests; full suite 88 green.
+
+## NS-06: 24 節氣 boundary detection to the minute
+- Completed: 2026-07-30
+- Branch: feat/NS-06 → merged to main (PR #4)
+- Files: backend/engine/calendar/solar_terms.py, backend/engine/tests/test_solar_terms.py, stories/backlog.json, stories/sync.md
+- Notes: 壽星天文曆 via sxtwl; minute-precision 北京時間; month pillars use 節 only (not 中氣). 28 solar-term tests; full suite 116 green. Backlog synced with Notion NS-53–58.
