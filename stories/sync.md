@@ -1,5 +1,19 @@
 # Spec sync log
 
+## 2026-07-30T09:25Z — Daily sync (NS-06 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-06](https://app.notion.com/p/3ab7161f12618142bcfcd76be7c42f00) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
+- **Notion last edited (spec page):** unchanged (product pillars same); Story board updated 2026-07-30 with dual-engine delivery slice
+- **NS-06 AC vs backlog:** identical — no updates required
+  - All 24 節氣 computed with minute precision for 1900–2100
+  - Month pillar uses 節 (not 中氣) boundary
+  - Golden tests vs known reference times
+  - Document algorithm source (壽星萬年曆 or equivalent)
+- **New stories in Notion not in backlog:** **NS-53 … NS-58** appended (TST API, Bazi matrix/LLM, ZWDS palaces/stars/LLM)
+- **Current story:** NS-06 (depends_on NS-05 ✅ completed)
+- **Notion status:** NS-06 → In progress
+
+
 ## 2026-07-30T08:57Z — Daily sync (NS-05 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-05](https://app.notion.com/p/3ab7161f1261810eb3ccc37851b16dde) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
