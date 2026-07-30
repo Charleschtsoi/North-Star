@@ -1,5 +1,19 @@
 # Spec sync log
 
+## 2026-07-30T08:57Z — Daily sync (NS-05 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-05](https://app.notion.com/p/3ab7161f1261810eb3ccc37851b16dde) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
+- **Notion last edited (spec page):** 2026-07-28T09:06:03Z (unchanged)
+- **NS-05 AC vs backlog:** identical — no updates required
+  - Convert Gregorian ↔ Lunar for 1900–2100
+  - Leap months handled correctly
+  - Cross-validated against ≥2 reference libraries / known dates
+  - Unit tests cover edge cases (year boundaries, leap months)
+  - Shared module used by both engines
+- **New stories in Notion not in backlog:** none
+- **Current story:** NS-05 (depends_on NS-03 ✅ completed)
+- **Notion status:** NS-05 → In progress
+
 ## 2026-07-30T03:41Z — Daily sync (NS-03 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-03](https://app.notion.com/p/3ab7161f126181008881ccdff5fc984e) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
