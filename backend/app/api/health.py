@@ -25,5 +25,5 @@ def health() -> dict[str, object]:
 
 @router.get("/ready")
 def ready() -> dict[str, object]:
-    """Readiness probe — extend with DB/Redis checks in NS-02+."""
+    """Readiness probe — DB/Redis deep checks arrive with NS-03+."""
     return {"status": "ready"}

@@ -59,6 +59,19 @@ Icon?
 *.swp
 *~
 
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!infra/terraform/**/*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
 # Misc
 *.log
 tmp/

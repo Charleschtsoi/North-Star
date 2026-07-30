@@ -1,0 +1,42 @@
+# 北辰 staging / local data plane — Postgres 16 + Redis 7
+# Usage (from repo root):
+#   docker compose -f infra/docker-compose.yml up -d
+# Does not bind real AWS secrets; for local engine/API development.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: beichen-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: beichen
+      POSTGRES_USER: beichen
+      POSTGRES_PASSWORD: beichen_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - beichen_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beichen -d beichen"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: beichen-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - beichen_redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  beichen_pg_data:
+  beichen_redis_data:

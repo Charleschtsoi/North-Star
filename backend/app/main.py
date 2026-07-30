@@ -10,13 +10,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
+from app.observability import configure_logging, init_sentry, observability_status
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
-    # Placeholder for DB/Redis warm-up in later stories (NS-02+).
+    configure_logging("DEBUG" if settings.debug else "INFO")
+    init_sentry()
+    # DB/Redis warm-up arrives with NS-03+.
     _app.state.settings = settings
+    _app.state.observability = observability_status()
     yield
 
 
