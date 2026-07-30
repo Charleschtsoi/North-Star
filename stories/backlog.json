@@ -1,0 +1,1213 @@
+{
+  "version": 1,
+  "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
+  "synced_at": "2026-07-30T03:18:00Z",
+  "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first).",
+  "stories": [
+    {
+      "id": "NS-01",
+      "title": "Scaffold iOS (SwiftUI) + FastAPI backend",
+      "description": "As a developer, I want a SwiftUI iOS app and FastAPI backend scaffold so the team can ship dual-chart features on iOS 17+ against a shared API.",
+      "acceptance": [
+        "XcodeGen SwiftUI project (Combine + SwiftData) — open via ios/scripts/generate_project.sh",
+        "FastAPI app with /health endpoint",
+        "Shared env config pattern (dev/staging/prod)",
+        "README with local run instructions (Xcode + API)",
+        "CI: API unit tests + Swift source smoke",
+        "Android deferred to Phase 3+"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "0-Foundation",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Infra",
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181299d08f80f9ed6c314",
+      "status": "completed"
+    },
+    {
+      "id": "NS-02",
+      "title": "Provision AWS infra (ECS, Postgres, Redis, S3)",
+      "description": "As the team, I want staging infra in ap-southeast-1 so engines and APIs can be deployed and tested continuously.",
+      "acceptance": [
+        "PostgreSQL 16 + Redis 7 available in staging",
+        "FastAPI deployable to ECS Fargate (or EKS)",
+        "S3 + CloudFront for share assets",
+        "Secrets managed (no secrets in repo)",
+        "Basic Datadog/CloudWatch + Sentry hooks"
+      ],
+      "depends_on": [
+        "NS-01"
+      ],
+      "files": [
+        "infra/docker-compose.yml",
+        "infra/terraform/staging/main.tf",
+        "infra/terraform/staging/variables.tf",
+        "infra/terraform/staging/outputs.tf",
+        "infra/terraform/staging/versions.tf",
+        "infra/terraform/modules/rds_postgres/main.tf",
+        "infra/terraform/modules/elasticache_redis/main.tf",
+        "infra/terraform/modules/ecs_api/main.tf",
+        "infra/terraform/modules/s3_cdn/main.tf",
+        "infra/terraform/modules/secrets/main.tf",
+        "infra/terraform/modules/monitoring/main.tf",
+        "backend/Dockerfile",
+        "backend/app/observability.py",
+        "backend/tests/test_infra_ns02.py",
+        "config/env.staging.example",
+        ".gitignore",
+        "README.md"
+      ],
+      "epic": "0-Foundation",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261816ca565d38cbfd4c172",
+      "status": "in_progress"
+    },
+    {
+      "id": "NS-03",
+      "title": "Define core DB schema (users, charts, readings, friendships)",
+      "description": "As a backend engineer, I want the core relational schema so chart generation, daily readings, and social features have a stable data model.",
+      "acceptance": [
+        "Tables: users, charts, daily_readings, friendships, compatibility_reports",
+        "charts.chart_json JSONB supports both 八字 + 紫微 payloads",
+        "Birth fields: date, time, precision (exact|shichen|unknown), city, lat/lng, timezone",
+        "Alembic/migrations applied in staging",
+        "Indexes for user_id + reading_date lookups"
+      ],
+      "depends_on": [
+        "NS-02"
+      ],
+      "files": [
+        "backend/app/models/",
+        "backend/alembic/",
+        "backend/tests/test_schema.py"
+      ],
+      "epic": "0-Foundation",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Backend",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181008881ccdff5fc984e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-05",
+      "title": "Lunar converter — Gregorian ↔ 農曆 + leap months",
+      "description": "As the 命理 engine, I need accurate lunar calendar conversion (including 閏月) so both 八字 and 紫微 charts are correct.",
+      "acceptance": [
+        "Convert Gregorian ↔ Lunar for 1900–2100",
+        "Leap months handled correctly",
+        "Cross-validated against ≥2 reference libraries / known dates",
+        "Unit tests cover edge cases (year boundaries, leap months)",
+        "Shared module used by both engines"
+      ],
+      "depends_on": [
+        "NS-03"
+      ],
+      "files": [
+        "backend/engine/calendar/lunar.py",
+        "backend/engine/tests/test_lunar.py"
+      ],
+      "epic": "1-Calendar Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261810eb3ccc37851b16dde",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-06",
+      "title": "24 節氣 boundary detection to the minute",
+      "description": "As the 八字 engine, I need precise solar-term boundaries so month pillars change at the correct 節氣 minute.",
+      "acceptance": [
+        "All 24 節氣 computed with minute precision for 1900–2100",
+        "Month pillar uses 節 (not 中氣) boundary",
+        "Golden tests vs known reference times",
+        "Document algorithm source (壽星萬年曆 or equivalent)"
+      ],
+      "depends_on": [
+        "NS-05"
+      ],
+      "files": [
+        "backend/engine/calendar/solar_terms.py",
+        "backend/engine/tests/test_solar_terms.py"
+      ],
+      "epic": "1-Calendar Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618142bcfcd76be7c42f00",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-07",
+      "title": "真太陽時 correction from birth longitude",
+      "description": "As a user entering birth city, I want true solar time applied automatically so my 時辰 (and 紫微 chart) reflects actual local solar time.",
+      "acceptance": [
+        "Given lat/lng + civil time → corrected true solar time",
+        "Equation of time + longitude offset applied",
+        "Timezone at birth handled (no DST mis-application for historical dates)",
+        "Unit tests for known cities (e.g. Taipei, HK, Singapore)"
+      ],
+      "depends_on": [
+        "NS-05"
+      ],
+      "files": [
+        "backend/engine/calendar/true_solar_time.py",
+        "backend/engine/tests/test_true_solar_time.py"
+      ],
+      "epic": "1-Calendar Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261813a8aa4e761874954f5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-08",
+      "title": "Stem-branch layer — 天干地支 + 納音五行",
+      "description": "As both engines, I need a shared stem-branch layer so year/month/day/hour pillars and 納音 are consistent.",
+      "acceptance": [
+        "Compute year/month/day/hour 干支 from corrected birth datetime",
+        "納音五行 lookup available",
+        "API/serializer returns stems/branches + element colors metadata",
+        "Shared by 八字 and 紫微 engines"
+      ],
+      "depends_on": [
+        "NS-06",
+        "NS-07"
+      ],
+      "files": [
+        "backend/engine/calendar/stem_branch.py",
+        "backend/engine/tests/test_stem_branch.py"
+      ],
+      "epic": "1-Calendar Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181d893a6e8b2320aa1e4",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-09",
+      "title": "八字 — 四柱排盤 core",
+      "description": "As a user, I want my Year/Month/Day/Hour pillars generated from birth data so I can see my 八字命盤.",
+      "acceptance": [
+        "Input: solar or lunar birth data + gender + location",
+        "Output: four pillars with 天干地支",
+        "Uses 真太陽時 + 節氣 boundaries",
+        "Validated against ≥20 reference charts",
+        "JSON schema documented"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181ddaa94e1c33e93d337",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-10",
+      "title": "八字 — 十神 + 五行力量 + 日主強弱",
+      "description": "As a user viewing my 八字 chart, I want 十神 labels and five-element balance so I understand relationships and elemental strength.",
+      "acceptance": [
+        "十神 computed for all stems relative to 日主",
+        "五行 ratio scores for visualization",
+        "日主強弱 classification with documented rules",
+        "Unit tests for representative strong/weak day masters"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181e09760ff473792e3b8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-13",
+      "title": "紫微 — 命宮/身宮定位 + 十二宮 layout",
+      "description": "As a user, I want my Life and Body palaces located correctly so the rest of my 紫微 chart is accurate.",
+      "acceptance": [
+        "命宮 from lunar birth month + 時辰",
+        "身宮 from lunar birth month + 時辰",
+        "Remaining 11 palaces arranged in sequence",
+        "Palace labels: 命宮、兄弟、夫妻、子女、財帛、疾厄、遷移、交友、事業、田宅、福德、父母",
+        "Golden tests vs reference charts"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181c2b309e3cafa606f8c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-14",
+      "title": "紫微 — 五行局判定",
+      "description": "As the 紫微 engine, I need 五行局 determined so 紫微星 placement and 大限 timing are correct.",
+      "acceptance": [
+        "Bureau: 水二局 / 木三局 / 金四局 / 土五局 / 火六局",
+        "Derived from Life Palace stem-branch rules",
+        "Unit tests for each bureau type"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618188ac5cd8366685b374",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-15",
+      "title": "紫微 — 十四主星 placement",
+      "description": "As a user, I want the 14 major stars placed across my 12 palaces so I can see my core 紫微命盤.",
+      "acceptance": [
+        "紫微 position from 五行局 + lunar day lookup",
+        "紫微系 + 天府系 sequences correct",
+        "Snapshot tests: ≥24 reference full charts",
+        "Deterministic: same inputs → same chart"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618129822df1dd6a3c33ab",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-16",
+      "title": "紫微 — 輔星 / 煞星 placement",
+      "description": "As a user, I want auxiliary and malefic stars on my chart so nuance beyond the 14 majors is visible.",
+      "acceptance": [
+        "Place core 輔星: 左輔、右弼、文昌、文曲、天魁、天鉞",
+        "Place core 煞星: 擎羊、陀羅、火星、鈴星、地空、地劫",
+        "Document MVP vs Phase 2 雜曜 set",
+        "Validated against reference engines"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181cea6d0e715ad4e724c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-17",
+      "title": "紫微 — 四化飛星 (中州派 default)",
+      "description": "As a user, I want 四化 (祿權科忌) overlays so I can see birth-year transformations on my chart.",
+      "acceptance": [
+        "Birth-year 天干 → 祿權科忌 (中州派 default)",
+        "Stars tagged in chart JSON",
+        "School setting stored (三合派/custom = Phase 2)",
+        "Unit tests for all 10 stems"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-18",
+      "title": "紫微 — 星曜亮度 lookup",
+      "description": "As a user, I want star brightness (廟旺得利平不陷) shown so I know how strongly each major star expresses.",
+      "acceptance": [
+        "Brightness for 14 majors × 12 palaces",
+        "Levels: 廟/旺/得/利/平/不/陷",
+        "Included in chart serialization",
+        "Table data versioned + tested"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618101bb93cdd57d0c9cd1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-21",
+      "title": "Engine validation suite vs reference charts",
+      "description": "As the product team, I want automated validation against reference charts so we never ship a wrong 命盤.",
+      "acceptance": [
+        "≥24 full-chart 紫微 snapshots (every star/palace)",
+        "≥20 八字 reference cases",
+        "CI fails on mismatch with clear diff report",
+        "Process for adding golden cases with domain expert"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181ef8370dfde6af7f0ca",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-04",
+      "title": "Auth — Sign in with Apple + JWT session",
+      "description": "As a new user, I want to sign in with Apple so I can save my birth chart securely across devices.",
+      "acceptance": [
+        "Sign in with Apple works on iOS",
+        "Backend issues JWT; protected routes reject unauthenticated calls",
+        "User row created/upserted on first login",
+        "Logout clears local session",
+        "(Stretch) Firebase Auth wrapper ready for Google/WeChat later"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261817e91bdea66ca3eb90a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-22",
+      "title": "Onboarding — birth data capture",
+      "description": "As a first-time user, I want a guided birth-data onboarding so the app can generate my dual chart.",
+      "acceptance": [
+        "Splash → Welcome → Birth data screens",
+        "西曆 / 農曆 toggle; date 1900–2100",
+        "十二時辰 visual selector; exact time optional",
+        "Birth city search with lat/lng",
+        "Gender required",
+        "Dark theme default; one input focus per screen"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181c99200ea3956f143ef",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-23",
+      "title": "Onboarding — 定盤輔助 (時辰 verify)",
+      "description": "As a user unsure of exact birth time, I want 定盤輔助 so I can compare neighboring 時辰 charts and verify.",
+      "acceptance": [
+        "Show current + adjacent 時辰 variants",
+        "Highlight what changes (命宮 / key stars)",
+        "User can confirm selected chart",
+        "Re-accessible from Profile"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181fba7faeb539250aeb4",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-20",
+      "title": "Unified chart API — serialize 八字 + 紫微 (launch must-have)",
+      "description": "As the API consumer, I want a unified chart serialize endpoint so the SwiftUI client can render both systems from one response.",
+      "acceptance": [
+        "POST /charts/generate returns both 八字 + 紫微 JSON",
+        "Redis cache by normalized birth inputs + school settings",
+        "Identity summary: 日主 + 命宮主星 combo",
+        "OpenAPI schema published",
+        "Latency target documented for cached vs cold",
+        "Integration tests assert both chart payloads present"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Backend",
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261810983ebc20186710661",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-25",
+      "title": "App shell — 5-tab navigation",
+      "description": "As a returning user, I want 5-tab navigation matching the product IA so I can reach Charts, Daily, Match, Explore, and Profile.",
+      "acceptance": [
+        "Tabs: 命盤 / 每日 / 合盤 / 探索 / 我的",
+        "Explore tab can be placeholder shell in MVP",
+        "Deep link / state restored on relaunch",
+        "Tab bar styled per 水墨 design system",
+        "Dual 八字 + 紫微 available from 命盤 at launch"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618112a0fbca0a2c23a230",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-26",
+      "title": "命盤 — 雙盤 summary identity card",
+      "description": "As a user, I want a persistent 雙盤 identity summary so I always see my Day Master + Life Palace stars together.",
+      "acceptance": [
+        "Shows e.g. 「壬水 · 紫微天府」",
+        "Always visible at top of 命盤 tab",
+        "Updates when birth data changes"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181de980eddfdbb6b8c12",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-27",
+      "title": "命盤 — 八字 / 紫微 toggle (launch must-have)",
+      "description": "As a user, I want to toggle between 八字 and 紫微 views on the Charts tab.",
+      "acceptance": [
+        "Segmented control: [八字] | [紫微]",
+        "State persists within session",
+        "Smooth transition between views"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181b4a051ddfe78a4abc6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-28",
+      "title": "命盤 — 八字 interactive chart view (launch must-have)",
+      "description": "As a user, I want a full interactive 八字 chart view with pillars, 十神 overlay, 五行 radar, and 大運 timeline.",
+      "acceptance": [
+        "四柱 display with color-coded 五行",
+        "十神 overlay toggle",
+        "Horizontal 大運 timeline (tappable decades)",
+        "流年/流月 drill-down",
+        "神煞 tap → explanation",
+        "五行 radar + 格局/喜用神 summary"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618105941bce0090489325",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-29",
+      "title": "命盤 — 紫微 12-palace grid (launch must-have)",
+      "description": "As a user, I want a traditional 12-palace 紫微 grid with star glyphs, brightness badges, and interactive taps.",
+      "acceptance": [
+        "Traditional 4×3 square grid + center info panel",
+        "14 majors + MVP 輔/煞 stars rendered",
+        "Brightness badges (廟/旺/…/陷)",
+        "Tap star → detail sheet; tap palace → palace analysis",
+        "Responsive on iPhone sizes; 水墨 glow for 廟/旺, muted for 陷"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181fb9fa7fc763db524e5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-32",
+      "title": "每日 — unified daily fortune screen",
+      "description": "As a user, I want today's unified daily fortune merging 八字流日 + 紫微流日 so I get one actionable insight.",
+      "acceptance": [
+        "Show today's 干支 vs 八字 interaction",
+        "Show today's 紫微流日 vs 命盤",
+        "Unified scores: 事業/財運/感情/健康",
+        "AI one-liner in Co-Star-style 水墨-brand tone",
+        "宜忌 list",
+        "Free tier: 1 category OK; Premium unlocks all (NS-42)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181fa91d7c36c31cff005",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-33",
+      "title": "Daily reading batch job (Celery)",
+      "description": "As the system, I want a Celery batch job to precompute daily readings per timezone so morning pushes are ready.",
+      "acceptance": [
+        "Scheduled ~4:00am per user timezone",
+        "Generates transit_data + reading_text",
+        "Cached in Redis; persisted in daily_readings",
+        "Idempotent for same user+date",
+        "Failure alerting + retry"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Backend",
+        "AI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181eba0e3fc0722ea3bc0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-34",
+      "title": "Push — daily personalized notification",
+      "description": "As a user, I want a personalized morning push so I open the app as a daily habit.",
+      "acceptance": [
+        "APNs integrated in SwiftUI app",
+        "Default send ~8:00am local",
+        "Copy merges 八字 + 紫微; Co-Star-style tone; no fear-based language",
+        "Opt-in requested during onboarding",
+        "Preference toggle in Profile",
+        "Backend dispatch job after daily reading batch"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181cba034fa613aae93ca",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-37",
+      "title": "Profile — birth data, prefs, multi-charts",
+      "description": "As a user, I want to manage birth data, notifications, and chart settings from Profile.",
+      "acceptance": [
+        "Edit birth data → regenerates charts",
+        "定盤輔助 entry point",
+        "Notification preferences",
+        "Language: zh-TW primary; en secondary stub OK",
+        "Dark/light mode (default dark)",
+        "Saved charts for multiple people (at least self + 1)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618135840bd73c68a287b2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-38",
+      "title": "AI — star/palace interpretation cards",
+      "description": "As a user tapping a star or palace, I want a plain-language AI explanation grounded in my chart context.",
+      "acceptance": [
+        "Tap star/palace → bottom sheet with AI text",
+        "Prompt injects star + palace + brightness + 四化 context",
+        "Tone: modern, philosophical; bilingual-ready",
+        "Safety filter: no death/illness/fear predictions",
+        "Cache repeated explanations"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "AI",
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181538219c93a9007cfa2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-39",
+      "title": "AI — RAG knowledge base for 命理 interpretations",
+      "description": "As the AI service, I need a RAG knowledge base of 紫微/八字 interpretations so daily and deep-dive text stays grounded.",
+      "acceptance": [
+        "Curated corpus chunked by (star, palace, aspect) / 十神 themes",
+        "Embeddings in pgvector or Pinecone",
+        "Retrieval used in daily + card prompts",
+        "Domain expert review workflow for new chunks"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "AI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261816283b3c5bd624a9f9c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-40",
+      "title": "AI — dual-system daily insight prompts + safety",
+      "description": "As a user, I want daily AI copy that merges both systems in a modern tone (not fortune-teller clichés).",
+      "acceptance": [
+        "Jinja2 prompt templates inject dual-chart transit context",
+        "System prompt enforces tone + safety rules",
+        "Moderation rejects harmful outputs",
+        "Sample library of approved push/daily lines for QA",
+        "zh-TW primary; en secondary generation path stubbed"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181b4a341db5582bdaa5c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-41",
+      "title": "Design system — 水墨 tokens, type, motion",
+      "description": "As a designer/developer, I want a shared 水墨 design system (colors, type, motion) implemented in SwiftUI so the app feels premium and brand-consistent.",
+      "acceptance": [
+        "Tokens: 墨黑 #1A1A1A, 硃紅 #C41E3A, Gold #D4AF37, Parchment #F5F0E8",
+        "Fonts: 思源宋體 / Noto Serif CJK headings · 蘋方 / PingFang body · decorative 篆書 where appropriate",
+        "Dark mode default (宣紙 on ink stone); light mode variant",
+        "SwiftUI design tokens / Asset Catalog + shared Style modifiers",
+        "Motion primitives: ink dissolve, 太極 spinner, pillar flip, star shimmer (SwiftUI animations / TimelineView)",
+        "Iconography: line-art 水墨; unique glyphs for 十四主星"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Design",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181e5bdf8dbba0d1b1b7a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-35",
+      "title": "合盤 — add friend + dual compatibility (1 friend MVP)",
+      "description": "As a user, I want to add one friend and see dual-system compatibility so matching feels social from day one.",
+      "acceptance": [
+        "Add friend via username or QR (contacts optional)",
+        "Free: 1 friend comparison",
+        "Dual score: 八字 + 紫微",
+        "Categories: 愛情/友情/事業夥伴",
+        "Permission model for sharing chart data"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261818abd7fc770c04caeea",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-36",
+      "title": "合盤 — scoring engine (八字 + 紫微)",
+      "description": "As a user comparing charts, I want 八字 + 紫微 relationship details explained clearly.",
+      "acceptance": [
+        "八字: 五行互補, 天干合, 地支合/沖/刑/害",
+        "紫微: 命宮主星配對, 夫妻宮交叉, 四化互飛 (basic)",
+        "Overall score + category breakdowns",
+        "Engine logic unit-tested"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261813b8240cd6908e74ffd",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-42",
+      "title": "Freemium entitlements — $7.99/mo soft paywall",
+      "description": "As a free user, I want clear free vs premium boundaries so I understand what a $7.99/mo upgrade unlocks.",
+      "acceptance": [
+        "Free: basic dual 本命盤 (八字 + 紫微), daily card, 1 friend, summaries",
+        "Premium gates: full timelines, unlimited friends, deep AI, 四化 overlays, cross-analysis",
+        "Soft paywall UI showing $7.99/mo (billing can ship in NS-43)",
+        "Entitlement flag synced to backend premium_until",
+        "Dual-system features remain available on free for 本命盤 (launch must-have)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "11-Premium",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181e39e94d8ae8a60ecb8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-11",
+      "title": "八字 — 大運 / 流年 / 流月 timeline",
+      "description": "As a user, I want my 大運 decades and 流年/流月 drill-down so I can explore luck cycles over time.",
+      "acceptance": [
+        "大運起運 from gender + year stem yin/yang",
+        "Sequence of 10-year 大運 pillars",
+        "流年 for selected decade; 流月 for selected year",
+        "Current period flagged",
+        "Golden tests vs reference engine"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181f08ca8f123bb47c055",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-12",
+      "title": "八字 — 神煞 + 喜用神 + 格局判定",
+      "description": "As a user, I want 神煞 annotations, 喜用神, and 格局 classification so my chart goes beyond bare pillars.",
+      "acceptance": [
+        "Core 神煞 lookup table applied to pillars",
+        "喜用神 recommendation from day-master strength rules",
+        "Common 格局 (e.g. 正官格、偏財格) classified when applicable",
+        "Each annotation has a glossary key for UI tooltip"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261818e8ecbc5a1e86de8e6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-19",
+      "title": "紫微 — 大限 / 流年 / 流月 / 流日 transits",
+      "description": "As a user, I want 大限 decade cycles and 流年/流月/流日 rotation so I can explore time overlays on my 紫微 chart.",
+      "acceptance": [
+        "大限 start + direction from gender + 五行局",
+        "Palace rotation for 大限 / 流年 / 流月 / 流日",
+        "Transit 四化 for selected period",
+        "Current periods flagged for daily reading",
+        "MVP: 本命+大限+流年 required; 流時 = Phase 2"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181c2a4bdd6fd5d011885",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-24",
+      "title": "Onboarding — dual chart reveal animation",
+      "description": "As a new user, I want an animated dual-chart reveal so generating my 命盤 feels premium.",
+      "acceptance": [
+        "八字四柱 card-flip animation",
+        "紫微十二宮 build animation",
+        "Summary card: 五行 + 命宮主星",
+        "Loading/error states; reduced-motion support"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181dc9267c0b4d1afc7ea",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-30",
+      "title": "命盤 — 四化 overlay toggles + 三易合一",
+      "description": "As a user, I want color-coded 四化 overlay toggles (本命/大限/流年/流月) on the 紫微 chart.",
+      "acceptance": [
+        "Toggles: 本命(紅) / 大限(綠) / 流年(藍) / 流月(橘)",
+        "Can combine overlays",
+        "Free tier may limit to 本命 only (align with monetization)",
+        "「三易合一」palace names when viewing 流年"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181419eabfd2ff7774d7d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-31",
+      "title": "命盤 — 紫微 大限 timeline UI",
+      "description": "As a user, I want a horizontal 大限 timeline on 紫微 (same UX pattern as 八字) so I can explore decade cycles.",
+      "acceptance": [
+        "Horizontal scroll; current period highlighted",
+        "Tap period → chart updates to that 大限",
+        "AI interpretation hook for premium (Phase 2 OK to stub)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261817da4f5c8f0017d68fe",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-50",
+      "title": "Analytics — core funnel + retention events",
+      "description": "As the growth team, I want analytics events for onboarding, chart toggles, daily open, and push opt-in so we can track Product Spec success metrics.",
+      "acceptance": [
+        "Events: signup, birth_submit, chart_view_bazi, chart_view_ziwei, daily_open, push_opt_in, friend_add, paywall_view",
+        "Mixpanel or Amplitude wired",
+        "Dashboard for D7, DAU/MAU, dual-toggle usage"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "0-Foundation",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261817098a8c8778d8941ce",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-51",
+      "title": "Store listing and compliance (wellness framing)",
+      "description": "As a store reviewer, I want App Store / Play listing framed as self-discovery and wellness (not 算命) so we reduce rejection risk.",
+      "acceptance": [
+        "Listing copy avoids 算命/占卜; uses personality/insights framing",
+        "Privacy policy + data use for birth data documented",
+        "Screenshots match dark premium UI",
+        "TestFlight / internal beta checklist"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "0-Foundation",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Design",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261812d9c82d763dfb8924f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-43",
+      "title": "Premium — StoreKit 2 subscription $7.99/mo (Phase 2)",
+      "description": "As a premium user, I want an App Store subscription so I can unlock 星命版 features.",
+      "acceptance": [
+        "StoreKit 2 monthly + yearly SKUs at locked prices",
+        "Server-side receipt / Transaction validation; update premium_until",
+        "Restore purchases",
+        "Localized pricing for TW/HK/SG storefronts",
+        "Paywall UI matches 水墨 design system"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "11-Premium",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181ac845ae91355268b74",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-44",
+      "title": "Explore — AI conversational Q&A (Phase 2)",
+      "description": "As a curious user, I want conversational AI Q&A about my chart referencing both systems.",
+      "acceptance": [
+        "Chat UI in Explore tab",
+        "Answers cite 八字 and/or 紫微 chart facts",
+        "Rate limits: free limited / premium unlimited",
+        "Safety + RAG grounding"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "AI",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261814c9b63cda56c0f3863",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-45",
+      "title": "雙盤 cross-analysis AI reports (Phase 2)",
+      "description": "As a user, I want side-by-side 八字×紫微 cross-analysis with theme merge and conflict detection.",
+      "acceptance": [
+        "雙盤對照 UI with shared theme highlights",
+        "AI unified themes: 財運/事業/感情/健康",
+        "When systems diverge, show both perspectives",
+        "Premium-gated"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "AI",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181d4baf4fa5fb914acb6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-46",
+      "title": "Shareable IG Stories cards (Phase 2)",
+      "description": "As a user, I want shareable daily/chart cards in Instagram Stories format for social growth.",
+      "acceptance": [
+        "Generate dark share card image (S3)",
+        "Native share sheet",
+        "Stories-friendly aspect ratio",
+        "No PII beyond chosen display name"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181efa835efe5a2f17d1b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-47",
+      "title": "Explore — 命理學堂 glossary (Phase 2)",
+      "description": "As a learner, I want glossary content for 八字 and 紫微 basics so charts are understandable.",
+      "acceptance": [
+        "Glossaries: 干支/十神/五行/神煞 + 十四主星/十二宮/四化/輔煞",
+        "八字 vs 紫微 comparison guide",
+        "Linked from chart tap explanations",
+        "Content editable without app release (CMS or MD in backend)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261812a90c1eed0955e9565",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-48",
+      "title": "Settings — 四化派別 configuration (Phase 2)",
+      "description": "As a power user, I want configurable 四化 schools (中州派/三合派/custom) so charts match my lineage.",
+      "acceptance": [
+        "Setting in Profile",
+        "Regenerates chart with selected table",
+        "Custom mapping UI for advanced users",
+        "Default remains 中州派"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f126181a4abb3c24b4a6a59dc",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-49",
+      "title": "紫微 — 宮干四化 advanced overlay (Phase 2)",
+      "description": "As a user, I want 宮干四化 (self + inward transformations) so advanced 紫微 overlays are available.",
+      "acceptance": [
+        "Compute palace-stem 四化 for all 12 palaces",
+        "Distinguish self-transformation vs inward from opposite palace",
+        "Overlay toggle in chart UI",
+        "Premium-gated"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f1261816a8131edbd989ce903",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-52",
+      "title": "Phase 3 stub — 易經占卜 module",
+      "description": "As a user, I want Explore quick access to 易經占卜 (Phase 3) as a secondary module later.",
+      "acceptance": [
+        "Placeholder only until Phase 3",
+        "Hexagram draw + interpretation outline documented",
+        "Not in MVP critical path"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 3",
+      "priority": "P3",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618156a51df5ddb4bd9365",
+      "status": "not_started"
+    }
+  ]
+}

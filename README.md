@@ -9,9 +9,34 @@ iOS-first with **SwiftUI**, backend **FastAPI**.
 
 ```text
 ├── ios/                 # SwiftUI app (XcodeGen → BeiChen.xcodeproj)
-├── backend/             # FastAPI API
+├── backend/             # FastAPI API (+ Dockerfile for ECS)
+├── infra/               # docker-compose (Postgres 16 / Redis 7) + Terraform staging
 ├── config/              # Shared env templates (dev / staging / prod)
+├── stories/             # Automation backlog / tracker (synced from Notion)
 └── .github/workflows/   # CI
+```
+
+## Local data plane (Postgres 16 + Redis 7)
+
+```bash
+docker compose -f infra/docker-compose.yml up -d
+```
+
+## Staging AWS (Terraform, ap-southeast-1)
+
+Infrastructure-as-code under `infra/terraform/staging` provisions:
+
+- VPC + ECS Fargate service for FastAPI
+- RDS PostgreSQL **16** + ElastiCache Redis **7**
+- S3 + CloudFront for share assets
+- Secrets Manager (no secrets in git)
+- CloudWatch logs/alarms + Datadog/Sentry env hooks
+
+```bash
+cd infra/terraform/staging
+terraform init
+terraform plan -var="api_image=<ecr-uri>"
+# terraform apply  # requires AWS credentials for the BeiChen account
 ```
 
 ## Prerequisites
