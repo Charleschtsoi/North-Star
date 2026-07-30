@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-07-30T03:41:45Z",
+  "synced_at": "2026-07-30T09:25:00Z",
   "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first).",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
     {
       "id": "NS-01",
@@ -153,7 +153,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618142bcfcd76be7c42f00",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-07",
@@ -1207,6 +1207,191 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618156a51df5ddb4bd9365",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-53",
+      "title": "Build True Solar Time (TST) Converter + /solar-convert API",
+      "description": "As a user, I want the system to capture my exact GPS location and timezone to calculate my True Solar Time, so that my metaphysical chart is astronomically accurate.",
+      "acceptance": [
+        "API accepts civil datetime + IANA timezone + lat/lng",
+        "Calculation applies longitude offset + Equation of Time",
+        "Response returns exact TST ISO datetime + offset minutes + whether 時辰 changed",
+        "Golden tests for HK / SG / TW cities (Alex-class −23m cases)",
+        "OpenAPI schema published; no separate deployable service"
+      ],
+      "depends_on": [
+        "NS-07"
+      ],
+      "files": [
+        "backend/engine/calendar/true_solar.py",
+        "backend/app/routers/time.py",
+        "backend/engine/tests/test_true_solar_api.py",
+        "backend/app/tests/test_solar_convert.py"
+      ],
+      "epic": "1-Calendar Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f1261810a9d69df1db4868b92",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-54",
+      "title": "Develop Bazi Elemental Matrix Engine (typed JSON)",
+      "description": "As the system backend, I need to map True Solar Time to the Solar Calendar (24 Solar Terms) to generate the Eight Characters (Four Pillars) and evaluate the Day Master's elemental load.",
+      "acceptance": [
+        "TST maps to Heavenly Stems / Earthly Branches via 節氣-accurate month pillars",
+        "Emits strictly typed JSON: Day Master, four pillars, elemental weights, imbalance flags",
+        "Schema matches product-doc mock (day_master, five_elements, imbalance)",
+        "Persists under charts.chart_json.bazi (NS-03 shape)",
+        "Unit + golden chart tests (≥20 cases)"
+      ],
+      "depends_on": [
+        "NS-06",
+        "NS-08",
+        "NS-09",
+        "NS-10"
+      ],
+      "files": [
+        "backend/engine/bazi/matrix.py",
+        "backend/app/models/schemas/bazi.py",
+        "backend/engine/tests/test_bazi_matrix.py"
+      ],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f126181098153ca7bf1ea6923",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-55",
+      "title": "Implement Bazi LLM Interpretation Agent (Load Balancer)",
+      "description": "As a user, I want personalized real-world action items based on my elemental imbalances, so I know how to pivot my career or daily routine.",
+      "acceptance": [
+        "System prompt forbids recalculating 干支 / 五行 math",
+        "Translates imbalances (e.g. Heavy Fire, Needs Water) into modern career + routine actions",
+        "Output structured for SwiftUI (title, levers[], disclaimers)",
+        "Safety filter: no death/illness/fear language",
+        "Eval set includes Alex Fire/Water fixture"
+      ],
+      "depends_on": [
+        "NS-39",
+        "NS-40",
+        "NS-54"
+      ],
+      "files": [
+        "backend/app/ai/bazi_load_balancer.py",
+        "backend/app/tests/test_bazi_interpret.py"
+      ],
+      "epic": "10-AI Layer",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "AI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f126181bdac36f62f65f87309",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-56",
+      "title": "Build ZWDS Lunar Matrix & Anchor Palaces",
+      "description": "As the system backend, I need to convert True Solar Time into the Lunar Calendar to anchor the Destiny Palace on the 12-cell grid.",
+      "acceptance": [
+        "Accurately converts TST → Lunar date (閏月-safe)",
+        "Anchors Destiny Palace (命宮) index 0–11",
+        "Populates remaining 11 life domains in correct sequence (兄弟…父母)",
+        "Writes ming_gong_position on charts",
+        "Golden tests vs reference 排盤 apps"
+      ],
+      "depends_on": [
+        "NS-05",
+        "NS-13",
+        "NS-53"
+      ],
+      "files": [
+        "backend/engine/ziwei/palaces.py",
+        "backend/engine/tests/test_ziwei_palaces.py"
+      ],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f126181e98890f52de2657338",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-57",
+      "title": "Implement ZWDS Star Distribution Engine",
+      "description": "As the system backend, I need to deterministically distribute 100+ virtual stars (including 紫微 and volatile stars like 地劫) across the 12 domains based on the palace anchor.",
+      "acceptance": [
+        "Major + minor stars distributed from lunar parameters",
+        "JSON details all 12 palaces and occupying stars (id, class, brightness, tags)",
+        "Includes malefics used in alerts (地劫, 地空, etc.)",
+        "Deterministic: same inputs → identical JSON",
+        "≥24 full-chart snapshot tests"
+      ],
+      "depends_on": [
+        "NS-14",
+        "NS-15",
+        "NS-16",
+        "NS-17",
+        "NS-18",
+        "NS-56"
+      ],
+      "files": [
+        "backend/engine/ziwei/stars.py",
+        "backend/engine/tests/test_ziwei_stars.py"
+      ],
+      "epic": "3-ZiWei Engine",
+      "phase": "Phase 0",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f126181a48471e1aad1682460",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-58",
+      "title": "Implement ZWDS LLM Domain Strategy Agent",
+      "description": "As a user, I want timeline-driven, domain-specific strategic advice based on my current 10-year cycle and localized vulnerabilities.",
+      "acceptance": [
+        "LLM parses ZWDS JSON (palaces, stars, alerts, time_layers) successfully",
+        "Translates vulnerabilities (e.g. Di Jie in Career) into concrete defensive/offensive maneuvers",
+        "Response formatted for SwiftUI cards (palace, severity, actions[])",
+        "Eval fixture: Jordan Career/地劫 case",
+        "Prompt forbids recomputing star placements"
+      ],
+      "depends_on": [
+        "NS-19",
+        "NS-38",
+        "NS-57"
+      ],
+      "files": [
+        "backend/app/ai/ziwei_domain_strategist.py",
+        "backend/app/tests/test_ziwei_strategy.py"
+      ],
+      "epic": "10-AI Layer",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "AI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ad7161f126181ffbd4fcc1c24acd551",
       "status": "not_started"
     }
   ]
