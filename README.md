@@ -108,8 +108,7 @@ Defined in `ios/Config/*.xcconfig` and mirrored by `config/env.*.example` for th
 
 ## Next stories
 
-- **NS-02** — AWS infra (ECS, Postgres, Redis, S3) ← current
-- **NS-03** — Core DB schema
+- **NS-03** — Core DB schema ← current
 - **NS-05+** — Calendar / 命理 engines
 
 ## License
