@@ -11,3 +11,9 @@
 - Branch: feat/NS-02 → merged to main
 - Files: infra/docker-compose.yml, infra/terraform/**, backend/Dockerfile, backend/app/observability.py, backend/tests/test_infra_ns02.py, config/env.staging.example, stories/**, README.md, .gitignore
 - Notes: Staging IaC in ap-southeast-1 (Postgres 16, Redis 7, ECS Fargate, S3+CloudFront, Secrets Manager, CloudWatch/Datadog/Sentry hooks). Local docker-compose data plane. Secrets not committed. 22 pytest tests green.
+
+## NS-03: Define core DB schema (users, charts, readings, friendships)
+- Completed: 2026-07-30
+- Branch: feat/NS-03 → merged to main (PR #2)
+- Files: backend/app/models/**, backend/alembic/**, backend/alembic.ini, backend/tests/test_schema.py, backend/requirements.txt, backend/Dockerfile
+- Notes: SQLAlchemy models + Alembic revision `20260730_ns03`. JSONB dual 八字/紫微 `chart_json`, birth precision enum, indexes on user_id + reading_date. Staging apply documented; 21 schema tests + full suite 43 green.

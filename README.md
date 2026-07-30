@@ -108,8 +108,8 @@ Defined in `ios/Config/*.xcconfig` and mirrored by `config/env.*.example` for th
 
 ## Next stories
 
-- **NS-03** — Core DB schema ← current
-- **NS-05+** — Calendar / 命理 engines
+- **NS-05** — Lunar converter (Gregorian ↔ 農曆) ← current
+- **NS-06+** — 節氣 / 真太陽時 / stem-branch + engines
 
 ## License
 
