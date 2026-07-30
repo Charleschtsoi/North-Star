@@ -17,3 +17,9 @@
 - Branch: feat/NS-03 → merged to main (PR #2)
 - Files: backend/app/models/**, backend/alembic/**, backend/alembic.ini, backend/tests/test_schema.py, backend/requirements.txt, backend/Dockerfile
 - Notes: SQLAlchemy models + Alembic revision `20260730_ns03`. JSONB dual 八字/紫微 `chart_json`, birth precision enum, indexes on user_id + reading_date. Staging apply documented; 21 schema tests + full suite 43 green.
+
+## NS-05: Lunar converter — Gregorian ↔ 農曆 + leap months
+- Completed: 2026-07-30
+- Branch: feat/NS-05 → merged to main (PR #3)
+- Files: backend/engine/calendar/lunar.py, backend/engine/tests/test_lunar.py, backend/engine/__init__.py, backend/engine/calendar/__init__.py, backend/requirements.txt, backend/requirements-dev.txt, backend/pytest.ini
+- Notes: Shared 農曆 module via 壽星天文曆 (`sxtwl`); 閏月 + round-trip 1900–2100; cross-validated vs sxtwl + zhdate. 45 lunar tests; full suite 88 green.
