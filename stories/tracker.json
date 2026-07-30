@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-07",
+  "current_story": "NS-08",
   "status": "not_started",
   "completed_stories": [
     {
@@ -26,9 +26,14 @@
       "id": "NS-06",
       "completed_at": "2026-07-30T09:35:00Z",
       "branch": "feat/NS-06"
+    },
+    {
+      "id": "NS-07",
+      "completed_at": "2026-07-30T16:20:00Z",
+      "branch": "feat/NS-07"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-07-30T09:25:00Z",
-  "last_completed": "NS-06"
+  "last_sync_at": "2026-07-30T16:05:00Z",
+  "last_completed": "NS-07"
 }

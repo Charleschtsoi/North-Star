@@ -29,3 +29,9 @@
 - Branch: feat/NS-06 → merged to main (PR #4)
 - Files: backend/engine/calendar/solar_terms.py, backend/engine/tests/test_solar_terms.py, stories/backlog.json, stories/sync.md
 - Notes: 壽星天文曆 via sxtwl; minute-precision 北京時間; month pillars use 節 only (not 中氣). 28 solar-term tests; full suite 116 green. Backlog synced with Notion NS-53–58.
+
+## NS-07: 真太陽時 correction from birth longitude
+- Completed: 2026-07-30
+- Branch: feat/NS-07 → merged to main (PR #5)
+- Files: backend/engine/calendar/true_solar_time.py, backend/engine/tests/test_true_solar_time.py, stories/sync.md
+- Notes: Longitude offset (4 min/°) + NOAA Equation of Time; civil time uses standard (non-DST) IANA offset. Alex HK −23m longitude class; golden cities Taipei/HK/Singapore. 30 new tests; engine suite 103 green.
