@@ -1,5 +1,19 @@
 # Spec sync log
 
+## 2026-07-31T16:05Z — Daily sync (NS-08 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-08](https://app.notion.com/p/3ab7161f126181d893a6e8b2320aa1e4) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
+- **Notion last edited (spec page):** unchanged (fetched 2026-07-31; view stamp 2026-07-30T09:16:56Z)
+- **NS-08 AC vs backlog:** identical — no updates required
+  - Compute year/month/day/hour 干支 from corrected birth datetime
+  - 納音五行 lookup available
+  - API/serializer returns stems/branches + element colors metadata
+  - Shared by 八字 and 紫微 engines
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-08 (depends_on NS-06 ✅ NS-07 ✅ completed)
+- **Notion status:** NS-08 → In progress
+- **Note:** Alex Bazi mock JSON lists day 丙午 / hour shift narrative; engine golden tests prefer 壽星/sxtwl + 節氣/五虎遁/五鼠遁 formulas (mock is product copy, not a verified 排盤 snapshot)
+
 ## 2026-07-30T16:05Z — Daily sync (NS-07 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-07](https://app.notion.com/p/3ab7161f1261813a8aa4e761874954f5) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
