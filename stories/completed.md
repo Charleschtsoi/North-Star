@@ -35,3 +35,9 @@
 - Branch: feat/NS-07 → merged to main (PR #5)
 - Files: backend/engine/calendar/true_solar_time.py, backend/engine/tests/test_true_solar_time.py, stories/sync.md
 - Notes: Longitude offset (4 min/°) + NOAA Equation of Time; civil time uses standard (non-DST) IANA offset. Alex HK −23m longitude class; golden cities Taipei/HK/Singapore. 30 new tests; engine suite 103 green.
+
+## NS-08: Stem-branch layer — 天干地支 + 納音五行
+- Completed: 2026-07-31
+- Branch: feat/NS-08 → merged to main (PR #6)
+- Files: backend/engine/calendar/stem_branch.py, backend/engine/tests/test_stem_branch.py
+- Notes: Shared 四柱干支 from corrected datetime — year at 立春, month via 節+五虎遁, day via sxtwl, hour via 五鼠遁; 納音 lookup; JSON serializer with 五行 element colors. 36 new tests; engine suite 139 green.
