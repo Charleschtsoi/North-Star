@@ -41,3 +41,9 @@
 - Branch: feat/NS-08 → merged to main (PR #6)
 - Files: backend/engine/calendar/stem_branch.py, backend/engine/tests/test_stem_branch.py
 - Notes: Shared 四柱干支 from corrected datetime — year at 立春, month via 節+五虎遁, day via sxtwl, hour via 五鼠遁; 納音 lookup; JSON serializer with 五行 element colors. 36 new tests; engine suite 139 green.
+
+## NS-09: 八字 — 四柱排盤 core
+- Completed: 2026-08-01
+- Branch: feat/NS-09 → merged to main (PR #7)
+- Files: backend/engine/bazi/__init__.py, backend/engine/bazi/chart.py, backend/engine/data/bazi_chart.schema.json, backend/engine/data/bazi_reference_charts.json, backend/engine/tests/test_bazi_chart.py, backend/engine/__init__.py
+- Notes: Solar/lunar birth + gender + location → 真太陽時 → 節氣 stem-branch 四柱; documented JSON schema; 22 reference charts (day vs sxtwl). Alex day 乙未 (not mock 丙午). 70 new tests; engine suite 209 green.
