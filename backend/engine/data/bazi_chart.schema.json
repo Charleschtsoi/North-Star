@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://northstar.app/schemas/bazi_chart.schema.json",
+  "title": "北辰 八字四柱 Chart (bazi_chart)",
+  "description": "Serialized 八字命盤 from NS-09 四柱排盤. Stored under charts.chart_json.bazi. Pillar 干支 use Traditional Chinese.",
+  "type": "object",
+  "required": [
+    "version",
+    "schema",
+    "algorithm",
+    "gender",
+    "calendar_input",
+    "birth",
+    "day_master",
+    "pillars",
+    "labels",
+    "zi_policy"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "schema": {
+      "type": "string",
+      "const": "bazi_chart"
+    },
+    "algorithm": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "gender_zh": {
+      "type": "string",
+      "enum": [
+        "男",
+        "女"
+      ]
+    },
+    "calendar_input": {
+      "type": "string",
+      "enum": [
+        "solar",
+        "lunar"
+      ]
+    },
+    "birth": {
+      "type": "object",
+      "required": [
+        "calendar",
+        "solar",
+        "lunar",
+        "civil_time",
+        "location",
+        "true_solar"
+      ],
+      "properties": {
+        "calendar": {
+          "type": "string",
+          "enum": [
+            "solar",
+            "lunar"
+          ]
+        },
+        "solar": {
+          "type": "object",
+          "required": [
+            "year",
+            "month",
+            "day"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          }
+        },
+        "lunar": {
+          "type": "object",
+          "required": [
+            "year",
+            "month",
+            "day",
+            "is_leap"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "is_leap": {
+              "type": "boolean"
+            },
+            "label_zh": {
+              "type": "string"
+            }
+          }
+        },
+        "civil_time": {
+          "type": "object",
+          "required": [
+            "hour",
+            "minute",
+            "timezone"
+          ],
+          "properties": {
+            "hour": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 23
+            },
+            "minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 59
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "location": {
+          "type": "object",
+          "required": [
+            "latitude",
+            "longitude",
+            "timezone"
+          ],
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "true_solar": {
+          "type": "object",
+          "required": [
+            "datetime",
+            "civil_datetime",
+            "total_offset_minutes"
+          ],
+          "properties": {
+            "datetime": {
+              "type": "string"
+            },
+            "civil_datetime": {
+              "type": "string"
+            },
+            "longitude_offset_minutes": {
+              "type": "number"
+            },
+            "equation_of_time_minutes": {
+              "type": "number"
+            },
+            "total_offset_minutes": {
+              "type": "number"
+            },
+            "total_offset_minutes_rounded": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "day_master": {
+      "type": "object",
+      "required": [
+        "stem",
+        "element_zh",
+        "label_zh"
+      ],
+      "properties": {
+        "stem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "element_zh": {
+          "type": "string",
+          "enum": [
+            "木",
+            "火",
+            "土",
+            "金",
+            "水"
+          ]
+        },
+        "label_zh": {
+          "type": "string"
+        }
+      }
+    },
+    "pillars": {
+      "type": "object",
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour"
+      ],
+      "properties": {
+        "year": {
+          "$ref": "#/$defs/pillar"
+        },
+        "month": {
+          "$ref": "#/$defs/pillar"
+        },
+        "day": {
+          "$ref": "#/$defs/pillar"
+        },
+        "hour": {
+          "$ref": "#/$defs/pillar"
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour"
+      ],
+      "properties": {
+        "year": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "month": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "day": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "hour": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        }
+      }
+    },
+    "zi_policy": {
+      "type": "string",
+      "enum": [
+        "unified",
+        "split"
+      ]
+    },
+    "stem_branch": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "pillar": {
+      "type": "object",
+      "required": [
+        "kind",
+        "label",
+        "stem",
+        "branch"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "year",
+            "month",
+            "day",
+            "hour"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "stem": {
+          "type": "object",
+          "required": [
+            "zh",
+            "element_zh"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer"
+            },
+            "zh": {
+              "type": "string"
+            },
+            "element_zh": {
+              "type": "string"
+            },
+            "element": {
+              "type": "object"
+            }
+          }
+        },
+        "branch": {
+          "type": "object",
+          "required": [
+            "zh",
+            "element_zh"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer"
+            },
+            "zh": {
+              "type": "string"
+            },
+            "element_zh": {
+              "type": "string"
+            },
+            "element": {
+              "type": "object"
+            }
+          }
+        },
+        "nayin": {
+          "type": "object"
+        },
+        "sexagenary_index": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

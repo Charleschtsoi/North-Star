@@ -1,0 +1,684 @@
+[
+  {
+    "id": "alex_hk",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1992,
+      "month": 7,
+      "day": 18,
+      "hour": 14,
+      "minute": 5
+    },
+    "location": {
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "timezone": "Asia/Hong_Kong"
+    },
+    "lunar_label": {
+      "year": 1992,
+      "month": 6,
+      "day": 19,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "壬申",
+      "month": "丁未",
+      "day": "乙未",
+      "hour": "癸未"
+    },
+    "true_solar_iso": "1992-07-18T13:35:29.030197+08:00",
+    "total_offset_minutes": -29.52
+  },
+  {
+    "id": "taipei_morning",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1988,
+      "month": 3,
+      "day": 15,
+      "hour": 8,
+      "minute": 30
+    },
+    "location": {
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "timezone": "Asia/Taipei"
+    },
+    "lunar_label": {
+      "year": 1988,
+      "month": 1,
+      "day": 28,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "戊辰",
+      "month": "乙卯",
+      "day": "己巳",
+      "hour": "戊辰"
+    },
+    "true_solar_iso": "1988-03-15T08:26:54.694243+08:00",
+    "total_offset_minutes": -3.09
+  },
+  {
+    "id": "singapore_noon",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2000,
+      "month": 1,
+      "day": 1,
+      "hour": 12,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "timezone": "Asia/Singapore"
+    },
+    "lunar_label": {
+      "year": 1999,
+      "month": 11,
+      "day": 25,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "己卯",
+      "month": "丙子",
+      "day": "戊午",
+      "hour": "丁巳"
+    },
+    "true_solar_iso": "2000-01-01T10:52:22.501862+08:00",
+    "total_offset_minutes": -67.62
+  },
+  {
+    "id": "shanghai_evening",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1975,
+      "month": 11,
+      "day": 20,
+      "hour": 19,
+      "minute": 45
+    },
+    "location": {
+      "latitude": 31.2304,
+      "longitude": 121.4737,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 1975,
+      "month": 10,
+      "day": 18,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "乙卯",
+      "month": "丁亥",
+      "day": "庚午",
+      "hour": "丙戌"
+    },
+    "true_solar_iso": "1975-11-20T20:04:58.137691+08:00",
+    "total_offset_minutes": 19.97
+  },
+  {
+    "id": "beijing_dawn",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1964,
+      "month": 2,
+      "day": 5,
+      "hour": 5,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 1963,
+      "month": 12,
+      "day": 22,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "甲辰",
+      "month": "丙寅",
+      "day": "甲申",
+      "hour": "丙寅"
+    },
+    "true_solar_iso": "1964-02-05T04:31:53.579439+08:00",
+    "total_offset_minutes": -28.11
+  },
+  {
+    "id": "hk_lichun_edge",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1992,
+      "month": 2,
+      "day": 4,
+      "hour": 21,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "timezone": "Asia/Hong_Kong"
+    },
+    "lunar_label": {
+      "year": 1992,
+      "month": 1,
+      "day": 1,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "辛未",
+      "month": "辛丑",
+      "day": "庚戌",
+      "hour": "丙戌"
+    },
+    "true_solar_iso": "1992-02-04T20:23:03.809108+08:00",
+    "total_offset_minutes": -36.94
+  },
+  {
+    "id": "tokyo_afternoon",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1985,
+      "month": 8,
+      "day": 8,
+      "hour": 15,
+      "minute": 15
+    },
+    "location": {
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "timezone": "Asia/Tokyo"
+    },
+    "lunar_label": {
+      "year": 1985,
+      "month": 6,
+      "day": 22,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "乙丑",
+      "month": "甲申",
+      "day": "己卯",
+      "hour": "辛未"
+    },
+    "true_solar_iso": "1985-08-08T15:27:39.268343+09:00",
+    "total_offset_minutes": 12.65
+  },
+  {
+    "id": "seoul_night",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1990,
+      "month": 12,
+      "day": 25,
+      "hour": 23,
+      "minute": 30
+    },
+    "location": {
+      "latitude": 37.5665,
+      "longitude": 126.978,
+      "timezone": "Asia/Seoul"
+    },
+    "lunar_label": {
+      "year": 1990,
+      "month": 11,
+      "day": 9,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "庚午",
+      "month": "戊子",
+      "day": "甲子",
+      "hour": "乙亥"
+    },
+    "true_solar_iso": "1990-12-25T22:58:13.177487+09:00",
+    "total_offset_minutes": -31.78
+  },
+  {
+    "id": "kl_midday",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1995,
+      "month": 6,
+      "day": 6,
+      "hour": 11,
+      "minute": 11
+    },
+    "location": {
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "timezone": "Asia/Kuala_Lumpur"
+    },
+    "lunar_label": {
+      "year": 1995,
+      "month": 5,
+      "day": 9,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "乙亥",
+      "month": "辛巳",
+      "day": "戊辰",
+      "hour": "丁巳"
+    },
+    "true_solar_iso": "1995-06-06T09:59:29.831170+08:00",
+    "total_offset_minutes": -71.5
+  },
+  {
+    "id": "macau_early",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1980,
+      "month": 4,
+      "day": 4,
+      "hour": 6,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 22.1987,
+      "longitude": 113.5439,
+      "timezone": "Asia/Macau"
+    },
+    "lunar_label": {
+      "year": 1980,
+      "month": 2,
+      "day": 19,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "庚申",
+      "month": "己卯",
+      "day": "丁未",
+      "hour": "癸卯"
+    },
+    "true_solar_iso": "1980-04-04T05:31:02.931299+08:00",
+    "total_offset_minutes": -28.95
+  },
+  {
+    "id": "taipei_zi",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2001,
+      "month": 9,
+      "day": 9,
+      "hour": 0,
+      "minute": 30
+    },
+    "location": {
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "timezone": "Asia/Taipei"
+    },
+    "lunar_label": {
+      "year": 2001,
+      "month": 7,
+      "day": 22,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "辛巳",
+      "month": "丁酉",
+      "day": "乙亥",
+      "hour": "丙子"
+    },
+    "true_solar_iso": "2001-09-09T00:38:40.693676+08:00",
+    "total_offset_minutes": 8.68
+  },
+  {
+    "id": "hk_wei_boundary",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1992,
+      "month": 7,
+      "day": 18,
+      "hour": 13,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "timezone": "Asia/Hong_Kong"
+    },
+    "lunar_label": {
+      "year": 1992,
+      "month": 6,
+      "day": 19,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "壬申",
+      "month": "丁未",
+      "day": "乙未",
+      "hour": "壬午"
+    },
+    "true_solar_iso": "1992-07-18T12:30:29.030197+08:00",
+    "total_offset_minutes": -29.52
+  },
+  {
+    "id": "shanghai_winter",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1950,
+      "month": 1,
+      "day": 15,
+      "hour": 10,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 31.2304,
+      "longitude": 121.4737,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 1949,
+      "month": 11,
+      "day": 27,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "己丑",
+      "month": "丁丑",
+      "day": "庚戌",
+      "hour": "辛巳"
+    },
+    "true_solar_iso": "1950-01-15T09:57:15.937673+08:00",
+    "total_offset_minutes": -2.73
+  },
+  {
+    "id": "beijing_summer",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2010,
+      "month": 7,
+      "day": 7,
+      "hour": 16,
+      "minute": 40
+    },
+    "location": {
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 2010,
+      "month": 5,
+      "day": 26,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "庚寅",
+      "month": "癸未",
+      "day": "戊午",
+      "hour": "庚申"
+    },
+    "true_solar_iso": "2010-07-07T16:21:02.094676+08:00",
+    "total_offset_minutes": -18.97
+  },
+  {
+    "id": "sg_chunjie",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1984,
+      "month": 2,
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "timezone": "Asia/Singapore"
+    },
+    "lunar_label": {
+      "year": 1984,
+      "month": 1,
+      "day": 3,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "癸亥",
+      "month": "乙丑",
+      "day": "戊辰",
+      "hour": "丙辰"
+    },
+    "true_solar_iso": "1984-02-04T08:41:39.905108+08:00",
+    "total_offset_minutes": -78.33
+  },
+  {
+    "id": "hk_leap_month_era",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2020,
+      "month": 5,
+      "day": 23,
+      "hour": 9,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "timezone": "Asia/Hong_Kong"
+    },
+    "lunar_label": {
+      "year": 2020,
+      "month": 4,
+      "day": 1,
+      "is_leap": true
+    },
+    "expected_labels": {
+      "year": "庚子",
+      "month": "辛巳",
+      "day": "丙寅",
+      "hour": "壬辰"
+    },
+    "true_solar_iso": "2020-05-23T08:40:11.574256+08:00",
+    "total_offset_minutes": -19.81
+  },
+  {
+    "id": "taipei_autumn",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1978,
+      "month": 9,
+      "day": 22,
+      "hour": 14,
+      "minute": 20
+    },
+    "location": {
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "timezone": "Asia/Taipei"
+    },
+    "lunar_label": {
+      "year": 1978,
+      "month": 8,
+      "day": 20,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "戊午",
+      "month": "辛酉",
+      "day": "丁亥",
+      "hour": "丁未"
+    },
+    "true_solar_iso": "1978-09-22T14:33:32.043257+08:00",
+    "total_offset_minutes": 13.53
+  },
+  {
+    "id": "shanghai_spring",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 1999,
+      "month": 3,
+      "day": 21,
+      "hour": 7,
+      "minute": 7
+    },
+    "location": {
+      "latitude": 31.2304,
+      "longitude": 121.4737,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 1999,
+      "month": 2,
+      "day": 4,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "己卯",
+      "month": "丁卯",
+      "day": "壬申",
+      "hour": "甲辰"
+    },
+    "true_solar_iso": "1999-03-21T07:05:02.202413+08:00",
+    "total_offset_minutes": -1.96
+  },
+  {
+    "id": "hk_late_night",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1987,
+      "month": 10,
+      "day": 10,
+      "hour": 23,
+      "minute": 45
+    },
+    "location": {
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "timezone": "Asia/Hong_Kong"
+    },
+    "lunar_label": {
+      "year": 1987,
+      "month": 8,
+      "day": 18,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "丁卯",
+      "month": "庚戌",
+      "day": "壬辰",
+      "hour": "庚子"
+    },
+    "true_solar_iso": "1987-10-10T23:34:52.289845+08:00",
+    "total_offset_minutes": -10.13
+  },
+  {
+    "id": "beijing_noon",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2005,
+      "month": 5,
+      "day": 5,
+      "hour": 12,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "timezone": "Asia/Shanghai"
+    },
+    "lunar_label": {
+      "year": 2005,
+      "month": 3,
+      "day": 27,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "乙酉",
+      "month": "庚辰",
+      "day": "己丑",
+      "hour": "庚午"
+    },
+    "true_solar_iso": "2005-05-05T11:49:05.869261+08:00",
+    "total_offset_minutes": -10.9
+  },
+  {
+    "id": "sg_evening",
+    "gender": "female",
+    "calendar": "solar",
+    "civil": {
+      "year": 1968,
+      "month": 8,
+      "day": 15,
+      "hour": 18,
+      "minute": 30
+    },
+    "location": {
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "timezone": "Asia/Singapore"
+    },
+    "lunar_label": {
+      "year": 1968,
+      "month": 7,
+      "day": 22,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "戊申",
+      "month": "庚申",
+      "day": "丁巳",
+      "hour": "己酉"
+    },
+    "true_solar_iso": "1968-08-15T17:50:36.000347+07:30",
+    "total_offset_minutes": -39.4
+  },
+  {
+    "id": "taipei_newyear",
+    "gender": "male",
+    "calendar": "solar",
+    "civil": {
+      "year": 2024,
+      "month": 1,
+      "day": 1,
+      "hour": 8,
+      "minute": 0
+    },
+    "location": {
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "timezone": "Asia/Taipei"
+    },
+    "lunar_label": {
+      "year": 2023,
+      "month": 11,
+      "day": 20,
+      "is_leap": false
+    },
+    "expected_labels": {
+      "year": "癸卯",
+      "month": "甲子",
+      "day": "甲子",
+      "hour": "戊辰"
+    },
+    "true_solar_iso": "2024-01-01T08:03:21.445862+08:00",
+    "total_offset_minutes": 3.36
+  }
+]
