@@ -1,5 +1,21 @@
 # Spec sync log
 
+## 2026-08-01T16:05Z — Daily sync (NS-09 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-09](https://app.notion.com/p/3ab7161f126181ddaa94e1c33e93d337) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-07-30T09:16:56Z; fetched 2026-08-01)
+- **NS-09 AC vs backlog:** identical — no updates required
+  - Input: solar or lunar birth data + gender + location
+  - Output: four pillars with 天干地支
+  - Uses 真太陽時 + 節氣 boundaries
+  - Validated against ≥20 reference charts
+  - JSON schema documented
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-09 (depends_on [] — calendar deps NS-05…NS-08 already completed)
+- **Notion status:** NS-09 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/bazi/**`, `backend/engine/data/bazi_*.json`, `backend/engine/tests/test_bazi_chart.py`
+- **Note:** Alex product mock day 丙午 remains narrative; engine golden day pillar is 乙未 (sxtwl)
+
 ## 2026-07-31T16:05Z — Daily sync (NS-08 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-08](https://app.notion.com/p/3ab7161f126181d893a6e8b2320aa1e4) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
