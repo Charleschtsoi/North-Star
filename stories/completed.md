@@ -47,3 +47,9 @@
 - Branch: feat/NS-09 → merged to main (PR #7)
 - Files: backend/engine/bazi/__init__.py, backend/engine/bazi/chart.py, backend/engine/data/bazi_chart.schema.json, backend/engine/data/bazi_reference_charts.json, backend/engine/tests/test_bazi_chart.py, backend/engine/__init__.py
 - Notes: Solar/lunar birth + gender + location → 真太陽時 → 節氣 stem-branch 四柱; documented JSON schema; 22 reference charts (day vs sxtwl). Alex day 乙未 (not mock 丙午). 70 new tests; engine suite 209 green.
+
+## NS-10: 八字 — 十神 + 五行力量 + 日主強弱
+- Completed: 2026-08-02
+- Branch: feat/NS-10 → merged to main (PR #8)
+- Files: backend/engine/bazi/ten_gods.py, backend/engine/bazi/strength.py, backend/engine/bazi/chart.py, backend/engine/bazi/__init__.py, backend/engine/data/bazi_chart.schema.json, backend/engine/tests/test_bazi_ten_gods_strength.py
+- Notes: 十神 for all stems vs 日主; 藏干-weighted 五行 ratios; documented 得令/得地/得勢 → 身強/偏強/中和/偏弱/身弱. Wired into chart JSON. 20 new tests; engine suite 229 green.
