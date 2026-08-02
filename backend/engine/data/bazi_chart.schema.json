@@ -14,7 +14,9 @@
     "day_master",
     "pillars",
     "labels",
-    "zi_policy"
+    "zi_policy",
+    "ten_gods",
+    "element_strength"
   ],
   "additionalProperties": true,
   "properties": {
@@ -291,6 +293,48 @@
     },
     "stem_branch": {
       "type": "object"
+    },
+    "ten_gods": {
+      "type": "object",
+      "required": [
+        "day_master",
+        "by_stem",
+        "pillars"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "day_master": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "by_stem": {
+          "type": "object"
+        },
+        "pillars": {
+          "type": "object"
+        }
+      }
+    },
+    "element_strength": {
+      "type": "object",
+      "required": [
+        "five_elements",
+        "day_master_strength"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "five_elements": {
+          "type": "object"
+        },
+        "day_master_strength": {
+          "type": "object"
+        }
+      }
     }
   },
   "$defs": {

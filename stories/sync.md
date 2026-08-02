@@ -1,5 +1,20 @@
 # Spec sync log
 
+## 2026-08-02T16:05Z — Daily sync (NS-10 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-10](https://app.notion.com/p/3ab7161f126181e09760ff473792e3b8) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-07-30T09:16:56Z; fetched 2026-08-02)
+- **NS-10 AC vs backlog:** identical — no updates required
+  - 十神 computed for all stems relative to 日主
+  - 五行 ratio scores for visualization
+  - 日主強弱 classification with documented rules
+  - Unit tests for representative strong/weak day masters
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-10 (depends_on [] — NS-09 四柱 completed)
+- **Notion status:** NS-10 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/bazi/ten_gods.py`, `backend/engine/bazi/strength.py`, `backend/engine/tests/test_bazi_ten_gods_strength.py`, chart serializer hooks
+- **Note:** Alex product mock day 丙午 remains narrative; engine golden day pillar stays 乙未 (sxtwl). Strength/十神 use engine pillars, not mock JSON.
+
 ## 2026-08-01T16:05Z — Daily sync (NS-09 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-09](https://app.notion.com/p/3ab7161f126181ddaa94e1c33e93d337) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)

@@ -45,11 +45,23 @@ from engine.calendar.true_solar_time import (
     TrueSolarTimeResult,
     correct_true_solar_time,
 )
+from engine.bazi.strength import (
+    ALGORITHM_SOURCE as STRENGTH_ALGORITHM,
+    analyze_element_strength,
+    serialize_element_strength,
+)
+from engine.bazi.ten_gods import (
+    ALGORITHM_SOURCE as TEN_GODS_ALGORITHM,
+    analyze_ten_gods,
+    serialize_ten_gods,
+)
+
 
 BAZI_CHART_SCHEMA_VERSION = 1
 
 ALGORITHM_SOURCE = (
-    f"四柱排盤 = {TST_ALGORITHM}; pillars via {STEM_BRANCH_ALGORITHM}"
+    f"四柱排盤 = {TST_ALGORITHM}; pillars via {STEM_BRANCH_ALGORITHM}; "
+    f"NS-10: {TEN_GODS_ALGORITHM}; {STRENGTH_ALGORITHM}"
 )
 
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -302,6 +314,11 @@ def serialize_bazi_chart(chart: BaziChart) -> dict[str, Any]:
             "element_colors": pillars_payload["element_colors"],
             "algorithm": pillars_payload["algorithm"],
         },
+        # NS-10 — 十神 + 五行力量 + 日主強弱 (Traditional Chinese labels)
+        "ten_gods": serialize_ten_gods(analyze_ten_gods(chart.pillars)),
+        "element_strength": serialize_element_strength(
+            analyze_element_strength(chart.pillars)
+        ),
     }
 
 
@@ -326,6 +343,8 @@ BAZI_CHART_JSON_SCHEMA: dict[str, Any] = {
         "pillars",
         "labels",
         "zi_policy",
+        "ten_gods",
+        "element_strength",
     ],
     "additionalProperties": True,
     "properties": {
@@ -449,6 +468,25 @@ BAZI_CHART_JSON_SCHEMA: dict[str, Any] = {
         },
         "zi_policy": {"type": "string", "enum": ["unified", "split"]},
         "stem_branch": {"type": "object"},
+        "ten_gods": {
+            "type": "object",
+            "required": ["day_master", "by_stem", "pillars"],
+            "properties": {
+                "algorithm": {"type": "string"},
+                "day_master": {"type": "string", "minLength": 1, "maxLength": 1},
+                "by_stem": {"type": "object"},
+                "pillars": {"type": "object"},
+            },
+        },
+        "element_strength": {
+            "type": "object",
+            "required": ["five_elements", "day_master_strength"],
+            "properties": {
+                "algorithm": {"type": "string"},
+                "five_elements": {"type": "object"},
+                "day_master_strength": {"type": "object"},
+            },
+        },
     },
     "$defs": {
         "pillar": {
