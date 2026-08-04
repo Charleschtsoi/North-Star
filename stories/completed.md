@@ -53,3 +53,9 @@
 - Branch: feat/NS-10 → merged to main (PR #8)
 - Files: backend/engine/bazi/ten_gods.py, backend/engine/bazi/strength.py, backend/engine/bazi/chart.py, backend/engine/bazi/__init__.py, backend/engine/data/bazi_chart.schema.json, backend/engine/tests/test_bazi_ten_gods_strength.py
 - Notes: 十神 for all stems vs 日主; 藏干-weighted 五行 ratios; documented 得令/得地/得勢 → 身強/偏強/中和/偏弱/身弱. Wired into chart JSON. 20 new tests; engine suite 229 green.
+
+## NS-13: 紫微 — 命宮/身宮定位 + 十二宮 layout
+- Completed: 2026-08-04
+- Branch: feat/NS-13 → merged to main (PR #9)
+- Files: backend/engine/ziwei/__init__.py, backend/engine/ziwei/palaces.py, backend/engine/data/ziwei_palace_reference.json, backend/engine/tests/test_ziwei_palaces.py, backend/engine/__init__.py
+- Notes: Classical 寅上起正月安命身; 逆布十二宮 with AC labels; `ming_gong_position` = 地支 index 子=0…亥=11. 12 golden reference cases + full month×時辰 grid. Engine suite 404 green.
