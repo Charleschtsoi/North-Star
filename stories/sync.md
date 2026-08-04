@@ -1,5 +1,21 @@
 # Spec sync log
 
+## 2026-08-04T16:05Z — Daily sync (NS-13 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-13](https://app.notion.com/p/3ab7161f126181c2b309e3cafa606f8c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-07-30T09:16:56Z; fetched 2026-08-04)
+- **NS-13 AC vs backlog:** identical — no updates required
+  - 命宮 from lunar birth month + 時辰
+  - 身宮 from lunar birth month + 時辰
+  - Remaining 11 palaces arranged in sequence
+  - Palace labels: 命宮、兄弟、夫妻、子女、財帛、疾厄、遷移、交友、事業、田宅、福德、父母
+  - Golden tests vs reference charts
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-13 (depends_on [] — calendar deps NS-05/NS-07/NS-08 already completed)
+- **Notion status:** NS-13 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/palaces.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_palace_reference.json`, `backend/engine/tests/test_ziwei_palaces.py`
+- **Note:** Jordan mock `ming_gong_position: 2` is product narrative; engine uses classical 寅起正月 / 逆數生時命宮 (子=0…亥=11)
+
 ## 2026-08-02T16:05Z — Daily sync (NS-10 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-10](https://app.notion.com/p/3ab7161f126181e09760ff473792e3b8) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Alex Bazi doc](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96)
