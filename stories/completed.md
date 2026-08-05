@@ -59,3 +59,9 @@
 - Branch: feat/NS-13 → merged to main (PR #9)
 - Files: backend/engine/ziwei/__init__.py, backend/engine/ziwei/palaces.py, backend/engine/data/ziwei_palace_reference.json, backend/engine/tests/test_ziwei_palaces.py, backend/engine/__init__.py
 - Notes: Classical 寅上起正月安命身; 逆布十二宮 with AC labels; `ming_gong_position` = 地支 index 子=0…亥=11. 12 golden reference cases + full month×時辰 grid. Engine suite 404 green.
+
+## NS-14: 紫微 — 五行局判定
+- Completed: 2026-08-05
+- Branch: feat/NS-14 → merged to main (PR #10)
+- Files: backend/engine/ziwei/bureau.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_bureau_reference.json, backend/engine/tests/test_ziwei_bureau.py
+- Notes: 命宮干支 via 五虎遁(年干)+命宮地支 → 納音五行 → 水二/木三/金四/土五/火六. Jordan mock 木三局 for 戊年巳命 is narrative; engine 土五局 (丁巳·沙中土). 22 new tests; engine suite 426 green.
