@@ -1,5 +1,19 @@
 # Spec sync log
 
+## 2026-08-05T16:48Z — Daily sync (NS-14 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-14](https://app.notion.com/p/3ab7161f12618188ac5cd8366685b374) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-07-30T09:16:56Z; fetched 2026-08-05)
+- **NS-14 AC vs backlog:** identical — no updates required
+  - Bureau: 水二局 / 木三局 / 金四局 / 土五局 / 火六局
+  - Derived from Life Palace stem-branch rules
+  - Unit tests for each bureau type
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-14 (depends_on [] — NS-13 命宮 completed; uses year stem + ming_gong_position)
+- **Notion status:** NS-14 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/bureau.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_bureau_reference.json`, `backend/engine/tests/test_ziwei_bureau.py`
+- **Note:** Jordan mock `wuxing_ju: 木三局` is product narrative; 戊年命在巳 → 丁巳·沙中土 → **土五局** (classical 納音)
+
 ## 2026-08-04T16:05Z — Daily sync (NS-13 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-13](https://app.notion.com/p/3ab7161f126181c2b309e3cafa606f8c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "algorithm": "命宮干支 via 五虎遁(年干)+命宮地支 → 納音五行 → 水二/木三/金四/土五/火六 (NS-14)",
+  "notes": [
+    "Each primary case covers one bureau type via classical 命宮干支納音.",
+    "Jordan Matrix mock wuxing_ju 木三局 for 戊年命在巳 is narrative; engine yields 土五局 (丁巳·沙中土)."
+  ],
+  "cases": [
+    {
+      "id": "water_2_bingzi",
+      "year_stem": "甲",
+      "year_stem_index": 0,
+      "ming_gong_branch": "子",
+      "ming_gong_position": 0,
+      "life_palace_ganzhi": "丙子",
+      "nayin_name": "澗下水",
+      "element_zh": "水",
+      "bureau_name": "水二局",
+      "bureau_number": 2
+    },
+    {
+      "id": "wood_3_wuchen",
+      "year_stem": "甲",
+      "year_stem_index": 0,
+      "ming_gong_branch": "辰",
+      "ming_gong_position": 4,
+      "life_palace_ganzhi": "戊辰",
+      "nayin_name": "大林木",
+      "element_zh": "木",
+      "bureau_name": "木三局",
+      "bureau_number": 3
+    },
+    {
+      "id": "metal_4_jiazi",
+      "year_stem": "癸",
+      "year_stem_index": 9,
+      "ming_gong_branch": "子",
+      "ming_gong_position": 0,
+      "life_palace_ganzhi": "甲子",
+      "nayin_name": "海中金",
+      "element_zh": "金",
+      "bureau_name": "金四局",
+      "bureau_number": 4
+    },
+    {
+      "id": "earth_5_dingsi_jordan",
+      "year_stem": "戊",
+      "year_stem_index": 4,
+      "ming_gong_branch": "巳",
+      "ming_gong_position": 5,
+      "life_palace_ganzhi": "丁巳",
+      "nayin_name": "沙中土",
+      "element_zh": "土",
+      "bureau_name": "土五局",
+      "bureau_number": 5,
+      "note": "Jordan 1988 戊年九月巳命宮 — engine 土五局 (mock 木三局 is narrative)"
+    },
+    {
+      "id": "fire_6_bingyin",
+      "year_stem": "甲",
+      "year_stem_index": 0,
+      "ming_gong_branch": "寅",
+      "ming_gong_position": 2,
+      "life_palace_ganzhi": "丙寅",
+      "nayin_name": "爐中火",
+      "element_zh": "火",
+      "bureau_name": "火六局",
+      "bureau_number": 6
+    },
+    {
+      "id": "water_2_ji_year_alias",
+      "year_stem": "己",
+      "year_stem_index": 5,
+      "ming_gong_branch": "子",
+      "ming_gong_position": 0,
+      "life_palace_ganzhi": "丙子",
+      "nayin_name": "澗下水",
+      "element_zh": "水",
+      "bureau_name": "水二局",
+      "bureau_number": 2,
+      "note": "己 shares 五虎遁 with 甲 (丙寅起)"
+    },
+    {
+      "id": "metal_4_gengshen",
+      "year_stem": "乙",
+      "year_stem_index": 1,
+      "ming_gong_branch": "申",
+      "ming_gong_position": 8,
+      "life_palace_ganzhi": "甲申",
+      "nayin_name": "泉中水",
+      "element_zh": "水",
+      "bureau_name": "水二局",
+      "bureau_number": 2,
+      "note": "乙年戊寅起 → 申=甲申·泉中水"
+    }
+  ]
+}
