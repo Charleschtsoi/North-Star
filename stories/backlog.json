@@ -328,7 +328,12 @@
         "Deterministic: same inputs → same chart"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/major_stars.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/data/ziwei_major_stars_reference.json",
+        "backend/engine/tests/test_ziwei_major_stars.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",

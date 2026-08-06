@@ -1,0 +1,3540 @@
+{
+  "version": 1,
+  "algorithm": "安紫微: ceil(日/局)→奇偶差數自寅定位; 紫微系逆布; 天府=(4-紫微)%12; 天府系順布 (NS-15)",
+  "notes": [
+    "Zi Wei day×bureau lookup matches classical 安星表 (水二…火六 × 初一…三十).",
+    "廉貞 offset is −8 from 紫微 (隔两位 after 天同), not −7.",
+    "Jordan Matrix mock zi_wei_position / ming stars are narrative; goldens use classical math.",
+    "30 full-chart snapshots (≥24 AC) cover all 12 紫微 anchors."
+  ],
+  "major_stars": [
+    "紫微",
+    "天機",
+    "太陽",
+    "武曲",
+    "天同",
+    "廉貞",
+    "天府",
+    "太陰",
+    "貪狼",
+    "巨門",
+    "天相",
+    "天梁",
+    "七殺",
+    "破軍"
+  ],
+  "ziwei_lookup": [
+    {
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "days": {
+        "1": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "2": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "3": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "4": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "5": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "6": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "7": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "8": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "9": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "10": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "11": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "12": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "13": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "14": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "15": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "16": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "17": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "18": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "19": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "20": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "21": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "22": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "23": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "24": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "25": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "26": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "27": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "28": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "29": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "30": {
+          "branch": "辰",
+          "branch_index": 4
+        }
+      }
+    },
+    {
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "days": {
+        "1": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "2": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "3": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "4": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "5": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "6": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "7": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "8": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "9": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "10": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "11": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "12": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "13": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "14": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "15": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "16": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "17": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "18": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "19": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "20": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "21": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "22": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "23": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "24": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "25": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "26": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "27": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "28": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "29": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "30": {
+          "branch": "亥",
+          "branch_index": 11
+        }
+      }
+    },
+    {
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "days": {
+        "1": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "2": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "3": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "4": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "5": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "6": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "7": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "8": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "9": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "10": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "11": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "12": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "13": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "14": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "15": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "16": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "17": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "18": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "19": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "20": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "21": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "22": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "23": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "24": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "25": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "26": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "27": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "28": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "29": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "30": {
+          "branch": "亥",
+          "branch_index": 11
+        }
+      }
+    },
+    {
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "days": {
+        "1": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "2": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "3": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "4": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "5": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "6": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "7": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "8": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "9": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "10": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "11": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "12": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "13": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "14": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "15": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "16": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "17": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "18": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "19": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "20": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "21": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "22": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "23": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "24": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "25": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "26": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "27": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "28": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "29": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "30": {
+          "branch": "未",
+          "branch_index": 7
+        }
+      }
+    },
+    {
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "days": {
+        "1": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "2": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "3": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "4": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "5": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "6": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "7": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "8": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "9": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "10": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "11": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "12": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "13": {
+          "branch": "亥",
+          "branch_index": 11
+        },
+        "14": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "15": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "16": {
+          "branch": "午",
+          "branch_index": 6
+        },
+        "17": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "18": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "19": {
+          "branch": "子",
+          "branch_index": 0
+        },
+        "20": {
+          "branch": "酉",
+          "branch_index": 9
+        },
+        "21": {
+          "branch": "寅",
+          "branch_index": 2
+        },
+        "22": {
+          "branch": "未",
+          "branch_index": 7
+        },
+        "23": {
+          "branch": "辰",
+          "branch_index": 4
+        },
+        "24": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "25": {
+          "branch": "丑",
+          "branch_index": 1
+        },
+        "26": {
+          "branch": "戌",
+          "branch_index": 10
+        },
+        "27": {
+          "branch": "卯",
+          "branch_index": 3
+        },
+        "28": {
+          "branch": "申",
+          "branch_index": 8
+        },
+        "29": {
+          "branch": "巳",
+          "branch_index": 5
+        },
+        "30": {
+          "branch": "午",
+          "branch_index": 6
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "水二局_day01",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 1,
+      "zi_wei_branch": "丑",
+      "zi_wei_position": 1,
+      "tian_fu_branch": "卯",
+      "tian_fu_position": 3,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "水二局_day05",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 5,
+      "zi_wei_branch": "卯",
+      "zi_wei_position": 3,
+      "tian_fu_branch": "丑",
+      "tian_fu_position": 1,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "水二局_day10",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 10,
+      "zi_wei_branch": "午",
+      "zi_wei_position": 6,
+      "tian_fu_branch": "戌",
+      "tian_fu_position": 10,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "水二局_day15",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 15,
+      "zi_wei_branch": "申",
+      "zi_wei_position": 8,
+      "tian_fu_branch": "申",
+      "tian_fu_position": 8,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "水二局_day20",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 20,
+      "zi_wei_branch": "亥",
+      "zi_wei_position": 11,
+      "tian_fu_branch": "巳",
+      "tian_fu_position": 5,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "水二局_day27",
+      "bureau_number": 2,
+      "bureau_name": "水二局",
+      "lunar_day": 27,
+      "zi_wei_branch": "寅",
+      "zi_wei_position": 2,
+      "tian_fu_branch": "寅",
+      "tian_fu_position": 2,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day01",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 1,
+      "zi_wei_branch": "辰",
+      "zi_wei_position": 4,
+      "tian_fu_branch": "子",
+      "tian_fu_position": 0,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day05",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 5,
+      "zi_wei_branch": "寅",
+      "zi_wei_position": 2,
+      "tian_fu_branch": "寅",
+      "tian_fu_position": 2,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day10",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 10,
+      "zi_wei_branch": "未",
+      "zi_wei_position": 7,
+      "tian_fu_branch": "酉",
+      "tian_fu_position": 9,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day15",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 15,
+      "zi_wei_branch": "午",
+      "zi_wei_position": 6,
+      "tian_fu_branch": "戌",
+      "tian_fu_position": 10,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day20",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 20,
+      "zi_wei_branch": "未",
+      "zi_wei_position": 7,
+      "tian_fu_branch": "酉",
+      "tian_fu_position": 9,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "木三局_day27",
+      "bureau_number": 3,
+      "bureau_name": "木三局",
+      "lunar_day": 27,
+      "zi_wei_branch": "戌",
+      "zi_wei_position": 10,
+      "tian_fu_branch": "午",
+      "tian_fu_position": 6,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day01",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 1,
+      "zi_wei_branch": "亥",
+      "zi_wei_position": 11,
+      "tian_fu_branch": "巳",
+      "tian_fu_position": 5,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day05",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 5,
+      "zi_wei_branch": "子",
+      "zi_wei_position": 0,
+      "tian_fu_branch": "辰",
+      "tian_fu_position": 4,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day10",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 10,
+      "zi_wei_branch": "午",
+      "zi_wei_position": 6,
+      "tian_fu_branch": "戌",
+      "tian_fu_position": 10,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day15",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 15,
+      "zi_wei_branch": "辰",
+      "zi_wei_position": 4,
+      "tian_fu_branch": "子",
+      "tian_fu_position": 0,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day20",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 20,
+      "zi_wei_branch": "午",
+      "zi_wei_position": 6,
+      "tian_fu_branch": "戌",
+      "tian_fu_position": 10,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "金四局_day27",
+      "bureau_number": 4,
+      "bureau_name": "金四局",
+      "lunar_day": 27,
+      "zi_wei_branch": "未",
+      "zi_wei_position": 7,
+      "tian_fu_branch": "酉",
+      "tian_fu_position": 9,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day01",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 1,
+      "zi_wei_branch": "午",
+      "zi_wei_position": 6,
+      "tian_fu_branch": "戌",
+      "tian_fu_position": 10,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day05",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 5,
+      "zi_wei_branch": "寅",
+      "zi_wei_position": 2,
+      "tian_fu_branch": "寅",
+      "tian_fu_position": 2,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day10",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 10,
+      "zi_wei_branch": "卯",
+      "zi_wei_position": 3,
+      "tian_fu_branch": "丑",
+      "tian_fu_position": 1,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day15",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 15,
+      "zi_wei_branch": "辰",
+      "zi_wei_position": 4,
+      "tian_fu_branch": "子",
+      "tian_fu_position": 0,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day20",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 20,
+      "zi_wei_branch": "巳",
+      "zi_wei_position": 5,
+      "tian_fu_branch": "亥",
+      "tian_fu_position": 11,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "土五局_day27",
+      "bureau_number": 5,
+      "bureau_name": "土五局",
+      "lunar_day": 27,
+      "zi_wei_branch": "辰",
+      "zi_wei_position": 4,
+      "tian_fu_branch": "子",
+      "tian_fu_position": 0,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day01",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 1,
+      "zi_wei_branch": "酉",
+      "zi_wei_position": 9,
+      "tian_fu_branch": "未",
+      "tian_fu_position": 7,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day05",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 5,
+      "zi_wei_branch": "丑",
+      "zi_wei_position": 1,
+      "tian_fu_branch": "卯",
+      "tian_fu_position": 3,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day10",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 10,
+      "zi_wei_branch": "巳",
+      "zi_wei_position": 5,
+      "tian_fu_branch": "亥",
+      "tian_fu_position": 11,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day15",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 15,
+      "zi_wei_branch": "丑",
+      "zi_wei_position": 1,
+      "tian_fu_branch": "卯",
+      "tian_fu_position": 3,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day20",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 20,
+      "zi_wei_branch": "酉",
+      "zi_wei_position": 9,
+      "tian_fu_branch": "未",
+      "tian_fu_position": 7,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 8,
+          "branch": "申",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 9,
+          "branch": "酉",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        }
+      }
+    },
+    {
+      "id": "火六局_day27",
+      "bureau_number": 6,
+      "bureau_name": "火六局",
+      "lunar_day": 27,
+      "zi_wei_branch": "卯",
+      "zi_wei_position": 3,
+      "tian_fu_branch": "丑",
+      "tian_fu_position": 1,
+      "stars": {
+        "紫微": {
+          "id": "zi_wei",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "ziwei"
+        },
+        "天機": {
+          "id": "tian_ji",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "ziwei"
+        },
+        "太陽": {
+          "id": "tai_yang",
+          "branch_index": 0,
+          "branch": "子",
+          "series": "ziwei"
+        },
+        "武曲": {
+          "id": "wu_qu",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "ziwei"
+        },
+        "天同": {
+          "id": "tian_tong",
+          "branch_index": 10,
+          "branch": "戌",
+          "series": "ziwei"
+        },
+        "廉貞": {
+          "id": "lian_zhen",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "ziwei"
+        },
+        "天府": {
+          "id": "tian_fu",
+          "branch_index": 1,
+          "branch": "丑",
+          "series": "tianfu"
+        },
+        "太陰": {
+          "id": "tai_yin",
+          "branch_index": 2,
+          "branch": "寅",
+          "series": "tianfu"
+        },
+        "貪狼": {
+          "id": "tan_lang",
+          "branch_index": 3,
+          "branch": "卯",
+          "series": "tianfu"
+        },
+        "巨門": {
+          "id": "ju_men",
+          "branch_index": 4,
+          "branch": "辰",
+          "series": "tianfu"
+        },
+        "天相": {
+          "id": "tian_xiang",
+          "branch_index": 5,
+          "branch": "巳",
+          "series": "tianfu"
+        },
+        "天梁": {
+          "id": "tian_liang",
+          "branch_index": 6,
+          "branch": "午",
+          "series": "tianfu"
+        },
+        "七殺": {
+          "id": "qi_sha",
+          "branch_index": 7,
+          "branch": "未",
+          "series": "tianfu"
+        },
+        "破軍": {
+          "id": "po_jun",
+          "branch_index": 11,
+          "branch": "亥",
+          "series": "tianfu"
+        }
+      }
+    }
+  ]
+}

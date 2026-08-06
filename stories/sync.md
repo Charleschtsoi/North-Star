@@ -1,5 +1,20 @@
 # Spec sync log
 
+## 2026-08-06T16:05Z — Daily sync (NS-15 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-15](https://app.notion.com/p/3ab7161f12618129822df1dd6a3c33ab) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-07-30T09:16:56Z; fetched 2026-08-06)
+- **NS-15 AC vs backlog:** identical — no updates required
+  - 紫微 position from 五行局 + lunar day lookup
+  - 紫微系 + 天府系 sequences correct
+  - Snapshot tests: ≥24 reference full charts
+  - Deterministic: same inputs → same chart
+- **New stories in Notion not in backlog:** none (NS-53–58 already present)
+- **Current story:** NS-15 (depends_on [] — NS-14 五行局 completed; uses bureau number + lunar day)
+- **Notion status:** NS-15 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/major_stars.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_major_stars_reference.json`, `backend/engine/tests/test_ziwei_major_stars.py`
+- **Note:** Classical 安紫微 odd/even formula from 寅; 廉貞 offset −8 (隔两位 after 天同). Jordan Matrix mock star lists remain narrative.
+
 ## 2026-08-05T16:48Z — Daily sync (NS-14 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-14](https://app.notion.com/p/3ab7161f12618188ac5cd8366685b374) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
