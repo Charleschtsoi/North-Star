@@ -65,3 +65,9 @@
 - Branch: feat/NS-14 → merged to main (PR #10)
 - Files: backend/engine/ziwei/bureau.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_bureau_reference.json, backend/engine/tests/test_ziwei_bureau.py
 - Notes: 命宮干支 via 五虎遁(年干)+命宮地支 → 納音五行 → 水二/木三/金四/土五/火六. Jordan mock 木三局 for 戊年巳命 is narrative; engine 土五局 (丁巳·沙中土). 22 new tests; engine suite 426 green.
+
+## NS-15: 紫微 — 十四主星 placement
+- Completed: 2026-08-06
+- Branch: feat/NS-15 → merged to main (PR #11)
+- Files: backend/engine/ziwei/major_stars.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_major_stars_reference.json, backend/engine/tests/test_ziwei_major_stars.py
+- Notes: Classical 安紫微 odd/even from 寅; 紫微系逆布 (−1/−3/−4/−5/−8); 天府=(4−紫微)%12; 天府系順布. 30 snapshot charts + full 5×30 lookup. 20 new tests; engine suite 446 green.
