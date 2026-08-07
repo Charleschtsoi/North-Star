@@ -1,5 +1,20 @@
 # Spec sync log
 
+## 2026-08-07T16:05Z — Daily sync (NS-16 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-16](https://app.notion.com/p/3ab7161f126181cea6d0e715ad4e724c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-07T16:02:46Z; fetched 2026-08-07)
+- **NS-16 AC vs backlog:** identical — no updates required
+  - Place core 輔星: 左輔、右弼、文昌、文曲、天魁、天鉞
+  - Place core 煞星: 擎羊、陀羅、火星、鈴星、地空、地劫
+  - Document MVP vs Phase 2 雜曜 set
+  - Validated against reference engines
+- **New stories in Notion not in backlog:** appended **NS-59–NS-69** (engagement + Explore path batch; Story board notes NS-60→67; NS-68/69 added 2026-08-07)
+- **Current story:** NS-16 (depends_on [] — uses lunar month + 時辰 + year stem/branch; NS-13/15 provide palace/major context)
+- **Notion status:** NS-16 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/auxiliary_stars.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_auxiliary_stars_reference.json`, `backend/engine/tests/test_ziwei_auxiliary_stars.py`
+- **Note:** Classical 安星訣 — 年月时安辅; 年干安魁鉞/羊陀(via祿存); 年支三合+时安火铃; 亥上起子时安空劫. 祿存 computed for 羊陀 but not in MVP star list (Phase 2 雜曜).
+
 ## 2026-08-06T16:05Z — Daily sync (NS-15 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-15](https://app.notion.com/p/3ab7161f12618129822df1dd6a3c33ab) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
