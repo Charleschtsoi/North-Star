@@ -109,7 +109,7 @@ Defined in `ios/Config/*.xcconfig` and mirrored by `config/env.*.example` for th
 ## Next stories
 
 - Engines continue via the Notion Development Stories board (see `stories/`)
-- **Engagement research automation** — draft UX/retention stories for a positive daily life-guidance habit: `docs/agent-loop/engagement-research-writer.md` (Notion setup + Cursor Automations prompt)
+- **Daily engagement research automation** — research + draft Notion UX/retention stories: `docs/agent-loop/daily-engagement-research-writer.md` (paste prompt from `.cursor/automations/daily-engagement-research-writer.prompt.md`)
 
 ## License
 

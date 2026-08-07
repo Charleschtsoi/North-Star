@@ -1,5 +1,11 @@
 # Spec sync log
 
+## 2026-08-07T07:50Z — Daily engagement automation prompt
+
+- **Prompt file:** `.cursor/automations/daily-engagement-research-writer.prompt.md`
+- **Notion setup updated:** daily schedule + full paste prompt on [Setup page](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc)
+- **Cadence:** daily theme rotation; 0–3 stories/day + research brief note
+
 ## 2026-08-07T07:45Z — Engagement research writer prep
 
 - **Added Notion:** [Cursor Automations — Setup (北辰 Engagement Writer)](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc) + [Research Brief — Positive Engagement](https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2)

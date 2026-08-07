@@ -1,6 +1,9 @@
 # Engagement research writer (Cursor Automation)
 
-This repo mirrors the **北辰 engagement research writer** automation so prompts stay versioned.
+> **Prefer the daily agent:** [`daily-engagement-research-writer.md`](./daily-engagement-research-writer.md)  
+> Prompt: [`.cursor/automations/daily-engagement-research-writer.prompt.md`](../../.cursor/automations/daily-engagement-research-writer.prompt.md)
+
+This page is the earlier weekly-oriented mirror. Use the **daily** prompt for the automation you create.
 
 ## What it does
 
