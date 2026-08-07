@@ -1,5 +1,12 @@
 # Spec sync log
 
+## 2026-08-07T07:45Z — Engagement research writer prep
+
+- **Added Notion:** [Cursor Automations — Setup (北辰 Engagement Writer)](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc) + [Research Brief — Positive Engagement](https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2)
+- **Seeded stories:** NS-60…NS-67 (engagement / positive life-guidance habit) on Development Stories
+- **Repo mirror:** `.cursor/automations/engagement-research-writer.prompt.md`, `docs/agent-loop/engagement-research-writer.md`
+- **Note:** Create the live Cursor Automation manually at cursor.com/automations (API cannot create it from cloud agents). `stories/backlog.json` not fully re-imported this pass — next daily sync should pull NS-60+.
+
 ## 2026-08-06T16:05Z — Daily sync (NS-15 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-15](https://app.notion.com/p/3ab7161f12618129822df1dd6a3c33ab) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
