@@ -71,3 +71,9 @@
 - Branch: feat/NS-15 → merged to main (PR #11)
 - Files: backend/engine/ziwei/major_stars.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_major_stars_reference.json, backend/engine/tests/test_ziwei_major_stars.py
 - Notes: Classical 安紫微 odd/even from 寅; 紫微系逆布 (−1/−3/−4/−5/−8); 天府=(4−紫微)%12; 天府系順布. 30 snapshot charts + full 5×30 lookup. 20 new tests; engine suite 446 green.
+
+## NS-16: 紫微 — 輔星 / 煞星 placement
+- Completed: 2026-08-07
+- Branch: feat/NS-16 → merged to main (PR #13)
+- Files: backend/engine/ziwei/auxiliary_stars.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_auxiliary_stars_reference.json, backend/engine/tests/test_ziwei_auxiliary_stars.py, stories/backlog.json, stories/sync.md
+- Notes: Classical 安星訣 for MVP 6 輔星 + 6 煞星; 祿存 internal for 羊陀; Phase 2 雜曜 catalog documented; 16 snapshots; 20 new tests; engine suite 466 green. Backlog appended NS-59–69 from Notion.
