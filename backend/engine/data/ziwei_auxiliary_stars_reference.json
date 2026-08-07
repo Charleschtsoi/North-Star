@@ -1,0 +1,1598 @@
+{
+  "version": 1,
+  "algorithm": "年月时安辅煞: 左辅右弼(月) 文昌文曲(时) 魁钺羊陀(年干) 火铃(年支三合+时) 空劫(亥起时) (NS-16)",
+  "notes": [
+    "Classical 安星訣 tables for MVP 6 輔星 + 6 煞星 (中州 common).",
+    "祿存 computed for 羊陀; listed under phase2_misc for visible node.",
+    "Jordan Matrix mock star lists remain narrative; goldens use classical math.",
+    "火铃 starts: 寅午戌→丑/卯; 申子辰→寅/戌; 巳酉丑→卯/戌; 亥卯未→酉/戌; then +時辰."
+  ],
+  "mvp_auxiliary": [
+    "左輔",
+    "右弼",
+    "文昌",
+    "文曲",
+    "天魁",
+    "天鉞"
+  ],
+  "mvp_malefic": [
+    "擎羊",
+    "陀羅",
+    "火星",
+    "鈴星",
+    "地空",
+    "地劫"
+  ],
+  "phase2_misc_stars": [
+    "祿存",
+    "天馬",
+    "紅鸞",
+    "天喜",
+    "孤辰",
+    "寡宿",
+    "華蓋",
+    "咸池",
+    "天空",
+    "天刑",
+    "天姚",
+    "解神",
+    "天哭",
+    "天虛",
+    "龍池",
+    "鳳閣",
+    "三台",
+    "八座",
+    "恩光",
+    "天貴",
+    "台輔",
+    "封誥",
+    "天官",
+    "天福",
+    "截空",
+    "旬空"
+  ],
+  "zuofu_youbi_by_month": [
+    {
+      "lunar_month": 1,
+      "zuofu": "辰",
+      "zuofu_index": 4,
+      "youbi": "戌",
+      "youbi_index": 10
+    },
+    {
+      "lunar_month": 2,
+      "zuofu": "巳",
+      "zuofu_index": 5,
+      "youbi": "酉",
+      "youbi_index": 9
+    },
+    {
+      "lunar_month": 3,
+      "zuofu": "午",
+      "zuofu_index": 6,
+      "youbi": "申",
+      "youbi_index": 8
+    },
+    {
+      "lunar_month": 4,
+      "zuofu": "未",
+      "zuofu_index": 7,
+      "youbi": "未",
+      "youbi_index": 7
+    },
+    {
+      "lunar_month": 5,
+      "zuofu": "申",
+      "zuofu_index": 8,
+      "youbi": "午",
+      "youbi_index": 6
+    },
+    {
+      "lunar_month": 6,
+      "zuofu": "酉",
+      "zuofu_index": 9,
+      "youbi": "巳",
+      "youbi_index": 5
+    },
+    {
+      "lunar_month": 7,
+      "zuofu": "戌",
+      "zuofu_index": 10,
+      "youbi": "辰",
+      "youbi_index": 4
+    },
+    {
+      "lunar_month": 8,
+      "zuofu": "亥",
+      "zuofu_index": 11,
+      "youbi": "卯",
+      "youbi_index": 3
+    },
+    {
+      "lunar_month": 9,
+      "zuofu": "子",
+      "zuofu_index": 0,
+      "youbi": "寅",
+      "youbi_index": 2
+    },
+    {
+      "lunar_month": 10,
+      "zuofu": "丑",
+      "zuofu_index": 1,
+      "youbi": "丑",
+      "youbi_index": 1
+    },
+    {
+      "lunar_month": 11,
+      "zuofu": "寅",
+      "zuofu_index": 2,
+      "youbi": "子",
+      "youbi_index": 0
+    },
+    {
+      "lunar_month": 12,
+      "zuofu": "卯",
+      "zuofu_index": 3,
+      "youbi": "亥",
+      "youbi_index": 11
+    }
+  ],
+  "chang_qu_kong_jie_by_hour": [
+    {
+      "hour_branch": "子",
+      "hour_index": 0,
+      "wenchang": "戌",
+      "wenqu": "辰",
+      "dikong": "亥",
+      "dijie": "亥"
+    },
+    {
+      "hour_branch": "丑",
+      "hour_index": 1,
+      "wenchang": "酉",
+      "wenqu": "巳",
+      "dikong": "戌",
+      "dijie": "子"
+    },
+    {
+      "hour_branch": "寅",
+      "hour_index": 2,
+      "wenchang": "申",
+      "wenqu": "午",
+      "dikong": "酉",
+      "dijie": "丑"
+    },
+    {
+      "hour_branch": "卯",
+      "hour_index": 3,
+      "wenchang": "未",
+      "wenqu": "未",
+      "dikong": "申",
+      "dijie": "寅"
+    },
+    {
+      "hour_branch": "辰",
+      "hour_index": 4,
+      "wenchang": "午",
+      "wenqu": "申",
+      "dikong": "未",
+      "dijie": "卯"
+    },
+    {
+      "hour_branch": "巳",
+      "hour_index": 5,
+      "wenchang": "巳",
+      "wenqu": "酉",
+      "dikong": "午",
+      "dijie": "辰"
+    },
+    {
+      "hour_branch": "午",
+      "hour_index": 6,
+      "wenchang": "辰",
+      "wenqu": "戌",
+      "dikong": "巳",
+      "dijie": "巳"
+    },
+    {
+      "hour_branch": "未",
+      "hour_index": 7,
+      "wenchang": "卯",
+      "wenqu": "亥",
+      "dikong": "辰",
+      "dijie": "午"
+    },
+    {
+      "hour_branch": "申",
+      "hour_index": 8,
+      "wenchang": "寅",
+      "wenqu": "子",
+      "dikong": "卯",
+      "dijie": "未"
+    },
+    {
+      "hour_branch": "酉",
+      "hour_index": 9,
+      "wenchang": "丑",
+      "wenqu": "丑",
+      "dikong": "寅",
+      "dijie": "申"
+    },
+    {
+      "hour_branch": "戌",
+      "hour_index": 10,
+      "wenchang": "子",
+      "wenqu": "寅",
+      "dikong": "丑",
+      "dijie": "酉"
+    },
+    {
+      "hour_branch": "亥",
+      "hour_index": 11,
+      "wenchang": "亥",
+      "wenqu": "卯",
+      "dikong": "子",
+      "dijie": "戌"
+    }
+  ],
+  "stem_kui_yue_yang_tuo": [
+    {
+      "year_stem": "甲",
+      "year_stem_index": 0,
+      "tiankui": "丑",
+      "tianyue": "未",
+      "lucun": "寅",
+      "qingyang": "卯",
+      "tuoluo": "丑"
+    },
+    {
+      "year_stem": "乙",
+      "year_stem_index": 1,
+      "tiankui": "子",
+      "tianyue": "申",
+      "lucun": "卯",
+      "qingyang": "辰",
+      "tuoluo": "寅"
+    },
+    {
+      "year_stem": "丙",
+      "year_stem_index": 2,
+      "tiankui": "亥",
+      "tianyue": "酉",
+      "lucun": "巳",
+      "qingyang": "午",
+      "tuoluo": "辰"
+    },
+    {
+      "year_stem": "丁",
+      "year_stem_index": 3,
+      "tiankui": "亥",
+      "tianyue": "酉",
+      "lucun": "午",
+      "qingyang": "未",
+      "tuoluo": "巳"
+    },
+    {
+      "year_stem": "戊",
+      "year_stem_index": 4,
+      "tiankui": "丑",
+      "tianyue": "未",
+      "lucun": "巳",
+      "qingyang": "午",
+      "tuoluo": "辰"
+    },
+    {
+      "year_stem": "己",
+      "year_stem_index": 5,
+      "tiankui": "子",
+      "tianyue": "申",
+      "lucun": "午",
+      "qingyang": "未",
+      "tuoluo": "巳"
+    },
+    {
+      "year_stem": "庚",
+      "year_stem_index": 6,
+      "tiankui": "丑",
+      "tianyue": "未",
+      "lucun": "申",
+      "qingyang": "酉",
+      "tuoluo": "未"
+    },
+    {
+      "year_stem": "辛",
+      "year_stem_index": 7,
+      "tiankui": "午",
+      "tianyue": "寅",
+      "lucun": "酉",
+      "qingyang": "戌",
+      "tuoluo": "申"
+    },
+    {
+      "year_stem": "壬",
+      "year_stem_index": 8,
+      "tiankui": "卯",
+      "tianyue": "巳",
+      "lucun": "亥",
+      "qingyang": "子",
+      "tuoluo": "戌"
+    },
+    {
+      "year_stem": "癸",
+      "year_stem_index": 9,
+      "tiankui": "卯",
+      "tianyue": "巳",
+      "lucun": "子",
+      "qingyang": "丑",
+      "tuoluo": "亥"
+    }
+  ],
+  "huoxing_lingxing_samples": [
+    {
+      "year_branch": "子",
+      "hour_branch": "子",
+      "huoxing": "寅",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "子",
+      "hour_branch": "午",
+      "huoxing": "申",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "丑",
+      "hour_branch": "子",
+      "huoxing": "卯",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "丑",
+      "hour_branch": "午",
+      "huoxing": "酉",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "寅",
+      "hour_branch": "子",
+      "huoxing": "丑",
+      "lingxing": "卯"
+    },
+    {
+      "year_branch": "寅",
+      "hour_branch": "午",
+      "huoxing": "未",
+      "lingxing": "酉"
+    },
+    {
+      "year_branch": "卯",
+      "hour_branch": "子",
+      "huoxing": "酉",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "卯",
+      "hour_branch": "午",
+      "huoxing": "卯",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "辰",
+      "hour_branch": "子",
+      "huoxing": "寅",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "辰",
+      "hour_branch": "午",
+      "huoxing": "申",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "巳",
+      "hour_branch": "子",
+      "huoxing": "卯",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "巳",
+      "hour_branch": "午",
+      "huoxing": "酉",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "午",
+      "hour_branch": "子",
+      "huoxing": "丑",
+      "lingxing": "卯"
+    },
+    {
+      "year_branch": "午",
+      "hour_branch": "午",
+      "huoxing": "未",
+      "lingxing": "酉"
+    },
+    {
+      "year_branch": "未",
+      "hour_branch": "子",
+      "huoxing": "酉",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "未",
+      "hour_branch": "午",
+      "huoxing": "卯",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "申",
+      "hour_branch": "子",
+      "huoxing": "寅",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "申",
+      "hour_branch": "午",
+      "huoxing": "申",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "酉",
+      "hour_branch": "子",
+      "huoxing": "卯",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "酉",
+      "hour_branch": "午",
+      "huoxing": "酉",
+      "lingxing": "辰"
+    },
+    {
+      "year_branch": "戌",
+      "hour_branch": "子",
+      "huoxing": "丑",
+      "lingxing": "卯"
+    },
+    {
+      "year_branch": "戌",
+      "hour_branch": "午",
+      "huoxing": "未",
+      "lingxing": "酉"
+    },
+    {
+      "year_branch": "亥",
+      "hour_branch": "子",
+      "huoxing": "酉",
+      "lingxing": "戌"
+    },
+    {
+      "year_branch": "亥",
+      "hour_branch": "午",
+      "huoxing": "卯",
+      "lingxing": "辰"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap-01",
+      "year_stem": "甲",
+      "year_branch": "子",
+      "lunar_month": 1,
+      "hour_branch": "子",
+      "lu_cun_branch": "寅",
+      "stars": {
+        "左輔": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-02",
+      "year_stem": "乙",
+      "year_branch": "丑",
+      "lunar_month": 2,
+      "hour_branch": "丑",
+      "lu_cun_branch": "卯",
+      "stars": {
+        "左輔": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-03",
+      "year_stem": "丙",
+      "year_branch": "寅",
+      "lunar_month": 3,
+      "hour_branch": "寅",
+      "lu_cun_branch": "巳",
+      "stars": {
+        "左輔": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-04",
+      "year_stem": "丁",
+      "year_branch": "卯",
+      "lunar_month": 4,
+      "hour_branch": "卯",
+      "lu_cun_branch": "午",
+      "stars": {
+        "左輔": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-05",
+      "year_stem": "戊",
+      "year_branch": "辰",
+      "lunar_month": 5,
+      "hour_branch": "辰",
+      "lu_cun_branch": "巳",
+      "stars": {
+        "左輔": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-06",
+      "year_stem": "己",
+      "year_branch": "巳",
+      "lunar_month": 6,
+      "hour_branch": "巳",
+      "lu_cun_branch": "午",
+      "stars": {
+        "左輔": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-07",
+      "year_stem": "庚",
+      "year_branch": "午",
+      "lunar_month": 7,
+      "hour_branch": "午",
+      "lu_cun_branch": "申",
+      "stars": {
+        "左輔": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-08",
+      "year_stem": "辛",
+      "year_branch": "未",
+      "lunar_month": 8,
+      "hour_branch": "未",
+      "lu_cun_branch": "酉",
+      "stars": {
+        "左輔": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-09",
+      "year_stem": "壬",
+      "year_branch": "申",
+      "lunar_month": 9,
+      "hour_branch": "申",
+      "lu_cun_branch": "亥",
+      "stars": {
+        "左輔": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-10",
+      "year_stem": "癸",
+      "year_branch": "酉",
+      "lunar_month": 10,
+      "hour_branch": "酉",
+      "lu_cun_branch": "子",
+      "stars": {
+        "左輔": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-11",
+      "year_stem": "甲",
+      "year_branch": "戌",
+      "lunar_month": 11,
+      "hour_branch": "戌",
+      "lu_cun_branch": "寅",
+      "stars": {
+        "左輔": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-12",
+      "year_stem": "戊",
+      "year_branch": "亥",
+      "lunar_month": 12,
+      "hour_branch": "亥",
+      "lu_cun_branch": "巳",
+      "stars": {
+        "左輔": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-13",
+      "year_stem": "壬",
+      "year_branch": "午",
+      "lunar_month": 9,
+      "hour_branch": "巳",
+      "lu_cun_branch": "亥",
+      "stars": {
+        "左輔": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-14",
+      "year_stem": "庚",
+      "year_branch": "寅",
+      "lunar_month": 1,
+      "hour_branch": "卯",
+      "lu_cun_branch": "申",
+      "stars": {
+        "左輔": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "丑",
+          "branch_index": 1,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-15",
+      "year_stem": "辛",
+      "year_branch": "酉",
+      "lunar_month": 6,
+      "hour_branch": "子",
+      "lu_cun_branch": "酉",
+      "stars": {
+        "左輔": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "辰",
+          "branch_index": 4,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "午",
+          "branch_index": 6,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "寅",
+          "branch_index": 2,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "malefic"
+        }
+      }
+    },
+    {
+      "id": "snap-16",
+      "year_stem": "丁",
+      "year_branch": "未",
+      "lunar_month": 8,
+      "hour_branch": "亥",
+      "lu_cun_branch": "午",
+      "stars": {
+        "左輔": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "右弼": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "文昌": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "文曲": {
+          "branch": "卯",
+          "branch_index": 3,
+          "class": "auxiliary"
+        },
+        "天魁": {
+          "branch": "亥",
+          "branch_index": 11,
+          "class": "auxiliary"
+        },
+        "天鉞": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "auxiliary"
+        },
+        "擎羊": {
+          "branch": "未",
+          "branch_index": 7,
+          "class": "malefic"
+        },
+        "陀羅": {
+          "branch": "巳",
+          "branch_index": 5,
+          "class": "malefic"
+        },
+        "火星": {
+          "branch": "申",
+          "branch_index": 8,
+          "class": "malefic"
+        },
+        "鈴星": {
+          "branch": "酉",
+          "branch_index": 9,
+          "class": "malefic"
+        },
+        "地空": {
+          "branch": "子",
+          "branch_index": 0,
+          "class": "malefic"
+        },
+        "地劫": {
+          "branch": "戌",
+          "branch_index": 10,
+          "class": "malefic"
+        }
+      }
+    }
+  ]
+}
