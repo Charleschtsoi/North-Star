@@ -77,3 +77,9 @@
 - Branch: feat/NS-16 → merged to main (PR #13)
 - Files: backend/engine/ziwei/auxiliary_stars.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_auxiliary_stars_reference.json, backend/engine/tests/test_ziwei_auxiliary_stars.py, stories/backlog.json, stories/sync.md
 - Notes: Classical 安星訣 for MVP 6 輔星 + 6 煞星; 祿存 internal for 羊陀; Phase 2 雜曜 catalog documented; 16 snapshots; 20 new tests; engine suite 466 green. Backlog appended NS-59–69 from Notion.
+
+## NS-17: 紫微 — 四化飛星 (中州派 default)
+- Completed: 2026-08-08
+- Branch: feat/NS-17 → merged to main (PR #14)
+- Files: backend/engine/ziwei/sihua.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_sihua_reference.json, backend/engine/tests/test_ziwei_sihua.py
+- Notes: 中州派 birth-year 天干 → 祿權科忌 for all 10 stems; serialize + tag stars in chart JSON; school key stored (三合派/custom = Phase 2 / NS-48). 15 new tests; engine suite 481 green.
