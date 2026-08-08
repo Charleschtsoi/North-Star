@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-07T16:05:00Z",
+  "synced_at": "2026-08-08T16:05:00Z",
   "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
@@ -380,7 +380,12 @@
         "Unit tests for all 10 stems"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/sihua.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/data/ziwei_sihua_reference.json",
+        "backend/engine/tests/test_ziwei_sihua.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",
@@ -388,7 +393,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-18",

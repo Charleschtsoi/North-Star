@@ -1,5 +1,20 @@
 # Spec sync log
 
+## 2026-08-08T16:05Z — Daily sync (NS-17 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-17](https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-07T16:02:46Z; fetched 2026-08-08)
+- **NS-17 AC vs backlog:** identical — no updates required
+  - Birth-year 天干 → 祿權科忌 (中州派 default)
+  - Stars tagged in chart JSON
+  - School setting stored (三合派/custom = Phase 2)
+  - Unit tests for all 10 stems
+- **New stories in Notion not in backlog:** none (max Story ID still 69; NS-59–69 already present)
+- **Current story:** NS-17 (depends_on [] — birth-year 天干 only; reuses major/aux star IDs for tagging)
+- **Notion status:** NS-17 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/sihua.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_sihua_reference.json`, `backend/engine/tests/test_ziwei_sihua.py`
+- **Note:** Default 中州派 table (甲: 廉貞祿/破軍權/武曲科/太陽忌 …). 三合派/custom tables deferred to NS-48; school key stored in serialized `sihua.school`.
+
 ## 2026-08-07T16:05Z — Daily sync (NS-16 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-16](https://app.notion.com/p/3ab7161f126181cea6d0e715ad4e724c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
