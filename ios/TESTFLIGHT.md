@@ -101,4 +101,13 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version starts at **0.1.0**. The iOS client is still the NS-01 scaffold (health check UI) while engines land on the API. TestFlight is useful for pipeline + device smoke tests; do not treat this build as an MVP beta for end users until onboarding + chart UI ship.
+Marketing version **0.2.0** includes onboarding + dual-chart UI calling `POST /charts/generate`.
+
+**Blocker for “production” usability:** `https://api.beichen.app` (Release) and staging DNS are not deployed yet. Before a general-user TestFlight:
+
+1. On a Mac, run the API: `cd backend && ./scripts/run_api.sh`
+2. Expose it with a HTTPS tunnel (e.g. `cloudflared tunnel --url http://127.0.0.1:8000` or ngrok)
+3. Put that HTTPS URL into `ios/Config/Release.xcconfig` (`API_BASE_URL`) **or** upload a **Staging** build once `api.staging.beichen.app` exists
+4. Re-run `./scripts/beta_testflight.sh`
+
+App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review — TestFlight internal is the correct next step.

@@ -19,6 +19,7 @@ RUN pip install --upgrade pip \
     && pip install -r requirements.txt
 
 COPY app ./app
+COPY engine ./engine
 COPY alembic.ini ./alembic.ini
 COPY alembic ./alembic
 
@@ -29,7 +30,8 @@ USER appuser
 
 ENV APP_ENV=staging \
     API_HOST=0.0.0.0 \
-    API_PORT=8000
+    API_PORT=8000 \
+    PYTHONPATH=/app
 
 EXPOSE 8000
 

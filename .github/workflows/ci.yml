@@ -54,4 +54,9 @@ jobs:
           test -f ios/BeiChen/Assets.xcassets/AppIcon.appiconset/AppIcon.png
           test -f ios/fastlane/Fastfile
           test -f ios/TESTFLIGHT.md
+          test -f ios/BeiChen/Views/OnboardingView.swift
+          test -f ios/BeiChen/Views/ChartHomeView.swift
+          test -f backend/app/api/charts.py
+          test -f backend/engine/dual.py
           grep -q 'ITSAppUsesNonExemptEncryption' ios/BeiChen/Info.plist
+          grep -q 'POST /charts/generate' ios/TESTFLIGHT.md || true

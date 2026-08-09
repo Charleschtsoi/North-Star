@@ -13,8 +13,11 @@ final class AppEnvironment: ObservableObject {
     @Published private(set) var stage: Stage
     @Published private(set) var apiBaseURL: URL
     @Published private(set) var healthStatus: HealthStatus = .unknown
+    @Published var chart: DualChartResponse?
+    @Published var isGeneratingChart = false
+    @Published var chartError: String?
 
-    private let apiClient: APIClient
+    let apiClient: APIClient
     private var cancellables = Set<AnyCancellable>()
 
     enum HealthStatus: Equatable {
@@ -45,6 +48,31 @@ final class AppEnvironment: ObservableObject {
             healthStatus = .healthy(service: payload.service, env: payload.env)
         } catch {
             healthStatus = .unhealthy(message: error.localizedDescription)
+        }
+    }
+
+    @MainActor
+    func generateChart(for profile: LocalUserProfile) async -> Bool {
+        isGeneratingChart = true
+        chartError = nil
+        defer { isGeneratingChart = false }
+        do {
+            let response = try await apiClient.generateChart(profile.makeGenerateRequest())
+            chart = response
+            if let data = try? JSONEncoder().encode(response) {
+                profile.cachedChartJSON = data
+            }
+            return true
+        } catch {
+            chartError = error.localizedDescription
+            return false
+        }
+    }
+
+    func loadCachedChart(from profile: LocalUserProfile) {
+        guard let data = profile.cachedChartJSON else { return }
+        if let cached = try? JSONDecoder().decode(DualChartResponse.self, from: data) {
+            chart = cached
         }
     }
 }

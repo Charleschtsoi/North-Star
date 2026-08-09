@@ -54,6 +54,12 @@ from engine.ziwei.sihua import (
     tag_stars_with_sihua,
     zhongzhou_table,
 )
+from engine.ziwei.chart import (
+    ZiWeiChart,
+    ZiWeiChartError,
+    cast_ziwei_chart,
+    serialize_ziwei_chart,
+)
 
 __all__ = [
     "AUXILIARY_STARS_ZH",
@@ -72,6 +78,9 @@ __all__ = [
     "SiHuaTransform",
     "StarPlacement",
     "WuXingJu",
+    "ZiWeiChart",
+    "ZiWeiChartError",
+    "cast_ziwei_chart",
     "compute_sihua",
     "determine_bureau",
     "life_palace_ganzhi",
@@ -88,6 +97,7 @@ __all__ = [
     "serialize_major_stars",
     "serialize_palace_layout",
     "serialize_sihua",
+    "serialize_ziwei_chart",
     "star_set_catalog",
     "tag_stars_with_sihua",
     "zhongzhou_table",

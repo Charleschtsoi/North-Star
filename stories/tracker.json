@@ -1,6 +1,7 @@
 {
-  "current_story": "NS-18",
-  "status": "not_started",
+  "current_story": "NS-20",
+  "status": "in_progress",
+  "note": "Usable vertical slice in progress: NS-20 API + NS-22/26/27/28/29 UI slices for TestFlight; NS-18 still next for engine completeness.",
   "completed_stories": [
     {
       "id": "NS-01",

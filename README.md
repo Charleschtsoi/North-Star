@@ -89,6 +89,19 @@ open BeiChen.xcodeproj
 
 Simulator → localhost works via `http://127.0.0.1:8000` (Info.plist allows local networking).
 
+### Usable vertical slice (NS-20 + onboarding + dual chart)
+
+Engines through NS-17 are wired into:
+
+```bash
+# API (from repo root)
+cd backend && ./scripts/run_api.sh
+curl -s http://127.0.0.1:8000/health
+# POST /charts/generate → 八字 + 紫微 JSON
+```
+
+iOS flow: birth onboarding → identity card → 八字 / 紫微 toggle. Requires a reachable API (`API_BASE_URL` in `ios/Config/*.xcconfig`). `api.beichen.app` is not live until AWS prod is applied.
+
 ### TestFlight
 
 Internal beta upload is automated with Fastlane + the **TestFlight** GitHub Actions workflow (macOS). See [`ios/TESTFLIGHT.md`](ios/TESTFLIGHT.md) for Apple Developer / App Store Connect setup, required secrets, and the internal beta checklist.
