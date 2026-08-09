@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Guided birth-data capture — works fully offline; chart sync is optional.
+/// Co-Star sparse onboarding × 水墨 — one focus per screen, offline-complete.
 struct OnboardingView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Environment(\.modelContext) private var modelContext
@@ -15,60 +15,105 @@ struct OnboardingView: View {
     @State private var step = 0
     @State private var enableReminders = true
     @State private var isSaving = false
+    @State private var appear = false
+
+    private let totalSteps = 5
 
     var body: some View {
         ZStack {
-            Color.beichenInk.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 0) {
-                header
-                TabView(selection: $step) {
-                    welcomeStep.tag(0)
-                    birthStep.tag(1)
-                    placeStep.tag(2)
+            InkWashBackground(accent: step == 0 ? .beichenGold : .beichenCinnabar)
+            VStack(spacing: 0) {
+                progress
+                    .padding(.top, 16)
+                    .opacity(step == 0 ? 0 : 1)
+                Group {
+                    switch step {
+                    case 0: splashStep
+                    case 1: nameGenderStep
+                    case 2: birthDateStep
+                    case 3: birthTimeStep
+                    default: cityReminderStep
+                    }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .padding(.horizontal, 24)
                 footer
             }
         }
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("北辰")
-                .font(.system(size: 40, weight: .semibold, design: .serif))
-                .foregroundStyle(Color.beichenParchment)
-            Text(step < 2 ? "先留下出生資料，建立你的每日節奏" : "無需連線也能開始；完整雙盤稍後可同步")
-                .font(.subheadline)
-                .foregroundStyle(Color.beichenGold.opacity(0.9))
+        .onAppear {
+            withAnimation(.easeOut(duration: 1.0)) { appear = true }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 28)
-        .padding(.bottom, 12)
     }
 
-    private var welcomeStep: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            TextField("怎麼稱呼你？（可選）", text: $displayName)
-                .textInputAutocapitalization(.never)
-                .padding(14)
-                .background(Color.beichenInkElevated)
-                .foregroundStyle(Color.beichenParchment)
-            Text("性別")
-                .foregroundStyle(Color.beichenGold)
-            Picker("性別", selection: $gender) {
-                Text("女").tag("female")
-                Text("男").tag("male")
+    private var progress: some View {
+        GeometryReader { geo in
+            let t = CGFloat(max(step, 1)) / CGFloat(totalSteps - 1)
+            ZStack(alignment: .leading) {
+                Rectangle().fill(Color.beichenParchment.opacity(0.08))
+                Rectangle()
+                    .fill(Color.beichenCinnabar)
+                    .frame(width: geo.size.width * t)
+                    .animation(.easeInOut(duration: 0.35), value: step)
             }
-            .pickerStyle(.segmented)
+        }
+        .frame(height: 2)
+        .padding(.horizontal, 24)
+    }
+
+    private var splashStep: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Spacer()
+            Text("北辰")
+                .font(BeiChenType.display(64))
+                .foregroundStyle(Color.beichenParchment)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 20)
+            Text("BěiChén")
+                .font(BeiChenType.caption(14))
+                .foregroundStyle(Color.beichenGold)
+                .tracking(4)
+                .opacity(appear ? 1 : 0)
+            Text("你的紫微與八字，\n做成每天一句說得出口的指引。")
+                .font(BeiChenType.body(18))
+                .foregroundStyle(Color.beichenParchment.opacity(0.88))
+                .lineSpacing(6)
+                .padding(.top, 8)
+                .opacity(appear ? 1 : 0)
+            Text("不是算命。是自我發現。")
+                .font(BeiChenType.caption(13))
+                .foregroundStyle(Color.beichenCinnabar)
+                .padding(.top, 4)
             Spacer()
         }
-        .padding(24)
     }
 
-    private var birthStep: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("出生日期（西曆）")
+    private var nameGenderStep: some View {
+        VStack(alignment: .leading, spacing: 28) {
+            stepTitle("怎麼稱呼你？", subtitle: "可留空。我們會用「你」。")
+            TextField("", text: $displayName, prompt: Text("名字或暱稱").foregroundStyle(Color.beichenParchment.opacity(0.35)))
+                .font(BeiChenType.display(28, weight: .medium))
+                .foregroundStyle(Color.beichenParchment)
+                .padding(.bottom, 8)
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(Color.beichenGold.opacity(0.35)).frame(height: 1)
+                }
+
+            Text("性別")
+                .font(BeiChenType.caption(12))
                 .foregroundStyle(Color.beichenGold)
+                .tracking(2)
+            HStack(spacing: 16) {
+                genderChoice("女", value: "female")
+                genderChoice("男", value: "male")
+            }
+            Spacer()
+        }
+        .padding(.top, 36)
+    }
+
+    private var birthDateStep: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            stepTitle("你何時出生？", subtitle: "西曆。稍後可再微調時辰。")
             DatePicker(
                 "出生日期",
                 selection: $birthDate,
@@ -78,70 +123,97 @@ struct OnboardingView: View {
             .datePickerStyle(.wheel)
             .labelsHidden()
             .colorScheme(.dark)
-
-            Text("出生時間")
-                .foregroundStyle(Color.beichenGold)
-            HStack {
-                Picker("時", selection: $birthHour) {
-                    ForEach(0..<24, id: \.self) { Text("\($0) 時").tag($0) }
-                }
-                .pickerStyle(.wheel)
-                Picker("分", selection: $birthMinute) {
-                    ForEach(0..<60, id: \.self) { Text(String(format: "%02d 分", $0)).tag($0) }
-                }
-                .pickerStyle(.wheel)
-            }
-            .frame(height: 120)
-            .colorScheme(.dark)
+            .frame(maxWidth: .infinity)
             Spacer()
         }
-        .padding(24)
+        .padding(.top, 36)
     }
 
-    private var placeStep: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("出生城市")
-                .foregroundStyle(Color.beichenGold)
-                .padding(.horizontal, 12)
-            List(BirthCity.presets) { item in
-                Button {
-                    city = item
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(item.nameZh)
-                                .foregroundStyle(Color.beichenParchment)
-                            Text(item.subtitle)
-                                .font(.caption)
-                                .foregroundStyle(Color.beichenGold.opacity(0.75))
+    private var birthTimeStep: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            stepTitle("幾點出生？", subtitle: "紫微對時辰敏感——盡量接近真實。")
+            HStack {
+                Picker("時", selection: $birthHour) {
+                    ForEach(0..<24, id: \.self) { Text("\($0)").tag($0) }
+                }
+                .pickerStyle(.wheel)
+                Text("時")
+                    .foregroundStyle(Color.beichenGold)
+                Picker("分", selection: $birthMinute) {
+                    ForEach(0..<60, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                }
+                .pickerStyle(.wheel)
+                Text("分")
+                    .foregroundStyle(Color.beichenGold)
+            }
+            .frame(height: 160)
+            .colorScheme(.dark)
+            Text(shichenHint)
+                .font(BeiChenType.caption(13))
+                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+            Spacer()
+        }
+        .padding(.top, 36)
+    }
+
+    private var cityReminderStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            stepTitle("在哪裡出生？", subtitle: "用於真太陽時。先選城市即可。")
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(BirthCity.presets) { item in
+                        Button {
+                            city = item
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(item.nameZh)
+                                        .font(BeiChenType.body(17, weight: .medium))
+                                        .foregroundStyle(Color.beichenParchment)
+                                    Text(item.nameEn)
+                                        .font(BeiChenType.caption(12))
+                                        .foregroundStyle(Color.beichenGold.opacity(0.7))
+                                }
+                                Spacer()
+                                if city.id == item.id {
+                                    Circle()
+                                        .fill(Color.beichenCinnabar)
+                                        .frame(width: 8, height: 8)
+                                }
+                            }
+                            .padding(.vertical, 14)
                         }
-                        Spacer()
-                        if city.id == item.id {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color.beichenCinnabar)
-                        }
+                        Rectangle().fill(Color.beichenParchment.opacity(0.08)).frame(height: 1)
                     }
                 }
-                .listRowBackground(Color.beichenInkElevated)
             }
-            .scrollContentBackground(.hidden)
+            .frame(maxHeight: 220)
 
-            Toggle("每天早上提醒我回來看看", isOn: $enableReminders)
-                .tint(Color.beichenCinnabar)
-                .foregroundStyle(Color.beichenParchment)
-                .padding(.horizontal, 16)
-            Text("使用手機本地通知（預設 08:00），不需伺服器。")
-                .font(.caption)
-                .foregroundStyle(Color.beichenGold.opacity(0.75))
-                .padding(.horizontal, 16)
+            Toggle(isOn: $enableReminders) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("每天早上提醒我")
+                        .font(BeiChenType.body(16, weight: .medium))
+                        .foregroundStyle(Color.beichenParchment)
+                    Text("本地 08:00 通知 · 不需伺服器")
+                        .font(BeiChenType.caption(12))
+                        .foregroundStyle(Color.beichenGold.opacity(0.75))
+                }
+            }
+            .tint(Color.beichenCinnabar)
+            .padding(.top, 8)
+            Spacer(minLength: 0)
         }
+        .padding(.top, 28)
     }
 
     private var footer: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 16) {
             if step > 0 {
-                Button("上一步") { withAnimation { step -= 1 } }
-                    .foregroundStyle(Color.beichenGold)
+                Button("返回") {
+                    withAnimation(.easeInOut(duration: 0.28)) { step -= 1 }
+                }
+                .font(BeiChenType.body(16, weight: .medium))
+                .foregroundStyle(Color.beichenGold)
             }
             Spacer()
             Button(action: primaryAction) {
@@ -149,19 +221,51 @@ struct OnboardingView: View {
                     if isSaving {
                         ProgressView().tint(Color.beichenParchment)
                     } else {
-                        Text(step < 2 ? "繼續" : "開始使用")
-                            .fontWeight(.semibold)
+                        Text(step == 0 ? "開始" : (step >= totalSteps - 1 ? "進入北辰" : "繼續"))
                     }
                 }
-                .frame(minWidth: 120)
-                .padding(.vertical, 14)
-                .padding(.horizontal, 18)
+                .frame(minWidth: 132)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Color.beichenCinnabar)
+            .buttonStyle(BeiChenPrimaryButtonStyle())
             .disabled(isSaving)
         }
         .padding(24)
+    }
+
+    private func stepTitle(_ title: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(BeiChenType.display(32))
+                .foregroundStyle(Color.beichenParchment)
+            Text(subtitle)
+                .font(BeiChenType.body(15))
+                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+        }
+    }
+
+    private func genderChoice(_ label: String, value: String) -> some View {
+        Button {
+            gender = value
+        } label: {
+            Text(label)
+                .font(BeiChenType.display(22, weight: .medium))
+                .foregroundStyle(gender == value ? Color.beichenParchment : Color.beichenParchment.opacity(0.4))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 18)
+                .overlay(
+                    Rectangle()
+                        .stroke(
+                            gender == value ? Color.beichenCinnabar : Color.beichenParchment.opacity(0.15),
+                            lineWidth: gender == value ? 1.5 : 1
+                        )
+                )
+        }
+    }
+
+    private var shichenHint: String {
+        let names = ["子", "丑", "丑", "寅", "寅", "卯", "卯", "辰", "辰", "巳", "巳", "午", "午", "未", "未", "申", "申", "酉", "酉", "戌", "戌", "亥", "亥", "子"]
+        let branch = names[min(max(birthHour, 0), 23)]
+        return "約對應 \(branch)時"
     }
 
     private var dateRange: ClosedRange<Date> {
@@ -172,8 +276,8 @@ struct OnboardingView: View {
     }
 
     private func primaryAction() {
-        if step < 2 {
-            withAnimation { step += 1 }
+        if step < totalSteps - 1 {
+            withAnimation(.easeInOut(duration: 0.28)) { step += 1 }
             return
         }
         Task { await finish() }
@@ -207,7 +311,6 @@ struct OnboardingView: View {
             }
         }
 
-        // Optional: sync dual chart if API happens to be up — never blocks entry.
         await environment.syncChartIfPossible(for: profile)
     }
 }

@@ -1,11 +1,12 @@
 import SwiftUI
 import SwiftData
 
-/// Dual-chart home: online chart when available; offline birth summary otherwise.
+/// 命盤 — dual summary + 八字/紫微 toggle (Co-Star restraint × 水墨).
 struct ChartHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Query private var profiles: [LocalUserProfile]
     @State private var system: ChartSystem = .bazi
+    @State private var appear = false
 
     private var profile: LocalUserProfile? { profiles.first }
 
@@ -17,52 +18,35 @@ struct ChartHomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.beichenInk.ignoresSafeArea()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
+                InkWashBackground()
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 28) {
+                        header
                         if let chart = environment.chart {
-                            identityBlock(chart.identity)
-                            Picker("系統", selection: $system) {
-                                ForEach(ChartSystem.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                            }
-                            .pickerStyle(.segmented)
-
+                            identity(chart.identity)
+                            systemPicker
                             switch system {
-                            case .bazi:
-                                baziSection(chart.bazi)
-                            case .ziwei:
-                                ziweiSection(chart.ziwei)
+                            case .bazi: baziSection(chart.bazi)
+                            case .ziwei: ziweiSection(chart.ziwei)
                             }
                         } else if let profile {
-                            offlineChartPlaceholder(profile)
-                        } else {
-                            ProgressView()
-                                .tint(Color.beichenCinnabar)
-                                .frame(maxWidth: .infinity, minHeight: 240)
+                            offline(profile)
                         }
-
                         if let err = environment.chartError, environment.chart == nil {
                             Text(err)
-                                .font(.footnote)
+                                .font(BeiChenType.caption(12))
                                 .foregroundStyle(Color.beichenCinnabar)
                         }
                     }
-                    .padding(20)
+                    .padding(22)
+                    .padding(.bottom, 40)
+                    .opacity(appear ? 1 : 0)
+                    .offset(y: appear ? 0 : 12)
                 }
             }
-            .navigationTitle("命盤")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.beichenInk, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("同步") { Task { await regenerate() } }
-                        .foregroundStyle(Color.beichenGold)
-                        .disabled(environment.isGeneratingChart || profile == nil)
-                }
-            }
+            .navigationBarHidden(true)
             .task {
+                withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 if let profile {
                     await environment.syncChartIfPossible(for: profile)
                 }
@@ -70,94 +54,137 @@ struct ChartHomeView: View {
         }
     }
 
-    private func offlineChartPlaceholder(_ profile: LocalUserProfile) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("命盤尚未同步")
-                .font(.system(size: 28, weight: .semibold, design: .serif))
+    private var header: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("命盤")
+                    .font(BeiChenType.display(34))
+                    .foregroundStyle(Color.beichenParchment)
+                Text("八字 + 紫微")
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenGold.opacity(0.85))
+                    .tracking(2)
+            }
+            Spacer()
+            Button("同步") { Task { await regenerate() } }
+                .font(BeiChenType.caption(13))
+                .foregroundStyle(Color.beichenCinnabar)
+                .disabled(environment.isGeneratingChart || profile == nil)
+        }
+    }
+
+    private func identity(_ identity: ChartIdentity) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(identity.summary)
+                .font(BeiChenType.display(30))
                 .foregroundStyle(Color.beichenParchment)
-            Text("你仍可在「每日」查看今日指引。連上 API 後點右上角「同步」，即可載入八字與紫微雙盤。")
-                .foregroundStyle(Color.beichenParchment.opacity(0.85))
+            Text("你的雙盤身份——不是標籤，是節奏的起點。")
+                .font(BeiChenType.body(14))
+                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+        }
+    }
+
+    private var systemPicker: some View {
+        HStack(spacing: 0) {
+            ForEach(ChartSystem.allCases, id: \.self) { item in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) { system = item }
+                } label: {
+                    Text(item.rawValue)
+                        .font(BeiChenType.body(15, weight: .semibold))
+                        .foregroundStyle(system == item ? Color.beichenParchment : Color.beichenParchment.opacity(0.4))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .overlay(alignment: .bottom) {
+                            Rectangle()
+                                .fill(system == item ? Color.beichenCinnabar : Color.clear)
+                                .frame(height: 2)
+                        }
+                }
+            }
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Color.beichenParchment.opacity(0.1)).frame(height: 1)
+        }
+    }
+
+    private func offline(_ profile: LocalUserProfile) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("雙盤尚未同步")
+                .font(BeiChenType.display(28))
+                .foregroundStyle(Color.beichenParchment)
+            Text("每日指引已可離線使用。連線後點「同步」，載入八字四柱與紫微十二宮。")
+                .font(BeiChenType.body(15))
+                .foregroundStyle(Color.beichenParchment.opacity(0.75))
+                .lineSpacing(5)
             VStack(alignment: .leading, spacing: 8) {
                 Text("出生摘要")
-                    .font(.caption)
+                    .font(BeiChenType.caption(12))
                     .foregroundStyle(Color.beichenGold)
-                Text("\(profile.birthYear)年\(profile.birthMonth)月\(profile.birthDay)日 \(String(format: "%02d:%02d", profile.birthHour, profile.birthMinute))")
+                    .tracking(2)
+                Text("\(profile.birthYear).\(profile.birthMonth).\(profile.birthDay)  \(String(format: "%02d:%02d", profile.birthHour, profile.birthMinute))")
+                    .font(BeiChenType.display(22, weight: .medium))
                     .foregroundStyle(Color.beichenParchment)
-                Text("\(profile.cityNameZh) · \(profile.gender == "male" ? "男" : "女")")
-                    .foregroundStyle(Color.beichenParchment.opacity(0.8))
+                Text("\(profile.cityNameZh)  ·  \(profile.gender == "male" ? "男" : "女")")
+                    .font(BeiChenType.body(14))
+                    .foregroundStyle(Color.beichenParchment.opacity(0.7))
             }
             .padding(.top, 8)
-
             if environment.isGeneratingChart {
-                ProgressView("正在同步雙盤…")
+                ProgressView("排盤中…")
                     .tint(Color.beichenCinnabar)
                     .foregroundStyle(Color.beichenParchment)
             }
         }
     }
 
-    private func identityBlock(_ identity: ChartIdentity) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(identity.summary)
-                .font(.system(size: 28, weight: .semibold, design: .serif))
-                .foregroundStyle(Color.beichenParchment)
-            HStack(spacing: 12) {
-                if let gender = identity.genderZh { metaChip(gender) }
-                if let ju = identity.wuxingJu { metaChip(ju) }
-                if let city = profile?.cityNameZh { metaChip(city) }
-            }
-            Text("人格與節奏的雙系統速寫 — 非占卜斷語")
-                .font(.caption)
-                .foregroundStyle(Color.beichenGold.opacity(0.75))
-        }
-    }
-
-    private func metaChip(_ text: String) -> some View {
-        Text(text)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(Color.beichenGold)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .overlay(Capsule().stroke(Color.beichenGold.opacity(0.35), lineWidth: 1))
-    }
-
     private func baziSection(_ bazi: BaziChartPayload) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 20) {
             Text("四柱")
-                .font(.headline)
+                .font(BeiChenType.caption(12))
                 .foregroundStyle(Color.beichenGold)
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                pillarCell("年柱", bazi.labels.year)
-                pillarCell("月柱", bazi.labels.month)
-                pillarCell("日柱", bazi.labels.day)
-                pillarCell("時柱", bazi.labels.hour)
+                .tracking(3)
+            HStack(spacing: 10) {
+                pillar("年", bazi.labels.year)
+                pillar("月", bazi.labels.month)
+                pillar("日", bazi.labels.day)
+                pillar("時", bazi.labels.hour)
             }
             if let strength = bazi.elementStrength?.strengthLabelZh {
-                Text("日主氣象：\(strength)")
+                Text("日主氣象  ·  \(strength)")
+                    .font(BeiChenType.body(15))
                     .foregroundStyle(Color.beichenParchment)
             }
             if let lunar = bazi.birth?.lunar?.labelZh {
-                Text("農曆：\(lunar)")
-                    .font(.footnote)
-                    .foregroundStyle(Color.beichenParchment.opacity(0.75))
+                Text(lunar)
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenParchment.opacity(0.55))
             }
             if let ratios = bazi.elementStrength?.fiveElements?.ratiosZh {
-                Text("五行比例")
-                    .font(.headline)
+                Text("五行")
+                    .font(BeiChenType.caption(12))
                     .foregroundStyle(Color.beichenGold)
+                    .tracking(3)
+                    .padding(.top, 4)
                 ForEach(Array(ratios.keys.sorted()), id: \.self) { key in
                     let value = ratios[key] ?? 0
-                    HStack {
-                        Text(key).frame(width: 28, alignment: .leading)
+                    HStack(spacing: 10) {
+                        Text(key)
+                            .font(BeiChenType.body(14, weight: .medium))
+                            .frame(width: 22, alignment: .leading)
                         GeometryReader { geo in
-                            Capsule()
-                                .fill(Color.beichenCinnabar.opacity(0.85))
-                                .frame(width: max(4, geo.size.width * value))
+                            ZStack(alignment: .leading) {
+                                Rectangle().fill(Color.beichenParchment.opacity(0.08))
+                                Rectangle()
+                                    .fill(Color.beichenCinnabar.opacity(0.9))
+                                    .frame(width: max(3, geo.size.width * value))
+                            }
                         }
-                        .frame(height: 8)
-                        Text("\(Int((value * 100).rounded()))%")
-                            .font(.caption.monospacedDigit())
-                            .frame(width: 40, alignment: .trailing)
+                        .frame(height: 3)
+                        Text("\(Int((value * 100).rounded()))")
+                            .font(BeiChenType.caption(12))
+                            .monospacedDigit()
+                            .frame(width: 28, alignment: .trailing)
                     }
                     .foregroundStyle(Color.beichenParchment)
                 }
@@ -165,76 +192,72 @@ struct ChartHomeView: View {
         }
     }
 
-    private func pillarCell(_ title: String, _ value: String) -> some View {
-        VStack(spacing: 8) {
+    private func pillar(_ title: String, _ value: String) -> some View {
+        VStack(spacing: 10) {
             Text(title)
-                .font(.caption)
-                .foregroundStyle(Color.beichenGold)
+                .font(BeiChenType.caption(11))
+                .foregroundStyle(Color.beichenGold.opacity(0.8))
             Text(value)
-                .font(.system(size: 28, weight: .medium, design: .serif))
+                .font(BeiChenType.display(22, weight: .medium))
                 .foregroundStyle(Color.beichenParchment)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.beichenGold.opacity(0.25), lineWidth: 1)
-        )
+        .overlay(Rectangle().stroke(Color.beichenGold.opacity(0.2), lineWidth: 1))
     }
 
     private func ziweiSection(_ ziwei: ZiWeiChartPayload) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             if let ju = ziwei.wuxingJu?.nameZh {
                 Text(ju)
-                    .font(.headline)
-                    .foregroundStyle(Color.beichenGold)
+                    .font(BeiChenType.body(15, weight: .medium))
+                    .foregroundStyle(Color.beichenCinnabar)
             }
             Text("十二宮")
-                .font(.headline)
+                .font(BeiChenType.caption(12))
                 .foregroundStyle(Color.beichenGold)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+                .tracking(3)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
                 ForEach(ziwei.palaces) { palace in
-                    palaceCell(palace)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text(palace.name)
+                                .font(BeiChenType.caption(11))
+                                .foregroundStyle(palace.isLife ? Color.beichenCinnabar : Color.beichenGold)
+                            Spacer()
+                            Text(palace.branch)
+                                .font(BeiChenType.caption(10))
+                                .foregroundStyle(Color.beichenParchment.opacity(0.5))
+                        }
+                        Text(palace.stars.map(\.nameZh).joined(separator: " "))
+                            .font(BeiChenType.caption(10))
+                            .foregroundStyle(Color.beichenParchment.opacity(0.9))
+                            .lineLimit(3)
+                            .frame(maxWidth: .infinity, minHeight: 34, alignment: .topLeading)
+                    }
+                    .padding(8)
+                    .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
+                    .overlay(
+                        Rectangle().stroke(
+                            palace.isLife ? Color.beichenCinnabar.opacity(0.7) : Color.beichenGold.opacity(0.18),
+                            lineWidth: palace.isLife ? 1.2 : 1
+                        )
+                    )
                 }
             }
             if let transforms = ziwei.sihua?.transforms, !transforms.isEmpty {
                 Text("生年四化")
-                    .font(.headline)
+                    .font(BeiChenType.caption(12))
                     .foregroundStyle(Color.beichenGold)
+                    .tracking(3)
+                    .padding(.top, 6)
                 ForEach(Array(transforms.enumerated()), id: \.offset) { _, t in
-                    Text("\(t.kindZh ?? "") · \(t.starNameZh ?? "")")
+                    Text("\(t.kindZh ?? "")  ·  \(t.starNameZh ?? "")")
+                        .font(BeiChenType.body(14))
                         .foregroundStyle(Color.beichenParchment)
                 }
             }
         }
-    }
-
-    private func palaceCell(_ palace: PalacePayload) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(palace.name)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(palace.isLife ? Color.beichenCinnabar : Color.beichenGold)
-                Spacer()
-                Text(palace.branch)
-                    .font(.caption2)
-                    .foregroundStyle(Color.beichenParchment.opacity(0.7))
-            }
-            Text(palace.stars.map(\.nameZh).joined(separator: " "))
-                .font(.caption2)
-                .foregroundStyle(Color.beichenParchment)
-                .lineLimit(3)
-                .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
-        }
-        .padding(8)
-        .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(
-                    palace.isLife ? Color.beichenCinnabar.opacity(0.7) : Color.beichenGold.opacity(0.22),
-                    lineWidth: palace.isLife ? 1.5 : 1
-                )
-        )
     }
 
     @MainActor

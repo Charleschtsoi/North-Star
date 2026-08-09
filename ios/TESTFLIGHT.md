@@ -101,10 +101,13 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version **0.2.1** is **offline-first**:
+Marketing version **0.3.0** — Co-Star-style × 水墨 offline-first MVP:
 
-- Onboarding + **每日** morning ritual + local 08:00 reminder work with **no API**
-- **命盤** syncs 八字/紫微 when `POST /charts/generate` is reachable; otherwise shows birth summary
+- Sparse onboarding (splash → birth → city → local reminder)
+- **每日** editorial home: headline, 四象 pager, 宜忌, check-in (no API)
+- Five-tab shell: 每日 / 命盤 / 合盤 / 探索 / 我的
+- **命盤** syncs 八字/紫微 when API reachable; otherwise birth summary
+- Local 08:00 reminder
 
 Optional API (full dual chart):
 

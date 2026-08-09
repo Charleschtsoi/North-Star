@@ -1,13 +1,14 @@
 import SwiftUI
 import SwiftData
 
-/// Offline morning ritual home (NS-60 / NS-32 slice).
+/// Co-Star-style daily surface × 水墨 (NS-32 / NS-60).
 struct DailyHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Query private var profiles: [LocalUserProfile]
 
     @State private var checkedIn = DailyCheckInStore.hasCheckedIn()
     @State private var streak = DailyCheckInStore.streak
+    @State private var selectedCategory = 0
     @State private var appear = false
 
     private var profile: LocalUserProfile? { profiles.first }
@@ -15,128 +16,192 @@ struct DailyHomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                background
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 28) {
-                        brandBlock
-                        if let profile {
-                            let guidance = DailyGuidanceLibrary.guidance(profile: profile)
-                            guidanceBlock(guidance, profile: profile)
-                            checkInBlock
-                            offlineNote
+                InkWashBackground()
+                if let profile {
+                    let guidance = DailyGuidanceLibrary.guidance(profile: profile)
+                    ScrollView(showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            topBar(profile)
+                            hero(guidance)
+                                .padding(.top, 28)
+                            categoryPager(guidance)
+                                .padding(.top, 36)
+                            yiJi(guidance)
+                                .padding(.top, 32)
+                            checkIn(guidance)
+                                .padding(.top, 36)
+                                .padding(.bottom, 48)
                         }
+                        .padding(.horizontal, 22)
+                        .padding(.top, 12)
                     }
-                    .padding(24)
-                    .padding(.bottom, 40)
                 }
             }
             .navigationBarHidden(true)
             .onAppear {
                 checkedIn = DailyCheckInStore.hasCheckedIn()
                 streak = DailyCheckInStore.streak
-                withAnimation(.easeOut(duration: 0.7)) { appear = true }
+                withAnimation(.easeOut(duration: 0.85)) { appear = true }
             }
         }
     }
 
-    private var background: some View {
-        ZStack {
-            Color.beichenInk.ignoresSafeArea()
-            RadialGradient(
-                colors: [
-                    Color.beichenCinnabar.opacity(0.18),
-                    Color.clear,
-                ],
-                center: .topTrailing,
-                startRadius: 20,
-                endRadius: 420
-            )
-            .ignoresSafeArea()
-        }
-    }
-
-    private var brandBlock: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("北辰")
-                .font(.system(size: 44, weight: .semibold, design: .serif))
-                .foregroundStyle(Color.beichenParchment)
-                .opacity(appear ? 1 : 0)
-                .offset(y: appear ? 0 : 8)
-            Text(todayLabel)
-                .font(.subheadline)
-                .foregroundStyle(Color.beichenGold.opacity(0.9))
-        }
-    }
-
-    private func guidanceBlock(_ guidance: DailyGuidance, profile: LocalUserProfile) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(identityLine(for: profile))
-                .font(.caption.weight(.medium))
+    private func topBar(_ profile: LocalUserProfile) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("北辰")
+                    .font(BeiChenType.display(34))
+                    .foregroundStyle(Color.beichenParchment)
+                Text(todayLabel)
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenGold.opacity(0.85))
+                    .tracking(1.2)
+            }
+            Spacer()
+            Text(identityChip(profile))
+                .font(BeiChenType.caption(11))
                 .foregroundStyle(Color.beichenGold)
-
-            Text(guidance.headline)
-                .font(.system(size: 30, weight: .semibold, design: .serif))
-                .foregroundStyle(Color.beichenParchment)
+                .multilineTextAlignment(.trailing)
                 .opacity(appear ? 1 : 0)
+        }
+    }
+
+    private func hero(_ guidance: DailyGuidance) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(guidance.headline)
+                .font(BeiChenType.display(36))
+                .foregroundStyle(Color.beichenParchment)
+                .lineSpacing(6)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 16)
 
             Text(guidance.body)
-                .font(.body)
+                .font(BeiChenType.body(17))
                 .foregroundStyle(Color.beichenParchment.opacity(0.88))
+                .lineSpacing(6)
                 .fixedSize(horizontal: false, vertical: true)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 10)
 
-            Text("今日焦點 · \(guidance.focus)")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Color.beichenGold.opacity(0.85))
+            Text("今日焦點  ·  \(guidance.focus)")
+                .font(BeiChenType.caption(12))
+                .foregroundStyle(Color.beichenCinnabar)
+                .tracking(1.5)
+                .opacity(appear ? 1 : 0)
         }
     }
 
-    private var checkInBlock: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Button(action: checkIn) {
-                Text(checkedIn ? "今日已對齊" : "完成今日對齊")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
+    private func categoryPager(_ guidance: DailyGuidance) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("今日四象")
+                .font(BeiChenType.caption(12))
+                .foregroundStyle(Color.beichenGold.opacity(0.8))
+                .tracking(2)
+
+            TabView(selection: $selectedCategory) {
+                ForEach(Array(guidance.categories.enumerated()), id: \.element.id) { index, cat in
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(cat.title)
+                                .font(BeiChenType.display(22))
+                                .foregroundStyle(Color.beichenParchment)
+                            Spacer()
+                            Text("\(cat.score)")
+                                .font(BeiChenType.display(40, weight: .medium))
+                                .foregroundStyle(Color.beichenCinnabar)
+                        }
+                        Text(cat.line)
+                            .font(BeiChenType.body(15))
+                            .foregroundStyle(Color.beichenParchment.opacity(0.8))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+                    .overlay(
+                        Rectangle()
+                            .stroke(Color.beichenGold.opacity(0.22), lineWidth: 1)
+                    )
+                    .tag(index)
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Color.beichenCinnabar)
+            .tabViewStyle(.page(indexDisplayMode: .automatic))
+            .frame(height: 180)
+        }
+    }
+
+    private func yiJi(_ guidance: DailyGuidance) -> some View {
+        HStack(alignment: .top, spacing: 28) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("宜")
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenGold)
+                    .tracking(3)
+                ForEach(guidance.doList, id: \.self) { item in
+                    Text(item)
+                        .font(BeiChenType.body(15))
+                        .foregroundStyle(Color.beichenParchment)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("忌")
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenCinnabar.opacity(0.9))
+                    .tracking(3)
+                ForEach(guidance.dontList, id: \.self) { item in
+                    Text(item)
+                        .font(BeiChenType.body(15))
+                        .foregroundStyle(Color.beichenParchment.opacity(0.85))
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func checkIn(_ guidance: DailyGuidance) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button(action: performCheckIn) {
+                Text(checkedIn ? "今日已讀" : "收下今日指引")
+            }
+            .buttonStyle(BeiChenPrimaryButtonStyle())
             .disabled(checkedIn)
+            .sensoryFeedback(.success, trigger: checkedIn)
             .opacity(appear ? 1 : 0)
 
-            if streak > 0 {
-                Text(checkedIn ? "連續 \(streak) 天回來看看自己" : "上次連續 \(streak) 天")
-                    .font(.caption)
-                    .foregroundStyle(Color.beichenGold.opacity(0.8))
+            HStack {
+                if streak > 0 {
+                    Text(checkedIn ? "連續 \(streak) 天回來對齊自己" : "連續紀錄 \(streak) 天")
+                        .font(BeiChenType.caption(12))
+                        .foregroundStyle(Color.beichenGold.opacity(0.75))
+                }
+                Spacer()
+                Text(environment.apiReachable ? "雙盤可同步" : "離線模式")
+                    .font(BeiChenType.caption(11))
+                    .foregroundStyle(Color.beichenParchment.opacity(0.4))
             }
         }
-    }
-
-    private var offlineNote: some View {
-        Text(environment.apiReachable
-             ? "連線中：可同步完整雙盤。"
-             : "離線模式：今日指引可先用；完整排盤待連線後同步。")
-            .font(.caption2)
-            .foregroundStyle(Color.beichenParchment.opacity(0.55))
     }
 
     private var todayLabel: String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "zh_Hant_HK")
         f.dateFormat = "M月d日 EEEE"
-        return f.string(from: .now)
+        return f.string(from: .now).uppercased()
     }
 
-    private func identityLine(for profile: LocalUserProfile) -> String {
+    private func identityChip(_ profile: LocalUserProfile) -> String {
         if let chart = environment.chart {
             return chart.identity.summary
         }
         let name = profile.displayName.isEmpty ? "旅人" : profile.displayName
-        return "\(name) · \(profile.cityNameZh) · \(profile.birthYear)/\(profile.birthMonth)/\(profile.birthDay)"
+        return "\(name) · \(profile.cityNameZh)"
     }
 
-    private func checkIn() {
+    private func performCheckIn() {
         streak = DailyCheckInStore.checkIn()
-        withAnimation(.easeInOut(duration: 0.25)) {
+        withAnimation(.easeInOut(duration: 0.28)) {
             checkedIn = true
         }
     }

@@ -15,7 +15,10 @@ final class DailyGuidanceTests: XCTestCase {
         let b = DailyGuidanceLibrary.guidance(for: day, profile: profile)
         XCTAssertEqual(a, b)
         XCTAssertFalse(a.headline.isEmpty)
+        XCTAssertEqual(a.categories.count, 4)
         XCTAssertTrue(a.invitation.contains("Alex"))
+        XCTAssertFalse(a.doList.isEmpty)
+        XCTAssertFalse(a.dontList.isEmpty)
     }
 
     func testCheckInIncrementsStreakAcrossDays() {
