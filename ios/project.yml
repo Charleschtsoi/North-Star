@@ -13,7 +13,7 @@ settings:
   IPHONEOS_DEPLOYMENT_TARGET: "17.0"
 configs:
   Debug: debug
-  Staging: debug
+  Staging: release
   Release: release
 configFiles:
   Debug: Config/Debug.xcconfig
@@ -33,7 +33,6 @@ targets:
       CURRENT_PROJECT_VERSION: 1
       MARKETING_VERSION: 0.1.0
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      DEVELOPMENT_TEAM: ""
       CODE_SIGN_STYLE: Automatic
       SWIFT_STRICT_CONCURRENCY: complete
     scheme:
@@ -63,3 +62,13 @@ schemes:
       config: Debug
     run:
       config: Debug
+    archive:
+      config: Release
+  BeiChen-Staging:
+    build:
+      targets:
+        BeiChen: all
+    run:
+      config: Staging
+    archive:
+      config: Staging

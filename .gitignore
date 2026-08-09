@@ -45,6 +45,13 @@ playground.xcworkspace
 ios/*.xcodeproj/
 ios/*.xcworkspace/
 !ios/project.yml
+ios/Config/Local.xcconfig
+ios/fastlane/report.xml
+ios/fastlane/Preview.html
+ios/fastlane/screenshots/**/*.png
+ios/fastlane/test_output/
+ios/vendor/bundle/
+ios/.bundle/
 
 # macOS
 .DS_Store

@@ -1,0 +1,8 @@
+// Shared build settings for 北辰 iOS (all configurations).
+// Set BEICHEN_DEVELOPMENT_TEAM in Config/Local.xcconfig (gitignored) or CI env.
+#include? "Local.xcconfig"
+
+SWIFT_VERSION = 5.9
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+DEVELOPMENT_TEAM = $(BEICHEN_DEVELOPMENT_TEAM)
+CODE_SIGN_STYLE = Automatic

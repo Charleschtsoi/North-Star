@@ -50,3 +50,8 @@ jobs:
         run: |
           grep -q 'iOS: "17.0"' ios/project.yml
           grep -q 'BeiChen' ios/project.yml
+          grep -q 'app.beichen.ios' ios/project.yml
+          test -f ios/BeiChen/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          test -f ios/fastlane/Fastfile
+          test -f ios/TESTFLIGHT.md
+          grep -q 'ITSAppUsesNonExemptEncryption' ios/BeiChen/Info.plist

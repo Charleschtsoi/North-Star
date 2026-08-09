@@ -1,5 +1,4 @@
-// Shared build settings for 北辰 iOS
+#include "Shared.xcconfig"
+
 API_ENVIRONMENT = dev
 API_BASE_URL = http:/$()/127.0.0.1:8000
-SWIFT_VERSION = 5.9
-IPHONEOS_DEPLOYMENT_TARGET = 17.0

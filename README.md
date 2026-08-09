@@ -89,6 +89,16 @@ open BeiChen.xcodeproj
 
 Simulator → localhost works via `http://127.0.0.1:8000` (Info.plist allows local networking).
 
+### TestFlight
+
+Internal beta upload is automated with Fastlane + the **TestFlight** GitHub Actions workflow (macOS). See [`ios/TESTFLIGHT.md`](ios/TESTFLIGHT.md) for Apple Developer / App Store Connect setup, required secrets, and the internal beta checklist.
+
+```bash
+# After secrets are configured: Actions → TestFlight → Run workflow
+# Or on a Mac with env vars set:
+cd ios && ./scripts/beta_testflight.sh
+```
+
 ### Configurations
 
 | Xcode config | `API_ENVIRONMENT` | `API_BASE_URL` |
