@@ -1,5 +1,23 @@
 # Spec sync log
 
+## 2026-08-09T16:05Z — Daily sync (NS-18 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-18](https://app.notion.com/p/3ab7161f12618101bb93cdd57d0c9cd1) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-09T16:02:15Z; fetched 2026-08-09)
+- **NS-18 AC vs backlog:** identical — no updates required
+  - Brightness for 14 majors × 12 palaces
+  - Levels: 廟/旺/得/利/平/不/陷
+  - Included in chart serialization
+  - Table data versioned + tested
+- **New stories in Notion not in backlog:** appended **NS-70–NS-78**
+  - NS-70/71 retention (Pause + long-gap re-entry) — created 2026-08-08
+  - NS-72–76 offline-first BaZi daily loop — Notion Status=Done on iOS track; kept in local backlog as `not_started` for this engine automation (do not jump ahead)
+  - NS-77/78 morning cold-open + 「今日已讀」 — created 2026-08-09
+- **Current story:** NS-18 (depends_on [] — uses major-star branch indices from NS-15)
+- **Notion status:** NS-18 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/brightness.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_brightness_reference.json`, `backend/engine/tests/test_ziwei_brightness.py`
+- **Note:** Canonical table = classical 十四主星亮度 (寅起序 from common 安星訣 / iztro reference), stored as 子=0…亥=11 to match engine branch indices. Levels include 不 (=不得地).
+
 ## 2026-08-08T16:05Z — Daily sync (NS-17 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-17](https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c)
