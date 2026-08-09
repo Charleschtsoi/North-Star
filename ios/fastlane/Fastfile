@@ -230,8 +230,16 @@ platform :ios do
   desc "Re-upload an existing ios/build/BeiChen.ipa (retry after ASC network drops)"
   lane :upload_ipa do |options|
     api_key = api_key_from_env
-    ipa = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "BeiChen.ipa")).to_s
-    UI.user_error!("IPA not found: #{ipa}. Run beta or archive_only first.") unless File.exist?(ipa)
+    raw = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "BeiChen.ipa")).to_s
+    # Fastlane cwd is ios/fastlane/ — resolve relative paths against ios/.
+    ipa = File.expand_path(raw, IOS_ROOT)
+    unless File.exist?(ipa)
+      alt = File.join(BUILD_DIR, "BeiChen.ipa")
+      ipa = alt if File.exist?(alt)
+    end
+    UI.user_error!(
+      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_4_0.sh"
+    ) unless File.exist?(ipa)
 
     changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 TestFlight upload retry"
     skip_waiting = options[:skip_waiting_for_build_processing] != false

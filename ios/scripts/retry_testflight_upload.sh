@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Retry uploading an already-built IPA after App Store Connect network drops (-1005).
-# Does NOT rebuild — uses ios/build/BeiChen.ipa from the previous fastlane beta run.
+# If no IPA remains, falls back to a full beta build+upload.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
 : "${BEICHEN_DEVELOPMENT_TEAM:=BKJ456P59V}"
 : "${APP_STORE_CONNECT_API_KEY_ID:=KR4MQ2XVQW}"
@@ -18,13 +19,6 @@ if [[ -z "${APP_STORE_CONNECT_API_KEY_CONTENT:-}" ]]; then
   fi
 fi
 
-IPA="${BETA_IPA:-build/BeiChen.ipa}"
-if [[ ! -f "$IPA" ]]; then
-  echo "error: IPA not found at $IPA" >&2
-  echo "Re-run a full upload instead: ./scripts/push_testflight_0_4_0.sh" >&2
-  exit 1
-fi
-
 export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
@@ -33,4 +27,33 @@ export BETA_CHANGELOG="${BETA_CHANGELOG:-北辰 0.4.0 — offline 八字 daily (
 
 bundle config set --local path 'vendor/bundle'
 bundle check >/dev/null 2>&1 || bundle install
+
+# Prefer absolute path — Fastlane's cwd is ios/fastlane/.
+CANDIDATES=(
+  "${BETA_IPA:-}"
+  "$ROOT/build/BeiChen.ipa"
+  "$ROOT/build/BeiChen.ipa.ipa"
+  "$ROOT/fastlane/build/BeiChen.ipa"
+)
+
+IPA=""
+for candidate in "${CANDIDATES[@]}"; do
+  [[ -n "$candidate" && -f "$candidate" ]] || continue
+  IPA="$candidate"
+  break
+done
+
+if [[ -z "$IPA" ]]; then
+  # Last-ditch: newest *.ipa under ios/build
+  if compgen -G "$ROOT/build/"*.ipa > /dev/null; then
+    IPA="$(ls -t "$ROOT/build/"*.ipa | head -1)"
+  fi
+fi
+
+if [[ -z "$IPA" || ! -f "$IPA" ]]; then
+  echo "No existing IPA under $ROOT/build — running full beta build+upload…"
+  exec ./scripts/push_testflight_0_4_0.sh
+fi
+
+echo "Re-uploading existing IPA: $IPA"
 bundle exec fastlane upload_ipa ipa:"$IPA"
