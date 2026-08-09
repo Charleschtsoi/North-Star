@@ -123,6 +123,52 @@ def export_options(signing_style:, team_id:)
   options
 end
 
+def transient_upload_error?(error)
+  message = error.to_s
+  [
+    "network connection was lost",
+    "NSURLErrorDomain Code=-1005",
+    "NSURLErrorDomain Code=-1001",
+    "timed out",
+    "Connection reset",
+    "Unable to upload",
+    "ITMS-",
+    "transporter"
+  ].any? { |needle| message.downcase.include?(needle.downcase) }
+end
+
+def upload_ipa_with_retries!(api_key:, ipa:, changelog:, skip_waiting:)
+  attempts = (ENV["BETA_UPLOAD_RETRIES"] || "4").to_i
+  attempts = 1 if attempts < 1
+  last_error = nil
+
+  attempts.times do |i|
+    begin
+      UI.message("Uploading #{ipa} to TestFlight (attempt #{i + 1}/#{attempts})…")
+      upload_to_testflight(
+        api_key: api_key,
+        app_identifier: APP_IDENTIFIER,
+        ipa: ipa,
+        skip_waiting_for_build_processing: skip_waiting,
+        distribute_external: false,
+        changelog: changelog
+      )
+      return
+    rescue StandardError => e
+      last_error = e
+      if i + 1 < attempts && transient_upload_error?(e)
+        wait = [8 * (2**i), 60].min
+        UI.important("Upload failed (transient): #{e}. Retrying in #{wait}s…")
+        sleep(wait)
+        next
+      end
+      raise
+    end
+  end
+
+  raise last_error if last_error
+end
+
 platform :ios do
   desc "Generate Xcode project from project.yml"
   lane :generate do
@@ -171,16 +217,31 @@ platform :ios do
     )
 
     changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 internal TestFlight build #{build_number}"
-    upload_to_testflight(
+    upload_ipa_with_retries!(
       api_key: api_key,
-      app_identifier: APP_IDENTIFIER,
       ipa: File.join(BUILD_DIR, "BeiChen.ipa"),
-      skip_waiting_for_build_processing: skip_waiting,
-      distribute_external: false,
-      changelog: changelog
+      changelog: changelog,
+      skip_waiting: skip_waiting
     )
 
     UI.success("Uploaded build #{build_number} (#{configuration}) to TestFlight.")
+  end
+
+  desc "Re-upload an existing ios/build/BeiChen.ipa (retry after ASC network drops)"
+  lane :upload_ipa do |options|
+    api_key = api_key_from_env
+    ipa = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "BeiChen.ipa")).to_s
+    UI.user_error!("IPA not found: #{ipa}. Run beta or archive_only first.") unless File.exist?(ipa)
+
+    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 TestFlight upload retry"
+    skip_waiting = options[:skip_waiting_for_build_processing] != false
+    upload_ipa_with_retries!(
+      api_key: api_key,
+      ipa: ipa,
+      changelog: changelog,
+      skip_waiting: skip_waiting
+    )
+    UI.success("Uploaded #{ipa} to TestFlight.")
   end
 
   desc "Archive locally without uploading (signing smoke test)"

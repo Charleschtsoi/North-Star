@@ -118,3 +118,24 @@ Optional API (full dual chart):
 3. Re-run `./scripts/beta_testflight.sh`
 
 App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
+
+## Troubleshooting upload
+
+### `NSURLErrorDomain Code=-1005` / “The network connection was lost”
+
+Build/signing usually succeeded; App Store Connect dropped mid-upload. Prefer **retry IPA only** (no rebuild):
+
+```bash
+cd ~/Developer/North-Star && git pull origin cursor/mvp-usable-slice-8b1b
+cd ios
+# if build/BeiChen.ipa still exists from the failed run:
+./scripts/retry_testflight_upload.sh
+```
+
+If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
+
+```bash
+./scripts/push_testflight_0_4_0.sh
+```
+
+Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.
