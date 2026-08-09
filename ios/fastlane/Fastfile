@@ -2,11 +2,19 @@
 
 default_platform(:ios)
 
-PROJECT = "BeiChen.xcodeproj"
+# Fastlane sets cwd to ios/fastlane/ — always resolve paths from ios/.
+IOS_ROOT = File.expand_path("..", __dir__)
+PROJECT = File.join(IOS_ROOT, "BeiChen.xcodeproj")
+BUILD_DIR = File.join(IOS_ROOT, "build")
 APP_IDENTIFIER = "app.beichen.ios"
 
 def ensure_xcodegen!
-  sh("chmod +x scripts/generate_project.sh && ./scripts/generate_project.sh")
+  script = File.join(IOS_ROOT, "scripts", "generate_project.sh")
+  UI.user_error!("Missing #{script}") unless File.exist?(script)
+  sh("chmod", "+x", script)
+  Dir.chdir(IOS_ROOT) do
+    sh(script)
+  end
 end
 
 def api_key_from_env
@@ -33,7 +41,7 @@ end
 def write_local_xcconfig!(team_id)
   UI.user_error!("BEICHEN_DEVELOPMENT_TEAM is required for signing.") if team_id.to_s.empty?
   File.write(
-    File.expand_path("../Config/Local.xcconfig", __dir__),
+    File.join(IOS_ROOT, "Config", "Local.xcconfig"),
     "BEICHEN_DEVELOPMENT_TEAM = #{team_id}\n"
   )
 end
@@ -92,8 +100,8 @@ end
 
 def write_temp_binary(filename, base64_content)
   require "base64"
-  path = File.join(Dir.pwd, "build", filename)
-  FileUtils.mkdir_p(File.dirname(path))
+  path = File.join(BUILD_DIR, filename)
+  FileUtils.mkdir_p(BUILD_DIR)
   File.binwrite(path, Base64.decode64(base64_content))
   path
 end
@@ -156,7 +164,7 @@ platform :ios do
       configuration: configuration,
       clean: true,
       export_method: "app-store",
-      output_directory: "build",
+      output_directory: BUILD_DIR,
       output_name: "BeiChen",
       xcargs: xcargs,
       export_options: export_options(signing_style: signing_style, team_id: team_id)
@@ -166,7 +174,7 @@ platform :ios do
     upload_to_testflight(
       api_key: api_key,
       app_identifier: APP_IDENTIFIER,
-      ipa: "build/BeiChen.ipa",
+      ipa: File.join(BUILD_DIR, "BeiChen.ipa"),
       skip_waiting_for_build_processing: skip_waiting,
       distribute_external: false,
       changelog: changelog
@@ -208,7 +216,7 @@ platform :ios do
       configuration: configuration,
       clean: true,
       export_method: "app-store",
-      output_directory: "build",
+      output_directory: BUILD_DIR,
       output_name: "BeiChen",
       xcargs: xcargs,
       export_options: export_options(signing_style: signing_style, team_id: team_id)

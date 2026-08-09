@@ -21,5 +21,7 @@ if ! command -v bundle >/dev/null 2>&1; then
   exit 1
 fi
 
+# Prefer project gems over the ancient system Ruby fastlane (/usr/local/bin).
+bundle config set --local path 'vendor/bundle'
 bundle check >/dev/null 2>&1 || bundle install
 bundle exec fastlane beta "$@"
