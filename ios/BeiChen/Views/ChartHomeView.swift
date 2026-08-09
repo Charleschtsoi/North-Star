@@ -109,14 +109,33 @@ struct ChartHomeView: View {
     }
 
     private func offline(_ profile: LocalUserProfile) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("雙盤尚未同步")
+        let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart)
+        return VStack(alignment: .leading, spacing: 16) {
+            Text(natal == nil ? "雙盤尚未同步" : "離線八字")
                 .font(BeiChenType.display(28))
                 .foregroundStyle(Color.beichenParchment)
-            Text("每日指引已可離線使用。連線後點「同步」，載入八字四柱與紫微十二宮。")
+            Text("每日指引已依生日排盤。連線後點「同步」，可升級完整八字細項與紫微十二宮。")
                 .font(BeiChenType.body(15))
                 .foregroundStyle(Color.beichenParchment.opacity(0.75))
                 .lineSpacing(5)
+
+            if let natal {
+                Text(natal.identitySummary)
+                    .font(BeiChenType.display(24, weight: .medium))
+                    .foregroundStyle(Color.beichenParchment)
+                    .padding(.top, 4)
+                Text("四柱（裝置計算）")
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenGold)
+                    .tracking(2)
+                HStack(spacing: 10) {
+                    pillar("年", natal.yearLabel)
+                    pillar("月", natal.monthLabel)
+                    pillar("日", natal.dayLabel)
+                    pillar("時", natal.hourLabel)
+                }
+            }
+
             VStack(alignment: .leading, spacing: 8) {
                 Text("出生摘要")
                     .font(BeiChenType.caption(12))
@@ -130,6 +149,9 @@ struct ChartHomeView: View {
                     .foregroundStyle(Color.beichenParchment.opacity(0.7))
             }
             .padding(.top, 8)
+            Text(environment.chartSyncLabel)
+                .font(BeiChenType.caption(11))
+                .foregroundStyle(Color.beichenParchment.opacity(0.45))
             if environment.isGeneratingChart {
                 ProgressView("排盤中…")
                     .tint(Color.beichenCinnabar)

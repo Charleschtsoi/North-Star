@@ -26,6 +26,10 @@ struct ProfileView: View {
                                 row("時間", String(format: "%02d:%02d", profile.birthHour, profile.birthMinute))
                                 row("城市", profile.cityNameZh)
                                 row("性別", profile.gender == "male" ? "男" : "女")
+                                if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart) {
+                                    row("日主", natal.dayMasterLabelZh)
+                                    row("四柱", "\(natal.yearLabel) \(natal.monthLabel) \(natal.dayLabel) \(natal.hourLabel)")
+                                }
                             }
 
                             section("習慣") {
@@ -56,6 +60,7 @@ struct ProfileView: View {
 
                                 row("環境", environment.stage.rawValue.uppercased())
                                 row("API", environment.apiBaseURL.host ?? "—")
+                                row("雙盤", environment.chartSyncLabel)
                                 row("狀態", environment.apiReachable ? "可連線" : "離線")
                                 if let statusMessage {
                                     Text(statusMessage)

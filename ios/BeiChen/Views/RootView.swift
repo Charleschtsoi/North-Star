@@ -3,6 +3,7 @@ import SwiftData
 
 struct RootView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @Environment(\.scenePhase) private var scenePhase
     @Query private var profiles: [LocalUserProfile]
 
     private var onboarded: LocalUserProfile? {
@@ -18,6 +19,12 @@ struct RootView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, let profile = onboarded else { return }
+            Task {
+                await DailyReminderScheduler.refreshIfNeeded(profile: profile)
+            }
+        }
     }
 }
 

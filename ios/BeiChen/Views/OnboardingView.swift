@@ -300,6 +300,9 @@ struct OnboardingView: View {
         )
         profile.apply(city: city)
         profile.hasCompletedOnboarding = true
+        if let natal = NatalBaZiCaster.cast(from: profile) {
+            NatalBaZiCaster.persist(natal, onto: profile)
+        }
         modelContext.insert(profile)
         try? modelContext.save()
 
@@ -311,6 +314,7 @@ struct OnboardingView: View {
             }
         }
 
+        // Dual-chart sync is optional upgrade — never gates daily 八字 guidance (NS-76).
         await environment.syncChartIfPossible(for: profile)
     }
 }

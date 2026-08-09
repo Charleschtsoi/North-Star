@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-08T16:05:00Z",
+  "synced_at": "2026-08-09T15:04:15Z",
   "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
@@ -1724,6 +1724,141 @@
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181df8d68f474bde6ec18",
       "status": "not_started"
+    },
+    {
+      "id": "NS-72",
+      "title": "On-device natal 八字 cast from birthday",
+      "description": "As a new user, after entering birthday once, I want natal 八字 computed on-device so daily suggestions use real 日主/四柱 offline.",
+      "acceptance": [
+        "Given birth date (+ time), produce 四柱干支 + 日主 locally",
+        "Persist natal snapshot on LocalUserProfile",
+        "Deterministic; golden parity with engine/bazi reference charts",
+        "zh-Hant 天干地支 labels"
+      ],
+      "depends_on": [],
+      "files": [
+        "ios/BeiChen/Engine/BaZi/",
+        "ios/BeiChen/Models/LocalUserProfile.swift",
+        "ios/BeiChenTests/NatalBaZiTests.swift"
+      ],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f126181d6b0f3ec99a9c282a7",
+      "status": "completed"
+    },
+    {
+      "id": "NS-73",
+      "title": "Offline 流日 suggestion engine (日主 × today 干支)",
+      "description": "As a user with natal 八字, I want each calendar day to produce personalised guidance from 日主 × today's 干支.",
+      "acceptance": [
+        "Inputs: natal 日主 + today's 日柱干支",
+        "Outputs: headline, body, focus, 宜/忌, four meters",
+        "Deterministic; different 日主 differ on same day",
+        "Works fully offline"
+      ],
+      "depends_on": [
+        "NS-72"
+      ],
+      "files": [
+        "ios/BeiChen/Engine/BaZi/BaZiDailyEngine.swift",
+        "ios/BeiChen/Engine/BaZi/TenGods.swift",
+        "ios/BeiChen/Services/DailyGuidanceLibrary.swift"
+      ],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f12618153a9bae445a80eb4ff",
+      "status": "completed"
+    },
+    {
+      "id": "NS-74",
+      "title": "Daily UI wired to BaZi-derived guidance",
+      "description": "As a user opening 每日, I want suggestions tied to my 日主, replacing the seed library.",
+      "acceptance": [
+        "Daily home shows 日主 + 流日 + BaZi guidance",
+        "Seed library only as hard fallback",
+        "Identity chip uses 日主 offline"
+      ],
+      "depends_on": [
+        "NS-72",
+        "NS-73"
+      ],
+      "files": [
+        "ios/BeiChen/Views/DailyHomeView.swift",
+        "ios/BeiChen/Services/DailyGuidanceLibrary.swift"
+      ],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f1261812f89e4f8011986c017",
+      "status": "completed"
+    },
+    {
+      "id": "NS-75",
+      "title": "Local push uses personalised 八字 line",
+      "description": "As a user with morning reminders, I want the local notification to quote a short BaZi-derived line.",
+      "acceptance": [
+        "Notification body includes 日主 cue + personalised headline",
+        "Reschedules on foreground for next 流日",
+        "Works offline after permission granted"
+      ],
+      "depends_on": [
+        "NS-73",
+        "NS-74"
+      ],
+      "files": [
+        "ios/BeiChen/Services/DailyReminderScheduler.swift",
+        "ios/BeiChen/Views/RootView.swift"
+      ],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f12618161ad17c35ced936ccb",
+      "status": "completed"
+    },
+    {
+      "id": "NS-76",
+      "title": "Online sync upgrade — cache dual chart without blocking offline",
+      "description": "As a user, I want optional online dual-chart sync without blocking offline birthday-based daily suggestions.",
+      "acceptance": [
+        "Onboarding completes without API success",
+        "Chart sync states: Offline / Syncing / Synced / Failed",
+        "Daily tab never hard-gates on network",
+        "命盤 shows on-device 四柱 when dual chart absent"
+      ],
+      "depends_on": [
+        "NS-72"
+      ],
+      "files": [
+        "ios/BeiChen/App/AppEnvironment.swift",
+        "ios/BeiChen/Views/ChartHomeView.swift",
+        "ios/BeiChen/Views/ProfileView.swift"
+      ],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f1261812f89b4e4e7927f0ad4",
+      "status": "completed"
     }
   ]
 }

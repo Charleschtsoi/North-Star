@@ -21,6 +21,8 @@ final class LocalUserProfile {
     var hasCompletedOnboarding: Bool
     /// Cached dual-chart JSON for offline reopen (best-effort).
     var cachedChartJSON: Data?
+    /// Cached on-device natal 八字 (NS-72); daily guidance never requires API.
+    var cachedNatalJSON: Data?
 
     init(
         id: UUID = UUID(),
@@ -38,7 +40,8 @@ final class LocalUserProfile {
         longitude: Double = BirthCity.default.longitude,
         timezoneName: String = BirthCity.default.timezoneName,
         hasCompletedOnboarding: Bool = false,
-        cachedChartJSON: Data? = nil
+        cachedChartJSON: Data? = nil,
+        cachedNatalJSON: Data? = nil
     ) {
         self.id = id
         self.displayName = displayName
@@ -56,6 +59,7 @@ final class LocalUserProfile {
         self.timezoneName = timezoneName
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.cachedChartJSON = cachedChartJSON
+        self.cachedNatalJSON = cachedNatalJSON
     }
 
     func apply(city: BirthCity) {

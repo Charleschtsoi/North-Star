@@ -16,12 +16,30 @@ final class AppEnvironment: ObservableObject {
     @Published var chart: DualChartResponse?
     @Published var isGeneratingChart = false
     @Published var chartError: String?
+    /// Dual-chart sync state — daily 八字 never waits on this (NS-76).
+    @Published private(set) var chartSyncState: ChartSyncState = .offline
 
     let apiClient: APIClient
 
     var apiReachable: Bool {
         if case .healthy = healthStatus { return true }
         return false
+    }
+
+    var chartSyncLabel: String {
+        switch chartSyncState {
+        case .synced: return "雙盤已同步"
+        case .syncing: return "雙盤同步中"
+        case .failed: return "同步失敗 · 離線八字可用"
+        case .offline: return chart == nil ? "離線八字" : "離線快取雙盤"
+        }
+    }
+
+    enum ChartSyncState: Equatable {
+        case offline
+        case syncing
+        case synced
+        case failed
     }
 
     enum HealthStatus: Equatable {
@@ -58,6 +76,7 @@ final class AppEnvironment: ObservableObject {
     @MainActor
     func generateChart(for profile: LocalUserProfile) async -> Bool {
         isGeneratingChart = true
+        chartSyncState = .syncing
         chartError = nil
         defer { isGeneratingChart = false }
         do {
@@ -66,10 +85,16 @@ final class AppEnvironment: ObservableObject {
             if let data = try? JSONEncoder().encode(response) {
                 profile.cachedChartJSON = data
             }
+            // Keep offline natal aligned with server day master when available.
+            if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: response) {
+                NatalBaZiCaster.persist(natal, onto: profile)
+            }
             healthStatus = .healthy(service: "BeiChen", env: stage.rawValue)
+            chartSyncState = .synced
             return true
         } catch {
             chartError = error.localizedDescription
+            chartSyncState = chart == nil ? .failed : .offline
             if case .unknown = healthStatus {
                 healthStatus = .unhealthy(message: error.localizedDescription)
             }
@@ -80,9 +105,18 @@ final class AppEnvironment: ObservableObject {
     /// Best-effort chart sync after offline onboarding — never blocks UX.
     @MainActor
     func syncChartIfPossible(for profile: LocalUserProfile) async {
+        if profile.cachedNatalJSON == nil, let natal = NatalBaZiCaster.cast(from: profile) {
+            NatalBaZiCaster.persist(natal, onto: profile)
+        }
         loadCachedChart(from: profile)
+        if chart != nil {
+            chartSyncState = .offline
+        }
         await refreshHealth()
-        guard apiReachable else { return }
+        guard apiReachable else {
+            chartSyncState = chart == nil ? .offline : .offline
+            return
+        }
         _ = await generateChart(for: profile)
     }
 

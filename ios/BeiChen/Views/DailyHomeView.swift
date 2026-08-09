@@ -18,10 +18,13 @@ struct DailyHomeView: View {
             ZStack {
                 InkWashBackground()
                 if let profile {
-                    let guidance = DailyGuidanceLibrary.guidance(profile: profile)
+                    let guidance = DailyGuidanceLibrary.guidance(
+                        profile: profile,
+                        cachedChart: environment.chart
+                    )
                     ScrollView(showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 0) {
-                            topBar(profile)
+                            topBar(profile, guidance: guidance)
                             hero(guidance)
                                 .padding(.top, 28)
                             categoryPager(guidance)
@@ -41,12 +44,16 @@ struct DailyHomeView: View {
             .onAppear {
                 checkedIn = DailyCheckInStore.hasCheckedIn()
                 streak = DailyCheckInStore.streak
+                if let profile, profile.cachedNatalJSON == nil,
+                   let natal = NatalBaZiCaster.cast(from: profile) {
+                    NatalBaZiCaster.persist(natal, onto: profile)
+                }
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
             }
         }
     }
 
-    private func topBar(_ profile: LocalUserProfile) -> some View {
+    private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("北辰")
@@ -58,7 +65,7 @@ struct DailyHomeView: View {
                     .tracking(1.2)
             }
             Spacer()
-            Text(identityChip(profile))
+            Text(identityChip(profile, guidance: guidance))
                 .font(BeiChenType.caption(11))
                 .foregroundStyle(Color.beichenGold)
                 .multilineTextAlignment(.trailing)
@@ -68,6 +75,14 @@ struct DailyHomeView: View {
 
     private func hero(_ guidance: DailyGuidance) -> some View {
         VStack(alignment: .leading, spacing: 18) {
+            if let dm = guidance.dayMasterLabelZh, let dayPillar = guidance.dayPillarLabel {
+                Text("\(dm)  ·  流日\(dayPillar)")
+                    .font(BeiChenType.caption(12))
+                    .foregroundStyle(Color.beichenGold.opacity(0.9))
+                    .tracking(1.2)
+                    .opacity(appear ? 1 : 0)
+            }
+
             Text(guidance.headline)
                 .font(BeiChenType.display(36))
                 .foregroundStyle(Color.beichenParchment)
@@ -177,7 +192,7 @@ struct DailyHomeView: View {
                         .foregroundStyle(Color.beichenGold.opacity(0.75))
                 }
                 Spacer()
-                Text(environment.apiReachable ? "雙盤可同步" : "離線模式")
+                Text(environment.chartSyncLabel)
                     .font(BeiChenType.caption(11))
                     .foregroundStyle(Color.beichenParchment.opacity(0.4))
             }
@@ -191,9 +206,13 @@ struct DailyHomeView: View {
         return f.string(from: .now).uppercased()
     }
 
-    private func identityChip(_ profile: LocalUserProfile) -> String {
+    private func identityChip(_ profile: LocalUserProfile, guidance: DailyGuidance) -> String {
         if let chart = environment.chart {
             return chart.identity.summary
+        }
+        if let dm = guidance.dayMasterLabelZh {
+            let name = profile.displayName.isEmpty ? "旅人" : profile.displayName
+            return "\(name) · \(dm)"
         }
         let name = profile.displayName.isEmpty ? "旅人" : profile.displayName
         return "\(name) · \(profile.cityNameZh)"

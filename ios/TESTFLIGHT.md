@@ -101,7 +101,9 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version **0.3.0** — Co-Star-style × 水墨 offline-first MVP:
+Marketing version **0.4.0** — offline 八字 daily suggestions (NS-72–76): on-device natal cast, 流日 guidance, personalised local push, non-blocking dual-chart sync.
+
+Previous **0.3.0** — Co-Star-style × 水墨 offline-first MVP shell:
 
 - Sparse onboarding (splash → birth → city → local reminder)
 - **每日** editorial home: headline, 四象 pager, 宜忌, check-in (no API)
