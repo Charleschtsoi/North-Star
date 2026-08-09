@@ -56,6 +56,8 @@ jobs:
           test -f ios/TESTFLIGHT.md
           test -f ios/BeiChen/Views/OnboardingView.swift
           test -f ios/BeiChen/Views/ChartHomeView.swift
+          test -f ios/BeiChen/Views/DailyHomeView.swift
+          test -f ios/BeiChen/Services/DailyGuidanceLibrary.swift
           test -f backend/app/api/charts.py
           test -f backend/engine/dual.py
           grep -q 'ITSAppUsesNonExemptEncryption' ios/BeiChen/Info.plist

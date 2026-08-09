@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Guided birth-data capture (NS-22 slice) → generates dual chart.
+/// Guided birth-data capture — works fully offline; chart sync is optional.
 struct OnboardingView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Environment(\.modelContext) private var modelContext
@@ -13,6 +13,8 @@ struct OnboardingView: View {
     @State private var birthMinute = 0
     @State private var city = BirthCity.default
     @State private var step = 0
+    @State private var enableReminders = true
+    @State private var isSaving = false
 
     var body: some View {
         ZStack {
@@ -35,7 +37,7 @@ struct OnboardingView: View {
             Text("北辰")
                 .font(.system(size: 40, weight: .semibold, design: .serif))
                 .foregroundStyle(Color.beichenParchment)
-            Text("先留下出生資料，生成你的雙盤身份")
+            Text(step < 2 ? "先留下出生資料，建立你的每日節奏" : "無需連線也能開始；完整雙盤稍後可同步")
                 .font(.subheadline)
                 .foregroundStyle(Color.beichenGold.opacity(0.9))
         }
@@ -100,6 +102,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("出生城市")
                 .foregroundStyle(Color.beichenGold)
+                .padding(.horizontal, 12)
             List(BirthCity.presets) { item in
                 Button {
                     city = item
@@ -122,14 +125,16 @@ struct OnboardingView: View {
                 .listRowBackground(Color.beichenInkElevated)
             }
             .scrollContentBackground(.hidden)
-            if let err = environment.chartError {
-                Text(err)
-                    .font(.footnote)
-                    .foregroundStyle(Color.beichenCinnabar)
-                    .padding(.horizontal, 4)
-            }
+
+            Toggle("每天早上提醒我回來看看", isOn: $enableReminders)
+                .tint(Color.beichenCinnabar)
+                .foregroundStyle(Color.beichenParchment)
+                .padding(.horizontal, 16)
+            Text("使用手機本地通知（預設 08:00），不需伺服器。")
+                .font(.caption)
+                .foregroundStyle(Color.beichenGold.opacity(0.75))
+                .padding(.horizontal, 16)
         }
-        .padding(.horizontal, 12)
     }
 
     private var footer: some View {
@@ -141,10 +146,10 @@ struct OnboardingView: View {
             Spacer()
             Button(action: primaryAction) {
                 Group {
-                    if environment.isGeneratingChart {
+                    if isSaving {
                         ProgressView().tint(Color.beichenParchment)
                     } else {
-                        Text(step < 2 ? "繼續" : "生成雙盤")
+                        Text(step < 2 ? "繼續" : "開始使用")
                             .fontWeight(.semibold)
                     }
                 }
@@ -154,7 +159,7 @@ struct OnboardingView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(Color.beichenCinnabar)
-            .disabled(environment.isGeneratingChart)
+            .disabled(isSaving)
         }
         .padding(24)
     }
@@ -176,6 +181,9 @@ struct OnboardingView: View {
 
     @MainActor
     private func finish() async {
+        isSaving = true
+        defer { isSaving = false }
+
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
         let profile = LocalUserProfile(
             displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -187,10 +195,19 @@ struct OnboardingView: View {
             birthMinute: birthMinute
         )
         profile.apply(city: city)
-        let ok = await environment.generateChart(for: profile)
-        guard ok else { return }
         profile.hasCompletedOnboarding = true
         modelContext.insert(profile)
         try? modelContext.save()
+
+        if enableReminders {
+            let granted = await DailyReminderScheduler.requestAuthorization()
+            if granted {
+                DailyReminderScheduler.isEnabled = true
+                await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+            }
+        }
+
+        // Optional: sync dual chart if API happens to be up — never blocks entry.
+        await environment.syncChartIfPossible(for: profile)
     }
 }

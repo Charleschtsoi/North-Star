@@ -12,7 +12,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if onboarded != nil {
-                ChartHomeView()
+                MainTabView()
             } else {
                 OnboardingView()
             }

@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Dual-chart home: identity + 八字 / 紫微 toggle (NS-26/27/28/29 slice).
+/// Dual-chart home: online chart when available; offline birth summary otherwise.
 struct ChartHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Query private var profiles: [LocalUserProfile]
@@ -26,7 +26,6 @@ struct ChartHomeView: View {
                                 ForEach(ChartSystem.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                             }
                             .pickerStyle(.segmented)
-                            .padding(.horizontal, 2)
 
                             switch system {
                             case .bazi:
@@ -34,14 +33,15 @@ struct ChartHomeView: View {
                             case .ziwei:
                                 ziweiSection(chart.ziwei)
                             }
+                        } else if let profile {
+                            offlineChartPlaceholder(profile)
                         } else {
-                            ProgressView("載入命盤…")
+                            ProgressView()
                                 .tint(Color.beichenCinnabar)
-                                .foregroundStyle(Color.beichenParchment)
                                 .frame(maxWidth: .infinity, minHeight: 240)
                         }
 
-                        if let err = environment.chartError {
+                        if let err = environment.chartError, environment.chart == nil {
                             Text(err)
                                 .font(.footnote)
                                 .foregroundStyle(Color.beichenCinnabar)
@@ -50,25 +50,48 @@ struct ChartHomeView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle("北辰")
+            .navigationTitle("命盤")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color.beichenInk, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("重算") { Task { await regenerate() } }
+                    Button("同步") { Task { await regenerate() } }
                         .foregroundStyle(Color.beichenGold)
                         .disabled(environment.isGeneratingChart || profile == nil)
                 }
             }
             .task {
-                if environment.chart == nil, let profile {
-                    environment.loadCachedChart(from: profile)
-                    if environment.chart == nil {
-                        _ = await environment.generateChart(for: profile)
-                    }
+                if let profile {
+                    await environment.syncChartIfPossible(for: profile)
                 }
+            }
+        }
+    }
+
+    private func offlineChartPlaceholder(_ profile: LocalUserProfile) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("命盤尚未同步")
+                .font(.system(size: 28, weight: .semibold, design: .serif))
+                .foregroundStyle(Color.beichenParchment)
+            Text("你仍可在「每日」查看今日指引。連上 API 後點右上角「同步」，即可載入八字與紫微雙盤。")
+                .foregroundStyle(Color.beichenParchment.opacity(0.85))
+            VStack(alignment: .leading, spacing: 8) {
+                Text("出生摘要")
+                    .font(.caption)
+                    .foregroundStyle(Color.beichenGold)
+                Text("\(profile.birthYear)年\(profile.birthMonth)月\(profile.birthDay)日 \(String(format: "%02d:%02d", profile.birthHour, profile.birthMinute))")
+                    .foregroundStyle(Color.beichenParchment)
+                Text("\(profile.cityNameZh) · \(profile.gender == "male" ? "男" : "女")")
+                    .foregroundStyle(Color.beichenParchment.opacity(0.8))
+            }
+            .padding(.top, 8)
+
+            if environment.isGeneratingChart {
+                ProgressView("正在同步雙盤…")
+                    .tint(Color.beichenCinnabar)
+                    .foregroundStyle(Color.beichenParchment)
             }
         }
     }
@@ -79,15 +102,9 @@ struct ChartHomeView: View {
                 .font(.system(size: 28, weight: .semibold, design: .serif))
                 .foregroundStyle(Color.beichenParchment)
             HStack(spacing: 12) {
-                if let gender = identity.genderZh {
-                    metaChip(gender)
-                }
-                if let ju = identity.wuxingJu {
-                    metaChip(ju)
-                }
-                if let city = profile?.cityNameZh {
-                    metaChip(city)
-                }
+                if let gender = identity.genderZh { metaChip(gender) }
+                if let ju = identity.wuxingJu { metaChip(ju) }
+                if let city = profile?.cityNameZh { metaChip(city) }
             }
             Text("人格與節奏的雙系統速寫 — 非占卜斷語")
                 .font(.caption)
@@ -101,9 +118,7 @@ struct ChartHomeView: View {
             .foregroundStyle(Color.beichenGold)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .overlay(
-                Capsule().stroke(Color.beichenGold.opacity(0.35), lineWidth: 1)
-            )
+            .overlay(Capsule().stroke(Color.beichenGold.opacity(0.35), lineWidth: 1))
     }
 
     private func baziSection(_ bazi: BaziChartPayload) -> some View {

@@ -18,7 +18,11 @@ final class AppEnvironment: ObservableObject {
     @Published var chartError: String?
 
     let apiClient: APIClient
-    private var cancellables = Set<AnyCancellable>()
+
+    var apiReachable: Bool {
+        if case .healthy = healthStatus { return true }
+        return false
+    }
 
     enum HealthStatus: Equatable {
         case unknown
@@ -62,15 +66,28 @@ final class AppEnvironment: ObservableObject {
             if let data = try? JSONEncoder().encode(response) {
                 profile.cachedChartJSON = data
             }
+            healthStatus = .healthy(service: "BeiChen", env: stage.rawValue)
             return true
         } catch {
             chartError = error.localizedDescription
+            if case .unknown = healthStatus {
+                healthStatus = .unhealthy(message: error.localizedDescription)
+            }
             return false
         }
     }
 
+    /// Best-effort chart sync after offline onboarding — never blocks UX.
+    @MainActor
+    func syncChartIfPossible(for profile: LocalUserProfile) async {
+        loadCachedChart(from: profile)
+        await refreshHealth()
+        guard apiReachable else { return }
+        _ = await generateChart(for: profile)
+    }
+
     func loadCachedChart(from profile: LocalUserProfile) {
-        guard let data = profile.cachedChartJSON else { return }
+        guard chart == nil, let data = profile.cachedChartJSON else { return }
         if let cached = try? JSONDecoder().decode(DualChartResponse.self, from: data) {
             chart = cached
         }

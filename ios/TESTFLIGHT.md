@@ -101,13 +101,15 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version **0.2.0** includes onboarding + dual-chart UI calling `POST /charts/generate`.
+Marketing version **0.2.1** is **offline-first**:
 
-**Blocker for “production” usability:** `https://api.beichen.app` (Release) and staging DNS are not deployed yet. Before a general-user TestFlight:
+- Onboarding + **每日** morning ritual + local 08:00 reminder work with **no API**
+- **命盤** syncs 八字/紫微 when `POST /charts/generate` is reachable; otherwise shows birth summary
 
-1. On a Mac, run the API: `cd backend && ./scripts/run_api.sh`
-2. Expose it with a HTTPS tunnel (e.g. `cloudflared tunnel --url http://127.0.0.1:8000` or ngrok)
-3. Put that HTTPS URL into `ios/Config/Release.xcconfig` (`API_BASE_URL`) **or** upload a **Staging** build once `api.staging.beichen.app` exists
-4. Re-run `./scripts/beta_testflight.sh`
+Optional API (full dual chart):
 
-App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review — TestFlight internal is the correct next step.
+1. `cd backend && ./scripts/run_api.sh`
+2. Tunnel HTTPS → set `API_BASE_URL` in `ios/Config/Release.xcconfig`
+3. Re-run `./scripts/beta_testflight.sh`
+
+App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
