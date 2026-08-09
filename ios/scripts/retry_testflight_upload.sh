@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Retry uploading an already-built IPA after App Store Connect network drops (-1005).
-# If no IPA remains, falls back to a full beta build+upload.
+# Retry TestFlight after a flaky upload.
+#
+# - If ASC already accepted the build (-19232 / "must be higher than …"),
+#   the local IPA is stale → full beta rebuild with a new build number.
+# - Only re-sends an existing IPA when FORCE_IPA_RETRY=1 (rare; network-only fail
+#   before ASC registered the CFBundleVersion).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -23,16 +27,23 @@ export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
 export BETA_UPLOAD_RETRIES
-export BETA_CHANGELOG="${BETA_CHANGELOG:-北辰 0.4.0 — offline 八字 daily (retry upload)}"
+export BETA_CHANGELOG="${BETA_CHANGELOG:-北辰 0.4.0 — offline 八字 daily}"
+
+# Default path after a -19232 duplicate-version error: rebuild with next build #.
+if [[ "${FORCE_IPA_RETRY:-0}" != "1" ]]; then
+  echo "Building a fresh IPA with the next TestFlight build number…"
+  echo "(Set FORCE_IPA_RETRY=1 only if ASC never registered the previous CFBundleVersion.)"
+  # Drop stale artifacts so we don't accidentally re-upload build ≤3.
+  rm -f "$ROOT/build/BeiChen.ipa" "$ROOT/build/BeiChen.app.dSYM.zip" 2>/dev/null || true
+  exec ./scripts/push_testflight_0_4_0.sh
+fi
 
 bundle config set --local path 'vendor/bundle'
 bundle check >/dev/null 2>&1 || bundle install
 
-# Prefer absolute path — Fastlane's cwd is ios/fastlane/.
 CANDIDATES=(
   "${BETA_IPA:-}"
   "$ROOT/build/BeiChen.ipa"
-  "$ROOT/build/BeiChen.ipa.ipa"
   "$ROOT/fastlane/build/BeiChen.ipa"
 )
 
@@ -43,17 +54,10 @@ for candidate in "${CANDIDATES[@]}"; do
   break
 done
 
-if [[ -z "$IPA" ]]; then
-  # Last-ditch: newest *.ipa under ios/build
-  if compgen -G "$ROOT/build/"*.ipa > /dev/null; then
-    IPA="$(ls -t "$ROOT/build/"*.ipa | head -1)"
-  fi
-fi
-
 if [[ -z "$IPA" || ! -f "$IPA" ]]; then
-  echo "No existing IPA under $ROOT/build — running full beta build+upload…"
+  echo "No IPA to force-retry — running full beta…"
   exec ./scripts/push_testflight_0_4_0.sh
 fi
 
-echo "Re-uploading existing IPA: $IPA"
+echo "FORCE_IPA_RETRY=1 — re-uploading $IPA"
 bundle exec fastlane upload_ipa ipa:"$IPA"

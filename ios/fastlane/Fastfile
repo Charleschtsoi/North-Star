@@ -125,6 +125,9 @@ end
 
 def transient_upload_error?(error)
   message = error.to_s
+  # Do NOT retry duplicate CFBundleVersion (-19232) — needs a new build number.
+  return false if message.include?("-19232") || message.include?("bundle version must be higher")
+
   [
     "network connection was lost",
     "NSURLErrorDomain Code=-1005",
@@ -132,7 +135,6 @@ def transient_upload_error?(error)
     "timed out",
     "Connection reset",
     "Unable to upload",
-    "ITMS-",
     "transporter"
   ].any? { |needle| message.downcase.include?(needle.downcase) }
 end
