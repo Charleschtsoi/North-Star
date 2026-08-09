@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-18",
-  "status": "in_progress",
+  "current_story": "NS-21",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -71,9 +71,14 @@
       "id": "NS-17",
       "completed_at": "2026-08-08T16:03:50Z",
       "branch": "feat/NS-17"
+    },
+    {
+      "id": "NS-18",
+      "completed_at": "2026-08-09T16:06:36Z",
+      "branch": "feat/NS-18"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-09T16:05:00Z",
-  "last_completed": "NS-17"
+  "last_sync_at": "2026-08-09T16:06:36Z",
+  "last_completed": "NS-18"
 }

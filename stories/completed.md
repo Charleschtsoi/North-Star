@@ -83,3 +83,10 @@
 - Branch: feat/NS-17 → merged to main (PR #14)
 - Files: backend/engine/ziwei/sihua.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_sihua_reference.json, backend/engine/tests/test_ziwei_sihua.py
 - Notes: 中州派 birth-year 天干 → 祿權科忌 for all 10 stems; serialize + tag stars in chart JSON; school key stored (三合派/custom = Phase 2 / NS-48). 15 new tests; engine suite 481 green.
+
+## NS-18: 紫微 — 星曜亮度 lookup
+- Completed: 2026-08-09
+- Branch: feat/NS-18 → merged to main (PR #17)
+- Files: backend/engine/ziwei/brightness.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_brightness_reference.json, backend/engine/tests/test_ziwei_brightness.py
+- Notes: Classical 14×12 廟旺得利平不陷 table (寅-first source rotated to 子=0); serialize + tag for chart JSON; table_version=1; 14 new tests; engine suite 495 green. Backlog synced NS-70–78 from Notion.
+
