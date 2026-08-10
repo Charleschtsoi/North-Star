@@ -134,6 +134,8 @@ struct ChartHomeView: View {
                     pillar("日", natal.dayLabel)
                     pillar("時", natal.hourLabel)
                 }
+                NatalLifeBriefSection(brief: NatalLifeBriefEngine.brief(for: natal))
+                    .padding(.top, 12)
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -210,6 +212,11 @@ struct ChartHomeView: View {
                     }
                     .foregroundStyle(Color.northStarParchment)
                 }
+            }
+            if let profile,
+               let brief = NatalLifeBriefEngine.brief(for: profile, cachedChart: environment.chart) {
+                NatalLifeBriefSection(brief: brief)
+                    .padding(.top, 12)
             }
         }
     }
