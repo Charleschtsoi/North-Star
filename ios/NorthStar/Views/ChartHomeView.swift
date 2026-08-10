@@ -136,6 +136,8 @@ struct ChartHomeView: View {
                 }
                 NatalLifeBriefSection(brief: NatalLifeBriefEngine.brief(for: natal))
                     .padding(.top, 12)
+                ChartPatternSection(snapshot: ChartPatternEngine.snapshot(for: natal))
+                    .padding(.top, 8)
                 ShenShaSection(hits: ShenShaEngine.annotate(natal: natal))
                     .padding(.top, 8)
             }
@@ -222,6 +224,8 @@ struct ChartHomeView: View {
             }
             if let profile,
                let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart) {
+                ChartPatternSection(snapshot: ChartPatternEngine.snapshot(for: natal))
+                    .padding(.top, 8)
                 ShenShaSection(hits: ShenShaEngine.annotate(natal: natal))
                     .padding(.top, 8)
             }
