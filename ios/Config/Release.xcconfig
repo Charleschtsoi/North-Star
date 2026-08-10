@@ -1,5 +1,5 @@
 #include "Shared.xcconfig"
 
 API_ENVIRONMENT = prod
-# Prefer custom domain when certs are ready; Fly hostname works for TestFlight now.
+// Prefer custom domain when certs are ready; Fly hostname works for TestFlight now.
 API_BASE_URL = https:/$()/northstar-api.fly.dev
