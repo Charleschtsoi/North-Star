@@ -147,8 +147,8 @@ Defined in `ios/Config/*.xcconfig` and mirrored by `config/env.*.example` for th
 
 ## Next stories
 
-- **NS-05** — Lunar converter (Gregorian ↔ 農曆) ← current
-- **NS-06+** — 節氣 / 真太陽時 / stem-branch + engines
+- Engines continue via the Notion Development Stories board (see `stories/`)
+- **Daily engagement research automation** — research + draft Notion UX/retention stories: `docs/agent-loop/daily-engagement-research-writer.md` (paste prompt from `.cursor/automations/daily-engagement-research-writer.prompt.md`)
 
 ## License
 

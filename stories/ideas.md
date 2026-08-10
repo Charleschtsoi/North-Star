@@ -2,6 +2,10 @@
 
 Improvements noticed during implementation that are out of story scope.
 
+## Engagement / retention (seeded to Notion 2026-08-07)
+
+Positive habit-loop stories live on the Development Stories board as **NS-60…NS-67** (morning ritual, ethical push, widgets, identity greeting, micro-lessons, kind re-engagement, evening wind-down, 合盤 prompts). Automation prompt: `.cursor/automations/engagement-research-writer.prompt.md`.
+
 - Local `docker compose` profile for full API + Postgres + Redis one-shot (`make up`)
 - Terraform remote state (S3 + DynamoDB lock) once AWS account is provisioned
 - GitHub Actions OIDC → AWS deploy workflow (apply staging after merge)

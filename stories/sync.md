@@ -1,5 +1,23 @@
 # Spec sync log
 
+## 2026-08-10T09:45Z — Engagement automation PR merge prep
+
+- Kept daily + weekly engagement research-writer prompts under `.cursor/automations/`
+- Brand note: user-facing product name is **NorthStar**; 北辰 may appear as cultural secondary wording in research prompts
+
+## 2026-08-07T07:50Z — Daily engagement automation prompt
+
+- **Prompt file:** `.cursor/automations/daily-engagement-research-writer.prompt.md`
+- **Notion setup updated:** daily schedule + full paste prompt on [Setup page](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc)
+- **Cadence:** daily theme rotation; 0–3 stories/day + research brief note
+
+## 2026-08-07T07:45Z — Engagement research writer prep
+
+- **Added Notion:** [Cursor Automations — Setup (NorthStar Engagement Writer)](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc) + [Research Brief — Positive Engagement](https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2)
+- **Seeded stories:** NS-60…NS-67 (engagement / positive life-guidance habit) on Development Stories
+- **Repo mirror:** `.cursor/automations/engagement-research-writer.prompt.md`, `docs/agent-loop/engagement-research-writer.md`
+- **Note:** Create the live Cursor Automation manually at cursor.com/automations (API cannot create it from cloud agents).
+
 ## 2026-08-09T16:05Z — Daily sync (NS-18 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-18](https://app.notion.com/p/3ab7161f12618101bb93cdd57d0c9cd1) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
