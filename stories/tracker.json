@@ -1,7 +1,6 @@
 {
-  "current_story": "NS-20",
-  "status": "in_progress",
-  "note": "Usable vertical slice in progress: NS-20 API + NS-22/26/27/28/29 UI slices for TestFlight; NS-18 still next for engine completeness.",
+  "current_story": "NS-21",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -72,9 +71,45 @@
       "id": "NS-17",
       "completed_at": "2026-08-08T16:03:50Z",
       "branch": "feat/NS-17"
+    },
+    {
+      "id": "NS-18",
+      "completed_at": "2026-08-09T16:06:36Z",
+      "branch": "feat/NS-18"
+    },
+    {
+      "id": "NS-12",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-72",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-73",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-74",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-75",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-76",
+      "completed_at": "2026-08-10T09:40:37Z",
+      "branch": "cursor/northstar-branding-8b1b"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-08T16:20:00Z",
-  "last_completed": "NS-17"
+  "last_sync_at": "2026-08-10T09:40:37Z",
+  "last_completed": "NS-12",
+  "note": "Merged NorthStar branding + offline natal/daily + NS-12 神煞/喜用/格局; engine main at NS-18 complete, next NS-21."
 }
