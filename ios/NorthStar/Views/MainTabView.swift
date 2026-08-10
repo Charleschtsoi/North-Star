@@ -23,7 +23,10 @@ struct MainTabView: View {
             PlaceholderTabView(
                 title: "探索",
                 eyebrow: "PHASE 2",
-                bodyText: "命理學堂、雙盤問答與更深的主題報告，會長在這裡。"
+                bodyText: """
+                命理學堂即將開放。先記一件事：神煞是輔助標籤，不是恐懼清單——\
+                NorthStar 不會用喪門、血刃這類災煞恐嚇你。十神與日主才是骨架。
+                """
             )
             .tabItem { Label("探索", systemImage: "sparkles") }
             .tag(3)
