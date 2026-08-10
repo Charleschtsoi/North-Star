@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# BeiChen FastAPI image for ECS Fargate (NS-02).
+# BeiChen FastAPI image — Fly.io (Tier 1) and later ECS/App Runner (NS-02).
 
 FROM python:3.12-slim AS base
 

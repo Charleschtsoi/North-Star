@@ -12,7 +12,7 @@ Technical IDs may still say `beichen` (bundle id, Fly app) until a later migrati
 
 ```text
 ├── ios/                 # SwiftUI app (XcodeGen → BeiChen.xcodeproj)
-├── backend/             # FastAPI API (+ Dockerfile for ECS)
+├── backend/             # FastAPI API (+ Dockerfile for Fly.io / later ECS)
 ├── infra/               # docker-compose (Postgres 16 / Redis 7) + Terraform staging
 ├── config/              # Shared env templates (dev / staging / prod)
 ├── stories/             # Automation backlog / tracker (synced from Notion)
@@ -25,7 +25,20 @@ Technical IDs may still say `beichen` (bundle id, Fly app) until a later migrati
 docker compose -f infra/docker-compose.yml up -d
 ```
 
-## Staging AWS (Terraform, ap-southeast-1)
+## API host — Fly.io (recommended while traffic is low)
+
+Stateless chart API for optional dual-chart sync. Daily 八字 stays on-device.
+
+```bash
+cd backend
+# once: fly auth login && fly apps create beichen-api
+./scripts/fly_deploy.sh
+# docs: backend/FLY.md
+```
+
+Default app: `beichen-api` in region `sin`, scale-to-zero. No separate GitHub repo — deploy this monorepo’s `backend/`.
+
+## Staging AWS (Terraform, ap-southeast-1) — defer until scale
 
 Infrastructure-as-code under `infra/terraform/staging` provisions:
 
