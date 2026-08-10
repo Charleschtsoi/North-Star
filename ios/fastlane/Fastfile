@@ -17,6 +17,20 @@ def ensure_xcodegen!
   end
 end
 
+# XcodeGen projects: write build number into project.yml then regenerate.
+# Avoids Fastlane increment_build_number requiring Apple Generic Versioning
+# on a hand-edited pbxproj that XcodeGen would overwrite anyway.
+def set_build_number_in_project_yml!(build_number)
+  path = File.join(IOS_ROOT, "project.yml")
+  content = File.read(path)
+  unless content =~ /CURRENT_PROJECT_VERSION:\s*\d+/
+    UI.user_error!("CURRENT_PROJECT_VERSION not found in #{path}")
+  end
+  updated = content.sub(/CURRENT_PROJECT_VERSION:\s*\d+/, "CURRENT_PROJECT_VERSION: #{build_number}")
+  File.write(path, updated)
+  UI.message("Set CURRENT_PROJECT_VERSION=#{build_number} in project.yml")
+end
+
 def api_key_from_env
   key_id = ENV["APP_STORE_CONNECT_API_KEY_ID"]
   issuer_id = ENV["APP_STORE_CONNECT_API_ISSUER_ID"]
@@ -189,7 +203,6 @@ platform :ios do
 
     api_key = api_key_from_env
     write_local_xcconfig!(team_id)
-    ensure_xcodegen!
     signing_style = configure_signing!(api_key: api_key, team_id: team_id)
 
     latest = latest_testflight_build_number(
@@ -198,12 +211,10 @@ platform :ios do
       initial_build_number: 0
     )
     build_number = (latest.to_i + 1).to_s
-    increment_build_number(
-      build_number: build_number,
-      xcodeproj: PROJECT
-    )
+    set_build_number_in_project_yml!(build_number)
+    ensure_xcodegen!
 
-    xcargs = "DEVELOPMENT_TEAM=#{team_id}"
+    xcargs = "DEVELOPMENT_TEAM=#{team_id} CURRENT_PROJECT_VERSION=#{build_number}"
     xcargs += " -allowProvisioningUpdates" if signing_style == "automatic"
 
     build_app(
@@ -218,7 +229,7 @@ platform :ios do
       export_options: export_options(signing_style: signing_style, team_id: team_id)
     )
 
-    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 internal TestFlight build #{build_number}"
+    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "NorthStar internal TestFlight build #{build_number}"
     upload_ipa_with_retries!(
       api_key: api_key,
       ipa: File.join(BUILD_DIR, "NorthStar.ipa"),
@@ -240,10 +251,10 @@ platform :ios do
       ipa = alt if File.exist?(alt)
     end
     UI.user_error!(
-      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_4_0.sh"
+      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_5_0.sh"
     ) unless File.exist?(ipa)
 
-    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 TestFlight upload retry"
+    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "NorthStar TestFlight upload retry"
     skip_waiting = options[:skip_waiting_for_build_processing] != false
     upload_ipa_with_retries!(
       api_key: api_key,
