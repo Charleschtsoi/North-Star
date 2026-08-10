@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-05T16:48:00Z",
+  "synced_at": "2026-08-08T16:05:00Z",
   "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
@@ -354,7 +354,12 @@
         "Validated against reference engines"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/auxiliary_stars.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/data/ziwei_auxiliary_stars_reference.json",
+        "backend/engine/tests/test_ziwei_auxiliary_stars.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",
@@ -362,7 +367,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181cea6d0e715ad4e724c",
-      "status": "not_started"
+      "status": "completed"
     },
     {
       "id": "NS-17",
@@ -375,7 +380,12 @@
         "Unit tests for all 10 stems"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/sihua.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/data/ziwei_sihua_reference.json",
+        "backend/engine/tests/test_ziwei_sihua.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",
@@ -383,7 +393,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c",
-      "status": "not_started"
+      "status": "done"
     },
     {
       "id": "NS-18",
@@ -396,7 +406,12 @@
         "Table data versioned + tested"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/brightness.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/data/ziwei_brightness_reference.json",
+        "backend/engine/tests/test_ziwei_brightness.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",
@@ -404,7 +419,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618101bb93cdd57d0c9cd1",
-      "status": "not_started"
+      "status": "completed"
     },
     {
       "id": "NS-21",
@@ -930,7 +945,8 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261818e8ecbc5a1e86de8e6",
-      "status": "not_started"
+      "status": "completed",
+      "notes": "神煞 allowlist + 喜用神 + 格局 on iOS (NS-12a/b)"
     },
     {
       "id": "NS-19",
@@ -1420,6 +1436,559 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ad7161f126181ffbd4fcc1c24acd551",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-59",
+      "title": "Implement Agent skills",
+      "description": "As the engineering agent, I need architecture skills (AGENTS.md principles) documented so daily automation prefers simple, modular, long-term decisions.",
+      "acceptance": [
+        "Capture AGENTS.md architecture principles for 北辰 automation context",
+        "Prefer simplest end-to-end implementation; no speculative abstractions",
+        "Remove obsolete paths instead of compatibility layers when replacing behavior",
+        "Prefer established project dependencies before new packages"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": null,
+      "phase": null,
+      "priority": null,
+      "layers": [],
+      "notion_url": "https://app.notion.com/p/3b57161f126180dabe33ec86f3c14713",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-60",
+      "title": "Home — one-tap morning life-guidance ritual",
+      "description": "As a returning user, I want a one-tap morning ritual entry on Home so I can get today's life guidance in under 10 seconds.",
+      "acceptance": [
+        "Home (or first surface after launch) shows a primary CTA: today's guidance / 今日指引",
+        "CTA deep-links to NS-32 daily fortune content when available",
+        "Shows 日主 · 命宮主星 identity chip near the CTA",
+        "Loading / empty / error states are calm and bilingual-ready",
+        "Analytics: morning_ritual_tap event (ties to NS-50)"
+      ],
+      "depends_on": [
+        "NS-25",
+        "NS-32",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f1261810eaf84f8ccac11c539",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-61",
+      "title": "Push — ethical cadence & quiet hours (positive habit)",
+      "description": "As a user, I want push cadence and copy that create gentle anticipation so I keep opting in without feeling spooked or spammed.",
+      "acceptance": [
+        "Default: 1 morning push/day; hard cap ≤2/day unless user opts into evening wind-down",
+        "Quiet hours setting (default e.g. 22:00–07:00 local)",
+        "Copy rules: agency language; ban fatalism / medical claims / miss-and-suffer FOMO",
+        "One-tap mute for 24h and mute for 7 days from notification actions",
+        "QA sample library of 20 approved lines (extends NS-40)",
+        "Analytics: push_mute_24h, push_opt_out reasons if available"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-40",
+        "NS-37",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f1261815f9a9bcc48ce395138",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-62",
+      "title": "Widgets — glanceable daily guidance (Home/Lock)",
+      "description": "As a user, I want a glanceable Home Screen / Lock Screen widget with today's one-liner so I think of 北辰 without opening the full app every time.",
+      "acceptance": [
+        "iOS WidgetKit small + medium: identity (日主·命宮) + today's AI one-liner (or 宜忌 headline)",
+        "Deep link to daily fortune screen",
+        "Updates at least once/day after daily batch; graceful stale state",
+        "Respects free/premium rules for which score categories show",
+        "Analytics: widget_tap"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-33",
+        "NS-42"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181c987ffd3e4631b7db9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-63",
+      "title": "Identity greeting — 日主·命宮 personal welcome",
+      "description": "As a user, I want a warm personalized greeting using my 日主 + 命宮主星 identity so the app feels like my north star every open.",
+      "acceptance": [
+        "Greeting component reusable on Home, Daily, Profile",
+        "Format example: 「早安，壬水 · 紫微天府」 with daypart variants",
+        "Falls back gracefully if only one system chart ready",
+        "Motion: subtle ink-fade, no spammy animation loops",
+        "Localization keys for 繁中 / EN"
+      ],
+      "depends_on": [
+        "NS-26"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181aeb1b5f284f4026206",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-64",
+      "title": "Daily — 今日一識 micro-lesson curiosity loop",
+      "description": "As a curious user, I want a 60-second 命理 lesson tied to something in today's chart so I learn while building a daily open habit.",
+      "acceptance": [
+        "Daily surface shows one lesson card linked to today's 干支 or 流日 star",
+        "Lesson length ≤ ~120 繁中 characters + optional EN",
+        "Learn more routes to glossary stub or Explore",
+        "No autoplay video; finite — exactly one lesson primary CTA",
+        "Analytics: daily_lesson_open, daily_lesson_complete"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "10-AI Layer",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "AI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f12618197badce68bbf147025",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-65",
+      "title": "Re-engagement — kind welcome-back (no shame streaks)",
+      "description": "As a user who missed a few days, I want a kind re-entry experience so I return without shame or fear of broken streaks.",
+      "acceptance": [
+        "Detect quiet period (no daily_open for N days, configurable default 2)",
+        "Show welcome-back card: short summary of today's guidance + optional highlights since you left (max 3 bullets)",
+        "No red broken-streak UI; if streak exists later, loss is soft-worded or omitted in MVP",
+        "One primary CTA → today's daily screen",
+        "Analytics: welcome_back_shown, welcome_back_continue"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f1261817d9823f78093690405",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-66",
+      "title": "Evening — optional wind-down reflection card",
+      "description": "As a user winding down at night, I want an optional evening reflection card so 北辰 bookends my day with calm life guidance.",
+      "acceptance": [
+        "Profile toggle: Evening wind-down (default OFF)",
+        "Evening card: 1 reflection question + 1 sentence tying to today's dual reading",
+        "Optional local notification only if toggle on and within user-chosen window",
+        "Counts toward NS-61 daily cap",
+        "Save optional private journal note locally (SwiftData) — no social share by default"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-40",
+        "NS-61",
+        "NS-37"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181b7b9cbe91e1b8ab8c1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-67",
+      "title": "合盤 — relationship conversation starters",
+      "description": "As a user viewing a friend match, I want a conversation-starter prompt so 合盤 becomes a reason to reopen the app and talk to people I care about.",
+      "acceptance": [
+        "Compatibility detail shows 今日可聊 / conversation starters grounded in dual-system overlap (non-judgmental)",
+        "Copy avoids ranking friends as bad matches in push/home surfaces",
+        "Share sheet can include prompt text (optional)",
+        "Analytics: hepan_prompt_view, hepan_prompt_share"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-36",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181b59400efcf017a77c9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-68",
+      "title": "Explore — 循序命理學堂 (personal layered path)",
+      "description": "As a curious beginner, I want Explore to guide me through 命理 concepts one small layer at a time using my own 八字 + 紫微 chart, so I feel smarter about my daily guidance without drowning in jargon.",
+      "acceptance": [
+        "Explore tab shows a progressive path of finite modules (start: 十二宮職掌 → 十四主星性格 → 日主/五行 basics → 四化 intro); order fixed for v1",
+        "Each module opens with my-chart grounding using stored chart facts — not generic horoscope paste",
+        "Session length target ≤3 minutes; clear 學完了 end state; no autoplay next lesson",
+        "Max one new module unlock suggestion per calendar day (user may still re-read completed)",
+        "繁中 primary copy; English secondary where UI already bilingual",
+        "Tone: modern, slightly philosophical; no fear, no medical/financial guarantees, no streak punishment",
+        "Analytics: explore_lesson_open, explore_lesson_complete, explore_lesson_to_chart",
+        "Does not replace NS-47 CMS encyclopedia; may use stub/MD content until CMS lands"
+      ],
+      "depends_on": [
+        "NS-25"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181c48ebfcd0c8ba97a7a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-69",
+      "title": "Explore ↔ 命盤 — contextual learn / see-on-chart handoff",
+      "description": "As a user who just saw a term on my 命盤 or in a lesson, I want a one-tap handoff between chart context and Explore learning (and back), so curiosity stays grounded in my life map without opening an endless rabbit hole.",
+      "acceptance": [
+        "Chart detail sheets expose a single secondary CTA to Explore learn surface for that term's glossary_key",
+        "Explore lesson/glossary screens expose 回到我的盤 that restores prior chart mode + highlight target",
+        "Handoff passes stable term id / glossary_key; missing content shows calm stub, not error spam",
+        "Optional dual nudge: if term exists in both systems, offer 八字怎麼說 / 紫微怎麼說 toggle once — not a push notification",
+        "No automatic multi-hop; user must tap to continue learning",
+        "Analytics: chart_to_explore, explore_to_chart, dual_explain_toggle"
+      ],
+      "depends_on": [
+        "NS-28",
+        "NS-29",
+        "NS-38"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b57161f126181df8d68f474bde6ec18",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-70",
+      "title": "Retention — intentional Pause ritual (agency mute)",
+      "description": "As a user who needs rest, travel, or a quieter week, I want to intentionally pause 北辰 daily guidance so the app respects my break — and welcomes me back calmly when I choose to resume.",
+      "acceptance": [
+        "Profile / notification settings: 暫停每日指引 with finite durations (defaults: 3天 / 7天 / 14天 / 自訂結束日)",
+        "While paused: suppress remote morning push + evening wind-down local notifs; do not send guilt pings",
+        "Clear status UI: 「暫停至 {date}」+ one-tap 提早恢復",
+        "On resume (auto or manual): route into NS-65-style kind welcome (or long-gap path) — no broken-streak chrome",
+        "Widget (when NS-62 exists): show non-alarming paused state OR last calm identity line",
+        "繁中 primary; modern/philosophical tone; no medical/financial claims",
+        "Analytics: pause_started, pause_ended, pause_early_resume (NS-50 hooks)",
+        "Pause does not cancel subscription or delete chart data"
+      ],
+      "depends_on": [
+        "NS-37",
+        "NS-61",
+        "NS-34"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b67161f1261818a8041ea5e0194667a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-71",
+      "title": "Retention — long-gap episodic re-entry (14+ days)",
+      "description": "As a user returning after weeks (or months) away, I want a frictionless today-only re-entry so opening 北辰 feels like relief — not a backlog of missed fortunes.",
+      "acceptance": [
+        "Detect long gap: no daily_open for ≥14 days (configurable; distinct from NS-65)",
+        "Show episodic re-entry sheet once per return: identity + warm 繁中 welcome + CTA → today's Daily",
+        "Explicitly omit multi-day catch-up bullets for long gaps",
+        "No broken-streak UI, no missed-days red chrome, no paywall as first frame",
+        "Optional single secondary action: open last-available daily card only",
+        "If Pause (NS-70) just ended and silence ≥14 days, prefer this path",
+        "Analytics: long_gap_reentry_shown, long_gap_reentry_continue",
+        "Tone: modern, slightly philosophical; agency; no fear FOMO"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b67161f1261814da634c83f4f536c25",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-72",
+      "title": "On-device natal 八字 cast from birthday",
+      "description": "As a new user, after I enter my birthday (and optional time / city / gender) once, I want the app to compute my natal 八字 on-device so daily suggestions can use my real 日主 and 四柱 without needing the API.",
+      "acceptance": [
+        "Given birth date (+ time if provided), produce 四柱干支 + 日主 locally (no network)",
+        "Unknown birth time uses a documented default and surfaces honesty in UI",
+        "City/timezone used for true solar / 節氣 day boundary where required; document approximation if city missing",
+        "Persist natal snapshot on LocalUserProfile / SwiftData; survives relaunch",
+        "Deterministic: same inputs → same pillars",
+        "Unit tests for ≥10 known birth samples vs Python engine golden vectors",
+        "zh-Hant labels for 天干地支 display"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-23"
+      ],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f126181d6b0f3ec99a9c282a7",
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); local engine tracker still Phase 0 — do not jump ahead; merged to main via NorthStar branding PR"
+    },
+    {
+      "id": "NS-73",
+      "title": "Offline 流日 suggestion engine (日主 × today 干支)",
+      "description": "As a user with a natal 八字 on device, I want each calendar day to produce a personalised suggestion from my 日主 / pillars interacting with today’s 干支, so guidance feels about me today, not a generic horoscope.",
+      "acceptance": [
+        "Inputs: natal 日主 (+ pillars / 五行 band) + today’s 日柱干支 (節氣-aware day boundary)",
+        "Outputs: headline, body, focus tag, 宜 (1), 忌 (1), meters 事業/感情/體力/心情 (0–100 heuristic)",
+        "Same natal + same calendar day → identical payload",
+        "Different 日主 on same calendar day → meaningfully different copy/scores",
+        "Ban list enforced: medical claims, death, FOMO guilt, empty 大吉大利 clichés",
+        "Agency / wellness framing",
+        "Pure function / testable module with golden fixtures (≥20 day × 日主 cases)",
+        "Works fully offline"
+      ],
+      "depends_on": [
+        "NS-72",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f12618153a9bae445a80eb4ff",
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
+    },
+    {
+      "id": "NS-74",
+      "title": "Daily UI wired to BaZi-derived guidance",
+      "description": "As a user opening 每日, I want to see today’s suggestion clearly tied to my 日主 and birthday-based 八字, replacing the interim seed library so the home ritual feels personal from day one.",
+      "acceptance": [
+        "Remove seed-hash as primary source once NS-72+73 available; keep seed only as hard fallback if natal missing",
+        "Surface 日主 (and optional short pillar cue) above/near headline",
+        "Render NS-73 fields without card clutter beyond interaction needs",
+        "Date change at local midnight / 節氣 boundary refreshes content without manual reload",
+        "Empty/error states: missing birth data → prompt to complete profile",
+        "Motion: ink-fade on day content swap",
+        "Accessibility: Dynamic Type, VoiceOver labels for meters"
+      ],
+      "depends_on": [
+        "NS-72",
+        "NS-73"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f1261812f89e4f8011986c017",
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
+    },
+    {
+      "id": "NS-75",
+      "title": "Local push uses personalised 八字 line",
+      "description": "As a user who enabled morning reminders, I want the local notification to quote a short line derived from my 八字 × today, so the nudge feels personal even offline.",
+      "acceptance": [
+        "Notification body uses NS-73 headline or a ≤40-char derived line including/consistent with 日主 cue",
+        "Scheduled locally; works with airplane mode after permission granted",
+        "Respects quiet hours / mute from NS-61 when present; until then keep single daily default",
+        "Tapping opens 每日 for the correct calendar day",
+        "Re-schedule when natal profile changes or guidance day rolls over",
+        "No fatalistic / medical wording in push samples (QA list ≥10)"
+      ],
+      "depends_on": [
+        "NS-73",
+        "NS-74"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f12618161ad17c35ced936ccb",
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
+    },
+    {
+      "id": "NS-76",
+      "title": "Online sync upgrade — cache dual chart without blocking offline",
+      "description": "As a user, I want optional online sync to enrich my 命盤 with full 八字+紫微 from the server when available, without ever blocking my offline birthday-based daily suggestions.",
+      "acceptance": [
+        "Onboarding / Profile can attempt sync without requiring success to finish",
+        "Cached dual chart persisted; shown when present",
+        "If server natal differs from on-device within documented tolerance, prefer server for 命盤 detail but do not break daily engine until reconciliation rules defined",
+        "Clear UI states: Offline · Synced · Sync failed (retry)",
+        "Daily tab never waits on network spinner as a hard gate",
+        "No crash if DNS/API fails"
+      ],
+      "depends_on": [
+        "NS-72",
+        "NS-20"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f1261812f89b4e4e7927f0ad4",
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
+    },
+    {
+      "id": "NS-77",
+      "title": "Morning — cold-open daypart lands on 每日",
+      "description": "As a returning user who opens 北辰 from the app icon in the morning, I want the first surface to be today's life guidance (每日) so my morning ritual starts without hunting tabs.",
+      "acceptance": [
+        "On cold/warm open without deep-link destination, if local time is inside morning window (default ~05:00–11:00), selected tab is 每日",
+        "Outside morning window, do not forcibly override last-selected tab",
+        "Notification / widget / universal-link destinations still win over daypart default",
+        "First paint shows identity line + today's guidance headline within one viewport",
+        "Analytics: cold_open_landed_daily with props daypart, via_notification=false",
+        "Optional setting 「早晨開啟時先看每日」 default ON"
+      ],
+      "depends_on": [
+        "NS-25",
+        "NS-32",
+        "NS-74"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f126181cc8ee6cb5fbaaab7d2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-78",
+      "title": "Morning — finite 「今日已讀」 ritual complete state",
+      "description": "As a user who just skimmed today's dual-system guidance, I want a calm 「今日已讀」 completion so I know the morning ritual is done and can leave feeling centered — not pulled into an infinite feed.",
+      "acceptance": [
+        "Define minimal morning complete condition: identity visible + primary insight seen + (optional) check-in OR explicit 「今日已讀」 control",
+        "On complete: soft ink-fade footer/banner with bilingual copy e.g. 「今日指引已收到。去過你的一天吧。」",
+        "No streak counter, no day X, no broken-flame, no shame if skipped yesterday",
+        "Completion is local-day scoped; resets after local midnight",
+        "Secondary links after complete are optional & quiet — max 1 secondary nudge",
+        "Analytics: morning_ritual_complete with duration_sec, used_explicit_done",
+        "Works offline with NS-73/74 content path"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-60"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b",
       "status": "not_started"
     }
   ]

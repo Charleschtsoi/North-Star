@@ -1,0 +1,38 @@
+"""Pydantic request/response models for chart generation (NS-20)."""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+class ChartGenerateRequest(BaseModel):
+    """Birth payload for ``POST /charts/generate``."""
+
+    calendar: Literal["solar", "lunar"] = "solar"
+    year: int = Field(..., ge=1900, le=2100)
+    month: int = Field(..., ge=1, le=12)
+    day: int = Field(..., ge=1, le=31)
+    hour: int = Field(..., ge=0, le=23)
+    minute: int = Field(0, ge=0, le=59)
+    gender: Literal["male", "female"]
+    latitude: float = Field(..., ge=-90, le=90)
+    longitude: float = Field(..., ge=-180, le=180)
+    timezone_name: str = Field(..., min_length=1, examples=["Asia/Hong_Kong"])
+    is_leap: bool = False
+    zi_policy: Literal["unified", "early_zi", "late_zi"] = "unified"
+    sihua_school: Literal["zhongzhou", "sanhe", "custom"] = "zhongzhou"
+    display_name: str | None = Field(default=None, max_length=80)
+
+
+class ChartGenerateResponse(BaseModel):
+    """Unified dual-chart JSON (八字 + 紫微)."""
+
+    version: int
+    schema_name: str = Field(alias="schema")
+    identity: dict[str, Any]
+    bazi: dict[str, Any]
+    ziwei: dict[str, Any]
+
+    model_config = {"populate_by_name": True}

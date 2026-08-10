@@ -1,4 +1,5 @@
+#include "Shared.xcconfig"
+
 API_ENVIRONMENT = prod
-API_BASE_URL = https:/$()/api.beichen.app
-SWIFT_VERSION = 5.9
-IPHONEOS_DEPLOYMENT_TARGET = 17.0
+# Prefer custom domain when certs are ready; Fly hostname works for TestFlight now.
+API_BASE_URL = https:/$()/northstar-api.fly.dev

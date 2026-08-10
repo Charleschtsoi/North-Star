@@ -1,0 +1,100 @@
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: "Xcode configuration to archive"
+        required: true
+        default: "Release"
+        type: choice
+        options:
+          - Release
+          - Staging
+      changelog:
+        description: "What to Test notes for this build"
+        required: false
+        default: "NorthStar internal TestFlight build"
+  push:
+    tags:
+      - "ios-beta-*"
+
+concurrency:
+  group: testflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Build & upload to TestFlight
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      BEICHEN_DEVELOPMENT_TEAM: ${{ secrets.BEICHEN_DEVELOPMENT_TEAM }}
+      APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+      APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+      APP_STORE_CONNECT_API_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+      APP_STORE_CONNECT_API_KEY_IS_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_IS_BASE64 }}
+      MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_READONLY: "true"
+      BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+      BUILD_CERTIFICATE_PASSWORD: ${{ secrets.BUILD_CERTIFICATE_PASSWORD }}
+      BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+      BUILD_PROVISION_PROFILE_NAME: ${{ secrets.BUILD_PROVISION_PROFILE_NAME }}
+      BETA_CONFIGURATION: ${{ github.event.inputs.configuration || 'Release' }}
+      BETA_CHANGELOG: ${{ github.event.inputs.changelog || 'NorthStar internal TestFlight build' }}
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify required secrets
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ -n "${BEICHEN_DEVELOPMENT_TEAM:-}" ]] || missing+=(BEICHEN_DEVELOPMENT_TEAM)
+          [[ -n "${APP_STORE_CONNECT_API_KEY_ID:-}" ]] || missing+=(APP_STORE_CONNECT_API_KEY_ID)
+          [[ -n "${APP_STORE_CONNECT_API_ISSUER_ID:-}" ]] || missing+=(APP_STORE_CONNECT_API_ISSUER_ID)
+          [[ -n "${APP_STORE_CONNECT_API_KEY_CONTENT:-}" ]] || missing+=(APP_STORE_CONNECT_API_KEY_CONTENT)
+          if ((${#missing[@]})); then
+            echo "Missing GitHub Actions secrets: ${missing[*]}"
+            echo "Add them under Settings → Secrets and variables → Actions (see ios/TESTFLIGHT.md)."
+            exit 1
+          fi
+          if [[ -z "${MATCH_GIT_URL:-}" && -z "${BUILD_CERTIFICATE_BASE64:-}" ]]; then
+            echo "Missing signing secrets for CI: set MATCH_GIT_URL (+ MATCH_PASSWORD) or BUILD_CERTIFICATE_BASE64 (+ profile)."
+            echo "For a first upload without CI signing, run ios/scripts/beta_testflight.sh on a Mac instead."
+            exit 1
+          fi
+
+      - name: Select Xcode 16
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer || \
+            sudo xcode-select -s /Applications/Xcode_16.1.app/Contents/Developer || \
+            sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer || \
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: ios
+
+      - name: Upload to TestFlight
+        run: |
+          set -euo pipefail
+          chmod +x scripts/beta_testflight.sh
+          if [[ "${BETA_CONFIGURATION}" == "Staging" ]]; then
+            bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
+          else
+            bundle exec fastlane beta configuration:Release scheme:NorthStar
+          fi

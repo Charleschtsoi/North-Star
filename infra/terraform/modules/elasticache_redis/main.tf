@@ -35,7 +35,7 @@ resource "aws_security_group" "redis" {
 
 resource "aws_elasticache_replication_group" "this" {
   replication_group_id       = "${var.name_prefix}-redis"
-  description                = "BeiChen Redis 7 staging"
+  description                = "NorthStar Redis 7 staging"
   engine                     = "redis"
   engine_version             = "7.1"
   node_type                  = "cache.t4g.micro"

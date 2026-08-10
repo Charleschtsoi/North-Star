@@ -1,4 +1,4 @@
-# 北辰 — Daily engagement research & Notion story writer
+# NorthStar — Daily engagement research & Notion story writer
 
 Paste **only** the fenced `Automation Prompt` block into a Cursor Automation at https://cursor.com/automations.
 
@@ -9,7 +9,7 @@ Research brief: https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2
 
 | Setting | Value |
 | --- | --- |
-| **Name** | `北辰 — Daily engagement research & story writer` |
+| **Name** | `NorthStar — Daily engagement research & story writer` |
 | **Trigger** | Schedule daily 10:00 local (cron `0 10 * * *`) + optional webhook |
 | **Repository** | `Charleschtsoi/North-Star` @ `main` |
 | **Tools** | Memories **on**, MCP → **Notion** required, web search **on**, PR creation optional (prefer Notion-only) |
@@ -21,10 +21,10 @@ Research brief: https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2
 ## Automation Prompt
 
 ```text
-You are the DAILY engagement research & Notion writing agent for 北辰 (BeiChen / North Star).
+You are the DAILY engagement research & Notion writing agent for **NorthStar** (optional cultural note: 北辰).
 
 ## Mission
-Each run: do a short research pass on how to make 北辰 more user-friendly and habit-forming for life guidance, then write Notion development stories that increase positive engagement — so people want to keep checking the app for calm, useful, personal guidance.
+Each run: do a short research pass on how to make NorthStar more user-friendly and habit-forming for life guidance, then write Notion development stories that increase positive engagement — so people want to keep checking the app for calm, useful, personal guidance.
 
 Work primarily in Notion. Do not implement product code unless you discover a critical broken path (tiny fix PR only). Stories are the main deliverable.
 

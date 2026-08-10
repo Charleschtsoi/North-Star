@@ -1,5 +1,10 @@
 # Spec sync log
 
+## 2026-08-10T09:45Z — Engagement automation PR merge prep
+
+- Kept daily + weekly engagement research-writer prompts under `.cursor/automations/`
+- Brand note: user-facing product name is **NorthStar**; 北辰 may appear as cultural secondary wording in research prompts
+
 ## 2026-08-07T07:50Z — Daily engagement automation prompt
 
 - **Prompt file:** `.cursor/automations/daily-engagement-research-writer.prompt.md`
@@ -8,10 +13,58 @@
 
 ## 2026-08-07T07:45Z — Engagement research writer prep
 
-- **Added Notion:** [Cursor Automations — Setup (北辰 Engagement Writer)](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc) + [Research Brief — Positive Engagement](https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2)
+- **Added Notion:** [Cursor Automations — Setup (NorthStar Engagement Writer)](https://app.notion.com/p/3b57161f12618136b56ae86f21b975fc) + [Research Brief — Positive Engagement](https://app.notion.com/p/3b57161f1261810c8d1dd19db0bdb0a2)
 - **Seeded stories:** NS-60…NS-67 (engagement / positive life-guidance habit) on Development Stories
 - **Repo mirror:** `.cursor/automations/engagement-research-writer.prompt.md`, `docs/agent-loop/engagement-research-writer.md`
-- **Note:** Create the live Cursor Automation manually at cursor.com/automations (API cannot create it from cloud agents). `stories/backlog.json` not fully re-imported this pass — next daily sync should pull NS-60+.
+- **Note:** Create the live Cursor Automation manually at cursor.com/automations (API cannot create it from cloud agents).
+
+## 2026-08-09T16:05Z — Daily sync (NS-18 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-18](https://app.notion.com/p/3ab7161f12618101bb93cdd57d0c9cd1) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-09T16:02:15Z; fetched 2026-08-09)
+- **NS-18 AC vs backlog:** identical — no updates required
+  - Brightness for 14 majors × 12 palaces
+  - Levels: 廟/旺/得/利/平/不/陷
+  - Included in chart serialization
+  - Table data versioned + tested
+- **New stories in Notion not in backlog:** appended **NS-70–NS-78**
+  - NS-70/71 retention (Pause + long-gap re-entry) — created 2026-08-08
+  - NS-72–76 offline-first BaZi daily loop — Notion Status=Done on iOS track; kept in local backlog as `not_started` for this engine automation (do not jump ahead)
+  - NS-77/78 morning cold-open + 「今日已讀」 — created 2026-08-09
+- **Current story:** NS-18 (depends_on [] — uses major-star branch indices from NS-15)
+- **Notion status:** NS-18 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/brightness.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_brightness_reference.json`, `backend/engine/tests/test_ziwei_brightness.py`
+- **Note:** Canonical table = classical 十四主星亮度 (寅起序 from common 安星訣 / iztro reference), stored as 子=0…亥=11 to match engine branch indices. Levels include 不 (=不得地).
+
+## 2026-08-08T16:05Z — Daily sync (NS-17 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-17](https://app.notion.com/p/3ab7161f126181fdb112fc8f1b2e437c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-07T16:02:46Z; fetched 2026-08-08)
+- **NS-17 AC vs backlog:** identical — no updates required
+  - Birth-year 天干 → 祿權科忌 (中州派 default)
+  - Stars tagged in chart JSON
+  - School setting stored (三合派/custom = Phase 2)
+  - Unit tests for all 10 stems
+- **New stories in Notion not in backlog:** none (max Story ID still 69; NS-59–69 already present)
+- **Current story:** NS-17 (depends_on [] — birth-year 天干 only; reuses major/aux star IDs for tagging)
+- **Notion status:** NS-17 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/sihua.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_sihua_reference.json`, `backend/engine/tests/test_ziwei_sihua.py`
+- **Note:** Default 中州派 table (甲: 廉貞祿/破軍權/武曲科/太陽忌 …). 三合派/custom tables deferred to NS-48; school key stored in serialized `sihua.school`.
+
+## 2026-08-07T16:05Z — Daily sync (NS-16 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-16](https://app.notion.com/p/3ab7161f126181cea6d0e715ad4e724c) + [Story board](https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9) + [Tech Spec](https://app.notion.com/p/3ab7161f12618029a44bfcbb3f32dd4c) + [紫微 Matrix doc](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-07T16:02:46Z; fetched 2026-08-07)
+- **NS-16 AC vs backlog:** identical — no updates required
+  - Place core 輔星: 左輔、右弼、文昌、文曲、天魁、天鉞
+  - Place core 煞星: 擎羊、陀羅、火星、鈴星、地空、地劫
+  - Document MVP vs Phase 2 雜曜 set
+  - Validated against reference engines
+- **New stories in Notion not in backlog:** appended **NS-59–NS-69** (engagement + Explore path batch; Story board notes NS-60→67; NS-68/69 added 2026-08-07)
+- **Current story:** NS-16 (depends_on [] — uses lunar month + 時辰 + year stem/branch; NS-13/15 provide palace/major context)
+- **Notion status:** NS-16 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/ziwei/auxiliary_stars.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_auxiliary_stars_reference.json`, `backend/engine/tests/test_ziwei_auxiliary_stars.py`
+- **Note:** Classical 安星訣 — 年月时安辅; 年干安魁鉞/羊陀(via祿存); 年支三合+时安火铃; 亥上起子时安空劫. 祿存 computed for 羊陀 but not in MVP star list (Phase 2 雜曜).
 
 ## 2026-08-06T16:05Z — Daily sync (NS-15 run)
 

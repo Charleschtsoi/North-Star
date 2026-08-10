@@ -1,0 +1,44 @@
+# NorthStar API — Fly.io (cost-first Tier 1 sync host).
+# Deploy from this directory: `fly deploy`
+# Docs: backend/FLY.md
+#
+# App name is set on first `fly launch` / `fly apps create`.
+# Override with: fly deploy --app <name>
+#
+# Bundle ID for iOS stays app.beichen.ios (ASC locked). Fly/API host uses northstar.
+
+app = "northstar-api"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "prod"
+  APP_NAME = "NorthStar"
+  DEBUG = "false"
+  API_HOST = "0.0.0.0"
+  API_PORT = "8000"
+  PYTHONPATH = "/app"
+  # CORS: iOS app is native (no browser origin). Keep permissive for health checks / future web.
+  CORS_ORIGINS = "*"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpus = 1

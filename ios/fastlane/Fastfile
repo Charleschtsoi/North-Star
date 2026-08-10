@@ -1,0 +1,296 @@
+# frozen_string_literal: true
+
+default_platform(:ios)
+
+# Fastlane sets cwd to ios/fastlane/ — always resolve paths from ios/.
+IOS_ROOT = File.expand_path("..", __dir__)
+PROJECT = File.join(IOS_ROOT, "NorthStar.xcodeproj")
+BUILD_DIR = File.join(IOS_ROOT, "build")
+APP_IDENTIFIER = "app.beichen.ios"
+
+def ensure_xcodegen!
+  script = File.join(IOS_ROOT, "scripts", "generate_project.sh")
+  UI.user_error!("Missing #{script}") unless File.exist?(script)
+  sh("chmod", "+x", script)
+  Dir.chdir(IOS_ROOT) do
+    sh(script)
+  end
+end
+
+def api_key_from_env
+  key_id = ENV["APP_STORE_CONNECT_API_KEY_ID"]
+  issuer_id = ENV["APP_STORE_CONNECT_API_ISSUER_ID"]
+  key_content = ENV["APP_STORE_CONNECT_API_KEY_CONTENT"]
+
+  missing = []
+  missing << "APP_STORE_CONNECT_API_KEY_ID" if key_id.to_s.empty?
+  missing << "APP_STORE_CONNECT_API_ISSUER_ID" if issuer_id.to_s.empty?
+  missing << "APP_STORE_CONNECT_API_KEY_CONTENT" if key_content.to_s.empty?
+  UI.user_error!("Missing secrets: #{missing.join(', ')}. See ios/TESTFLIGHT.md.") unless missing.empty?
+
+  app_store_connect_api_key(
+    key_id: key_id,
+    issuer_id: issuer_id,
+    key_content: key_content.gsub("\\n", "\n"),
+    is_key_content_base64: ENV["APP_STORE_CONNECT_API_KEY_IS_BASE64"] == "true",
+    duration: 1200,
+    in_house: false
+  )
+end
+
+def write_local_xcconfig!(team_id)
+  UI.user_error!("BEICHEN_DEVELOPMENT_TEAM is required for signing.") if team_id.to_s.empty?
+  File.write(
+    File.join(IOS_ROOT, "Config", "Local.xcconfig"),
+    "BEICHEN_DEVELOPMENT_TEAM = #{team_id}\n"
+  )
+end
+
+def configure_signing!(api_key:, team_id:)
+  if ENV["MATCH_GIT_URL"].to_s.length.positive?
+    UI.message("Using Fastlane Match for code signing")
+    setup_ci if ENV["CI"]
+    match(
+      type: "appstore",
+      app_identifier: APP_IDENTIFIER,
+      team_id: team_id,
+      api_key: api_key,
+      readonly: ENV["MATCH_READONLY"] != "false",
+      git_url: ENV["MATCH_GIT_URL"]
+    )
+    return "manual"
+  end
+
+  if ENV["BUILD_CERTIFICATE_BASE64"].to_s.length.positive?
+    UI.message("Importing distribution certificate from BUILD_CERTIFICATE_BASE64")
+    setup_ci if ENV["CI"]
+    keychain_name = "beichen-signing.keychain-db"
+    keychain_password = ENV.fetch("KEYCHAIN_PASSWORD") { SecureRandom.hex(16) }
+
+    create_keychain(
+      name: keychain_name,
+      password: keychain_password,
+      default_keychain: true,
+      unlock: true,
+      timeout: 3600,
+      lock_when_sleeps: false
+    )
+
+    import_certificate(
+      certificate_path: write_temp_binary("cert.p12", ENV["BUILD_CERTIFICATE_BASE64"]),
+      certificate_password: ENV.fetch("BUILD_CERTIFICATE_PASSWORD", ""),
+      keychain_name: keychain_name,
+      keychain_password: keychain_password
+    )
+
+    if ENV["BUILD_PROVISION_PROFILE_BASE64"].to_s.length.positive?
+      profile_path = write_temp_binary("profile.mobileprovision", ENV["BUILD_PROVISION_PROFILE_BASE64"])
+      install_provisioning_profile(path: profile_path)
+    end
+
+    return "manual"
+  end
+
+  UI.important(
+    "No MATCH_GIT_URL / BUILD_CERTIFICATE_BASE64 — using automatic signing. " \
+    "This works on a Mac where Xcode is signed into the team; GitHub-hosted runners need Match or a .p12."
+  )
+  "automatic"
+end
+
+def write_temp_binary(filename, base64_content)
+  require "base64"
+  path = File.join(BUILD_DIR, filename)
+  FileUtils.mkdir_p(BUILD_DIR)
+  File.binwrite(path, Base64.decode64(base64_content))
+  path
+end
+
+def export_options(signing_style:, team_id:)
+  options = {
+    method: "app-store",
+    signingStyle: signing_style,
+    teamID: team_id,
+    uploadBitcode: false,
+    uploadSymbols: true,
+    compileBitcode: false
+  }
+  if signing_style == "manual" && ENV["BUILD_PROVISION_PROFILE_NAME"].to_s.length.positive?
+    options[:provisioningProfiles] = {
+      APP_IDENTIFIER => ENV["BUILD_PROVISION_PROFILE_NAME"]
+    }
+  end
+  options
+end
+
+def transient_upload_error?(error)
+  message = error.to_s
+  # Do NOT retry duplicate CFBundleVersion (-19232) — needs a new build number.
+  return false if message.include?("-19232") || message.include?("bundle version must be higher")
+
+  [
+    "network connection was lost",
+    "NSURLErrorDomain Code=-1005",
+    "NSURLErrorDomain Code=-1001",
+    "timed out",
+    "Connection reset",
+    "Unable to upload",
+    "transporter"
+  ].any? { |needle| message.downcase.include?(needle.downcase) }
+end
+
+def upload_ipa_with_retries!(api_key:, ipa:, changelog:, skip_waiting:)
+  attempts = (ENV["BETA_UPLOAD_RETRIES"] || "4").to_i
+  attempts = 1 if attempts < 1
+  last_error = nil
+
+  attempts.times do |i|
+    begin
+      UI.message("Uploading #{ipa} to TestFlight (attempt #{i + 1}/#{attempts})…")
+      upload_to_testflight(
+        api_key: api_key,
+        app_identifier: APP_IDENTIFIER,
+        ipa: ipa,
+        skip_waiting_for_build_processing: skip_waiting,
+        distribute_external: false,
+        changelog: changelog
+      )
+      return
+    rescue StandardError => e
+      last_error = e
+      if i + 1 < attempts && transient_upload_error?(e)
+        wait = [8 * (2**i), 60].min
+        UI.important("Upload failed (transient): #{e}. Retrying in #{wait}s…")
+        sleep(wait)
+        next
+      end
+      raise
+    end
+  end
+
+  raise last_error if last_error
+end
+
+platform :ios do
+  desc "Generate Xcode project from project.yml"
+  lane :generate do
+    ensure_xcodegen!
+  end
+
+  desc "Build + upload a TestFlight build (internal beta)"
+  lane :beta do |options|
+    require "securerandom"
+    require "fileutils"
+
+    team_id = ENV["BEICHEN_DEVELOPMENT_TEAM"].to_s
+    configuration = (options[:configuration] || ENV["BETA_CONFIGURATION"] || "Release").to_s
+    scheme = (options[:scheme] || (configuration == "Staging" ? "NorthStar-Staging" : "NorthStar")).to_s
+    skip_waiting = options[:skip_waiting_for_build_processing] != false
+
+    api_key = api_key_from_env
+    write_local_xcconfig!(team_id)
+    ensure_xcodegen!
+    signing_style = configure_signing!(api_key: api_key, team_id: team_id)
+
+    latest = latest_testflight_build_number(
+      api_key: api_key,
+      app_identifier: APP_IDENTIFIER,
+      initial_build_number: 0
+    )
+    build_number = (latest.to_i + 1).to_s
+    increment_build_number(
+      build_number: build_number,
+      xcodeproj: PROJECT
+    )
+
+    xcargs = "DEVELOPMENT_TEAM=#{team_id}"
+    xcargs += " -allowProvisioningUpdates" if signing_style == "automatic"
+
+    build_app(
+      project: PROJECT,
+      scheme: scheme,
+      configuration: configuration,
+      clean: true,
+      export_method: "app-store",
+      output_directory: BUILD_DIR,
+      output_name: "NorthStar",
+      xcargs: xcargs,
+      export_options: export_options(signing_style: signing_style, team_id: team_id)
+    )
+
+    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 internal TestFlight build #{build_number}"
+    upload_ipa_with_retries!(
+      api_key: api_key,
+      ipa: File.join(BUILD_DIR, "NorthStar.ipa"),
+      changelog: changelog,
+      skip_waiting: skip_waiting
+    )
+
+    UI.success("Uploaded build #{build_number} (#{configuration}) to TestFlight.")
+  end
+
+  desc "Re-upload an existing ios/build/NorthStar.ipa (retry after ASC network drops)"
+  lane :upload_ipa do |options|
+    api_key = api_key_from_env
+    raw = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "NorthStar.ipa")).to_s
+    # Fastlane cwd is ios/fastlane/ — resolve relative paths against ios/.
+    ipa = File.expand_path(raw, IOS_ROOT)
+    unless File.exist?(ipa)
+      alt = File.join(BUILD_DIR, "NorthStar.ipa")
+      ipa = alt if File.exist?(alt)
+    end
+    UI.user_error!(
+      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_4_0.sh"
+    ) unless File.exist?(ipa)
+
+    changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 TestFlight upload retry"
+    skip_waiting = options[:skip_waiting_for_build_processing] != false
+    upload_ipa_with_retries!(
+      api_key: api_key,
+      ipa: ipa,
+      changelog: changelog,
+      skip_waiting: skip_waiting
+    )
+    UI.success("Uploaded #{ipa} to TestFlight.")
+  end
+
+  desc "Archive locally without uploading (signing smoke test)"
+  lane :archive_only do |options|
+    require "securerandom"
+    require "fileutils"
+
+    team_id = ENV["BEICHEN_DEVELOPMENT_TEAM"].to_s
+    write_local_xcconfig!(team_id)
+    ensure_xcodegen!
+
+    api_key = nil
+    begin
+      api_key = api_key_from_env
+    rescue StandardError
+      UI.important("ASC API key not set — archive_only will rely on local Xcode signing only.")
+    end
+
+    signing_style = if api_key
+                      configure_signing!(api_key: api_key, team_id: team_id)
+                    else
+                      "automatic"
+                    end
+
+    configuration = (options[:configuration] || "Release").to_s
+    scheme = (options[:scheme] || (configuration == "Staging" ? "NorthStar-Staging" : "NorthStar")).to_s
+    xcargs = "DEVELOPMENT_TEAM=#{team_id}"
+    xcargs += " -allowProvisioningUpdates" if signing_style == "automatic"
+
+    build_app(
+      project: PROJECT,
+      scheme: scheme,
+      configuration: configuration,
+      clean: true,
+      export_method: "app-store",
+      output_directory: BUILD_DIR,
+      output_name: "NorthStar",
+      xcargs: xcargs,
+      export_options: export_options(signing_style: signing_style, team_id: team_id)
+    )
+  end
+end

@@ -1,4 +1,4 @@
-name: BeiChen
+name: NorthStar
 options:
   bundleIdPrefix: app.beichen
   deploymentTarget:
@@ -13,53 +13,62 @@ settings:
   IPHONEOS_DEPLOYMENT_TARGET: "17.0"
 configs:
   Debug: debug
-  Staging: debug
+  Staging: release
   Release: release
 configFiles:
   Debug: Config/Debug.xcconfig
   Staging: Config/Staging.xcconfig
   Release: Config/Release.xcconfig
 targets:
-  BeiChen:
+  NorthStar:
     type: application
     platform: iOS
     sources:
-      - path: BeiChen
+      - path: NorthStar
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios
-      PRODUCT_NAME: BeiChen
-      INFOPLIST_FILE: BeiChen/Info.plist
+      PRODUCT_NAME: NorthStar
+      INFOPLIST_FILE: NorthStar/Info.plist
       GENERATE_INFOPLIST_FILE: false
-      CURRENT_PROJECT_VERSION: 1
-      MARKETING_VERSION: 0.1.0
+      CURRENT_PROJECT_VERSION: 4
+      MARKETING_VERSION: 0.4.0
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      DEVELOPMENT_TEAM: ""
       CODE_SIGN_STYLE: Automatic
       SWIFT_STRICT_CONCURRENCY: complete
     scheme:
       testTargets:
-        - BeiChenTests
-  BeiChenTests:
+        - NorthStarTests
+  NorthStarTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: BeiChenTests
+      - path: NorthStarTests
     dependencies:
-      - target: BeiChen
+      - target: NorthStar
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios.tests
       GENERATE_INFOPLIST_FILE: true
-      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BeiChen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BeiChen"
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NorthStar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NorthStar"
       BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
-  BeiChen:
+  NorthStar:
     build:
       targets:
-        BeiChen: all
-        BeiChenTests: [test]
+        NorthStar: all
+        NorthStarTests: [test]
     test:
       targets:
-        - BeiChenTests
+        - NorthStarTests
       config: Debug
     run:
       config: Debug
+    archive:
+      config: Release
+  NorthStar-Staging:
+    build:
+      targets:
+        NorthStar: all
+    run:
+      config: Staging
+    archive:
+      config: Staging

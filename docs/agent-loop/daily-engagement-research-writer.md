@@ -1,6 +1,6 @@
 # Daily engagement research & Notion story writer
 
-Ready-to-paste Cursor Automation for **daily** research + Notion story drafting focused on positive life-guidance engagement for 北辰.
+Ready-to-paste Cursor Automation for **daily** research + Notion story drafting focused on positive life-guidance engagement for NorthStar.
 
 ## Create it
 

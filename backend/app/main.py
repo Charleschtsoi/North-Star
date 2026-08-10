@@ -1,4 +1,4 @@
-"""北辰 BeiChen (North Star) API — FastAPI application factory."""
+"""NorthStar API — FastAPI application factory."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     application = FastAPI(
         title=f"{settings.app_name} API",
-        description="Traditional Chinese Astrology (八字 + 紫微) backend for 北辰.",
+        description="Traditional Chinese Astrology (八字 + 紫微) backend for NorthStar.",
         version="0.1.0",
         lifespan=lifespan,
     )

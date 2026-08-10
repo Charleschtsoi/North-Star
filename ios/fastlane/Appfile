@@ -1,0 +1,6 @@
+# App Store Connect identity for 北辰 TestFlight uploads.
+# Prefer App Store Connect API key via env (see TESTFLIGHT.md); Apple ID is fallback.
+
+app_identifier("app.beichen.ios")
+team_id(ENV["BEICHEN_DEVELOPMENT_TEAM"]) if ENV["BEICHEN_DEVELOPMENT_TEAM"] && !ENV["BEICHEN_DEVELOPMENT_TEAM"].empty?
+apple_id(ENV["FASTLANE_APPLE_ID"]) if ENV["FASTLANE_APPLE_ID"] && !ENV["FASTLANE_APPLE_ID"].empty?

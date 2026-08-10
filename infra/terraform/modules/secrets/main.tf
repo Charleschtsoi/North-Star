@@ -25,7 +25,7 @@ resource "aws_secretsmanager_secret_version" "db_password" {
 
 resource "aws_secretsmanager_secret" "app_env" {
   name                    = "${var.name_prefix}/app-env"
-  description             = "BeiChen API environment secrets (staging)"
+  description             = "NorthStar API environment secrets (staging)"
   recovery_window_in_days = 7
 }
 
@@ -42,7 +42,7 @@ resource "aws_secretsmanager_secret_version" "app_env" {
 
 resource "aws_secretsmanager_secret" "sentry_dsn" {
   name                    = "${var.name_prefix}/sentry-dsn"
-  description             = "Sentry DSN for BeiChen API (set value after project creation)"
+  description             = "Sentry DSN for NorthStar API (set value after project creation)"
   recovery_window_in_days = 7
 }
 

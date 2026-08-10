@@ -26,7 +26,7 @@ def test_health_returns_ok(client: TestClient) -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
-    assert payload["service"] == "BeiChen"
+    assert payload["service"] == "NorthStar"
     assert payload["env"] == "dev"
     assert "timestamp" in payload
     assert payload["version"] == "0.1.0"

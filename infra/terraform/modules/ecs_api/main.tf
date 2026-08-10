@@ -40,7 +40,7 @@ resource "aws_lb" "api" {
 
 resource "aws_security_group" "alb" {
   name        = "${var.name_prefix}-alb"
-  description = "ALB ingress for BeiChen API"
+  description = "ALB ingress for NorthStar API"
   vpc_id      = var.vpc_id
 
   ingress {
@@ -172,13 +172,13 @@ resource "aws_ecs_task_definition" "api" {
       }]
       environment = [
         { name = "APP_ENV", value = "staging" },
-        { name = "APP_NAME", value = "BeiChen" },
+        { name = "APP_NAME", value = "NorthStar" },
         { name = "API_HOST", value = "0.0.0.0" },
         { name = "API_PORT", value = "8000" },
         { name = "REDIS_URL", value = var.redis_url },
         { name = "AWS_REGION", value = var.aws_region },
         { name = "CLOUDWATCH_LOG_GROUP", value = var.cloudwatch_log_group },
-        { name = "DD_SERVICE", value = "beichen-api" },
+        { name = "DD_SERVICE", value = "northstar-api" },
         { name = "DD_ENV", value = "staging" },
         { name = "DD_LOGS_INJECTION", value = "true" }
       ]
