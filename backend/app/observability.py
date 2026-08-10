@@ -21,7 +21,7 @@ class JsonLogFormatter(logging.Formatter):
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),
-            "service": os.getenv("DD_SERVICE", os.getenv("APP_NAME", "BeiChen")),
+            "service": os.getenv("DD_SERVICE", os.getenv("APP_NAME", "NorthStar")),
             "env": os.getenv("DD_ENV", os.getenv("APP_ENV", "dev")),
         }
         if record.exc_info:

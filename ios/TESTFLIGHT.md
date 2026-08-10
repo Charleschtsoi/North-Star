@@ -1,4 +1,4 @@
-# 北辰 → TestFlight
+# NorthStar → TestFlight
 
 Internal beta upload for `app.beichen.ios` via **Fastlane** + **GitHub Actions** (`TestFlight` workflow).
 
@@ -9,7 +9,7 @@ This Linux/cloud agent cannot archive or upload (needs macOS + Xcode + Apple cre
 1. **Apple Developer Program** membership (paid).
 2. Note your **Team ID** (Developer → Membership).
 3. In [App Store Connect](https://appstoreconnect.apple.com):
-   - Create app **北辰** / BeiChen if missing.
+   - Create app **NorthStar** if missing (ASC display name; bundle may still be `app.beichen.ios`).
    - Bundle ID: `app.beichen.ios` (register under Certificates, Identifiers & Profiles first).
    - Primary language: Traditional Chinese (or English).
    - SKU: e.g. `beichen-ios`.

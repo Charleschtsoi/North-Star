@@ -89,7 +89,7 @@ final class AppEnvironment: ObservableObject {
             if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: response) {
                 NatalBaZiCaster.persist(natal, onto: profile)
             }
-            healthStatus = .healthy(service: "BeiChen", env: stage.rawValue)
+            healthStatus = .healthy(service: Brand.appName, env: stage.rawValue)
             chartSyncState = .synced
             return true
         } catch {

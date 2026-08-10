@@ -1,7 +1,10 @@
-# 北辰 BěiChén (North Star)
+# NorthStar
 
 Traditional Chinese astrology app — **八字 + 紫微** dual core.  
 iOS-first with **SwiftUI**, backend **FastAPI**.
+
+**Brand:** user-facing name is always **NorthStar** (not BeiChen / BěiChén).  
+Technical IDs may still say `beichen` (bundle id, Fly app) until a later migration.
 
 > Story **NS-01**: monorepo scaffold (this PR).
 

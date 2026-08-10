@@ -63,17 +63,17 @@ struct OnboardingView: View {
     private var splashStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
-            Text("北辰")
+            Text(Brand.appName)
                 .font(BeiChenType.display(64))
                 .foregroundStyle(Color.beichenParchment)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 20)
-            Text("BěiChén")
+            Text("八字 · 紫微")
                 .font(BeiChenType.caption(14))
                 .foregroundStyle(Color.beichenGold)
                 .tracking(4)
                 .opacity(appear ? 1 : 0)
-            Text("你的紫微與八字，\n做成每天一句說得出口的指引。")
+            Text(Brand.taglineZh)
                 .font(BeiChenType.body(18))
                 .foregroundStyle(Color.beichenParchment.opacity(0.88))
                 .lineSpacing(6)
@@ -202,7 +202,7 @@ struct OnboardingView: View {
             .tint(Color.beichenCinnabar)
             .padding(.top, 8)
 
-            Text("你的出生資料只用於排盤與八字生活建議，不會出售或提供給第三方作行銷用途。每日核心建議可在裝置上完成。")
+            Text("\(Brand.privacyPromiseZh)每日核心建議可在裝置上完成。")
                 .font(BeiChenType.caption(11))
                 .foregroundStyle(Color.beichenParchment.opacity(0.45))
                 .lineSpacing(3)
@@ -228,7 +228,7 @@ struct OnboardingView: View {
                     if isSaving {
                         ProgressView().tint(Color.beichenParchment)
                     } else {
-                        Text(step == 0 ? "開始" : (step >= totalSteps - 1 ? "進入北辰" : "繼續"))
+                        Text(step == 0 ? "開始" : (step >= totalSteps - 1 ? "進入 \(Brand.appName)" : "繼續"))
                     }
                 }
                 .frame(minWidth: 132)

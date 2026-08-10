@@ -29,7 +29,7 @@ enum DailyReminderScheduler {
         // Schedule the next morning with that day's BaZi line; refresh on foreground (NS-75).
         let nextFire = nextMorning(hour: hour, minute: minute)
         let content = UNMutableNotificationContent()
-        content.title = "北辰 · 今日指引"
+        content.title = "\(Brand.appName) · 今日指引"
         content.body = DailyGuidanceLibrary.notificationBody(for: nextFire, profile: profile)
         content.sound = .default
         content.userInfo = ["beichen_day": dayKey(nextFire)]

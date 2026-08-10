@@ -11,7 +11,7 @@ struct PlaceholderTabView: View {
             ZStack {
                 InkWashBackground(accent: .beichenGold)
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("北辰")
+                    Text(Brand.appName)
                         .font(BeiChenType.display(28))
                         .foregroundStyle(Color.beichenParchment)
                     Text(eyebrow)

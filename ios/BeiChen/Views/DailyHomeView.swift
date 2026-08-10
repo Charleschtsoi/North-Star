@@ -56,7 +56,7 @@ struct DailyHomeView: View {
     private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("北辰")
+                Text(Brand.appName)
                     .font(BeiChenType.display(34))
                     .foregroundStyle(Color.beichenParchment)
                 Text(todayLabel)

@@ -27,7 +27,7 @@ export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
 export BETA_UPLOAD_RETRIES
-export BETA_CHANGELOG="${BETA_CHANGELOG:-北辰 0.4.0 — offline 八字 daily}"
+export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.4.0 — offline 八字 daily}"
 
 # Default path after a -19232 duplicate-version error: rebuild with next build #.
 if [[ "${FORCE_IPA_RETRY:-0}" != "1" ]]; then

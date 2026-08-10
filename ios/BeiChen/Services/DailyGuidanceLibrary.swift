@@ -137,7 +137,7 @@ enum DailyGuidanceLibrary {
                 .init(id: "energy", title: "體力", score: 60, line: seed.energy),
                 .init(id: "mood", title: "心情", score: 60, line: seed.mood),
             ],
-            invitation: "\(who)，打開北辰，對一下今日的自己。"
+            invitation: "\(who)，打開 \(Brand.appName)，對一下今日的自己。"
         )
     }
 }

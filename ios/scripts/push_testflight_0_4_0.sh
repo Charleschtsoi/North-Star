@@ -20,6 +20,6 @@ fi
 export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
-export BETA_CHANGELOG="${BETA_CHANGELOG:-北辰 0.4.0 — Co-Star × 水墨 offline 八字 daily suggestions (NS-72–76)}"
+export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.4.0 — offline 八字 daily suggestions (NS-72–76)}"
 
 ./scripts/beta_testflight.sh
