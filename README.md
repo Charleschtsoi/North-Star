@@ -58,8 +58,8 @@ cd ios
 | Xcode config | `API_ENVIRONMENT` | `API_BASE_URL` |
 | --- | --- | --- |
 | Debug | `dev` | `http://127.0.0.1:8000` |
-| Staging | `staging` | `https://api.staging.northstar.app` |
-| Release | `prod` | `https://northstar-api.fly.dev` *(or `https://api.northstar.app` when DNS is ready)* |
+| Staging | `staging` | `https://northstar-api.fly.dev` |
+| Release | `prod` | `https://northstar-api.fly.dev` *(swap to `api.northstar.app` when DNS is ready)* |
 
 Defined in `ios/Config/*.xcconfig`. Mirror with `config/env.*.example`.
 
