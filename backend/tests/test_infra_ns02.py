@@ -162,7 +162,7 @@ def test_observability_detects_sentry_and_datadog(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setenv("SENTRY_DSN", "https://abc123@o0.ingest.sentry.io/1")
     monkeypatch.setenv("DD_AGENT_HOST", "127.0.0.1")
-    monkeypatch.setenv("DD_SERVICE", "beichen-api")
+    monkeypatch.setenv("DD_SERVICE", "northstar-api")
     monkeypatch.setenv("DD_ENV", "staging")
     monkeypatch.setenv("CLOUDWATCH_LOG_GROUP", "/beichen/beichen-staging/api")
 

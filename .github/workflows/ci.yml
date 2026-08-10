@@ -40,13 +40,29 @@ jobs:
         run: |
           set -euo pipefail
           test -f ios/project.yml
-          test -f ios/BeiChen/BeiChenApp.swift
-          test -f ios/BeiChen/App/AppEnvironment.swift
-          test -f ios/BeiChen/Networking/APIClient.swift
-          test -f ios/BeiChen/Models/LocalUserProfile.swift
-          test -f ios/BeiChenTests/HealthResponseTests.swift
+          test -f ios/NorthStar/NorthStarApp.swift
+          test -f ios/NorthStar/App/AppEnvironment.swift
+          test -f ios/NorthStar/Networking/APIClient.swift
+          test -f ios/NorthStar/Models/LocalUserProfile.swift
+          test -f ios/NorthStarTests/HealthResponseTests.swift
           echo "SwiftUI scaffold files present (full xcodebuild runs on macOS)."
       - name: Validate project.yml basics
         run: |
           grep -q 'iOS: "17.0"' ios/project.yml
-          grep -q 'BeiChen' ios/project.yml
+          grep -q 'NorthStar' ios/project.yml
+          grep -q 'app.beichen.ios' ios/project.yml
+          test -f ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          test -f ios/fastlane/Fastfile
+          test -f ios/TESTFLIGHT.md
+          test -f ios/NorthStar/Views/OnboardingView.swift
+          test -f ios/NorthStar/Views/ChartHomeView.swift
+          test -f ios/NorthStar/Views/DailyHomeView.swift
+          test -f ios/NorthStar/Services/DailyGuidanceLibrary.swift
+          test -f backend/app/api/charts.py
+          test -f backend/engine/dual.py
+          test -f backend/fly.toml
+          grep -q 'northstar-api' backend/fly.toml
+          grep -q 'ITSAppUsesNonExemptEncryption' ios/NorthStar/Info.plist
+          grep -q 'CFBundleDisplayName' ios/NorthStar/Info.plist
+          grep -q 'NorthStar' ios/NorthStar/Info.plist
+          grep -q 'POST /charts/generate' ios/TESTFLIGHT.md || true

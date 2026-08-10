@@ -10,7 +10,7 @@ def test_settings_load_dev_example(monkeypatch) -> None:
     reset_settings_cache()
     settings = get_settings()
     assert settings.app_env == "dev"
-    assert settings.app_name == "BeiChen"
+    assert settings.app_name == "NorthStar"
     assert settings.api_port == 8000
     assert "127.0.0.1" in settings.api_base_url
 

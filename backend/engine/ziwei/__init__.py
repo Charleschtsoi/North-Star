@@ -8,6 +8,7 @@ Submodules
 - ``auxiliary_stars`` — 輔星 / 煞星 placement (NS-16)
 - ``sihua`` — 四化飛星 (中州派 birth-year 祿權科忌) (NS-17)
 - ``brightness`` — 星曜亮度 lookup (廟旺得利平不陷) (NS-18)
+- ``chart`` — full 紫微 chart cast for dual-chart API
 """
 
 from engine.ziwei.auxiliary_stars import (
@@ -37,6 +38,12 @@ from engine.ziwei.bureau import (
     determine_bureau,
     life_palace_ganzhi,
     serialize_bureau,
+)
+from engine.ziwei.chart import (
+    ZiWeiChart,
+    ZiWeiChartError,
+    cast_ziwei_chart,
+    serialize_ziwei_chart,
 )
 from engine.ziwei.major_stars import (
     MAJOR_STARS_ZH,
@@ -87,9 +94,12 @@ __all__ = [
     "StarBrightness",
     "StarPlacement",
     "WuXingJu",
+    "ZiWeiChart",
+    "ZiWeiChartError",
     "annotate_major_stars",
     "brightness_levels_catalog",
     "brightness_table",
+    "cast_ziwei_chart",
     "compute_sihua",
     "determine_bureau",
     "life_palace_ganzhi",
@@ -108,6 +118,7 @@ __all__ = [
     "serialize_major_stars",
     "serialize_palace_layout",
     "serialize_sihua",
+    "serialize_ziwei_chart",
     "star_set_catalog",
     "tag_stars_with_brightness",
     "tag_stars_with_sihua",

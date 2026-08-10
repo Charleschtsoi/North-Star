@@ -31,7 +31,7 @@ resource "aws_cloudwatch_log_metric_filter" "api_5xx" {
 
   metric_transformation {
     name      = "Api5xxCount"
-    namespace = "BeiChen/${var.name_prefix}"
+    namespace = "NorthStar/${var.name_prefix}"
     value     = "1"
   }
 }
@@ -41,11 +41,11 @@ resource "aws_cloudwatch_metric_alarm" "api_5xx" {
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = 1
   metric_name         = "Api5xxCount"
-  namespace           = "BeiChen/${var.name_prefix}"
+  namespace           = "NorthStar/${var.name_prefix}"
   period              = 60
   statistic           = "Sum"
   threshold           = 5
-  alarm_description   = "BeiChen API 5xx spike (wire to SNS/PagerDuty later)"
+  alarm_description   = "NorthStar API 5xx spike (wire to SNS/PagerDuty later)"
   treat_missing_data  = "notBreaching"
 }
 

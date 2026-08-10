@@ -31,7 +31,7 @@ def _env_files(app_env: str) -> tuple[str, ...]:
 
 class Settings(BaseSettings):
     app_env: Literal["dev", "staging", "prod"] = "dev"
-    app_name: str = "BeiChen"
+    app_name: str = "NorthStar"
     debug: bool = True
     api_host: str = "0.0.0.0"
     api_port: int = 8000

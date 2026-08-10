@@ -945,7 +945,8 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261818e8ecbc5a1e86de8e6",
-      "status": "not_started"
+      "status": "completed",
+      "notes": "神煞 allowlist + 喜用神 + 格局 on iOS (NS-12a/b)"
     },
     {
       "id": "NS-19",
@@ -1816,8 +1817,8 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f126181d6b0f3ec99a9c282a7",
-      "status": "not_started",
-      "notes": "Notion Status=Done (iOS offline-first track); local engine tracker still Phase 0 — do not jump ahead"
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); local engine tracker still Phase 0 — do not jump ahead; merged to main via NorthStar branding PR"
     },
     {
       "id": "NS-73",
@@ -1846,8 +1847,8 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f12618153a9bae445a80eb4ff",
-      "status": "not_started",
-      "notes": "Notion Status=Done (iOS offline-first track)"
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
     },
     {
       "id": "NS-74",
@@ -1875,8 +1876,8 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f1261812f89e4f8011986c017",
-      "status": "not_started",
-      "notes": "Notion Status=Done (iOS offline-first track)"
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
     },
     {
       "id": "NS-75",
@@ -1902,8 +1903,8 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f12618161ad17c35ced936ccb",
-      "status": "not_started",
-      "notes": "Notion Status=Done (iOS offline-first track)"
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
     },
     {
       "id": "NS-76",
@@ -1930,8 +1931,8 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f1261812f89b4e4e7927f0ad4",
-      "status": "not_started",
-      "notes": "Notion Status=Done (iOS offline-first track)"
+      "status": "completed",
+      "notes": "Notion Status=Done (iOS offline-first track); merged to main via NorthStar branding PR"
     },
     {
       "id": "NS-77",

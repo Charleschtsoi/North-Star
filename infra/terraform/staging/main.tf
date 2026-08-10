@@ -87,7 +87,7 @@ resource "aws_route_table_association" "private" {
 # Created early so RDS/Redis can allow ingress without ECS circular dependency.
 resource "aws_security_group" "ecs_tasks" {
   name        = "${local.name_prefix}-ecs-tasks"
-  description = "ECS Fargate tasks for BeiChen API"
+  description = "ECS Fargate tasks for NorthStar API"
   vpc_id      = aws_vpc.main.id
 
   egress {

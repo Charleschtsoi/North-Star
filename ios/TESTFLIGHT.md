@@ -1,0 +1,141 @@
+# NorthStar → TestFlight
+
+Internal beta upload for `app.beichen.ios` via **Fastlane** + **GitHub Actions** (`TestFlight` workflow).
+
+This Linux/cloud agent cannot archive or upload (needs macOS + Xcode + Apple credentials). Use a Mac locally or run the workflow after secrets are configured.
+
+## Owner prerequisites (one-time)
+
+1. **Apple Developer Program** membership (paid).
+2. Note your **Team ID** (Developer → Membership).
+3. In [App Store Connect](https://appstoreconnect.apple.com):
+   - Create app **NorthStar** if missing (ASC display name; bundle may still be `app.beichen.ios`).
+   - Bundle ID: `app.beichen.ios` (register under Certificates, Identifiers & Profiles first).
+   - Primary language: Traditional Chinese (or English).
+   - SKU: e.g. `northstar-ios`.
+4. Create an **App Store Connect API key** (Users and Access → Integrations → App Store Connect API):
+   - Role: **App Manager** (or Admin).
+   - Download the `.p8` once; keep Key ID + Issuer ID.
+5. On a Mac, open Xcode once with this Apple ID so automatic signing can create the Distribution cert / App Store profile for the team (CI uses `-allowProvisioningUpdates` with the API key).
+
+## Secrets
+
+### Always required (upload auth)
+
+Repo → Settings → Secrets and variables → Actions (or export locally):
+
+| Secret | Value |
+| --- | --- |
+| `BEICHEN_DEVELOPMENT_TEAM` | 10-char Team ID |
+| `APP_STORE_CONNECT_API_KEY_ID` | Key ID |
+| `APP_STORE_CONNECT_API_ISSUER_ID` | Issuer UUID |
+| `APP_STORE_CONNECT_API_KEY_CONTENT` | Full `.p8` PEM text (including `BEGIN`/`END` lines) |
+| `APP_STORE_CONNECT_API_KEY_IS_BASE64` | Optional; set `true` if you stored the key base64-encoded |
+
+### Code signing on CI (pick one)
+
+GitHub-hosted macOS runners do **not** have your Distribution certificate. For Actions uploads, add **either**:
+
+**A. Fastlane Match** (preferred long-term)
+
+| Secret | Value |
+| --- | --- |
+| `MATCH_GIT_URL` | Private git repo URL that stores certs/profiles |
+| `MATCH_PASSWORD` | Match encryption passphrase |
+| `MATCH_READONLY` | `true` on CI (default in lane unless set `false`) |
+
+**B. Exported `.p12` + profile**
+
+| Secret | Value |
+| --- | --- |
+| `BUILD_CERTIFICATE_BASE64` | `base64 -i Certificates.p12` |
+| `BUILD_CERTIFICATE_PASSWORD` | P12 password |
+| `BUILD_PROVISION_PROFILE_BASE64` | `base64 -i *.mobileprovision` |
+| `BUILD_PROVISION_PROFILE_NAME` | Profile name as shown in Apple Developer portal |
+
+Until one of those is set, use **local Mac** upload (automatic signing via Xcode login).
+
+## Run upload
+
+### Option A — Local Mac (fastest first build)
+
+```bash
+cd ios
+cp Config/Local.xcconfig.example Config/Local.xcconfig
+# edit Local.xcconfig → BEICHEN_DEVELOPMENT_TEAM
+
+export BEICHEN_DEVELOPMENT_TEAM=XXXXXXXXXX
+export APP_STORE_CONNECT_API_KEY_ID=...
+export APP_STORE_CONNECT_API_ISSUER_ID=...
+export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat AuthKey_XXXX.p8)"
+
+brew install xcodegen
+bundle install
+chmod +x scripts/beta_testflight.sh
+./scripts/beta_testflight.sh
+# Staging build:
+# bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
+```
+
+Xcode must be signed into the Apple team once so Automatic Signing can create the Distribution cert + App Store profile.
+
+### Option B — GitHub Actions
+
+1. Add the secrets above (including Match **or** `.p12` signing).
+2. Actions → **TestFlight** → **Run workflow**.
+3. Pick `Release` (prod API) or `Staging` (staging API).
+4. Check App Store Connect → TestFlight → Internal Testing.
+
+Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
+
+## Internal beta checklist (NS-51)
+
+- [ ] App record exists in App Store Connect (`app.beichen.ios`)
+- [ ] GitHub secrets above are set
+- [ ] First archive succeeds (icon + encryption export compliance included)
+- [ ] Build appears under TestFlight → iOS builds
+- [ ] Add yourself (and testers) to an **Internal Testing** group
+- [ ] Install via TestFlight app; confirm environment (`Release` → `api.northstar.app`, `Staging` → staging)
+- [ ] Privacy policy URL ready before **external** testing / App Review (NS-51 listing copy)
+- [ ] Store listing avoids 算命/占卜; use self-discovery / wellness framing
+
+## Current product note
+
+Marketing version **0.4.0** — offline 八字 daily suggestions (NS-72–76): on-device natal cast, 流日 guidance, personalised local push, non-blocking dual-chart sync.
+
+Previous **0.3.0** — Co-Star-style × 水墨 offline-first MVP shell:
+
+- Sparse onboarding (splash → birth → city → local reminder)
+- **每日** editorial home: headline, 四象 pager, 宜忌, check-in (no API)
+- Five-tab shell: 每日 / 命盤 / 合盤 / 探索 / 我的
+- **命盤** syncs 八字/紫微 when API reachable; otherwise birth summary
+- Local 08:00 reminder
+
+Optional API (full dual chart):
+
+1. `cd backend && ./scripts/run_api.sh`
+2. Tunnel HTTPS → set `API_BASE_URL` in `ios/Config/Release.xcconfig`
+3. Re-run `./scripts/beta_testflight.sh`
+
+App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
+
+## Troubleshooting upload
+
+### `NSURLErrorDomain Code=-1005` / “The network connection was lost”
+
+Build/signing usually succeeded; App Store Connect dropped mid-upload. Prefer **retry IPA only** (no rebuild):
+
+```bash
+cd ~/Developer/North-Star && git pull origin cursor/mvp-usable-slice-8b1b
+cd ios
+# if build/NorthStar.ipa still exists from the failed run:
+./scripts/retry_testflight_upload.sh
+```
+
+If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
+
+```bash
+./scripts/push_testflight_0_4_0.sh
+```
+
+Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.
