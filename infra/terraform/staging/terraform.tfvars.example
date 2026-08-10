@@ -2,6 +2,6 @@
 aws_region         = "ap-southeast-1"
 environment        = "staging"
 project_name       = "beichen"
-api_image          = "123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/beichen-api:latest"
+api_image          = "123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/northstar-api:latest"
 api_desired_count  = 1
 # sentry_dsn_secret_arn = ""  # optional override; module creates a placeholder secret

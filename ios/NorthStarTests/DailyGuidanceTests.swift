@@ -1,5 +1,5 @@
 import XCTest
-@testable import BeiChen
+@testable import NorthStar
 
 final class DailyGuidanceTests: XCTestCase {
     func testGuidanceIsDeterministicForSameDayAndProfile() {
@@ -80,8 +80,8 @@ final class DailyGuidanceTests: XCTestCase {
 
     func testCheckInIncrementsStreakAcrossDays() {
         let defaults = UserDefaults.standard
-        defaults.removeObject(forKey: "beichen.daily.checkedDay")
-        defaults.removeObject(forKey: "beichen.daily.streak")
+        defaults.removeObject(forKey: "northstar.daily.checkedDay")
+        defaults.removeObject(forKey: "northstar.daily.streak")
 
         let day1 = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 8))!
         let day2 = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!

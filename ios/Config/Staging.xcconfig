@@ -1,4 +1,4 @@
 #include "Shared.xcconfig"
 
 API_ENVIRONMENT = staging
-API_BASE_URL = https:/$()/api.staging.beichen.app
+API_BASE_URL = https:/$()/northstar-api.fly.dev

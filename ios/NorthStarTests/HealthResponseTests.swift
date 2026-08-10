@@ -1,12 +1,12 @@
 import XCTest
-@testable import BeiChen
+@testable import NorthStar
 
 final class HealthResponseTests: XCTestCase {
     func testHealthResponseDecoding() throws {
         let json = """
         {
           "status": "ok",
-          "service": "BeiChen",
+          "service": "NorthStar",
           "env": "dev",
           "timestamp": "2026-07-28T00:00:00+00:00",
           "version": "0.1.0"
@@ -15,7 +15,7 @@ final class HealthResponseTests: XCTestCase {
 
         let decoded = try JSONDecoder().decode(HealthResponse.self, from: json)
         XCTAssertEqual(decoded.status, "ok")
-        XCTAssertEqual(decoded.service, "BeiChen")
+        XCTAssertEqual(decoded.service, "NorthStar")
         XCTAssertEqual(decoded.env, "dev")
         XCTAssertEqual(decoded.version, "0.1.0")
     }

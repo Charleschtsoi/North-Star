@@ -12,7 +12,7 @@ This Linux/cloud agent cannot archive or upload (needs macOS + Xcode + Apple cre
    - Create app **NorthStar** if missing (ASC display name; bundle may still be `app.beichen.ios`).
    - Bundle ID: `app.beichen.ios` (register under Certificates, Identifiers & Profiles first).
    - Primary language: Traditional Chinese (or English).
-   - SKU: e.g. `beichen-ios`.
+   - SKU: e.g. `northstar-ios`.
 4. Create an **App Store Connect API key** (Users and Access → Integrations → App Store Connect API):
    - Role: **App Manager** (or Admin).
    - Download the `.p8` once; keep Key ID + Issuer ID.
@@ -74,7 +74,7 @@ bundle install
 chmod +x scripts/beta_testflight.sh
 ./scripts/beta_testflight.sh
 # Staging build:
-# bundle exec fastlane beta configuration:Staging scheme:BeiChen-Staging
+# bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
 ```
 
 Xcode must be signed into the Apple team once so Automatic Signing can create the Distribution cert + App Store profile.
@@ -95,7 +95,7 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 - [ ] First archive succeeds (icon + encryption export compliance included)
 - [ ] Build appears under TestFlight → iOS builds
 - [ ] Add yourself (and testers) to an **Internal Testing** group
-- [ ] Install via TestFlight app; confirm environment (`Release` → `api.beichen.app`, `Staging` → staging)
+- [ ] Install via TestFlight app; confirm environment (`Release` → `api.northstar.app`, `Staging` → staging)
 - [ ] Privacy policy URL ready before **external** testing / App Review (NS-51 listing copy)
 - [ ] Store listing avoids 算命/占卜; use self-discovery / wellness framing
 
@@ -128,7 +128,7 @@ Build/signing usually succeeded; App Store Connect dropped mid-upload. Prefer **
 ```bash
 cd ~/Developer/North-Star && git pull origin cursor/mvp-usable-slice-8b1b
 cd ios
-# if build/BeiChen.ipa still exists from the failed run:
+# if build/NorthStar.ipa still exists from the failed run:
 ./scripts/retry_testflight_upload.sh
 ```
 

@@ -9,21 +9,21 @@ struct PlaceholderTabView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                InkWashBackground(accent: .beichenGold)
+                InkWashBackground(accent: .northStarGold)
                 VStack(alignment: .leading, spacing: 18) {
                     Text(Brand.appName)
-                        .font(BeiChenType.display(28))
-                        .foregroundStyle(Color.beichenParchment)
+                        .font(NorthStarType.display(28))
+                        .foregroundStyle(Color.northStarParchment)
                     Text(eyebrow)
-                        .font(BeiChenType.caption(12))
-                        .foregroundStyle(Color.beichenGold)
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold)
                         .tracking(2)
                     Text(title)
-                        .font(BeiChenType.display(34))
-                        .foregroundStyle(Color.beichenParchment)
+                        .font(NorthStarType.display(34))
+                        .foregroundStyle(Color.northStarParchment)
                     Text(bodyText)
-                        .font(BeiChenType.body(16))
-                        .foregroundStyle(Color.beichenParchment.opacity(0.75))
+                        .font(NorthStarType.body(16))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.75))
                         .lineSpacing(5)
                     Spacer()
                 }

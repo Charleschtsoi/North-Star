@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate BeiChen.xcodeproj from project.yml (requires XcodeGen on macOS).
+# Generate NorthStar.xcodeproj from project.yml (requires XcodeGen on macOS).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -14,4 +14,4 @@ if [[ ! -f project.yml ]]; then
 fi
 
 xcodegen generate
-echo "Generated BeiChen.xcodeproj — open with: open BeiChen.xcodeproj"
+echo "Generated NorthStar.xcodeproj — open with: open NorthStar.xcodeproj"

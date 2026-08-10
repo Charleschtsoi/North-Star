@@ -21,7 +21,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            InkWashBackground(accent: step == 0 ? .beichenGold : .beichenCinnabar)
+            InkWashBackground(accent: step == 0 ? .northStarGold : .northStarCinnabar)
             VStack(spacing: 0) {
                 progress
                     .padding(.top, 16)
@@ -49,9 +49,9 @@ struct OnboardingView: View {
         GeometryReader { geo in
             let t = CGFloat(max(step, 1)) / CGFloat(totalSteps - 1)
             ZStack(alignment: .leading) {
-                Rectangle().fill(Color.beichenParchment.opacity(0.08))
+                Rectangle().fill(Color.northStarParchment.opacity(0.08))
                 Rectangle()
-                    .fill(Color.beichenCinnabar)
+                    .fill(Color.northStarCinnabar)
                     .frame(width: geo.size.width * t)
                     .animation(.easeInOut(duration: 0.35), value: step)
             }
@@ -64,24 +64,24 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
             Text(Brand.appName)
-                .font(BeiChenType.display(64))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(64))
+                .foregroundStyle(Color.northStarParchment)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 20)
             Text("八字 · 紫微")
-                .font(BeiChenType.caption(14))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(14))
+                .foregroundStyle(Color.northStarGold)
                 .tracking(4)
                 .opacity(appear ? 1 : 0)
             Text(Brand.taglineZh)
-                .font(BeiChenType.body(18))
-                .foregroundStyle(Color.beichenParchment.opacity(0.88))
+                .font(NorthStarType.body(18))
+                .foregroundStyle(Color.northStarParchment.opacity(0.88))
                 .lineSpacing(6)
                 .padding(.top, 8)
                 .opacity(appear ? 1 : 0)
             Text("不是算命。是自我發現。")
-                .font(BeiChenType.caption(13))
-                .foregroundStyle(Color.beichenCinnabar)
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarCinnabar)
                 .padding(.top, 4)
             Spacer()
         }
@@ -90,17 +90,17 @@ struct OnboardingView: View {
     private var nameGenderStep: some View {
         VStack(alignment: .leading, spacing: 28) {
             stepTitle("怎麼稱呼你？", subtitle: "可留空。我們會用「你」。")
-            TextField("", text: $displayName, prompt: Text("名字或暱稱").foregroundStyle(Color.beichenParchment.opacity(0.35)))
-                .font(BeiChenType.display(28, weight: .medium))
-                .foregroundStyle(Color.beichenParchment)
+            TextField("", text: $displayName, prompt: Text("名字或暱稱").foregroundStyle(Color.northStarParchment.opacity(0.35)))
+                .font(NorthStarType.display(28, weight: .medium))
+                .foregroundStyle(Color.northStarParchment)
                 .padding(.bottom, 8)
                 .overlay(alignment: .bottom) {
-                    Rectangle().fill(Color.beichenGold.opacity(0.35)).frame(height: 1)
+                    Rectangle().fill(Color.northStarGold.opacity(0.35)).frame(height: 1)
                 }
 
             Text("性別")
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
                 .tracking(2)
             HStack(spacing: 16) {
                 genderChoice("女", value: "female")
@@ -138,19 +138,19 @@ struct OnboardingView: View {
                 }
                 .pickerStyle(.wheel)
                 Text("時")
-                    .foregroundStyle(Color.beichenGold)
+                    .foregroundStyle(Color.northStarGold)
                 Picker("分", selection: $birthMinute) {
                     ForEach(0..<60, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
                 }
                 .pickerStyle(.wheel)
                 Text("分")
-                    .foregroundStyle(Color.beichenGold)
+                    .foregroundStyle(Color.northStarGold)
             }
             .frame(height: 160)
             .colorScheme(.dark)
             Text(shichenHint)
-                .font(BeiChenType.caption(13))
-                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarParchment.opacity(0.65))
             Spacer()
         }
         .padding(.top, 36)
@@ -168,22 +168,22 @@ struct OnboardingView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(item.nameZh)
-                                        .font(BeiChenType.body(17, weight: .medium))
-                                        .foregroundStyle(Color.beichenParchment)
+                                        .font(NorthStarType.body(17, weight: .medium))
+                                        .foregroundStyle(Color.northStarParchment)
                                     Text(item.nameEn)
-                                        .font(BeiChenType.caption(12))
-                                        .foregroundStyle(Color.beichenGold.opacity(0.7))
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarGold.opacity(0.7))
                                 }
                                 Spacer()
                                 if city.id == item.id {
                                     Circle()
-                                        .fill(Color.beichenCinnabar)
+                                        .fill(Color.northStarCinnabar)
                                         .frame(width: 8, height: 8)
                                 }
                             }
                             .padding(.vertical, 14)
                         }
-                        Rectangle().fill(Color.beichenParchment.opacity(0.08)).frame(height: 1)
+                        Rectangle().fill(Color.northStarParchment.opacity(0.08)).frame(height: 1)
                     }
                 }
             }
@@ -192,19 +192,19 @@ struct OnboardingView: View {
             Toggle(isOn: $enableReminders) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("每天早上提醒我")
-                        .font(BeiChenType.body(16, weight: .medium))
-                        .foregroundStyle(Color.beichenParchment)
+                        .font(NorthStarType.body(16, weight: .medium))
+                        .foregroundStyle(Color.northStarParchment)
                     Text("本地 08:00 通知 · 不需伺服器")
-                        .font(BeiChenType.caption(12))
-                        .foregroundStyle(Color.beichenGold.opacity(0.75))
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
             }
-            .tint(Color.beichenCinnabar)
+            .tint(Color.northStarCinnabar)
             .padding(.top, 8)
 
             Text("\(Brand.privacyPromiseZh)每日核心建議可在裝置上完成。")
-                .font(BeiChenType.caption(11))
-                .foregroundStyle(Color.beichenParchment.opacity(0.45))
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
                 .lineSpacing(3)
                 .padding(.top, 4)
 
@@ -219,21 +219,21 @@ struct OnboardingView: View {
                 Button("返回") {
                     withAnimation(.easeInOut(duration: 0.28)) { step -= 1 }
                 }
-                .font(BeiChenType.body(16, weight: .medium))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.body(16, weight: .medium))
+                .foregroundStyle(Color.northStarGold)
             }
             Spacer()
             Button(action: primaryAction) {
                 Group {
                     if isSaving {
-                        ProgressView().tint(Color.beichenParchment)
+                        ProgressView().tint(Color.northStarParchment)
                     } else {
                         Text(step == 0 ? "開始" : (step >= totalSteps - 1 ? "進入 \(Brand.appName)" : "繼續"))
                     }
                 }
                 .frame(minWidth: 132)
             }
-            .buttonStyle(BeiChenPrimaryButtonStyle())
+            .buttonStyle(NorthStarPrimaryButtonStyle())
             .disabled(isSaving)
         }
         .padding(24)
@@ -242,11 +242,11 @@ struct OnboardingView: View {
     private func stepTitle(_ title: String, subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(BeiChenType.display(32))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(32))
+                .foregroundStyle(Color.northStarParchment)
             Text(subtitle)
-                .font(BeiChenType.body(15))
-                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+                .font(NorthStarType.body(15))
+                .foregroundStyle(Color.northStarParchment.opacity(0.65))
         }
     }
 
@@ -255,14 +255,14 @@ struct OnboardingView: View {
             gender = value
         } label: {
             Text(label)
-                .font(BeiChenType.display(22, weight: .medium))
-                .foregroundStyle(gender == value ? Color.beichenParchment : Color.beichenParchment.opacity(0.4))
+                .font(NorthStarType.display(22, weight: .medium))
+                .foregroundStyle(gender == value ? Color.northStarParchment : Color.northStarParchment.opacity(0.4))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .overlay(
                     Rectangle()
                         .stroke(
-                            gender == value ? Color.beichenCinnabar : Color.beichenParchment.opacity(0.15),
+                            gender == value ? Color.northStarCinnabar : Color.northStarParchment.opacity(0.15),
                             lineWidth: gender == value ? 1.5 : 1
                         )
                 )

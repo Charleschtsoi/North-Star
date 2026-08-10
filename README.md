@@ -11,7 +11,7 @@ Technical IDs may still say `beichen` (bundle id, Fly app) until a later migrati
 ## Repository layout
 
 ```text
-├── ios/                 # SwiftUI app (XcodeGen → BeiChen.xcodeproj)
+├── ios/                 # SwiftUI app (XcodeGen → NorthStar.xcodeproj)
 ├── backend/             # FastAPI API (+ Dockerfile for Fly.io / later ECS)
 ├── infra/               # docker-compose (Postgres 16 / Redis 7) + Terraform staging
 ├── config/              # Shared env templates (dev / staging / prod)
@@ -31,12 +31,12 @@ Stateless chart API for optional dual-chart sync. Daily 八字 stays on-device.
 
 ```bash
 cd backend
-# once: fly auth login && fly apps create beichen-api
+# once: fly auth login && fly apps create northstar-api
 ./scripts/fly_deploy.sh
 # docs: backend/FLY.md
 ```
 
-Default app: `beichen-api` in region `sin`, scale-to-zero. No separate GitHub repo — deploy this monorepo’s `backend/`.
+Default app: `northstar-api` in region `sin`, scale-to-zero. No separate GitHub repo — deploy this monorepo’s `backend/`.
 
 ## Staging AWS (Terraform, ap-southeast-1) — defer until scale
 
@@ -52,7 +52,7 @@ Infrastructure-as-code under `infra/terraform/staging` provisions:
 cd infra/terraform/staging
 terraform init
 terraform plan -var="api_image=<ecr-uri>"
-# terraform apply  # requires AWS credentials for the BeiChen account
+# terraform apply  # requires AWS credentials for the NorthStar Apple/AWS account
 ```
 
 ## Prerequisites
@@ -77,7 +77,7 @@ API listens on `http://127.0.0.1:8000`.
 
 ```bash
 curl http://127.0.0.1:8000/health
-# {"status":"ok","service":"BeiChen","env":"dev",...}
+# {"status":"ok","service":"NorthStar","env":"dev",...}
 ```
 
 ### Tests
@@ -96,10 +96,10 @@ APP_ENV=dev pytest -q
 cd ios
 chmod +x scripts/generate_project.sh
 ./scripts/generate_project.sh
-open BeiChen.xcodeproj
+open NorthStar.xcodeproj
 ```
 
-1. Select the **BeiChen** scheme, an iPhone simulator (iOS 17+).
+1. Select the **NorthStar** scheme, an iPhone simulator (iOS 17+).
 2. Ensure the API is running locally.
 3. Run (⌘R). The home screen calls `GET /health`.
 
@@ -116,7 +116,7 @@ curl -s http://127.0.0.1:8000/health
 # POST /charts/generate → 八字 + 紫微 JSON
 ```
 
-iOS flow: birth onboarding → identity card → 八字 / 紫微 toggle. Requires a reachable API (`API_BASE_URL` in `ios/Config/*.xcconfig`). `api.beichen.app` is not live until AWS prod is applied.
+iOS flow: birth onboarding → identity card → 八字 / 紫微 toggle. Requires a reachable API (`API_BASE_URL` in `ios/Config/*.xcconfig`). `api.northstar.app` is not live until AWS prod is applied.
 
 ### TestFlight
 
@@ -133,8 +133,8 @@ cd ios && ./scripts/beta_testflight.sh
 | Xcode config | `API_ENVIRONMENT` | `API_BASE_URL` |
 | --- | --- | --- |
 | Debug | `dev` | `http://127.0.0.1:8000` |
-| Staging | `staging` | `https://api.staging.beichen.app` |
-| Release | `prod` | `https://api.beichen.app` |
+| Staging | `staging` | `https://api.staging.northstar.app` |
+| Release | `prod` | `https://api.northstar.app` |
 
 Defined in `ios/Config/*.xcconfig` and mirrored by `config/env.*.example` for the API.
 

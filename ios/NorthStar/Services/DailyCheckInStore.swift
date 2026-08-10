@@ -2,8 +2,8 @@ import Foundation
 
 /// Local streak / check-in persistence (no backend required).
 enum DailyCheckInStore {
-    private static let dayKey = "beichen.daily.checkedDay"
-    private static let streakKey = "beichen.daily.streak"
+    private static let dayKey = "northstar.daily.checkedDay"
+    private static let streakKey = "northstar.daily.streak"
 
     private static var dayFormatter: DateFormatter {
         let f = DateFormatter()

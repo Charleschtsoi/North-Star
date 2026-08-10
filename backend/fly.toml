@@ -1,11 +1,13 @@
-# BeiChen API — Fly.io (cost-first Tier 1 sync host).
+# NorthStar API — Fly.io (cost-first Tier 1 sync host).
 # Deploy from this directory: `fly deploy`
 # Docs: backend/FLY.md
 #
 # App name is set on first `fly launch` / `fly apps create`.
 # Override with: fly deploy --app <name>
+#
+# Bundle ID for iOS stays app.beichen.ios (ASC locked). Fly/API host uses northstar.
 
-app = "beichen-api"
+app = "northstar-api"
 primary_region = "sin"
 
 [build]
@@ -13,7 +15,7 @@ primary_region = "sin"
 
 [env]
   APP_ENV = "prod"
-  APP_NAME = "BeiChen"
+  APP_NAME = "NorthStar"
   DEBUG = "false"
   API_HOST = "0.0.0.0"
   API_PORT = "8000"

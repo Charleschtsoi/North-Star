@@ -3,8 +3,8 @@ import UserNotifications
 
 /// Local morning reminder (NS-34 / NS-61 slice) — no APNs server required.
 enum DailyReminderScheduler {
-    static let notificationID = "beichen.daily.morning"
-    private static let enabledKey = "beichen.daily.remindersEnabled"
+    static let notificationID = "northstar.daily.morning"
+    private static let enabledKey = "northstar.daily.remindersEnabled"
 
     static var isEnabled: Bool {
         get { UserDefaults.standard.bool(forKey: enabledKey) }
@@ -32,7 +32,7 @@ enum DailyReminderScheduler {
         content.title = "\(Brand.appName) · 今日指引"
         content.body = DailyGuidanceLibrary.notificationBody(for: nextFire, profile: profile)
         content.sound = .default
-        content.userInfo = ["beichen_day": dayKey(nextFire)]
+        content.userInfo = ["northstar_day": dayKey(nextFire)]
 
         let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
         let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)

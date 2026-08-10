@@ -4,7 +4,7 @@ default_platform(:ios)
 
 # Fastlane sets cwd to ios/fastlane/ — always resolve paths from ios/.
 IOS_ROOT = File.expand_path("..", __dir__)
-PROJECT = File.join(IOS_ROOT, "BeiChen.xcodeproj")
+PROJECT = File.join(IOS_ROOT, "NorthStar.xcodeproj")
 BUILD_DIR = File.join(IOS_ROOT, "build")
 APP_IDENTIFIER = "app.beichen.ios"
 
@@ -184,7 +184,7 @@ platform :ios do
 
     team_id = ENV["BEICHEN_DEVELOPMENT_TEAM"].to_s
     configuration = (options[:configuration] || ENV["BETA_CONFIGURATION"] || "Release").to_s
-    scheme = (options[:scheme] || (configuration == "Staging" ? "BeiChen-Staging" : "BeiChen")).to_s
+    scheme = (options[:scheme] || (configuration == "Staging" ? "NorthStar-Staging" : "NorthStar")).to_s
     skip_waiting = options[:skip_waiting_for_build_processing] != false
 
     api_key = api_key_from_env
@@ -213,7 +213,7 @@ platform :ios do
       clean: true,
       export_method: "app-store",
       output_directory: BUILD_DIR,
-      output_name: "BeiChen",
+      output_name: "NorthStar",
       xcargs: xcargs,
       export_options: export_options(signing_style: signing_style, team_id: team_id)
     )
@@ -221,7 +221,7 @@ platform :ios do
     changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "北辰 internal TestFlight build #{build_number}"
     upload_ipa_with_retries!(
       api_key: api_key,
-      ipa: File.join(BUILD_DIR, "BeiChen.ipa"),
+      ipa: File.join(BUILD_DIR, "NorthStar.ipa"),
       changelog: changelog,
       skip_waiting: skip_waiting
     )
@@ -229,14 +229,14 @@ platform :ios do
     UI.success("Uploaded build #{build_number} (#{configuration}) to TestFlight.")
   end
 
-  desc "Re-upload an existing ios/build/BeiChen.ipa (retry after ASC network drops)"
+  desc "Re-upload an existing ios/build/NorthStar.ipa (retry after ASC network drops)"
   lane :upload_ipa do |options|
     api_key = api_key_from_env
-    raw = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "BeiChen.ipa")).to_s
+    raw = (options[:ipa] || ENV["BETA_IPA"] || File.join(BUILD_DIR, "NorthStar.ipa")).to_s
     # Fastlane cwd is ios/fastlane/ — resolve relative paths against ios/.
     ipa = File.expand_path(raw, IOS_ROOT)
     unless File.exist?(ipa)
-      alt = File.join(BUILD_DIR, "BeiChen.ipa")
+      alt = File.join(BUILD_DIR, "NorthStar.ipa")
       ipa = alt if File.exist?(alt)
     end
     UI.user_error!(
@@ -277,7 +277,7 @@ platform :ios do
                     end
 
     configuration = (options[:configuration] || "Release").to_s
-    scheme = (options[:scheme] || (configuration == "Staging" ? "BeiChen-Staging" : "BeiChen")).to_s
+    scheme = (options[:scheme] || (configuration == "Staging" ? "NorthStar-Staging" : "NorthStar")).to_s
     xcargs = "DEVELOPMENT_TEAM=#{team_id}"
     xcargs += " -allowProvisioningUpdates" if signing_style == "automatic"
 
@@ -288,7 +288,7 @@ platform :ios do
       clean: true,
       export_method: "app-store",
       output_directory: BUILD_DIR,
-      output_name: "BeiChen",
+      output_name: "NorthStar",
       xcargs: xcargs,
       export_options: export_options(signing_style: signing_style, team_id: team_id)
     )

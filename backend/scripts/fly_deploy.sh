@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy BeiChen API to Fly.io from the monorepo backend/.
+# Deploy NorthStar API to Fly.io from the monorepo backend/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -9,7 +9,7 @@ if ! command -v fly >/dev/null 2>&1 && ! command -v flyctl >/dev/null 2>&1; then
 fi
 
 FLY_BIN="$(command -v fly || command -v flyctl)"
-APP_NAME="${FLY_APP:-beichen-api}"
+APP_NAME="${FLY_APP:-northstar-api}"
 
 echo "Deploying $APP_NAME from $(pwd)…"
 "$FLY_BIN" deploy --app "$APP_NAME" --remote-only "$@"
@@ -18,4 +18,4 @@ echo
 echo "Health:"
 curl -fsS "https://${APP_NAME}.fly.dev/health" || true
 echo
-echo "Next: set ios/Config/Release.xcconfig API_BASE_URL to https://${APP_NAME}.fly.dev (or api.beichen.app after certs)."
+echo "Next: set ios/Config/Release.xcconfig API_BASE_URL to https://${APP_NAME}.fly.dev (or api.northstar.app after certs)."

@@ -41,7 +41,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "assets" {
 
 resource "aws_cloudfront_origin_access_control" "assets" {
   name                              = "${var.name_prefix}-oac"
-  description                       = "OAC for BeiChen share assets"
+  description                       = "OAC for NorthStar share assets"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -50,7 +50,7 @@ resource "aws_cloudfront_origin_access_control" "assets" {
 resource "aws_cloudfront_distribution" "assets" {
   enabled             = true
   is_ipv6_enabled     = true
-  comment             = "BeiChen share assets CDN"
+  comment             = "NorthStar share assets CDN"
   default_root_object = "index.html"
   price_class         = "PriceClass_200"
 

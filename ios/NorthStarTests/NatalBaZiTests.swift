@@ -1,5 +1,5 @@
 import XCTest
-@testable import BeiChen
+@testable import NorthStar
 
 final class NatalBaZiTests: XCTestCase {
     func testAlexHongKongPillarsMatchEngineGolden() {

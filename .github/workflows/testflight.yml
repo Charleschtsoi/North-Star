@@ -14,7 +14,7 @@ on:
       changelog:
         description: "What to Test notes for this build"
         required: false
-        default: "北辰 internal TestFlight build"
+        default: "NorthStar internal TestFlight build"
   push:
     tags:
       - "ios-beta-*"
@@ -45,7 +45,7 @@ jobs:
       BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
       BUILD_PROVISION_PROFILE_NAME: ${{ secrets.BUILD_PROVISION_PROFILE_NAME }}
       BETA_CONFIGURATION: ${{ github.event.inputs.configuration || 'Release' }}
-      BETA_CHANGELOG: ${{ github.event.inputs.changelog || '北辰 internal TestFlight build' }}
+      BETA_CHANGELOG: ${{ github.event.inputs.changelog || 'NorthStar internal TestFlight build' }}
       FASTLANE_SKIP_UPDATE_CHECK: "1"
     steps:
       - name: Checkout
@@ -94,7 +94,7 @@ jobs:
           set -euo pipefail
           chmod +x scripts/beta_testflight.sh
           if [[ "${BETA_CONFIGURATION}" == "Staging" ]]; then
-            bundle exec fastlane beta configuration:Staging scheme:BeiChen-Staging
+            bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
           else
-            bundle exec fastlane beta configuration:Release scheme:BeiChen
+            bundle exec fastlane beta configuration:Release scheme:NorthStar
           fi

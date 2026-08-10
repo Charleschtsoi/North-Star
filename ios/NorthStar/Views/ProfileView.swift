@@ -12,12 +12,12 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                InkWashBackground(accent: .beichenGold)
+                InkWashBackground(accent: .northStarGold)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         Text("我的")
-                            .font(BeiChenType.display(34))
-                            .foregroundStyle(Color.beichenParchment)
+                            .font(NorthStarType.display(34))
+                            .foregroundStyle(Color.northStarParchment)
 
                         if let profile {
                             section("出生") {
@@ -36,14 +36,14 @@ struct ProfileView: View {
                                 Toggle(isOn: $remindersOn) {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text("每日早上提醒")
-                                            .font(BeiChenType.body(16, weight: .medium))
-                                            .foregroundStyle(Color.beichenParchment)
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
                                         Text("本地 08:00 · 無需伺服器")
-                                            .font(BeiChenType.caption(12))
-                                            .foregroundStyle(Color.beichenGold.opacity(0.75))
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.75))
                                     }
                                 }
-                                .tint(Color.beichenCinnabar)
+                                .tint(Color.northStarCinnabar)
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
                                 }
@@ -55,7 +55,7 @@ struct ProfileView: View {
                                 } label: {
                                     Text(environment.isGeneratingChart ? "同步中…" : "同步完整雙盤")
                                 }
-                                .buttonStyle(BeiChenPrimaryButtonStyle())
+                                .buttonStyle(NorthStarPrimaryButtonStyle())
                                 .disabled(environment.isGeneratingChart)
 
                                 row("環境", environment.stage.rawValue.uppercased())
@@ -64,21 +64,21 @@ struct ProfileView: View {
                                 row("狀態", environment.apiReachable ? "可連線" : "離線")
                                 if let statusMessage {
                                     Text(statusMessage)
-                                        .font(BeiChenType.caption(12))
-                                        .foregroundStyle(Color.beichenCinnabar)
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarCinnabar)
                                 }
                             }
                         }
 
                         Text(Brand.privacyPromiseZh)
-                            .font(BeiChenType.caption(11))
-                            .foregroundStyle(Color.beichenParchment.opacity(0.4))
+                            .font(NorthStarType.caption(11))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.4))
                             .lineSpacing(3)
                             .padding(.top, 8)
 
                         Text(Brand.wellnessFooterZh)
-                            .font(BeiChenType.caption(11))
-                            .foregroundStyle(Color.beichenParchment.opacity(0.35))
+                            .font(NorthStarType.caption(11))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.35))
                     }
                     .padding(22)
                     .padding(.bottom, 40)
@@ -92,8 +92,8 @@ struct ProfileView: View {
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title)
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
                 .tracking(3)
             content()
         }
@@ -102,12 +102,12 @@ struct ProfileView: View {
     private func row(_ label: String, _ value: String) -> some View {
         HStack {
             Text(label)
-                .font(BeiChenType.body(14))
-                .foregroundStyle(Color.beichenParchment.opacity(0.55))
+                .font(NorthStarType.body(14))
+                .foregroundStyle(Color.northStarParchment.opacity(0.55))
             Spacer()
             Text(value)
-                .font(BeiChenType.body(14, weight: .medium))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.body(14, weight: .medium))
+                .foregroundStyle(Color.northStarParchment)
                 .multilineTextAlignment(.trailing)
         }
         .padding(.vertical, 4)

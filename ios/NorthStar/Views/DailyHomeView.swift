@@ -57,17 +57,17 @@ struct DailyHomeView: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(Brand.appName)
-                    .font(BeiChenType.display(34))
-                    .foregroundStyle(Color.beichenParchment)
+                    .font(NorthStarType.display(34))
+                    .foregroundStyle(Color.northStarParchment)
                 Text(todayLabel)
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold.opacity(0.85))
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold.opacity(0.85))
                     .tracking(1.2)
             }
             Spacer()
             Text(identityChip(profile, guidance: guidance))
-                .font(BeiChenType.caption(11))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarGold)
                 .multilineTextAlignment(.trailing)
                 .opacity(appear ? 1 : 0)
         }
@@ -77,30 +77,30 @@ struct DailyHomeView: View {
         VStack(alignment: .leading, spacing: 18) {
             if let dm = guidance.dayMasterLabelZh, let dayPillar = guidance.dayPillarLabel {
                 Text("\(dm)  ·  流日\(dayPillar)")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold.opacity(0.9))
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold.opacity(0.9))
                     .tracking(1.2)
                     .opacity(appear ? 1 : 0)
             }
 
             Text(guidance.headline)
-                .font(BeiChenType.display(36))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(36))
+                .foregroundStyle(Color.northStarParchment)
                 .lineSpacing(6)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 16)
 
             Text(guidance.body)
-                .font(BeiChenType.body(17))
-                .foregroundStyle(Color.beichenParchment.opacity(0.88))
+                .font(NorthStarType.body(17))
+                .foregroundStyle(Color.northStarParchment.opacity(0.88))
                 .lineSpacing(6)
                 .fixedSize(horizontal: false, vertical: true)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 10)
 
             Text("今日焦點  ·  \(guidance.focus)")
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenCinnabar)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarCinnabar)
                 .tracking(1.5)
                 .opacity(appear ? 1 : 0)
         }
@@ -109,8 +109,8 @@ struct DailyHomeView: View {
     private func categoryPager(_ guidance: DailyGuidance) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("今日四象")
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenGold.opacity(0.8))
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold.opacity(0.8))
                 .tracking(2)
 
             TabView(selection: $selectedCategory) {
@@ -118,16 +118,16 @@ struct DailyHomeView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(cat.title)
-                                .font(BeiChenType.display(22))
-                                .foregroundStyle(Color.beichenParchment)
+                                .font(NorthStarType.display(22))
+                                .foregroundStyle(Color.northStarParchment)
                             Spacer()
                             Text("\(cat.score)")
-                                .font(BeiChenType.display(40, weight: .medium))
-                                .foregroundStyle(Color.beichenCinnabar)
+                                .font(NorthStarType.display(40, weight: .medium))
+                                .foregroundStyle(Color.northStarCinnabar)
                         }
                         Text(cat.line)
-                            .font(BeiChenType.body(15))
-                            .foregroundStyle(Color.beichenParchment.opacity(0.8))
+                            .font(NorthStarType.body(15))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
@@ -135,7 +135,7 @@ struct DailyHomeView: View {
                     .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
                     .overlay(
                         Rectangle()
-                            .stroke(Color.beichenGold.opacity(0.22), lineWidth: 1)
+                            .stroke(Color.northStarGold.opacity(0.22), lineWidth: 1)
                     )
                     .tag(index)
                 }
@@ -149,26 +149,26 @@ struct DailyHomeView: View {
         HStack(alignment: .top, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("宜")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
                     .tracking(3)
                 ForEach(guidance.doList, id: \.self) { item in
                     Text(item)
-                        .font(BeiChenType.body(15))
-                        .foregroundStyle(Color.beichenParchment)
+                        .font(NorthStarType.body(15))
+                        .foregroundStyle(Color.northStarParchment)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("忌")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenCinnabar.opacity(0.9))
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarCinnabar.opacity(0.9))
                     .tracking(3)
                 ForEach(guidance.dontList, id: \.self) { item in
                     Text(item)
-                        .font(BeiChenType.body(15))
-                        .foregroundStyle(Color.beichenParchment.opacity(0.85))
+                        .font(NorthStarType.body(15))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.85))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -180,7 +180,7 @@ struct DailyHomeView: View {
             Button(action: performCheckIn) {
                 Text(checkedIn ? "今日已讀" : "收下今日指引")
             }
-            .buttonStyle(BeiChenPrimaryButtonStyle())
+            .buttonStyle(NorthStarPrimaryButtonStyle())
             .disabled(checkedIn)
             .sensoryFeedback(.success, trigger: checkedIn)
             .opacity(appear ? 1 : 0)
@@ -188,13 +188,13 @@ struct DailyHomeView: View {
             HStack {
                 if streak > 0 {
                     Text(checkedIn ? "連續 \(streak) 天回來對齊自己" : "連續紀錄 \(streak) 天")
-                        .font(BeiChenType.caption(12))
-                        .foregroundStyle(Color.beichenGold.opacity(0.75))
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
                 Spacer()
                 Text(environment.chartSyncLabel)
-                    .font(BeiChenType.caption(11))
-                    .foregroundStyle(Color.beichenParchment.opacity(0.4))
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.4))
             }
         }
     }

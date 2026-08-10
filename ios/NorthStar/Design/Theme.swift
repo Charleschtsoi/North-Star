@@ -2,15 +2,15 @@ import SwiftUI
 
 extension Color {
     /// Product Spec §4.1 水墨 tokens
-    static let beichenInk = Color(red: 26 / 255, green: 26 / 255, blue: 26 / 255) // #1A1A1A
-    static let beichenInkElevated = Color(red: 34 / 255, green: 34 / 255, blue: 34 / 255)
-    static let beichenVoid = Color(red: 12 / 255, green: 12 / 255, blue: 12 / 255)
-    static let beichenCinnabar = Color(red: 196 / 255, green: 30 / 255, blue: 58 / 255) // #C41E3A
-    static let beichenGold = Color(red: 212 / 255, green: 175 / 255, blue: 55 / 255) // #D4AF37
-    static let beichenParchment = Color(red: 245 / 255, green: 240 / 255, blue: 232 / 255) // #F5F0E8
+    static let northStarInk = Color(red: 26 / 255, green: 26 / 255, blue: 26 / 255) // #1A1A1A
+    static let northStarInkElevated = Color(red: 34 / 255, green: 34 / 255, blue: 34 / 255)
+    static let northStarVoid = Color(red: 12 / 255, green: 12 / 255, blue: 12 / 255)
+    static let northStarCinnabar = Color(red: 196 / 255, green: 30 / 255, blue: 58 / 255) // #C41E3A
+    static let northStarGold = Color(red: 212 / 255, green: 175 / 255, blue: 55 / 255) // #D4AF37
+    static let northStarParchment = Color(red: 245 / 255, green: 240 / 255, blue: 232 / 255) // #F5F0E8
 }
 
-enum BeiChenType {
+enum NorthStarType {
     /// Editorial display — Co-Star scale, 水墨 serif.
     static func display(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
         .system(size: size, weight: weight, design: .serif)
@@ -27,16 +27,16 @@ enum BeiChenType {
 
 /// Full-bleed ink-stone atmosphere (not a flat fill).
 struct InkWashBackground: View {
-    var accent: Color = .beichenCinnabar
+    var accent: Color = .northStarCinnabar
 
     var body: some View {
         ZStack {
-            Color.beichenVoid.ignoresSafeArea()
+            Color.northStarVoid.ignoresSafeArea()
             LinearGradient(
                 colors: [
-                    Color.beichenInk.opacity(0.0),
-                    Color.beichenInk,
-                    Color.beichenVoid,
+                    Color.northStarInk.opacity(0.0),
+                    Color.northStarInk,
+                    Color.northStarVoid,
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -50,7 +50,7 @@ struct InkWashBackground: View {
             )
             .ignoresSafeArea()
             RadialGradient(
-                colors: [Color.beichenGold.opacity(0.06), .clear],
+                colors: [Color.northStarGold.opacity(0.06), .clear],
                 center: UnitPoint(x: 0.1, y: 0.75),
                 startRadius: 4,
                 endRadius: 280
@@ -60,14 +60,14 @@ struct InkWashBackground: View {
     }
 }
 
-struct BeiChenPrimaryButtonStyle: ButtonStyle {
+struct NorthStarPrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(BeiChenType.body(17, weight: .semibold))
-            .foregroundStyle(Color.beichenParchment)
+            .font(NorthStarType.body(17, weight: .semibold))
+            .foregroundStyle(Color.northStarParchment)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
-            .background(Color.beichenCinnabar.opacity(configuration.isPressed ? 0.85 : 1))
+            .background(Color.northStarCinnabar.opacity(configuration.isPressed ? 0.85 : 1))
             .opacity(configuration.isPressed ? 0.92 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }

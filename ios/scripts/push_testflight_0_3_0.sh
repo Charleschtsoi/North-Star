@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload BeiChen 0.3.0 (Co-Star × 水墨 offline-first) to TestFlight.
+# Upload NorthStar 0.3.0 (Co-Star × 水墨 offline-first) to TestFlight.
 # Run on a Mac with Xcode, after: git checkout cursor/mvp-usable-slice-8b1b
 set -euo pipefail
 cd "$(dirname "$0")/.."

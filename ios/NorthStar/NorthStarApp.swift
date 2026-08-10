@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct BeiChenApp: App {
+struct NorthStarApp: App {
     @StateObject private var appEnvironment = AppEnvironment.bootstrap()
 
     var sharedModelContainer: ModelContainer = {
@@ -10,7 +10,7 @@ struct BeiChenApp: App {
             LocalUserProfile.self,
         ])
         // v3: cachedNatalJSON for offline 八字 (NS-72); avoids migrate crash vs older stores.
-        let configuration = ModelConfiguration("beichen-v3", isStoredInMemoryOnly: false)
+        let configuration = ModelConfiguration("northstar-v1", isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {

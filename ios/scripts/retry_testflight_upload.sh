@@ -34,7 +34,7 @@ if [[ "${FORCE_IPA_RETRY:-0}" != "1" ]]; then
   echo "Building a fresh IPA with the next TestFlight build number…"
   echo "(Set FORCE_IPA_RETRY=1 only if ASC never registered the previous CFBundleVersion.)"
   # Drop stale artifacts so we don't accidentally re-upload build ≤3.
-  rm -f "$ROOT/build/BeiChen.ipa" "$ROOT/build/BeiChen.app.dSYM.zip" 2>/dev/null || true
+  rm -f "$ROOT/build/NorthStar.ipa" "$ROOT/build/NorthStar.app.dSYM.zip" 2>/dev/null || true
   exec ./scripts/push_testflight_0_4_0.sh
 fi
 
@@ -43,8 +43,8 @@ bundle check >/dev/null 2>&1 || bundle install
 
 CANDIDATES=(
   "${BETA_IPA:-}"
-  "$ROOT/build/BeiChen.ipa"
-  "$ROOT/fastlane/build/BeiChen.ipa"
+  "$ROOT/build/NorthStar.ipa"
+  "$ROOT/fastlane/build/NorthStar.ipa"
 )
 
 IPA=""

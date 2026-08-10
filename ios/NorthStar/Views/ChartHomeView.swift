@@ -34,8 +34,8 @@ struct ChartHomeView: View {
                         }
                         if let err = environment.chartError, environment.chart == nil {
                             Text(err)
-                                .font(BeiChenType.caption(12))
-                                .foregroundStyle(Color.beichenCinnabar)
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarCinnabar)
                         }
                     }
                     .padding(22)
@@ -58,17 +58,17 @@ struct ChartHomeView: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("命盤")
-                    .font(BeiChenType.display(34))
-                    .foregroundStyle(Color.beichenParchment)
+                    .font(NorthStarType.display(34))
+                    .foregroundStyle(Color.northStarParchment)
                 Text("八字 + 紫微")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold.opacity(0.85))
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold.opacity(0.85))
                     .tracking(2)
             }
             Spacer()
             Button("同步") { Task { await regenerate() } }
-                .font(BeiChenType.caption(13))
-                .foregroundStyle(Color.beichenCinnabar)
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarCinnabar)
                 .disabled(environment.isGeneratingChart || profile == nil)
         }
     }
@@ -76,11 +76,11 @@ struct ChartHomeView: View {
     private func identity(_ identity: ChartIdentity) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(identity.summary)
-                .font(BeiChenType.display(30))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(30))
+                .foregroundStyle(Color.northStarParchment)
             Text("你的雙盤身份——不是標籤，是節奏的起點。")
-                .font(BeiChenType.body(14))
-                .foregroundStyle(Color.beichenParchment.opacity(0.65))
+                .font(NorthStarType.body(14))
+                .foregroundStyle(Color.northStarParchment.opacity(0.65))
         }
     }
 
@@ -91,20 +91,20 @@ struct ChartHomeView: View {
                     withAnimation(.easeInOut(duration: 0.2)) { system = item }
                 } label: {
                     Text(item.rawValue)
-                        .font(BeiChenType.body(15, weight: .semibold))
-                        .foregroundStyle(system == item ? Color.beichenParchment : Color.beichenParchment.opacity(0.4))
+                        .font(NorthStarType.body(15, weight: .semibold))
+                        .foregroundStyle(system == item ? Color.northStarParchment : Color.northStarParchment.opacity(0.4))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
                         .overlay(alignment: .bottom) {
                             Rectangle()
-                                .fill(system == item ? Color.beichenCinnabar : Color.clear)
+                                .fill(system == item ? Color.northStarCinnabar : Color.clear)
                                 .frame(height: 2)
                         }
                 }
             }
         }
         .overlay(alignment: .bottom) {
-            Rectangle().fill(Color.beichenParchment.opacity(0.1)).frame(height: 1)
+            Rectangle().fill(Color.northStarParchment.opacity(0.1)).frame(height: 1)
         }
     }
 
@@ -112,21 +112,21 @@ struct ChartHomeView: View {
         let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart)
         return VStack(alignment: .leading, spacing: 16) {
             Text(natal == nil ? "雙盤尚未同步" : "離線八字")
-                .font(BeiChenType.display(28))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(28))
+                .foregroundStyle(Color.northStarParchment)
             Text("每日指引已依生日排盤。連線後點「同步」，可升級完整八字細項與紫微十二宮。")
-                .font(BeiChenType.body(15))
-                .foregroundStyle(Color.beichenParchment.opacity(0.75))
+                .font(NorthStarType.body(15))
+                .foregroundStyle(Color.northStarParchment.opacity(0.75))
                 .lineSpacing(5)
 
             if let natal {
                 Text(natal.identitySummary)
-                    .font(BeiChenType.display(24, weight: .medium))
-                    .foregroundStyle(Color.beichenParchment)
+                    .font(NorthStarType.display(24, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment)
                     .padding(.top, 4)
                 Text("四柱（裝置計算）")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
                     .tracking(2)
                 HStack(spacing: 10) {
                     pillar("年", natal.yearLabel)
@@ -138,24 +138,24 @@ struct ChartHomeView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("出生摘要")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
                     .tracking(2)
                 Text("\(profile.birthYear).\(profile.birthMonth).\(profile.birthDay)  \(String(format: "%02d:%02d", profile.birthHour, profile.birthMinute))")
-                    .font(BeiChenType.display(22, weight: .medium))
-                    .foregroundStyle(Color.beichenParchment)
+                    .font(NorthStarType.display(22, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment)
                 Text("\(profile.cityNameZh)  ·  \(profile.gender == "male" ? "男" : "女")")
-                    .font(BeiChenType.body(14))
-                    .foregroundStyle(Color.beichenParchment.opacity(0.7))
+                    .font(NorthStarType.body(14))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.7))
             }
             .padding(.top, 8)
             Text(environment.chartSyncLabel)
-                .font(BeiChenType.caption(11))
-                .foregroundStyle(Color.beichenParchment.opacity(0.45))
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
             if environment.isGeneratingChart {
                 ProgressView("排盤中…")
-                    .tint(Color.beichenCinnabar)
-                    .foregroundStyle(Color.beichenParchment)
+                    .tint(Color.northStarCinnabar)
+                    .foregroundStyle(Color.northStarParchment)
             }
         }
     }
@@ -163,8 +163,8 @@ struct ChartHomeView: View {
     private func baziSection(_ bazi: BaziChartPayload) -> some View {
         VStack(alignment: .leading, spacing: 20) {
             Text("四柱")
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
                 .tracking(3)
             HStack(spacing: 10) {
                 pillar("年", bazi.labels.year)
@@ -174,41 +174,41 @@ struct ChartHomeView: View {
             }
             if let strength = bazi.elementStrength?.strengthLabelZh {
                 Text("日主氣象  ·  \(strength)")
-                    .font(BeiChenType.body(15))
-                    .foregroundStyle(Color.beichenParchment)
+                    .font(NorthStarType.body(15))
+                    .foregroundStyle(Color.northStarParchment)
             }
             if let lunar = bazi.birth?.lunar?.labelZh {
                 Text(lunar)
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenParchment.opacity(0.55))
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.55))
             }
             if let ratios = bazi.elementStrength?.fiveElements?.ratiosZh {
                 Text("五行")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
                     .tracking(3)
                     .padding(.top, 4)
                 ForEach(Array(ratios.keys.sorted()), id: \.self) { key in
                     let value = ratios[key] ?? 0
                     HStack(spacing: 10) {
                         Text(key)
-                            .font(BeiChenType.body(14, weight: .medium))
+                            .font(NorthStarType.body(14, weight: .medium))
                             .frame(width: 22, alignment: .leading)
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
-                                Rectangle().fill(Color.beichenParchment.opacity(0.08))
+                                Rectangle().fill(Color.northStarParchment.opacity(0.08))
                                 Rectangle()
-                                    .fill(Color.beichenCinnabar.opacity(0.9))
+                                    .fill(Color.northStarCinnabar.opacity(0.9))
                                     .frame(width: max(3, geo.size.width * value))
                             }
                         }
                         .frame(height: 3)
                         Text("\(Int((value * 100).rounded()))")
-                            .font(BeiChenType.caption(12))
+                            .font(NorthStarType.caption(12))
                             .monospacedDigit()
                             .frame(width: 28, alignment: .trailing)
                     }
-                    .foregroundStyle(Color.beichenParchment)
+                    .foregroundStyle(Color.northStarParchment)
                 }
             }
         }
@@ -217,43 +217,43 @@ struct ChartHomeView: View {
     private func pillar(_ title: String, _ value: String) -> some View {
         VStack(spacing: 10) {
             Text(title)
-                .font(BeiChenType.caption(11))
-                .foregroundStyle(Color.beichenGold.opacity(0.8))
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarGold.opacity(0.8))
             Text(value)
-                .font(BeiChenType.display(22, weight: .medium))
-                .foregroundStyle(Color.beichenParchment)
+                .font(NorthStarType.display(22, weight: .medium))
+                .foregroundStyle(Color.northStarParchment)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .overlay(Rectangle().stroke(Color.beichenGold.opacity(0.2), lineWidth: 1))
+        .overlay(Rectangle().stroke(Color.northStarGold.opacity(0.2), lineWidth: 1))
     }
 
     private func ziweiSection(_ ziwei: ZiWeiChartPayload) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             if let ju = ziwei.wuxingJu?.nameZh {
                 Text(ju)
-                    .font(BeiChenType.body(15, weight: .medium))
-                    .foregroundStyle(Color.beichenCinnabar)
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarCinnabar)
             }
             Text("十二宮")
-                .font(BeiChenType.caption(12))
-                .foregroundStyle(Color.beichenGold)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
                 .tracking(3)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
                 ForEach(ziwei.palaces) { palace in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
                             Text(palace.name)
-                                .font(BeiChenType.caption(11))
-                                .foregroundStyle(palace.isLife ? Color.beichenCinnabar : Color.beichenGold)
+                                .font(NorthStarType.caption(11))
+                                .foregroundStyle(palace.isLife ? Color.northStarCinnabar : Color.northStarGold)
                             Spacer()
                             Text(palace.branch)
-                                .font(BeiChenType.caption(10))
-                                .foregroundStyle(Color.beichenParchment.opacity(0.5))
+                                .font(NorthStarType.caption(10))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.5))
                         }
                         Text(palace.stars.map(\.nameZh).joined(separator: " "))
-                            .font(BeiChenType.caption(10))
-                            .foregroundStyle(Color.beichenParchment.opacity(0.9))
+                            .font(NorthStarType.caption(10))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
                             .lineLimit(3)
                             .frame(maxWidth: .infinity, minHeight: 34, alignment: .topLeading)
                     }
@@ -261,7 +261,7 @@ struct ChartHomeView: View {
                     .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
                     .overlay(
                         Rectangle().stroke(
-                            palace.isLife ? Color.beichenCinnabar.opacity(0.7) : Color.beichenGold.opacity(0.18),
+                            palace.isLife ? Color.northStarCinnabar.opacity(0.7) : Color.northStarGold.opacity(0.18),
                             lineWidth: palace.isLife ? 1.2 : 1
                         )
                     )
@@ -269,14 +269,14 @@ struct ChartHomeView: View {
             }
             if let transforms = ziwei.sihua?.transforms, !transforms.isEmpty {
                 Text("生年四化")
-                    .font(BeiChenType.caption(12))
-                    .foregroundStyle(Color.beichenGold)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
                     .tracking(3)
                     .padding(.top, 6)
                 ForEach(Array(transforms.enumerated()), id: \.offset) { _, t in
                     Text("\(t.kindZh ?? "")  ·  \(t.starNameZh ?? "")")
-                        .font(BeiChenType.body(14))
-                        .foregroundStyle(Color.beichenParchment)
+                        .font(NorthStarType.body(14))
+                        .foregroundStyle(Color.northStarParchment)
                 }
             }
         }

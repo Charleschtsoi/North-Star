@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local / CI helper: archive BeiChen and upload to TestFlight via Fastlane.
+# Local / CI helper: archive NorthStar and upload to TestFlight via Fastlane.
 # Prerequisites: macOS + Xcode 16+, XcodeGen, Ruby gems (bundle install),
 # and the secrets documented in ios/TESTFLIGHT.md.
 set -euo pipefail

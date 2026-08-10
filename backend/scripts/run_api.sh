@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run BeiChen API locally (chart generation + health).
+# Run NorthStar API locally (chart generation + health).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="${PYTHONPATH:-}:$(pwd)"

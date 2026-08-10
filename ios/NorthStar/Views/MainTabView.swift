@@ -31,12 +31,12 @@ struct MainTabView: View {
                 .tabItem { Label("我的", systemImage: "person") }
                 .tag(4)
         }
-        .tint(Color.beichenCinnabar)
+        .tint(Color.northStarCinnabar)
         .preferredColorScheme(.dark)
         .onAppear {
             let appearance = UITabBarAppearance()
             appearance.configureWithOpaqueBackground()
-            appearance.backgroundColor = UIColor(Color.beichenVoid)
+            appearance.backgroundColor = UIColor(Color.northStarVoid)
             UITabBar.appearance().standardAppearance = appearance
             UITabBar.appearance().scrollEdgeAppearance = appearance
         }
