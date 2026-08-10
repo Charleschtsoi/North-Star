@@ -60,19 +60,23 @@ Until one of those is set, use **local Mac** upload (automatic signing via Xcode
 ### Option A — Local Mac (fastest first build)
 
 ```bash
-cd ios
-cp Config/Local.xcconfig.example Config/Local.xcconfig
-# edit Local.xcconfig → BEICHEN_DEVELOPMENT_TEAM
+cd ~/Developer/North-Star
+git fetch origin && git checkout main && git pull origin main
 
-export BEICHEN_DEVELOPMENT_TEAM=XXXXXXXXXX
-export APP_STORE_CONNECT_API_KEY_ID=...
-export APP_STORE_CONNECT_API_ISSUER_ID=...
-export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat AuthKey_XXXX.p8)"
+cd ios
+cp -n Config/Local.xcconfig.example Config/Local.xcconfig
+# edit Local.xcconfig → BEICHEN_DEVELOPMENT_TEAM=BKJ456P59V (if needed)
+
+export BEICHEN_DEVELOPMENT_TEAM=BKJ456P59V
+export APP_STORE_CONNECT_API_KEY_ID=KR4MQ2XVQW
+export APP_STORE_CONNECT_API_ISSUER_ID=1db5c36d-0f63-4200-bff9-d6e28c05580e
+export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat ~/Downloads/AuthKey_KR4MQ2XVQW.p8)"
 
 brew install xcodegen
 bundle install
-chmod +x scripts/beta_testflight.sh
-./scripts/beta_testflight.sh
+chmod +x scripts/push_testflight_0_5_0.sh scripts/beta_testflight.sh
+./scripts/generate_project.sh
+./scripts/push_testflight_0_5_0.sh
 # Staging build:
 # bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
 ```
@@ -101,21 +105,22 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version **0.4.0** — offline 八字 daily suggestions (NS-72–76): on-device natal cast, 流日 guidance, personalised local push, non-blocking dual-chart sync.
+Marketing version **0.5.0** (build **5**) — what to verify in TestFlight:
 
-Previous **0.3.0** — Co-Star-style × 水墨 offline-first MVP shell:
+- Splash / home label / push title show **NorthStar**
+- Offline **每日** 流日 after onboarding (NS-72–76)
+- **命盤**: natal life brief (子平 日主×月令) + 格局／喜用 + sparse 神煞小注 (NS-12, NS-83–85)
+- No fear-based 災煞 chips (喪門／血刃 etc.)
+- Optional dual-chart sync when API reachable (`northstar-api.fly.dev`)
 
-- Sparse onboarding (splash → birth → city → local reminder)
-- **每日** editorial home: headline, 四象 pager, 宜忌, check-in (no API)
-- Five-tab shell: 每日 / 命盤 / 合盤 / 探索 / 我的
-- **命盤** syncs 八字/紫微 when API reachable; otherwise birth summary
-- Local 08:00 reminder
+Previous **0.4.0** — offline 八字 daily only.  
+Previous **0.3.0** — Co-Star × 水墨 shell (tabs + offline ritual).
 
 Optional API (full dual chart):
 
-1. `cd backend && ./scripts/run_api.sh`
-2. Tunnel HTTPS → set `API_BASE_URL` in `ios/Config/Release.xcconfig`
-3. Re-run `./scripts/beta_testflight.sh`
+1. `cd backend && ./scripts/fly_deploy.sh` (or `./scripts/run_api.sh` locally)
+2. Confirm `API_BASE_URL` in `ios/Config/Release.xcconfig` → `https://northstar-api.fly.dev`
+3. Re-run `./scripts/push_testflight_0_5_0.sh`
 
 App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
 
@@ -126,7 +131,7 @@ App Store **public production** still needs NS-51 (listing copy, privacy policy,
 Build/signing usually succeeded; App Store Connect dropped mid-upload. Prefer **retry IPA only** (no rebuild):
 
 ```bash
-cd ~/Developer/North-Star && git pull origin cursor/mvp-usable-slice-8b1b
+cd ~/Developer/North-Star && git pull origin main
 cd ios
 # if build/NorthStar.ipa still exists from the failed run:
 ./scripts/retry_testflight_upload.sh
@@ -135,7 +140,7 @@ cd ios
 If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
 
 ```bash
-./scripts/push_testflight_0_4_0.sh
+./scripts/push_testflight_0_5_0.sh
 ```
 
 Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Upload NorthStar 0.4.0 (Co-Star × 水墨 offline-first) to TestFlight.
-# Run on a Mac with Xcode, after: git checkout cursor/mvp-usable-slice-8b1b
+# Upload NorthStar 0.4.0 (legacy). Prefer ./scripts/push_testflight_0_5_0.sh on main.
+# Run on a Mac with Xcode, after: git checkout main && git pull
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
