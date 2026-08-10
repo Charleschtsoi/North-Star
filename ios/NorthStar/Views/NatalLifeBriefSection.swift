@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Sparse natal life brief block for 命盤 (NS-85).
+/// Sparse natal life brief for 命盤 — 子平日主 × 月令 × 十神 (NS-85).
 struct NatalLifeBriefSection: View {
     let brief: NatalLifeBrief
 
@@ -11,20 +11,29 @@ struct NatalLifeBriefSection: View {
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarGold)
                     .tracking(2)
+                Text(brief.schoolFrame)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.55))
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 Text("\(brief.dayMasterLabelZh)  ·  \(brief.elementTitle)")
                     .font(NorthStarType.display(26, weight: .medium))
                     .foregroundStyle(Color.northStarParchment)
+                    .padding(.top, 4)
                 Text(brief.stemFlavor)
                     .font(NorthStarType.body(14))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.7))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.72))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(brief.character)
                     .font(NorthStarType.body(16))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.88))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.9))
                     .lineSpacing(5)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
+                    .padding(.top, 2)
             }
+
+            combinationBlock
 
             VStack(alignment: .leading, spacing: 18) {
                 Text("生活四象")
@@ -69,6 +78,35 @@ struct NatalLifeBriefSection: View {
                 .font(NorthStarType.caption(11))
                 .foregroundStyle(Color.northStarParchment.opacity(0.4))
                 .lineSpacing(3)
+        }
+    }
+
+    private var combinationBlock: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("四柱組合")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+                .tracking(2)
+
+            comboRow(title: brief.monthOrderLabel, body: brief.seasonNote)
+            comboRow(
+                title: "月干十神  ·  \(brief.monthStemTenGod)",
+                body: brief.monthOfficerNote
+            )
+            comboRow(title: "年支根基", body: brief.yearRootNote)
+            comboRow(title: "時柱輔佐", body: brief.hourAssistNote)
+        }
+    }
+
+    private func comboRow(title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(NorthStarType.body(14, weight: .semibold))
+                .foregroundStyle(Color.northStarParchment)
+            Text(body)
+                .font(NorthStarType.body(14))
+                .foregroundStyle(Color.northStarParchment.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

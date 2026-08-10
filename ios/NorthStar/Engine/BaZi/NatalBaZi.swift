@@ -16,6 +16,25 @@ struct NatalBaZi: Equatable, Sendable, Codable {
     var pillarLabels: PillarLabels {
         PillarLabels(year: yearLabel, month: monthLabel, day: dayLabel, hour: hourLabel)
     }
+
+    /// First character of a 干支 label (天干).
+    var yearStem: String { Self.stem(of: yearLabel) }
+    var monthStem: String { Self.stem(of: monthLabel) }
+    var dayBranch: String { Self.branch(of: dayLabel) }
+    var monthBranch: String { Self.branch(of: monthLabel) }
+    var yearBranch: String { Self.branch(of: yearLabel) }
+    var hourStem: String { Self.stem(of: hourLabel) }
+    var hourBranch: String { Self.branch(of: hourLabel) }
+
+    private static func stem(of label: String) -> String {
+        guard let first = label.first else { return "" }
+        return String(first)
+    }
+
+    private static func branch(of label: String) -> String {
+        guard let last = label.last else { return "" }
+        return String(last)
+    }
 }
 
 enum NatalBaZiCaster {

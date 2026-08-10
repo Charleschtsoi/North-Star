@@ -23,42 +23,50 @@ final class NatalLifeBriefTests: XCTestCase {
         XCTAssertEqual(a.dayMasterLabelZh, "乙木")
         XCTAssertTrue(a.elementTitle.contains("木"))
         XCTAssertTrue(a.stemFlavor.contains("乙"))
+        XCTAssertFalse(a.schoolFrame.isEmpty)
+        XCTAssertFalse(a.seasonNote.isEmpty)
+        XCTAssertFalse(a.monthStemTenGod.isEmpty)
+        XCTAssertFalse(a.monthOfficerNote.isEmpty)
+        XCTAssertFalse(a.yearRootNote.isEmpty)
+        XCTAssertFalse(a.hourAssistNote.isEmpty)
         XCTAssertEqual(a.areas.map(\.id), ["health", "career", "love", "family"])
         XCTAssertEqual(a.lifeWatchouts.count, 3)
-        XCTAssertTrue(a.disclaimer.contains("NorthStar"))
+        XCTAssertTrue(a.disclaimer.contains("子平") || a.schoolFrame.contains("子平"))
     }
 
     func testDifferentElementsProduceDifferentPacks() {
-        let wood = NatalBaZi(
-            yearLabel: "壬申",
-            monthLabel: "丁未",
-            dayLabel: "乙未",
-            hourLabel: "癸未",
-            dayMasterStem: "乙",
-            dayMasterElementZh: "木",
-            dayMasterLabelZh: "乙木",
-            identitySummary: "木",
-            approximatedTime: false,
-            algorithm: "test"
-        )
-        let fire = NatalBaZi(
-            yearLabel: "甲子",
-            monthLabel: "丙寅",
-            dayLabel: "丙午",
-            hourLabel: "甲午",
-            dayMasterStem: "丙",
-            dayMasterElementZh: "火",
-            dayMasterLabelZh: "丙火",
-            identitySummary: "火",
-            approximatedTime: false,
-            algorithm: "test"
-        )
+        let wood = fixture(year: "壬申", month: "丁未", day: "乙未", hour: "癸未", stem: "乙", element: "木")
+        let fire = fixture(year: "甲子", month: "丙寅", day: "丙午", hour: "甲午", stem: "丙", element: "火")
         let woodBrief = NatalLifeBriefEngine.brief(for: wood)
         let fireBrief = NatalLifeBriefEngine.brief(for: fire)
         XCTAssertNotEqual(woodBrief.character, fireBrief.character)
         XCTAssertNotEqual(woodBrief.areas[0].body, fireBrief.areas[0].body)
         XCTAssertTrue(woodBrief.elementTitle.contains("木"))
         XCTAssertTrue(fireBrief.elementTitle.contains("火"))
+    }
+
+    func testSameDayMasterDifferentMonthSeasonDiffers() {
+        // 乙木 in summer month 午 vs winter month 子
+        let summer = fixture(year: "壬申", month: "丙午", day: "乙未", hour: "癸未", stem: "乙", element: "木")
+        let winter = fixture(year: "壬申", month: "丙子", day: "乙未", hour: "癸未", stem: "乙", element: "木")
+        let s = NatalLifeBriefEngine.brief(for: summer)
+        let w = NatalLifeBriefEngine.brief(for: winter)
+        XCTAssertNotEqual(s.seasonNote, w.seasonNote)
+        XCTAssertTrue(s.monthOrderLabel.contains("夏"))
+        XCTAssertTrue(w.monthOrderLabel.contains("冬"))
+        // month stem both 丙 → same 十神 vs 乙
+        XCTAssertEqual(s.monthStemTenGod, w.monthStemTenGod)
+        XCTAssertEqual(s.monthStemTenGod, "食神")
+    }
+
+    func testMonthTenGodChangesWithMonthStem() {
+        let shiShen = fixture(year: "壬申", month: "丁未", day: "乙未", hour: "癸未", stem: "乙", element: "木")
+        let pianYin = fixture(year: "壬申", month: "癸未", day: "乙未", hour: "癸未", stem: "乙", element: "木")
+        let a = NatalLifeBriefEngine.brief(for: shiShen)
+        let b = NatalLifeBriefEngine.brief(for: pianYin)
+        XCTAssertEqual(a.monthStemTenGod, "食神") // 乙 vs 丁
+        XCTAssertEqual(b.monthStemTenGod, "偏印") // 乙 vs 癸（同陰）
+        XCTAssertNotEqual(a.monthOfficerNote, b.monthOfficerNote)
     }
 
     func testBriefFromProfileMatchesCast() {
@@ -79,5 +87,27 @@ final class NatalLifeBriefTests: XCTestCase {
         XCTAssertNotNil(fromProfile)
         XCTAssertNotNil(natal)
         XCTAssertEqual(fromProfile, NatalLifeBriefEngine.brief(for: natal!))
+    }
+
+    private func fixture(
+        year: String,
+        month: String,
+        day: String,
+        hour: String,
+        stem: String,
+        element: String
+    ) -> NatalBaZi {
+        NatalBaZi(
+            yearLabel: year,
+            monthLabel: month,
+            dayLabel: day,
+            hourLabel: hour,
+            dayMasterStem: stem,
+            dayMasterElementZh: element,
+            dayMasterLabelZh: "\(stem)\(element)",
+            identitySummary: element,
+            approximatedTime: false,
+            algorithm: "test"
+        )
     }
 }
