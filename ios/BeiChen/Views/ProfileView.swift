@@ -70,10 +70,15 @@ struct ProfileView: View {
                             }
                         }
 
+                        Text("你的出生資料只用於排盤與八字生活建議，不會出售或提供給第三方作行銷用途。")
+                            .font(BeiChenType.caption(11))
+                            .foregroundStyle(Color.beichenParchment.opacity(0.4))
+                            .lineSpacing(3)
+                            .padding(.top, 8)
+
                         Text("人格洞察與生活節奏指引 · 非占卜服務")
                             .font(BeiChenType.caption(11))
                             .foregroundStyle(Color.beichenParchment.opacity(0.35))
-                            .padding(.top, 8)
                     }
                     .padding(22)
                     .padding(.bottom, 40)

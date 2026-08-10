@@ -201,6 +201,13 @@ struct OnboardingView: View {
             }
             .tint(Color.beichenCinnabar)
             .padding(.top, 8)
+
+            Text("你的出生資料只用於排盤與八字生活建議，不會出售或提供給第三方作行銷用途。每日核心建議可在裝置上完成。")
+                .font(BeiChenType.caption(11))
+                .foregroundStyle(Color.beichenParchment.opacity(0.45))
+                .lineSpacing(3)
+                .padding(.top, 4)
+
             Spacer(minLength: 0)
         }
         .padding(.top, 28)
