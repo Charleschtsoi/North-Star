@@ -45,11 +45,11 @@ open NorthStar.xcodeproj
 
 ### TestFlight
 
-See [`ios/TESTFLIGHT.md`](ios/TESTFLIGHT.md).
+See [`ios/TESTFLIGHT.md`](ios/TESTFLIGHT.md). Current beta: **0.5.0** (build 5).
 
 ```bash
 cd ios
-./scripts/push_testflight_0_4_0.sh
+./scripts/push_testflight_0_5_0.sh   # Mac + Xcode + ASC API key
 # or: Actions → TestFlight → Run workflow (after secrets are set)
 ```
 
