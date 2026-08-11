@@ -80,84 +80,84 @@ enum ShenShaGlossary {
         case .tianYi:
             return .init(
                 kind: kind,
-                tendency: "關鍵時刻較容易遇到願意伸手的人——體面、能辦事的緣分偏多。",
-                practice: "把貴人緣當放大器，不是依賴；自己的節奏與專業仍是根本。"
+                tendency: "關鍵時刻，比較容易遇到願意伸手、又能辦事的人。",
+                practice: "貴人緣是加分。你自己的本事，還是底盤。"
             )
         case .wenChang:
             return .init(
                 kind: kind,
-                tendency: "學習、文書與表達的氣質較明顯，吸收新知往往比較快。",
-                practice: "把聰明用在可交付的寫作、考試或企劃上，比空轉念頭更養你。"
+                tendency: "學習、文書、表達的氣質比較明顯，吸收新知往往比較快。",
+                practice: "把聰明用在寫作、考試或企劃上，比空轉念頭更養你。"
             )
         case .tianDe, .yueDe:
             return .init(
                 kind: kind,
-                tendency: "行事多一層緩衝感——古說「二德」主厚道與逢凶化小。",
-                practice: "厚道不是忍氣；用清楚界線保護善意，善意才可持續。"
+                tendency: "行事多一層緩衝感。古說「二德」，主厚道，也主逢凶化小。",
+                practice: "善意要配上清楚界線，才走得久。"
             )
         case .lu:
             return .init(
                 kind: kind,
-                tendency: "祿主衣食——較能靠本事換穩定生活，不易長期斷炊的意象。",
-                practice: "把一技練深，比追逐運氣口號更貼近祿的意思。"
+                tendency: "祿主衣食。比較能靠本事換穩定生活，長期斷炊的意象較淡。",
+                practice: "把一技練深，比追運氣口號更貼近祿。"
             )
         case .yiMa:
             return .init(
                 kind: kind,
-                tendency: "變動、外出、換環境的動能較強——動中求機會，也可能動中忙碌。",
-                practice: "主動規劃「為什麼動」，避免窮忙；動之前先定一個收穫定義。"
+                tendency: "變動、外出、換環境的動能比較強。動中有機會，也可能動中忙碌。",
+                practice: "動之前先想清楚為什麼動，以及你想帶回來什麼。"
             )
         case .huaGai:
             return .init(
                 kind: kind,
-                tendency: "精神世界豐、喜沉浸——與藝術、研究、獨處特別投緣。",
-                practice: "享受獨處不是注定孤單；深度關係求精不求多。"
+                tendency: "精神世界比較豐，喜歡沉浸。跟藝術、研究、獨處特別投緣。",
+                practice: "獨處可以很飽。深度關係求精就好。"
             )
         case .taoHua:
             return .init(
                 kind: kind,
-                tendency: "人緣與魅力能量較顯——容易被注意到，社交與審美感往往不差。",
-                practice: "魅力是資源，不是道德分數；用清楚溝通照顧自己與對方的界線。"
+                tendency: "人緣與魅力比較顯。容易被注意到，社交跟審美感往往不差。",
+                practice: "魅力是資源。溝通清楚，照顧自己也照顧對方。"
             )
         case .yangRen:
             return .init(
                 kind: kind,
-                tendency: "行動力過剩、敢拚敢扛——能量本身無罪，看你導去哪裡。",
-                practice: "練情緒節奏與收官；把鋒芒用在專業與責任，而不是硬衝。"
+                tendency: "行動力偏多，敢拚敢扛。力道大，看你導去哪裡。",
+                practice: "練收官。鋒芒留給專業與責任。"
             )
         case .kongWang:
             return .init(
                 kind: kind,
-                tendency: "某些宮位能量偏淡——宜放下、重定義，而不是硬撐「一定要滿」。",
-                practice: "空不一定是失敗；問自己：這裡該完成，還是該鬆手？"
+                tendency: "某些宮位的氣比較淡。宜放下、重定義，別硬撐一定要滿。",
+                practice: "問自己一句：這裡該完成，還是該鬆手？"
             )
         case .jiangXing:
             return .init(
                 kind: kind,
-                tendency: "凝聚與統領的氣場——場面裡較能穩住節奏。",
-                practice: "領導是服務結構，不是壓人；把魄力配上聆聽。"
+                tendency: "凝聚與統領的氣場。場面裡比較能穩住節奏。",
+                practice: "領導是把結構顧好。魄力旁邊，留一點聆聽。"
             )
         case .hongLuan, .tianXi:
             return .init(
                 kind: kind,
-                tendency: "喜慶、互動升溫的象——感情與社交場合較有「好事將近」的氛圍感。",
-                practice: "當氣氛提示，不要當成婚期判決；關係仍靠選擇與溝通。"
+                tendency: "喜慶、互動升溫的象。感情與社交場合較有好事將近的氛圍。",
+                practice: "當成氣氛提示就好。關係還是靠選擇與溝通。"
             )
         case .kuiGang:
             return .init(
                 kind: kind,
-                tendency: "果決、是非分明、執行力強——將才氣場，不是「命硬必克」。",
-                practice: "剛直的功課是柔軟與妥協；舊書克偶之說不必照單全收。"
+                tendency: "果決、是非分明、執行力強。將才氣場比較濃。",
+                practice: "剛直之外，練一點柔軟。舊書克偶之說，不必照單全收。"
             )
         }
     }
 
     static let policyDisclaimer = """
     神煞是輔助標籤，用來提示傾向與節奏，不能取代日主、十神與五行整體。\
-    不是醫療、法律或婚戀命運判決。\(Brand.appName) 不展示喪門、血刃等恐懼式災煞清單。
+    這不是醫療、法律或婚戀命運判決。\(Brand.appName) 不展示喪門、血刃等恐懼式災煞清單。
     """
 
-    static let educationLine = "先看日主與十神骨架；神煞只是細節標籤——名字嚇人，不等於命運判決。"
+    static let educationLine = "先看日主與十神骨架。神煞只是細節標籤，名字嚇人，也不等於命運判決。"
 }
 
 /// Offline allowlist 神煞 annotator (NS-12a).

@@ -17,7 +17,7 @@ struct ShenShaSection: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if hits.isEmpty {
-                Text("此盤暫無列入允許清單的神煞標籤——這是正常的，不是缺福。")
+                Text("此盤暫時沒有清單內的神煞標籤。這很常見。")
                     .font(NorthStarType.body(14))
                     .foregroundStyle(Color.northStarParchment.opacity(0.65))
             } else {

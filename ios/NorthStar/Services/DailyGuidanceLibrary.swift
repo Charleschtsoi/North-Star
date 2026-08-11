@@ -147,36 +147,36 @@ enum DailyGuidanceLibrary {
     private static let seeds: [Seed] = [
         .init(
             headline: "今天先別急著說服別人",
-            body: "你的力氣適合向內校準。先把一句真話對自己說清楚，外面的談判自然會輕一點。",
+            body: "力氣先留一點給自己。對自己說清楚一句真話，外面的談判會輕很多。",
             focus: "自持",
             doItem: "寫下今天唯一要守住的界線",
             dontItem: "用解釋換取認同",
-            career: "少開會，多收斂產出。",
+            career: "少開會，把東西交出去。",
             love: "少辯贏，多聽完。",
-            energy: "午后適合散步，不適合硬撐。",
-            mood: "情緒可以來，不必立刻下判決。"
+            energy: "午后走走，別硬撐。",
+            mood: "情緒來了就讓它來。先別下結論。"
         ),
         .init(
-            headline: "留白也是進度",
-            body: "不是每一天都要推進。修復與整合也算前進——給系統一點冷卻時間。",
+            headline: "今天可以什麼都不推進",
+            body: "修復也算做事。給自己一點冷卻的時間。",
             focus: "安穩",
-            doItem: "安排一段無計畫的空白",
-            dontItem: "用忙碌逃避疲倦",
+            doItem: "安排一段沒有計畫的空白",
+            dontItem: "用忙碌蓋住疲倦",
             career: "合併會議，刪掉表演性行程。",
-            love: "一起安靜，也是親密。",
-            energy: "午睡二十分鐘可以很奢侈。",
-            mood: "什麼都不生產，也仍然值得。"
+            love: "安靜待在一起也很好。",
+            energy: "午睡二十分鐘，很奢侈也很夠。",
+            mood: "什麼都不產出，也沒關係。"
         ),
         .init(
             headline: "把力氣放回身體裡",
-            body: "腦很忙的日子，身體往往先示警。喝水、走動、早一點關螢幕——都算進度。",
+            body: "腦很忙的日子，身體通常先喊停。喝水，走動，早一點關螢幕。",
             focus: "回身",
             doItem: "完成一件照顧身體的小事",
-            dontItem: "用咖啡掩蓋疲倦訊號",
-            career: "短衝刺，留下收尾緩衝。",
+            dontItem: "用咖啡蓋住疲倦",
+            career: "短衝刺就好，留下收尾的時間。",
             love: "先安頓自己，再靠近別人。",
             energy: "伸展肩頸五分鐘。",
-            mood: "身體安靜了，心才跟得上。"
+            mood: "身體鬆了，心才跟得上。"
         ),
         .init(
             headline: "只做一件真正重要的事",
@@ -185,21 +185,21 @@ enum DailyGuidanceLibrary {
             doItem: "圈出今天唯一要完成的事",
             dontItem: "用忙碌假裝有進展",
             career: "刪掉一個表演性行程。",
-            love: "一個真誠的訊息，勝過十個敷衍。",
-            energy: "完成後允許休息。",
-            mood: "少而真，比多而空踏實。"
+            love: "一個真誠的訊息就夠了。",
+            energy: "做完就休息。",
+            mood: "少而真，比較踏實。"
         ),
     ]
 
     private static let seedPushLines: [String] = [
         "今天先別急著說服別人",
-        "留白也是進度",
+        "今天可以什麼都不推進",
         "把力氣放回身體裡",
         "只做一件真正重要的事",
         "先對自己說一句真話",
-        "給系統一點冷卻時間",
+        "給自己一點冷卻的時間",
         "少辯贏，多聽完",
-        "安排一段無計畫的空白",
+        "安排一段沒有計畫的空白",
         "完成一件照顧身體的小事",
         "刪掉一個表演性行程",
     ]
@@ -223,7 +223,7 @@ enum DailyGuidanceLibrary {
                 .init(id: "energy", title: "體力", score: 60, line: seed.energy),
                 .init(id: "mood", title: "心情", score: 60, line: seed.mood),
             ],
-            invitation: "\(who)，打開 \(Brand.appName)，對一下今日的自己。"
+            invitation: "\(who)，打開 \(Brand.appName)，看一眼今天的自己。"
         )
     }
 

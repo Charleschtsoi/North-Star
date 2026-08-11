@@ -78,7 +78,7 @@ struct ChartHomeView: View {
             Text(identity.summary)
                 .font(NorthStarType.display(30))
                 .foregroundStyle(Color.northStarParchment)
-            Text("你的雙盤身份——不是標籤，是節奏的起點。")
+            Text("你的雙盤身份。從這裡開始讀自己。")
                 .font(NorthStarType.body(14))
                 .foregroundStyle(Color.northStarParchment.opacity(0.65))
         }

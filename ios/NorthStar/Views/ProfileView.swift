@@ -136,6 +136,6 @@ struct ProfileView: View {
     private func syncChart(_ profile: LocalUserProfile) async {
         statusMessage = nil
         let ok = await environment.generateChart(for: profile)
-        statusMessage = ok ? "雙盤已同步" : (environment.chartError ?? "同步失敗——可先用每日指引")
+        statusMessage = ok ? "雙盤已同步" : (environment.chartError ?? "同步失敗，可先看每日指引")
     }
 }
