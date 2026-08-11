@@ -81,83 +81,83 @@ enum ShenShaGlossary {
             return .init(
                 kind: kind,
                 tendency: "關鍵時刻，比較容易遇到願意伸手、又能辦事的人。",
-                practice: "貴人緣是加分。你自己的本事，還是底盤。"
+                practice: "貴人緣是加分。若只等貴人現身，自己的本事會變薄。"
             )
         case .wenChang:
             return .init(
                 kind: kind,
                 tendency: "學習、文書、表達的氣質比較明顯，吸收新知往往比較快。",
-                practice: "把聰明用在寫作、考試或企劃上，比空轉念頭更養你。"
+                practice: "聰明若停在念頭裡，容易變成焦慮。落到寫作、考試或企劃上，才養人。"
             )
         case .tianDe, .yueDe:
             return .init(
                 kind: kind,
                 tendency: "行事多一層緩衝感。古說「二德」，主厚道，也主逢凶化小。",
-                practice: "善意要配上清楚界線，才走得久。"
+                practice: "厚道若沒有界線，善意會被耗損。清楚說不，厚道才走得久。"
             )
         case .lu:
             return .init(
                 kind: kind,
                 tendency: "祿主衣食。比較能靠本事換穩定生活，長期斷炊的意象較淡。",
-                practice: "把一技練深，比追運氣口號更貼近祿。"
+                practice: "祿不是躺平保證。一技不練深，穩定感也會鬆。"
             )
         case .yiMa:
             return .init(
                 kind: kind,
-                tendency: "變動、外出、換環境的動能比較強。動中有機會，也可能動中忙碌。",
-                practice: "動之前先想清楚為什麼動，以及你想帶回來什麼。"
+                tendency: "變動、外出、換環境的動能比較強。動中有機會，也可能動中忙碌、難收尾。",
+                practice: "動之前先想清楚為什麼動、想帶回來什麼。否則容易變成窮忙。"
             )
         case .huaGai:
             return .init(
                 kind: kind,
                 tendency: "精神世界比較豐，喜歡沉浸。跟藝術、研究、獨處特別投緣。",
-                practice: "獨處可以很飽。深度關係求精就好。"
+                practice: "沉浸很好。若長期躲進內心世界不落地，關係與現實會一起變遠。"
             )
         case .taoHua:
             return .init(
                 kind: kind,
                 tendency: "人緣與魅力比較顯。容易被注意到，社交跟審美感往往不差。",
-                practice: "魅力是資源。溝通清楚，照顧自己也照顧對方。"
+                practice: "被注意也容易捲進曖昧與消耗。溝通清楚，魅力才不會變負擔。"
             )
         case .yangRen:
             return .init(
                 kind: kind,
-                tendency: "行動力偏多，敢拚敢扛。力道大，看你導去哪裡。",
-                practice: "練收官。鋒芒留給專業與責任。"
+                tendency: "行動力偏多，敢拚敢扛。力道大，成色取決於你怎麼用。",
+                practice: "力道沒有出口或收官，容易傷人傷己。鋒芒留給專業與責任。"
             )
         case .kongWang:
             return .init(
                 kind: kind,
-                tendency: "某些宮位的氣比較淡。宜放下、重定義，別硬撐一定要滿。",
-                practice: "問自己一句：這裡該完成，還是該鬆手？"
+                tendency: "某些宮位的氣比較淡。那一區常覺得撐不滿，硬撐也容易空。",
+                practice: "問清楚：這裡該完成，還是該鬆手？否認空白，通常更耗。"
             )
         case .jiangXing:
             return .init(
                 kind: kind,
                 tendency: "凝聚與統領的氣場。場面裡比較能穩住節奏。",
-                practice: "領導是把結構顧好。魄力旁邊，留一點聆聽。"
+                practice: "只壓不聽，權威會變孤立。魄力旁邊留聆聽，結構才站得住。"
             )
         case .hongLuan, .tianXi:
             return .init(
                 kind: kind,
                 tendency: "喜慶、互動升溫的象。感情與社交場合較有好事將近的氛圍。",
-                practice: "當成氣氛提示就好。關係還是靠選擇與溝通。"
+                practice: "氣氛熱不代表結果穩。關係仍靠選擇與溝通，別把氛圍當契約。"
             )
         case .kuiGang:
             return .init(
                 kind: kind,
-                tendency: "果決、是非分明、執行力強。將才氣場比較濃。",
-                practice: "剛直之外，練一點柔軟。舊書克偶之說，不必照單全收。"
+                tendency: "果決、是非分明、執行力強。將才氣場比較濃，剛直也比較明顯。",
+                practice: "剛直能成事，也能傷人。舊書克偶之說不必照單全收，柔軟仍值得練。"
             )
         }
     }
 
     static let policyDisclaimer = """
-    神煞是輔助標籤，用來提示傾向與節奏，不能取代日主、十神與五行整體。\
+    神煞是輔助標籤，用來提示傾向與常見代價，不能取代日主、十神與五行整體。\
     這不是醫療、法律或婚戀命運判決。\(Brand.appName) 不展示喪門、血刃等恐懼式災煞清單。
     """
 
-    static let educationLine = "先看日主與十神骨架。神煞只是細節標籤，名字嚇人，也不等於命運判決。"
+    static let educationLine = "先看日主與十神骨架。神煞提示傾向與代價，名字嚇人也不等於命運判決。"
 }
 
 /// Offline allowlist 神煞 annotator (NS-12a).

@@ -25,7 +25,7 @@ struct MainTabView: View {
                 eyebrow: "PHASE 2",
                 bodyText: """
                 命理學堂即將開放。神煞只是小標籤，十神跟日主才是骨架。\
-                \(Brand.appName) 不會拿喪門、血刃這類名字嚇你。
+                \(Brand.appName) 會把傾向與常見代價說清楚，但不會拿喪門、血刃這類名字嚇你。
                 """
             )
             .tabItem { Label("探索", systemImage: "sparkles") }

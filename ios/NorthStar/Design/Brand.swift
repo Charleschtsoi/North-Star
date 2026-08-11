@@ -11,7 +11,7 @@ enum Brand {
     static let taglineZh = "每天一句，說得出口的生活指引。"
 
     /// Wellness disclaimer footer.
-    static let wellnessFooterZh = "生活觀察與節奏提示 · 非占卜服務"
+    static let wellnessFooterZh = "生活觀察與節奏提示 · 說清楚傾向與代價 · 非占卜服務"
 
     /// Privacy one-liner (NS-77).
     static let privacyPromiseZh =

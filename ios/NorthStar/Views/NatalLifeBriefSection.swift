@@ -58,7 +58,7 @@ struct NatalLifeBriefSection: View {
             }
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("值得多看一眼")
+                Text("值得留意")
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarGold)
                     .tracking(2)
