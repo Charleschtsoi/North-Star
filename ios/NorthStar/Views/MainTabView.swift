@@ -16,7 +16,7 @@ struct MainTabView: View {
             PlaceholderTabView(
                 title: "合盤",
                 eyebrow: "PHASE 1",
-                bodyText: "加入一位朋友，用八字與紫微一起看關係節奏。社交合盤即將開放。"
+                bodyText: "加入一位朋友，用八字與紫微一起看你們的相處節奏。社交合盤即將開放。"
             )
             .tabItem { Label("合盤", systemImage: "person.2") }
             .tag(2)
@@ -24,8 +24,8 @@ struct MainTabView: View {
                 title: "探索",
                 eyebrow: "PHASE 2",
                 bodyText: """
-                命理學堂即將開放。先記一件事：神煞是輔助標籤，不是恐懼清單——\
-                \(Brand.appName) 不會用喪門、血刃這類災煞恐嚇你。十神與日主才是骨架。
+                命理學堂即將開放。神煞只是小標籤，十神跟日主才是骨架。\
+                \(Brand.appName) 不會拿喪門、血刃這類名字嚇你。
                 """
             )
             .tabItem { Label("探索", systemImage: "sparkles") }

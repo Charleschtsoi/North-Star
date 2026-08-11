@@ -59,7 +59,7 @@ struct ChartPatternSection: View {
                 eyebrow: snapshot.geJu.basisZh,
                 body: snapshot.geJu.summary,
                 practice: snapshot.geJu.practice,
-                disclaimer: "格局依月令本氣與十神關係初判，是提綱不是判決。"
+                disclaimer: "格局依月令本氣與十神關係初判，當成提綱來看就好。"
             )
         }
         .sheet(isPresented: $showYongShen) {
@@ -68,7 +68,7 @@ struct ChartPatternSection: View {
                 eyebrow: "喜 \(snapshot.yongShen.usefulGroups.joined(separator: "、"))",
                 body: snapshot.yongShen.summary,
                 practice: snapshot.yongShen.practice,
-                disclaimer: "喜用神依日主強弱規則建議生活節奏，不構成醫療或命運保證。"
+                disclaimer: "喜用神依日主強弱規則建議生活節奏。這不是醫療或命運保證。"
             )
         }
     }

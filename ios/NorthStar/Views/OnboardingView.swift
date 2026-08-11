@@ -79,7 +79,7 @@ struct OnboardingView: View {
                 .lineSpacing(6)
                 .padding(.top, 8)
                 .opacity(appear ? 1 : 0)
-            Text("不是算命。是自我發現。")
+            Text("每天一句，說給今天的自己聽。")
                 .font(NorthStarType.caption(13))
                 .foregroundStyle(Color.northStarCinnabar)
                 .padding(.top, 4)
@@ -131,7 +131,7 @@ struct OnboardingView: View {
 
     private var birthTimeStep: some View {
         VStack(alignment: .leading, spacing: 20) {
-            stepTitle("幾點出生？", subtitle: "紫微對時辰敏感——盡量接近真實。")
+            stepTitle("幾點出生？", subtitle: "紫微對時辰敏感，盡量接近真實。")
             HStack {
                 Picker("時", selection: $birthHour) {
                     ForEach(0..<24, id: \.self) { Text("\($0)").tag($0) }

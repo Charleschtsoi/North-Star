@@ -178,7 +178,7 @@ struct DailyHomeView: View {
     private func checkIn(_ guidance: DailyGuidance) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Button(action: performCheckIn) {
-                Text(checkedIn ? "今日已讀" : "收下今日指引")
+                Text(checkedIn ? "今日已讀" : "收下今天這一句")
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
             .disabled(checkedIn)
@@ -187,7 +187,7 @@ struct DailyHomeView: View {
 
             HStack {
                 if streak > 0 {
-                    Text(checkedIn ? "連續 \(streak) 天回來對齊自己" : "連續紀錄 \(streak) 天")
+                    Text(checkedIn ? "你已經連續回來 \(streak) 天" : "連續紀錄 \(streak) 天")
                         .font(NorthStarType.caption(12))
                         .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
@@ -211,10 +211,10 @@ struct DailyHomeView: View {
             return chart.identity.summary
         }
         if let dm = guidance.dayMasterLabelZh {
-            let name = profile.displayName.isEmpty ? "旅人" : profile.displayName
+            let name = profile.displayName.isEmpty ? "你" : profile.displayName
             return "\(name) · \(dm)"
         }
-        let name = profile.displayName.isEmpty ? "旅人" : profile.displayName
+        let name = profile.displayName.isEmpty ? "你" : profile.displayName
         return "\(name) · \(profile.cityNameZh)"
     }
 
