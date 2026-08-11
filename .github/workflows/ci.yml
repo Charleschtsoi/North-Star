@@ -64,5 +64,7 @@ jobs:
           grep -q 'northstar-api' backend/fly.toml
           grep -q 'ITSAppUsesNonExemptEncryption' ios/NorthStar/Info.plist
           grep -q 'CFBundleDisplayName' ios/NorthStar/Info.plist
-          grep -q 'NorthStar' ios/NorthStar/Info.plist
+          grep -q '北辰' ios/NorthStar/Info.plist
+          grep -q 'static let appName = "北辰"' ios/NorthStar/Design/Brand.swift
+          grep -q 'NotificationCopyStore' ios/NorthStar/Services/NotificationCopyStore.swift
           grep -q 'POST /charts/generate' ios/TESTFLIGHT.md || true

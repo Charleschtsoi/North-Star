@@ -51,7 +51,7 @@ enum NatalLifeBriefEngine {
         return NatalLifeBrief(
             schoolFrame: """
             子平命理以日干為「我」，月令為提綱，年柱看根基與出身節奏，時柱看歸宿與發揮。\
-            NorthStar 依此讀你的四柱組合，轉成可實踐的生活觀察——不是判決，是校準。
+            \(Brand.appName) 依此讀你的四柱組合，轉成可實踐的生活觀察——不是判決，是校準。
             """,
             dayMasterLabelZh: natal.dayMasterLabelZh,
             elementZh: element,

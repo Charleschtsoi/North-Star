@@ -25,7 +25,7 @@ struct MainTabView: View {
                 eyebrow: "PHASE 2",
                 bodyText: """
                 命理學堂即將開放。先記一件事：神煞是輔助標籤，不是恐懼清單——\
-                NorthStar 不會用喪門、血刃這類災煞恐嚇你。十神與日主才是骨架。
+                \(Brand.appName) 不會用喪門、血刃這類災煞恐嚇你。十神與日主才是骨架。
                 """
             )
             .tabItem { Label("探索", systemImage: "sparkles") }
