@@ -63,20 +63,71 @@ enum DailyGuidanceLibrary {
         return seedFallback(for: date, profile: profile)
     }
 
+    /// Morning push body. Prefers unused copy for this natal within 30 days.
+    /// - Parameter record: when true, persist the chosen body (call from scheduler only).
     static func notificationBody(
         for date: Date = .now,
         profile: LocalUserProfile,
-        cachedChart: DualChartResponse? = nil
+        cachedChart: DualChartResponse? = nil,
+        record: Bool = false,
+        defaults: UserDefaults = .standard
     ) -> String {
-        let g = guidance(for: date, profile: profile, cachedChart: cachedChart)
-        if let dm = g.dayMasterLabelZh {
-            let line = g.headline
-            if line.count <= 36 {
-                return "\(dm) · \(line)"
+        if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: cachedChart) {
+            let fingerprint = NotificationCopyStore.fingerprint(natal: natal)
+            if let existing = NotificationCopyStore.entry(
+                fingerprint: fingerprint,
+                on: date,
+                defaults: defaults
+            ) {
+                return existing.body
             }
-            return "\(dm) · \(String(line.prefix(32)))…"
+            let recentLines = NotificationCopyStore.recentLineKeys(
+                fingerprint: fingerprint,
+                relativeTo: date,
+                defaults: defaults
+            )
+            let candidates = BaZiDailyEngine.notificationCandidates(natal: natal, on: date)
+            let chosen = candidates.first { !recentLines.contains($0.lineKey) }
+                ?? candidates.first
+            let body = chosen?.body ?? seedPushPool(for: date, profile: profile)[0]
+            let lineKey = chosen?.lineKey ?? body
+            if record {
+                NotificationCopyStore.record(
+                    fingerprint: fingerprint,
+                    day: date,
+                    body: body,
+                    lineKey: lineKey,
+                    defaults: defaults
+                )
+            }
+            return body
         }
-        return g.headline
+
+        let fingerprint = "seed|\(profile.birthYear)-\(profile.birthMonth)-\(profile.birthDay)"
+        if let existing = NotificationCopyStore.entry(
+            fingerprint: fingerprint,
+            on: date,
+            defaults: defaults
+        ) {
+            return existing.body
+        }
+        let recentLines = NotificationCopyStore.recentLineKeys(
+            fingerprint: fingerprint,
+            relativeTo: date,
+            defaults: defaults
+        )
+        let pool = seedPushCandidates(for: date, profile: profile)
+        let chosen = pool.first { !recentLines.contains($0.lineKey) } ?? pool[0]
+        if record {
+            NotificationCopyStore.record(
+                fingerprint: fingerprint,
+                day: date,
+                body: chosen.body,
+                lineKey: chosen.lineKey,
+                defaults: defaults
+            )
+        }
+        return chosen.body
     }
 
     // MARK: - Seed fallback (pre-natal / cast failure only)
@@ -116,6 +167,41 @@ enum DailyGuidanceLibrary {
             energy: "午睡二十分鐘可以很奢侈。",
             mood: "什麼都不生產，也仍然值得。"
         ),
+        .init(
+            headline: "把力氣放回身體裡",
+            body: "腦很忙的日子，身體往往先示警。喝水、走動、早一點關螢幕——都算進度。",
+            focus: "回身",
+            doItem: "完成一件照顧身體的小事",
+            dontItem: "用咖啡掩蓋疲倦訊號",
+            career: "短衝刺，留下收尾緩衝。",
+            love: "先安頓自己，再靠近別人。",
+            energy: "伸展肩頸五分鐘。",
+            mood: "身體安靜了，心才跟得上。"
+        ),
+        .init(
+            headline: "只做一件真正重要的事",
+            body: "清單可以很長，力氣有限。今天選一件會讓明天比較輕的事，做完就收。",
+            focus: "取捨",
+            doItem: "圈出今天唯一要完成的事",
+            dontItem: "用忙碌假裝有進展",
+            career: "刪掉一個表演性行程。",
+            love: "一個真誠的訊息，勝過十個敷衍。",
+            energy: "完成後允許休息。",
+            mood: "少而真，比多而空踏實。"
+        ),
+    ]
+
+    private static let seedPushLines: [String] = [
+        "今天先別急著說服別人",
+        "留白也是進度",
+        "把力氣放回身體裡",
+        "只做一件真正重要的事",
+        "先對自己說一句真話",
+        "給系統一點冷卻時間",
+        "少辯贏，多聽完",
+        "安排一段無計畫的空白",
+        "完成一件照顧身體的小事",
+        "刪掉一個表演性行程",
     ]
 
     private static func seedFallback(for date: Date, profile: LocalUserProfile) -> DailyGuidance {
@@ -139,5 +225,20 @@ enum DailyGuidanceLibrary {
             ],
             invitation: "\(who)，打開 \(Brand.appName)，對一下今日的自己。"
         )
+    }
+
+    private static func seedPushCandidates(for date: Date, profile: LocalUserProfile) -> [(body: String, lineKey: String)] {
+        let cal = Calendar.current
+        let dayOfYear = cal.ordinality(of: .day, in: .year, for: date) ?? 1
+        let salt = abs(dayOfYear + profile.birthMonth * 31 + profile.birthDay)
+        let start = salt % seedPushLines.count
+        let rotated = Array(seedPushLines[start...]) + Array(seedPushLines[..<start])
+        return rotated.map { line in
+            (body: "\(Brand.appName) · \(line)", lineKey: line)
+        }
+    }
+
+    private static func seedPushPool(for date: Date, profile: LocalUserProfile) -> [String] {
+        seedPushCandidates(for: date, profile: profile).map(\.body)
     }
 }

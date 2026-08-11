@@ -3,8 +3,8 @@
 Traditional Chinese astrology app — **八字 + 紫微** dual core.  
 iOS-first (**SwiftUI**) · optional chart API (**FastAPI**).
 
-**Brand:** user-facing name is always **NorthStar** (not BeiChen / BěiChén).  
-Optional cultural note only: 北辰. Bundle ID stays `app.beichen.ios` until a dedicated App Store migration.
+**Brand:** in-app / home-screen name is **北辰**. Do not lead with BeiChen / BěiChén pinyin.  
+Bundle ID stays `app.beichen.ios`; Xcode target/module remains `NorthStar`.
 
 ## What’s on `main` now
 

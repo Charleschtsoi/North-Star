@@ -2,19 +2,24 @@ import XCTest
 @testable import NorthStar
 
 final class DailyGuidanceTests: XCTestCase {
+    private let suiteName = "northstar.tests.dailyGuidance.\(UUID().uuidString)"
+    private var defaults: UserDefaults!
+
+    override func setUp() {
+        super.setUp()
+        defaults = UserDefaults(suiteName: suiteName)
+        defaults.removePersistentDomain(forName: suiteName)
+        NotificationCopyStore.reset(defaults: defaults)
+    }
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suiteName)
+        defaults = nil
+        super.tearDown()
+    }
+
     func testGuidanceIsDeterministicForSameDayAndProfile() {
-        let profile = LocalUserProfile(
-            displayName: "Alex",
-            gender: "male",
-            birthYear: 1992,
-            birthMonth: 7,
-            birthDay: 18,
-            birthHour: 14,
-            birthMinute: 5,
-            latitude: 22.3193,
-            longitude: 114.1694,
-            timezoneName: "Asia/Hong_Kong"
-        )
+        let profile = sampleWoodProfile()
         let day = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!
         let a = DailyGuidanceLibrary.guidance(for: day, profile: profile)
         let b = DailyGuidanceLibrary.guidance(for: day, profile: profile)
@@ -30,18 +35,7 @@ final class DailyGuidanceTests: XCTestCase {
 
     func testDifferentDayMastersProduceDifferentGuidanceOnSameDay() {
         let day = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!
-        let wood = LocalUserProfile(
-            displayName: "A",
-            gender: "female",
-            birthYear: 1992,
-            birthMonth: 7,
-            birthDay: 18,
-            birthHour: 14,
-            birthMinute: 5,
-            latitude: 22.3193,
-            longitude: 114.1694,
-            timezoneName: "Asia/Hong_Kong"
-        )
+        let wood = sampleWoodProfile()
         let metal = LocalUserProfile(
             displayName: "B",
             gender: "female",
@@ -60,22 +54,69 @@ final class DailyGuidanceTests: XCTestCase {
         XCTAssertNotEqual(g1.body, g2.body)
     }
 
-    func testNotificationBodyIncludesDayMaster() {
-        let profile = LocalUserProfile(
-            displayName: "Alex",
-            gender: "male",
-            birthYear: 1992,
-            birthMonth: 7,
-            birthDay: 18,
-            birthHour: 14,
-            birthMinute: 5,
-            latitude: 22.3193,
-            longitude: 114.1694,
-            timezoneName: "Asia/Hong_Kong"
-        )
+    func testNotificationBodyIncludesDayMasterAndTransit() {
+        let profile = sampleWoodProfile()
         let day = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!
-        let body = DailyGuidanceLibrary.notificationBody(for: day, profile: profile)
-        XCTAssertTrue(body.contains("乙木"))
+        let body = DailyGuidanceLibrary.notificationBody(
+            for: day,
+            profile: profile,
+            defaults: defaults
+        )
+        XCTAssertTrue(body.contains("乙木"), body)
+        XCTAssertTrue(body.contains("流日"), body)
+        XCTAssertTrue(body.contains("乙卯"), body)
+    }
+
+    func testNotificationBodiesAvoidDuplicatesAcross30Days() {
+        let profile = sampleWoodProfile()
+        var seenBodies = Set<String>()
+        var seenLines = Set<String>()
+        let start = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 1))!
+
+        for offset in 0..<30 {
+            let day = Calendar.current.date(byAdding: .day, value: offset, to: start)!
+            let body = DailyGuidanceLibrary.notificationBody(
+                for: day,
+                profile: profile,
+                record: true,
+                defaults: defaults
+            )
+            let lineKey = body.split(separator: " · ").last.map(String.init) ?? body
+            XCTAssertFalse(
+                seenBodies.contains(body),
+                "Duplicate full push on day +\(offset): \(body)"
+            )
+            XCTAssertFalse(
+                seenLines.contains(lineKey),
+                "Duplicate practice line on day +\(offset): \(lineKey)"
+            )
+            seenBodies.insert(body)
+            seenLines.insert(lineKey)
+        }
+        XCTAssertEqual(seenBodies.count, 30)
+        XCTAssertEqual(seenLines.count, 30)
+    }
+
+    func testNotificationBodyStableWhenAlreadyRecordedForDay() {
+        let profile = sampleWoodProfile()
+        let day = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!
+        let first = DailyGuidanceLibrary.notificationBody(
+            for: day,
+            profile: profile,
+            record: true,
+            defaults: defaults
+        )
+        let second = DailyGuidanceLibrary.notificationBody(
+            for: day,
+            profile: profile,
+            record: true,
+            defaults: defaults
+        )
+        XCTAssertEqual(first, second)
+    }
+
+    func testBrandAppNameIsBeiChenZh() {
+        XCTAssertEqual(Brand.appName, "北辰")
     }
 
     func testCheckInIncrementsStreakAcrossDays() {
@@ -88,5 +129,20 @@ final class DailyGuidanceTests: XCTestCase {
         XCTAssertEqual(DailyCheckInStore.checkIn(on: day1), 1)
         XCTAssertEqual(DailyCheckInStore.checkIn(on: day2), 2)
         XCTAssertTrue(DailyCheckInStore.hasCheckedIn(on: day2))
+    }
+
+    private func sampleWoodProfile() -> LocalUserProfile {
+        LocalUserProfile(
+            displayName: "Alex",
+            gender: "male",
+            birthYear: 1992,
+            birthMonth: 7,
+            birthDay: 18,
+            birthHour: 14,
+            birthMinute: 5,
+            latitude: 22.3193,
+            longitude: 114.1694,
+            timezoneName: "Asia/Hong_Kong"
+        )
     }
 }

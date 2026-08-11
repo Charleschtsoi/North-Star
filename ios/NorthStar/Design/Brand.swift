@@ -1,12 +1,13 @@
 import Foundation
 
-/// Canonical product naming — always **NorthStar** in user-facing surfaces.
-/// See Notion: Brand naming — always NorthStar.
+/// Canonical product naming for user-facing surfaces.
+/// Home screen / splash / push / in-app chrome use **北辰**.
+/// Bundle ID stays `app.beichen.ios`; Xcode target remains NorthStar.
 enum Brand {
-    /// App Store / home screen / splash / push brand.
-    static let appName = "NorthStar"
+    /// App Store display / home screen / splash / push brand.
+    static let appName = "北辰"
 
-    /// Short product line (zh-Hant), without using BeiChen pinyin.
+    /// Short product line (zh-Hant).
     static let taglineZh = "八字與紫微，做成每天一句說得出口的指引。"
 
     /// Wellness disclaimer footer.

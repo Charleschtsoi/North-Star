@@ -154,7 +154,7 @@ enum ShenShaGlossary {
 
     static let policyDisclaimer = """
     神煞是輔助標籤，用來提示傾向與節奏，不能取代日主、十神與五行整體。\
-    不是醫療、法律或婚戀命運判決。NorthStar 不展示喪門、血刃等恐懼式災煞清單。
+    不是醫療、法律或婚戀命運判決。\(Brand.appName) 不展示喪門、血刃等恐懼式災煞清單。
     """
 
     static let educationLine = "先看日主與十神骨架；神煞只是細節標籤——名字嚇人，不等於命運判決。"
