@@ -59,7 +59,7 @@ struct ChartPatternSection: View {
                 eyebrow: snapshot.geJu.basisZh,
                 body: snapshot.geJu.summary,
                 practice: snapshot.geJu.practice,
-                disclaimer: "格局依月令本氣與十神關係初判，當成提綱來看就好。"
+                disclaimer: "格局依月令本氣與十神關係初判。當成提綱，也當成常見代價的提醒。"
             )
         }
         .sheet(isPresented: $showYongShen) {
