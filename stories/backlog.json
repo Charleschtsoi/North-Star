@@ -432,7 +432,17 @@
         "Process for adding golden cases with domain expert"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/validation/__init__.py",
+        "backend/engine/validation/diff.py",
+        "backend/engine/validation/snapshot.py",
+        "backend/engine/validation/suite.py",
+        "backend/engine/validation/regenerate.py",
+        "backend/engine/data/ziwei_full_chart_snapshots.json",
+        "backend/engine/tests/test_engine_validation.py",
+        "docs/engine/golden-cases.md",
+        ".github/workflows/ci.yml"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 0",
       "priority": "P0",
@@ -441,7 +451,7 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181ef8370dfde6af7f0ca",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-04",
@@ -1989,6 +1999,213 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-79",
+      "title": "Deploy chart API to Fly.io (sin, scale-to-zero)",
+      "description": "As the team, I want the optional dual-chart API hosted on Fly.io so TestFlight can sync 八字+紫微 without paying for full AWS yet.",
+      "acceptance": [
+        "backend/fly.toml + Dockerfile deployable",
+        "Docs: backend/FLY.md, deploy script",
+        "fly deploy succeeds; GET /health 200 on *.fly.dev",
+        "POST /charts/generate works without Postgres",
+        "iOS Release/Staging can point at Fly URL (or api.beichen.app after certs)",
+        "No always-on Postgres/Redis on Fly for Tier 1"
+      ],
+      "depends_on": [
+        "NS-20"
+      ],
+      "files": [],
+      "epic": "0-Foundation",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Infra",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f12618187b7d4d9ac8d62679a",
+      "status": "in_progress",
+      "notes": "Synced from Notion 2026-08-12; Story ID property may drift in Notion UI"
+    },
+    {
+      "id": "NS-80",
+      "title": "Keep user-facing NorthStar; defer technical beichen IDs",
+      "description": "User-facing brand is NorthStar only (no BeiChen / BěiChén). Defer bundle/Xcode/Fly technical ID migration.",
+      "acceptance": [
+        "CFBundleDisplayName = NorthStar",
+        "Splash / Daily / push / Profile use Brand.appName",
+        "API app_name = NorthStar",
+        "Technical IDs (app.beichen.ios etc.) deferred per migration playbook"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Design",
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f126181e19436dd370817ca36",
+      "status": "completed",
+      "notes": "Notion Status=Done"
+    },
+    {
+      "id": "NS-81",
+      "title": "Technical ID migration plan — bundle / Xcode / Fly → NorthStar",
+      "description": "As the team, I want a documented migration plan for technical beichen IDs to NorthStar before public launch.",
+      "acceptance": [
+        "Playbook covers bundle ID, Xcode project, Fly app names",
+        "Risks of mid-TestFlight rename documented",
+        "Recommendation on when to cut over"
+      ],
+      "depends_on": [
+        "NS-80"
+      ],
+      "files": [],
+      "epic": "0-Foundation",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Infra",
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f1261818db40ece104d9fdb95",
+      "status": "completed",
+      "notes": "Notion Status=Done"
+    },
+    {
+      "id": "NS-83",
+      "title": "Natal life-brief content pack (五行 × 四領域)",
+      "description": "As a product writer/engineer, I want curated zh-Hant copy for each 日主五行 so natal life briefs stay simple, kind, and on-brand.",
+      "acceptance": [
+        "Packs for 木火土金水: character, health, career, love, family, 2–3 watchouts",
+        "Optional 甲/乙… stem flavor lines (陰陽)",
+        "Tone: wellness + agency; no medical diagnosis / death / FOMO",
+        "Reviewed against Brand NorthStar + privacy framing"
+      ],
+      "depends_on": [
+        "NS-72"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Design",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f12618124aeb8ce137435821c",
+      "status": "completed",
+      "notes": "Notion Status=Done"
+    },
+    {
+      "id": "NS-84",
+      "title": "Offline NatalLifeBriefEngine",
+      "description": "As a user, I want an on-device natal life brief engine so 命盤 shows element + four life areas offline.",
+      "acceptance": [
+        "Offline engine maps 日主/五行 to NS-83 content pack",
+        "Deterministic for same natal inputs",
+        "Works without network"
+      ],
+      "depends_on": [
+        "NS-72",
+        "NS-83"
+      ],
+      "files": [],
+      "epic": "2-BaZi Engine",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "Engine",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f126181a1a2d9d52fb0a6d1e1",
+      "status": "completed",
+      "notes": "Notion Status=Done"
+    },
+    {
+      "id": "NS-85",
+      "title": "命盤 UI — natal life brief (element + 4 areas)",
+      "description": "As a user viewing 命盤, I want a natal life brief (element + four areas) so I understand my chart in plain language.",
+      "acceptance": [
+        "命盤 shows natal life brief from NatalLifeBriefEngine",
+        "Element + four areas visible",
+        "繁中 primary copy; on-brand tone"
+      ],
+      "depends_on": [
+        "NS-84"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 1 MVP",
+      "priority": "P0",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f126181108a61d10728a5b7e8",
+      "status": "completed",
+      "notes": "Notion Status=Done"
+    },
+    {
+      "id": "NS-86",
+      "title": "Push — soft-ask after first 每日 value (opt-in quality)",
+      "description": "As a new user who just experienced today's personal guidance, I want a calm pre-permission ask that explains the one morning line — so I can Allow with confidence, or say Later without burning the iOS one-shot dialog.",
+      "acceptance": [
+        "Never call requestAuthorization on cold launch or before first guidance/identity value",
+        "Soft-ask UI 繁中 primary with mock lock-screen line; CTA 「開啟晨間提醒」; secondary 「稍後」",
+        "Allow is only path to OS permission dialog; Later leaves notDetermined; ≤2 autoshows; ≥3 days spacing",
+        "If OS denied, no soft-ask; Settings deep-link only on intentional Profile toggle",
+        "Copy: one calm morning line + mute — no FOMO/streak/paywall",
+        "Analytics: soft_ask_shown/accepted/deferred, os_permission_granted/denied, settings_recovery_opened",
+        "QA: bilingual; VoiceOver; Reduce Motion"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-75"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f12618117b02fc4eb915a3075",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-87",
+      "title": "Push — user-chosen morning send time (ritual clock)",
+      "description": "As someone building a morning life-guidance habit, I want to choose the clock time for my one daily reminder so it lands when I actually have a minute.",
+      "acceptance": [
+        "Profile Notifications time picker 「晨間提醒時間」 default 08:00 local",
+        "Preference drives DailyReminderScheduler and future APNs morning job",
+        "Send time outside quiet hours; clamp/hint if inside",
+        "Changing time/timezone reschedules same session",
+        "Master toggle OFF disables; ON requires OS permission (NS-86 recovery if denied)",
+        "Analytics: push_send_time_set, push_scheduled_at",
+        "Invitation tone copy — no streak/guilt"
+      ],
+      "depends_on": [
+        "NS-61",
+        "NS-75",
+        "NS-86"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3b87161f126181858c7eef37458b5785",
       "status": "not_started"
     }
   ]

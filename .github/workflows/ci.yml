@@ -28,6 +28,12 @@ jobs:
         env:
           APP_ENV: dev
         run: pytest -q
+      - name: Engine validation suite (NS-21)
+        env:
+          APP_ENV: dev
+        run: |
+          # Fail CI with path-level VALIDATION MISMATCH reports on golden drift
+          pytest engine/tests/test_engine_validation.py -vv --tb=short
       - name: Ruff lint
         run: ruff check app tests
 

@@ -1,5 +1,25 @@
 # Spec sync log
 
+## 2026-08-12T16:10Z — Daily sync (NS-21 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-21](https://app.notion.com/p/3ab7161f126181ef8370dfde6af7f0ca) + Stories DB `collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c`
+- **Notion last edited (spec page):** unchanged (view stamp 2026-08-10T16:07:27Z; fetched 2026-08-12)
+- **NS-21 AC vs backlog:** identical — no updates required
+  - ≥24 full-chart 紫微 snapshots (every star/palace)
+  - ≥20 八字 reference cases
+  - CI fails on mismatch with clear diff report
+  - Process for adding golden cases with domain expert
+- **New stories in Notion not in backlog:** appended **NS-79, NS-80, NS-81, NS-83–NS-87**
+  - NS-79 Fly.io chart API (In progress on Notion)
+  - NS-80/81 brand + technical ID migration (Done on Notion)
+  - NS-83–85 natal life brief pack/engine/UI (Done on Notion)
+  - NS-86/87 push soft-ask + ritual clock (Not started)
+  - Note: Notion auto Story ID property drifts vs Name prefix; local IDs follow Name (`NS-79`…)
+  - No NS-82 row found in Stories DB
+- **Current story:** NS-21 (depends_on [] — validation suite over NS-09/13–18 fixtures)
+- **Notion status:** NS-21 → In progress
+- **Files inferred (backlog `files` was empty):** `backend/engine/validation/**`, `backend/engine/data/ziwei_full_chart_snapshots.json`, `backend/engine/tests/test_engine_validation.py`, `docs/engine/golden-cases.md`, `.github/workflows/ci.yml`
+
 ## 2026-08-10T09:45Z — Engagement automation PR merge prep
 
 - Kept daily + weekly engagement research-writer prompts under `.cursor/automations/`
