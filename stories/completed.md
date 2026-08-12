@@ -90,3 +90,9 @@
 - Files: backend/engine/ziwei/brightness.py, backend/engine/ziwei/__init__.py, backend/engine/data/ziwei_brightness_reference.json, backend/engine/tests/test_ziwei_brightness.py
 - Notes: Classical 14×12 廟旺得利平不陷 table (寅-first source rotated to 子=0); serialize + tag for chart JSON; table_version=1; 14 new tests; engine suite 495 green. Backlog synced NS-70–78 from Notion.
 
+
+## NS-21: Engine validation suite vs reference charts
+- Completed: 2026-08-12
+- Branch: feat/NS-21 → merged to main
+- Files: backend/engine/validation/**, backend/engine/data/ziwei_full_chart_snapshots.json, backend/engine/tests/test_engine_validation.py, docs/engine/golden-cases.md, .github/workflows/ci.yml, stories/backlog.json, stories/sync.md
+- Notes: 25 full 紫微 goldens (every MVP star × 12 palaces) + 22 八字 cases; path-level VALIDATION MISMATCH diffs; regenerate module + domain-expert process doc; CI dedicated validation step. 57 new tests; engine suite 552 green. Backlog appended NS-79–87 from Notion.

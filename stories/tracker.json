@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-21",
+  "current_story": "NS-04",
   "status": "not_started",
   "completed_stories": [
     {
@@ -106,10 +106,15 @@
       "id": "NS-76",
       "completed_at": "2026-08-10T09:40:37Z",
       "branch": "cursor/northstar-branding-8b1b"
+    },
+    {
+      "id": "NS-21",
+      "completed_at": "2026-08-12T16:10:22Z",
+      "branch": "feat/NS-21"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-10T09:40:37Z",
-  "last_completed": "NS-12",
-  "note": "Merged NorthStar branding + offline natal/daily + NS-12 神煞/喜用/格局; engine main at NS-18 complete, next NS-21."
+  "last_sync_at": "2026-08-12T16:10:22Z",
+  "last_completed": "NS-21",
+  "note": "NS-21 validation suite complete; next NS-04 Auth. Backlog synced NS-79–87."
 }
