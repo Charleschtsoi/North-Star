@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-04: Auth — Sign in with Apple + JWT session
+- Completed: 2026-08-27
+- Branch: feat/NS-04 → merged to main (PR #29)
+- Files: backend/app/auth/**, backend/app/api/auth.py, backend/app/db.py, backend/app/schemas/auth.py, backend/tests/test_auth_ns04.py, ios/NorthStar/Auth/**, ios/NorthStar/Views/SignInView.swift, ios/NorthStar/NorthStar.entitlements, ios/NorthStarTests/AuthSessionTests.swift, stories/backlog.json, stories/sync.md
+- Notes: Apple mock/live verify → user upsert → JWT; protected /auth/me; iOS Sign in with Apple + logout clears local session; Firebase stub for Google/WeChat. 13 auth tests; app suite 59 green. Synced NS-88–105 from Notion.
+
 ## NS-01: Scaffold iOS (SwiftUI) + FastAPI backend
 - Completed: 2026-07-28
 - Branch: cursor/ns-01-scaffold-4be2 → merged to main (PR #1)
