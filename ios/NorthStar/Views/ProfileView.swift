@@ -49,6 +49,27 @@ struct ProfileView: View {
                                 }
                             }
 
+                            section("帳號") {
+                                if environment.authSessionStore.isSignedIn {
+                                    let user = environment.authSessionStore.session?.user
+                                    row("登入", user?.displayName ?? user?.email ?? "Apple")
+                                    Button {
+                                        Task { await environment.logout() }
+                                    } label: {
+                                        Text("登出")
+                                    }
+                                    .buttonStyle(NorthStarPrimaryButtonStyle())
+                                } else {
+                                    NavigationLink {
+                                        SignInView()
+                                    } label: {
+                                        Text("使用 Apple 登入")
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
+                                    }
+                                }
+                            }
+
                             section("連線") {
                                 Button {
                                     Task { await syncChart(profile) }

@@ -45,6 +45,12 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60 * 24 * 7
 
+    # Sign in with Apple (NS-04). ``mock`` accepts ``mock.<sub>[.<email>]`` tokens.
+    apple_auth_mode: Literal["mock", "live"] = "mock"
+    apple_client_id: str = "app.beichen.ios"
+    auth_persist_db: bool = False
+    firebase_project_id: str = ""
+
     model_config = SettingsConfigDict(
         env_file_encoding="utf-8",
         case_sensitive=False,
