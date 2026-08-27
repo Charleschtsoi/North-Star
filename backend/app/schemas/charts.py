@@ -36,3 +36,16 @@ class ChartGenerateResponse(BaseModel):
     ziwei: dict[str, Any]
 
     model_config = {"populate_by_name": True}
+
+
+class DingpanAssistResponse(BaseModel):
+    """定盤輔助 — current + adjacent 時辰 summaries (NS-23)."""
+
+    version: int
+    schema_name: str = Field(alias="schema")
+    algorithm: str
+    center_shichen_index: int
+    center_shichen_branch: str
+    variants: list[dict[str, Any]]
+
+    model_config = {"populate_by_name": True}

@@ -3,9 +3,11 @@ import SwiftData
 
 struct ProfileView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @Environment(\.modelContext) private var modelContext
     @Query private var profiles: [LocalUserProfile]
     @State private var remindersOn = DailyReminderScheduler.isEnabled
     @State private var statusMessage: String?
+    @State private var showDingpan = false
 
     private var profile: LocalUserProfile? { profiles.first }
 
@@ -30,6 +32,20 @@ struct ProfileView: View {
                                     row("日主", natal.dayMasterLabelZh)
                                     row("四柱", "\(natal.yearLabel) \(natal.monthLabel) \(natal.dayLabel) \(natal.hourLabel)")
                                 }
+                                Button {
+                                    showDingpan = true
+                                } label: {
+                                    Text("定盤輔助")
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                        .foregroundStyle(Color.northStarParchment)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 14)
+                                        .overlay(
+                                            Rectangle()
+                                                .stroke(Color.northStarGold.opacity(0.45), lineWidth: 1)
+                                        )
+                                }
+                                .accessibilityLabel("開啟定盤輔助，比對相鄰時辰")
                             }
 
                             section("習慣") {
@@ -107,7 +123,58 @@ struct ProfileView: View {
             }
             .navigationBarHidden(true)
             .task { await environment.refreshHealth() }
+            .sheet(isPresented: $showDingpan) {
+                if let profile {
+                    dingpanSheet(for: profile)
+                }
+            }
         }
+    }
+
+    @ViewBuilder
+    private func dingpanSheet(for profile: LocalUserProfile) -> some View {
+        let shichen = Shichen.containing(hour: profile.birthHour)
+        NavigationStack {
+            ZStack {
+                InkWashBackground(accent: .northStarCinnabar)
+                DingpanAssistView(
+                    request: profile.makeGenerateRequest(),
+                    initialShichen: shichen,
+                    initialHour: profile.birthHour,
+                    initialMinute: profile.birthMinute,
+                    showsConfirmButton: true,
+                    onSelect: { _, _, _ in },
+                    onConfirm: { hour, minute, _ in
+                        applyDingpanConfirm(profile: profile, hour: hour, minute: minute)
+                        showDingpan = false
+                    }
+                )
+                .padding(22)
+            }
+            .navigationTitle("定盤輔助")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("關閉") { showDingpan = false }
+                        .foregroundStyle(Color.northStarGold)
+                }
+            }
+            .preferredColorScheme(.dark)
+        }
+    }
+
+    @MainActor
+    private func applyDingpanConfirm(profile: LocalUserProfile, hour: Int, minute: Int) {
+        let clock = DingpanAssistLogic.confirmedClock(hour: hour, minute: minute)
+        profile.birthHour = clock.hour
+        profile.birthMinute = clock.minute
+        profile.birthTimePrecision = clock.precision.rawValue
+        if let natal = NatalBaZiCaster.cast(from: profile) {
+            NatalBaZiCaster.persist(natal, onto: profile)
+        }
+        try? modelContext.save()
+        statusMessage = "已確認 \(Shichen.containing(hour: clock.hour).branchZh)時命盤"
+        Task { await environment.syncChartIfPossible(for: profile) }
     }
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {

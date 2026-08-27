@@ -9,6 +9,7 @@ Submodules
 - ``sihua`` — 四化飛星 (中州派 birth-year 祿權科忌) (NS-17)
 - ``brightness`` — 星曜亮度 lookup (廟旺得利平不陷) (NS-18)
 - ``chart`` — full 紫微 chart cast for dual-chart API
+- ``dingpan`` — 定盤輔助 adjacent 時辰 comparison (NS-23)
 """
 
 from engine.ziwei.auxiliary_stars import (
@@ -38,6 +39,14 @@ from engine.ziwei.bureau import (
     determine_bureau,
     life_palace_ganzhi,
     serialize_bureau,
+)
+from engine.ziwei.dingpan import (
+    DingpanError,
+    DingpanVariant,
+    adjacent_shichen_indices,
+    compare_adjacent_shichen,
+    representative_hour_for_shichen,
+    serialize_dingpan,
 )
 from engine.ziwei.chart import (
     ZiWeiChart,
@@ -86,6 +95,8 @@ __all__ = [
     "AuxStarPlacement",
     "AuxiliaryStarChart",
     "BrightnessChart",
+    "DingpanError",
+    "DingpanVariant",
     "MajorStarChart",
     "PalaceLayout",
     "PalaceSlot",
@@ -96,10 +107,12 @@ __all__ = [
     "WuXingJu",
     "ZiWeiChart",
     "ZiWeiChartError",
+    "adjacent_shichen_indices",
     "annotate_major_stars",
     "brightness_levels_catalog",
     "brightness_table",
     "cast_ziwei_chart",
+    "compare_adjacent_shichen",
     "compute_sihua",
     "determine_bureau",
     "life_palace_ganzhi",
@@ -111,10 +124,12 @@ __all__ = [
     "lookup_brightness",
     "place_auxiliary_stars",
     "place_major_stars",
+    "representative_hour_for_shichen",
     "school_catalog",
     "serialize_auxiliary_stars",
     "serialize_brightness",
     "serialize_bureau",
+    "serialize_dingpan",
     "serialize_major_stars",
     "serialize_palace_layout",
     "serialize_sihua",
