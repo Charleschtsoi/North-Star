@@ -56,6 +56,8 @@ jobs:
           test -f ios/NorthStar/Views/SignInView.swift
           test -f ios/NorthStar/NorthStar.entitlements
           test -f ios/NorthStarTests/AuthSessionTests.swift
+          test -f ios/NorthStarTests/OnboardingTests.swift
+          test -f ios/NorthStar/Onboarding/Shichen.swift
           test -f backend/app/api/auth.py
           echo "SwiftUI scaffold files present (full xcodebuild runs on macOS)."
       - name: Validate project.yml basics
@@ -65,10 +67,15 @@ jobs:
           grep -q 'app.beichen.ios' ios/project.yml
           grep -q 'NorthStar.entitlements' ios/project.yml
           grep -q 'AuthenticationServices' ios/project.yml
+          grep -q 'MARKETING_VERSION: 0.5.1' ios/project.yml
           test -f ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
           test -f ios/fastlane/Fastfile
           test -f ios/TESTFLIGHT.md
           test -f ios/NorthStar/Views/OnboardingView.swift
+          grep -q 'welcomeStep' ios/NorthStar/Views/OnboardingView.swift
+          grep -q 'BirthCalendarKind' ios/NorthStar/Views/OnboardingView.swift
+          grep -q 'Shichen.all' ios/NorthStar/Views/OnboardingView.swift
+          grep -q 'BirthCity.search' ios/NorthStar/Views/OnboardingView.swift
           test -f ios/NorthStar/Views/ChartHomeView.swift
           test -f ios/NorthStar/Views/DailyHomeView.swift
           test -f ios/NorthStar/Services/DailyGuidanceLibrary.swift
