@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-22: Onboarding — birth data capture
+- Completed: 2026-08-27
+- Branch: feat/NS-22 → merged to main (PR #30)
+- Files: OnboardingView, Shichen, BirthCity, LocalUserProfile, OnboardingTests, test_onboarding_ns22.py, project.yml 0.5.1/6, TESTFLIGHT.md
+- Notes: Splash→Welcome→Gender→Date(西曆/農曆)→十二時辰(+exact optional)→city search. Gender required. Dark + one focus. TF candidate 0.5.1 (6).
+
 ## NS-04: Auth — Sign in with Apple + JWT session
 - Completed: 2026-08-27
 - Branch: feat/NS-04 → merged to main (PR #29)

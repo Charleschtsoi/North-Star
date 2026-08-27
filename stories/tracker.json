@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-22",
+  "current_story": "NS-23",
   "status": "not_started",
   "completed_stories": [
     {
@@ -116,10 +116,15 @@
       "id": "NS-04",
       "completed_at": "2026-08-27T03:07:57Z",
       "branch": "feat/NS-04"
+    },
+    {
+      "id": "NS-22",
+      "completed_at": "2026-08-27T06:05:09Z",
+      "branch": "feat/NS-22"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-27T03:07:57Z",
-  "last_completed": "NS-04",
-  "note": "NS-04 Auth complete (PR #29); next NS-22. Backlog synced NS-88–105."
+  "last_sync_at": "2026-08-27T06:05:09Z",
+  "last_completed": "NS-22",
+  "note": "NS-22 onboarding complete (PR #30); iOS 0.5.1 build 6 TF candidate; next NS-23."
 }
