@@ -26,9 +26,10 @@ struct OnboardingView: View {
     @State private var isSaving = false
     @State private var appear = false
     @State private var validationHint: String?
+    @State private var dingpanRequest: ChartGenerateRequest?
 
-    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City
-    private let totalSteps = 6
+    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助
+    private let totalSteps = 7
 
     private var filteredCities: [BirthCity] {
         BirthCity.search(cityQuery)
@@ -42,6 +43,29 @@ struct OnboardingView: View {
         calendarKind == .solar
             ? (Calendar.current.component(.year, from: birthDate))
             : lunarYear
+    }
+
+    private var draftGenerateRequest: ChartGenerateRequest {
+        let ymd = draftBirthYMD()
+        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
+        let minute = useExactTime ? birthMinute : 0
+        return ChartGenerateRequest(
+            calendar: calendarKind.rawValue,
+            year: ymd.year,
+            month: ymd.month,
+            day: ymd.day,
+            hour: hour,
+            minute: minute,
+            gender: gender.isEmpty ? "female" : gender,
+            latitude: city.latitude,
+            longitude: city.longitude,
+            timezoneName: city.timezoneName,
+            isLeap: calendarKind == .lunar && isLeapMonth,
+            sihuaSchool: "zhongzhou",
+            displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? nil
+                : displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        )
     }
 
     var body: some View {
@@ -58,7 +82,8 @@ struct OnboardingView: View {
                     case 2: genderStep
                     case 3: birthDateStep
                     case 4: birthTimeStep
-                    default: cityStep
+                    case 5: cityStep
+                    default: dingpanStep
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -380,6 +405,29 @@ struct OnboardingView: View {
         .padding(.top, 24)
     }
 
+    private var dingpanStep: some View {
+        DingpanAssistView(
+            request: dingpanRequest ?? draftGenerateRequest,
+            initialShichen: selectedShichen,
+            initialHour: useExactTime ? birthHour : selectedShichen.representativeHour,
+            initialMinute: useExactTime ? birthMinute : 0,
+            showsConfirmButton: false,
+            onSelect: { hour, minute, shichen in
+                selectedShichen = shichen
+                birthHour = hour
+                birthMinute = minute
+                useExactTime = minute != 0
+            },
+            onConfirm: { _, _, _ in }
+        )
+        .padding(.top, 24)
+        .onAppear {
+            if dingpanRequest == nil {
+                dingpanRequest = draftGenerateRequest
+            }
+        }
+    }
+
     private var footer: some View {
         HStack(spacing: 16) {
             if step > 0 {
@@ -410,7 +458,7 @@ struct OnboardingView: View {
     private var primaryLabel: String {
         switch step {
         case 0: return "開始"
-        case totalSteps - 1: return "進入 \(Brand.appName)"
+        case totalSteps - 1: return "確認此盤"
         default: return "繼續"
         }
     }
@@ -453,6 +501,22 @@ struct OnboardingView: View {
         return start...end
     }
 
+    private func draftBirthYMD() -> (year: Int, month: Int, day: Int) {
+        if calendarKind == .solar {
+            let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
+            return (
+                OnboardingBirthValidation.clampYear(parts.year ?? 1990),
+                parts.month ?? 1,
+                parts.day ?? 1
+            )
+        }
+        return (
+            OnboardingBirthValidation.clampYear(lunarYear),
+            lunarMonth,
+            lunarDay
+        )
+    }
+
     private func primaryAction() {
         if step == 2, !OnboardingBirthValidation.isGenderSelected(gender) {
             validationHint = "請選擇性別後再繼續"
@@ -460,6 +524,9 @@ struct OnboardingView: View {
         }
         if step < totalSteps - 1 {
             validationHint = nil
+            if step + 1 == totalSteps - 1 {
+                dingpanRequest = draftGenerateRequest
+            }
             withAnimation(.easeInOut(duration: 0.28)) { step += 1 }
             return
         }
@@ -476,19 +543,10 @@ struct OnboardingView: View {
         isSaving = true
         defer { isSaving = false }
 
-        let year: Int
-        let month: Int
-        let day: Int
-        if calendarKind == .solar {
-            let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
-            year = OnboardingBirthValidation.clampYear(parts.year ?? 1990)
-            month = parts.month ?? 1
-            day = parts.day ?? 1
-        } else {
-            year = OnboardingBirthValidation.clampYear(lunarYear)
-            month = lunarMonth
-            day = lunarDay
-        }
+        let ymd = draftBirthYMD()
+        let year = ymd.year
+        let month = ymd.month
+        let day = ymd.day
 
         let hour = useExactTime ? birthHour : selectedShichen.representativeHour
         let minute = useExactTime ? birthMinute : 0

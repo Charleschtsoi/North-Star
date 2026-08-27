@@ -550,7 +550,20 @@
         "Re-accessible from Profile"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/dingpan.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/tests/test_dingpan_ns23.py",
+        "backend/app/api/charts.py",
+        "backend/app/schemas/charts.py",
+        "backend/tests/test_charts_api.py",
+        "ios/NorthStar/Onboarding/DingpanAssist.swift",
+        "ios/NorthStar/Views/DingpanAssistView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/DingpanAssistTests.swift"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -559,7 +572,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181fba7faeb539250aeb4",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-20",

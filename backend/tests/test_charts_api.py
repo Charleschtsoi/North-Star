@@ -74,3 +74,31 @@ def test_charts_generate_rejects_bad_date() -> None:
         },
     )
     assert response.status_code == 422
+
+
+def test_charts_dingpan_http_ns23() -> None:
+    """NS-23: POST /charts/dingpan returns current + adjacent 時辰 variants."""
+    client = TestClient(create_app())
+    response = client.post(
+        "/charts/dingpan",
+        json={
+            "calendar": "solar",
+            "year": 1990,
+            "month": 5,
+            "day": 15,
+            "hour": 12,
+            "minute": 0,
+            "gender": "female",
+            "latitude": 25.033,
+            "longitude": 121.5654,
+            "timezone_name": "Asia/Taipei",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["schema"] == "dingpan_assist"
+    assert len(body["variants"]) == 3
+    assert body["variants"][1]["is_current"] is True
+    assert "ming_gong_branch" in body["variants"][0]
+    assert "changes" in body["variants"][0]
+    assert "ming_gong_changed" in body["variants"][0]["changes"]

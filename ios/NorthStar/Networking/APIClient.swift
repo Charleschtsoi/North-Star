@@ -72,6 +72,23 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// 定盤輔助 — current + adjacent 時辰 with 命宮 / star diffs (NS-23).
+    func fetchDingpan(_ body: ChartGenerateRequest) async throws -> DingpanAssistResponse {
+        let url = baseURL.appending(path: "charts/dingpan")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 60
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(DingpanAssistResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     /// Exchange Apple identity token for a backend JWT session (NS-04).
     func signInWithApple(_ body: AppleSignInRequestBody) async throws -> AuthSession {
         let url = baseURL.appending(path: "auth/apple")

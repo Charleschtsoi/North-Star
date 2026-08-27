@@ -1,6 +1,21 @@
-# Spec sync log
+## 2026-08-27T16:10Z — NS-23 run
 
-## 2026-08-27T06:05Z — NS-22 run
+- **Source:** [NS-23](https://app.notion.com/p/3ab7161f126181fba7faeb539250aeb4) + Product Spec §3.1 / §10
+- **NS-23 AC vs backlog:** identical — no requirement drift
+  - Show current + adjacent 時辰 variants
+  - Highlight what changes (命宮 / key stars)
+  - User can confirm selected chart
+  - Re-accessible from Profile
+- **New stories in Notion not in backlog:** none detected for this run
+- **Files inferred (backlog `files` was empty):**
+  - `backend/engine/ziwei/dingpan.py`, `backend/engine/tests/test_dingpan_ns23.py`
+  - `backend/app/api/charts.py`, `backend/app/schemas/charts.py`, `backend/tests/test_charts_api.py`
+  - `ios/NorthStar/Onboarding/DingpanAssist.swift`, `ios/NorthStar/Views/DingpanAssistView.swift`
+  - `ios/NorthStar/Views/OnboardingView.swift`, `ios/NorthStar/Views/ProfileView.swift`
+  - `ios/NorthStar/Networking/APIClient.swift`, `ios/NorthStarTests/DingpanAssistTests.swift`
+- **Notion status:** NS-23 → In progress
+
+
 
 - **Source:** [NS-22](https://app.notion.com/p/3ab7161f126181c99200ea3956f143ef) + Product Spec §3.1
 - **NS-22 AC vs backlog:** identical — no requirement drift
