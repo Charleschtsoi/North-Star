@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-23: Onboarding — 定盤輔助 (時辰 verify)
+- Completed: 2026-08-27
+- Branch: feat/NS-23 → merged to main
+- Files: backend/engine/ziwei/dingpan.py, test_dingpan_ns23.py, charts API `/dingpan`, DingpanAssist.swift, DingpanAssistView.swift, OnboardingView, ProfileView, APIClient, DingpanAssistTests
+- Notes: Current ± adjacent 時辰 variants; highlights 命宮/主星 changes; confirm updates birth clock; Profile re-opens sheet. Offline skeleton fallback. Engine suite 564 green.
+
 ## NS-22: Onboarding — birth data capture
 - Completed: 2026-08-27
 - Branch: feat/NS-22 → merged to main (PR #30)
