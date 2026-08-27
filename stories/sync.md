@@ -1,5 +1,14 @@
 # Spec sync log
 
+## 2026-08-27T06:05Z — NS-22 run
+
+- **Source:** [NS-22](https://app.notion.com/p/3ab7161f126181c99200ea3956f143ef) + Product Spec §3.1
+- **NS-22 AC vs backlog:** identical — no requirement drift
+- **Gap close vs prior OnboardingView:** added Welcome step; 西曆/農曆 toggle; 十二時辰 grid + exact time optional; city search; gender required; dark + one-focus steps
+- **Version bump for TestFlight:** 0.5.1 (6)
+- **Notion status:** NS-22 → In progress
+
+
 ## 2026-08-27T02:55Z — Daily sync (NS-04 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-04](https://app.notion.com/p/3ab7161f1261817e91bdea66ca3eb90a) + Stories DB `collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c`

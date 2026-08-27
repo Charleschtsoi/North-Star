@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// Local SwiftData profile — birth fields for guest onboarding (NS-22 slice).
+/// Local SwiftData profile — birth fields for guest onboarding (NS-22).
 @Model
 final class LocalUserProfile {
     @Attribute(.unique) var id: UUID
@@ -13,6 +13,12 @@ final class LocalUserProfile {
     var birthDay: Int
     var birthHour: Int
     var birthMinute: Int
+    /// ``solar`` or ``lunar`` (西曆 / 農曆).
+    var calendarKind: String
+    /// 閏月 when ``calendarKind == lunar``.
+    var isLeapMonth: Bool
+    /// ``exact`` | ``shichen`` | ``unknown``.
+    var birthTimePrecision: String
     var cityId: String
     var cityNameZh: String
     var latitude: Double
@@ -34,6 +40,9 @@ final class LocalUserProfile {
         birthDay: Int = 1,
         birthHour: Int = 12,
         birthMinute: Int = 0,
+        calendarKind: String = BirthCalendarKind.solar.rawValue,
+        isLeapMonth: Bool = false,
+        birthTimePrecision: String = BirthTimePrecisionKind.shichen.rawValue,
         cityId: String = BirthCity.default.id,
         cityNameZh: String = BirthCity.default.nameZh,
         latitude: Double = BirthCity.default.latitude,
@@ -52,6 +61,9 @@ final class LocalUserProfile {
         self.birthDay = birthDay
         self.birthHour = birthHour
         self.birthMinute = birthMinute
+        self.calendarKind = calendarKind
+        self.isLeapMonth = isLeapMonth
+        self.birthTimePrecision = birthTimePrecision
         self.cityId = cityId
         self.cityNameZh = cityNameZh
         self.latitude = latitude
@@ -72,7 +84,7 @@ final class LocalUserProfile {
 
     func makeGenerateRequest() -> ChartGenerateRequest {
         ChartGenerateRequest(
-            calendar: "solar",
+            calendar: calendarKind,
             year: birthYear,
             month: birthMonth,
             day: birthDay,
@@ -82,7 +94,7 @@ final class LocalUserProfile {
             latitude: latitude,
             longitude: longitude,
             timezoneName: timezoneName,
-            isLeap: false,
+            isLeap: isLeapMonth,
             sihuaSchool: "zhongzhou",
             displayName: displayName.isEmpty ? nil : displayName
         )

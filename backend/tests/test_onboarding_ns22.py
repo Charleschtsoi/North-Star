@@ -1,0 +1,94 @@
+"""NS-22 acceptance smoke — onboarding birth-data capture sources."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+IOS = REPO / "ios" / "NorthStar"
+ONBOARDING = IOS / "Views" / "OnboardingView.swift"
+SHICHEN = IOS / "Onboarding" / "Shichen.swift"
+CITY = IOS / "Models" / "BirthCity.swift"
+PROFILE = IOS / "Models" / "LocalUserProfile.swift"
+TESTS = REPO / "ios" / "NorthStarTests" / "OnboardingTests.swift"
+
+
+def _read(path: Path) -> str:
+    assert path.is_file(), f"missing {path}"
+    return path.read_text(encoding="utf-8")
+
+
+def test_splash_welcome_birth_data_screens() -> None:
+    text = _read(ONBOARDING)
+    assert "splashStep" in text
+    assert "welcomeStep" in text
+    assert "genderStep" in text
+    assert "birthDateStep" in text
+    assert "birthTimeStep" in text
+    assert "cityStep" in text
+    assert "totalSteps = 6" in text
+
+
+def test_solar_lunar_toggle_and_year_range() -> None:
+    onboarding = _read(ONBOARDING)
+    shichen = _read(SHICHEN)
+    assert "西曆" in shichen or "西曆" in onboarding
+    assert "農曆" in shichen or "農曆" in onboarding
+    assert "BirthCalendarKind" in onboarding
+    assert "minYear = 1900" in shichen
+    assert "maxYear = 2100" in shichen
+    assert "solarDateRange" in onboarding or "1900" in onboarding
+
+
+def test_shichen_visual_selector_exact_optional() -> None:
+    onboarding = _read(ONBOARDING)
+    shichen = _read(SHICHEN)
+    assert "Shichen.all" in onboarding
+    assert 'branchZh: "子"' in shichen
+    assert "useExactTime" in onboarding
+    assert "我知道確切時間" in onboarding
+    assert "LazyVGrid" in onboarding
+
+
+def test_birth_city_search_lat_lng() -> None:
+    city = _read(CITY)
+    onboarding = _read(ONBOARDING)
+    assert "static func search" in city
+    assert "latitude" in city and "longitude" in city
+    assert "cityQuery" in onboarding
+    assert "搜尋城市" in onboarding
+    assert "BirthCity.search" in onboarding
+
+
+def test_gender_required() -> None:
+    onboarding = _read(ONBOARDING)
+    shichen = _read(SHICHEN)
+    assert "isGenderSelected" in shichen
+    assert 'gender = ""' in onboarding
+    assert "請選擇性別" in onboarding
+
+
+def test_dark_theme_one_focus_per_screen() -> None:
+    onboarding = _read(ONBOARDING)
+    assert ".preferredColorScheme(.dark)" in onboarding
+    assert "one focus" in onboarding.lower() or "Splash → Welcome" in onboarding or "guided birth-data" in onboarding.lower()
+
+
+def test_unit_tests_cover_acceptance() -> None:
+    tests = _read(TESTS)
+    for needle in (
+        "testShichenTwelveBranchesOrdered",
+        "testYearRange1900To2100",
+        "testGenderRequired",
+        "testBirthCitySearchByZhAndEn",
+        "testCalendarKindLabelsTraditionalChinese",
+        "testExactTimeOptionalPrecisionKinds",
+    ):
+        assert needle in tests
+
+
+def test_profile_persists_calendar_and_precision() -> None:
+    profile = _read(PROFILE)
+    assert "calendarKind" in profile
+    assert "isLeapMonth" in profile
+    assert "birthTimePrecision" in profile

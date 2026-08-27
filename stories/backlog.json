@@ -517,7 +517,18 @@
         "Dark theme default; one input focus per screen"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Onboarding/Shichen.swift",
+        "ios/NorthStar/Models/BirthCity.swift",
+        "ios/NorthStar/Models/LocalUserProfile.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStarTests/OnboardingTests.swift",
+        "backend/tests/test_onboarding_ns22.py",
+        "ios/project.yml",
+        "ios/TESTFLIGHT.md",
+        ".github/workflows/ci.yml"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -526,7 +537,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181c99200ea3956f143ef",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-23",

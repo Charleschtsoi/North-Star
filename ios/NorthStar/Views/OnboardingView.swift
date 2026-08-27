@@ -1,45 +1,77 @@
 import SwiftUI
 import SwiftData
 
-/// Co-Star sparse onboarding × 水墨 — one focus per screen, offline-complete.
+/// Guided birth-data onboarding — Splash → Welcome → one focus per screen (NS-22).
 struct OnboardingView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Environment(\.modelContext) private var modelContext
 
     @State private var displayName = ""
-    @State private var gender = "female"
+    /// Empty until user picks — gender is required (NS-22).
+    @State private var gender = ""
+    @State private var calendarKind: BirthCalendarKind = .solar
     @State private var birthDate = Calendar.current.date(from: DateComponents(year: 1990, month: 5, day: 15)) ?? .now
+    @State private var lunarYear = 1990
+    @State private var lunarMonth = 5
+    @State private var lunarDay = 15
+    @State private var isLeapMonth = false
+    @State private var selectedShichen = Shichen.containing(hour: 12)
+    @State private var useExactTime = false
     @State private var birthHour = 12
     @State private var birthMinute = 0
     @State private var city = BirthCity.default
+    @State private var cityQuery = ""
     @State private var step = 0
-    @State private var enableReminders = true
+    @State private var enableReminders = false
     @State private var isSaving = false
     @State private var appear = false
+    @State private var validationHint: String?
 
-    private let totalSteps = 5
+    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City
+    private let totalSteps = 6
+
+    private var filteredCities: [BirthCity] {
+        BirthCity.search(cityQuery)
+    }
+
+    private var canContinueFromGender: Bool {
+        OnboardingBirthValidation.isGenderSelected(gender)
+    }
+
+    private var resolvedYear: Int {
+        calendarKind == .solar
+            ? (Calendar.current.component(.year, from: birthDate))
+            : lunarYear
+    }
 
     var body: some View {
         ZStack {
-            InkWashBackground(accent: step == 0 ? .northStarGold : .northStarCinnabar)
+            InkWashBackground(accent: step <= 1 ? .northStarGold : .northStarCinnabar)
             VStack(spacing: 0) {
                 progress
                     .padding(.top, 16)
-                    .opacity(step == 0 ? 0 : 1)
+                    .opacity(step <= 1 ? 0 : 1)
                 Group {
                     switch step {
                     case 0: splashStep
-                    case 1: nameGenderStep
-                    case 2: birthDateStep
-                    case 3: birthTimeStep
-                    default: cityReminderStep
+                    case 1: welcomeStep
+                    case 2: genderStep
+                    case 3: birthDateStep
+                    case 4: birthTimeStep
+                    default: cityStep
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .padding(.horizontal, 24)
+                .id(step)
+                .transition(.asymmetric(
+                    insertion: .opacity.combined(with: .move(edge: .trailing)),
+                    removal: .opacity.combined(with: .move(edge: .leading))
+                ))
                 footer
             }
         }
+        .preferredColorScheme(.dark)
         .onAppear {
             withAnimation(.easeOut(duration: 1.0)) { appear = true }
         }
@@ -47,7 +79,7 @@ struct OnboardingView: View {
 
     private var progress: some View {
         GeometryReader { geo in
-            let t = CGFloat(max(step, 1)) / CGFloat(totalSteps - 1)
+            let t = CGFloat(max(step - 1, 1)) / CGFloat(totalSteps - 2)
             ZStack(alignment: .leading) {
                 Rectangle().fill(Color.northStarParchment.opacity(0.08))
                 Rectangle()
@@ -59,6 +91,8 @@ struct OnboardingView: View {
         .frame(height: 2)
         .padding(.horizontal, 24)
     }
+
+    // MARK: - Steps
 
     private var splashStep: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -73,38 +107,54 @@ struct OnboardingView: View {
                 .foregroundStyle(Color.northStarGold)
                 .tracking(4)
                 .opacity(appear ? 1 : 0)
-            Text(Brand.taglineZh)
-                .font(NorthStarType.body(18))
-                .foregroundStyle(Color.northStarParchment.opacity(0.88))
-                .lineSpacing(6)
-                .padding(.top, 8)
-                .opacity(appear ? 1 : 0)
-            Text("每天一句，說給今天的自己聽。")
-                .font(NorthStarType.caption(13))
-                .foregroundStyle(Color.northStarCinnabar)
-                .padding(.top, 4)
             Spacer()
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(Brand.appName) 啟動畫面")
     }
 
-    private var nameGenderStep: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            stepTitle("怎麼稱呼你？", subtitle: "可留空。我們會用「你」。")
-            TextField("", text: $displayName, prompt: Text("名字或暱稱").foregroundStyle(Color.northStarParchment.opacity(0.35)))
-                .font(NorthStarType.display(28, weight: .medium))
-                .foregroundStyle(Color.northStarParchment)
-                .padding(.bottom, 8)
-                .overlay(alignment: .bottom) {
-                    Rectangle().fill(Color.northStarGold.opacity(0.35)).frame(height: 1)
-                }
-
-            Text("性別")
+    private var welcomeStep: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Spacer(minLength: 24)
+            Text("歡迎")
                 .font(NorthStarType.caption(12))
                 .foregroundStyle(Color.northStarGold)
-                .tracking(2)
+                .tracking(3)
+            Text(Brand.taglineZh)
+                .font(NorthStarType.display(34))
+                .foregroundStyle(Color.northStarParchment)
+                .lineSpacing(6)
+            Text("我們先記下你的出生資料，之後才能排出雙盤。")
+                .font(NorthStarType.body(16))
+                .foregroundStyle(Color.northStarParchment.opacity(0.72))
+                .lineSpacing(5)
+            TextField(
+                "",
+                text: $displayName,
+                prompt: Text("名字或暱稱（可留空）").foregroundStyle(Color.northStarParchment.opacity(0.35))
+            )
+            .font(NorthStarType.body(18, weight: .medium))
+            .foregroundStyle(Color.northStarParchment)
+            .padding(.top, 12)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(Color.northStarGold.opacity(0.35)).frame(height: 1)
+            }
+            Spacer()
+        }
+        .padding(.top, 24)
+    }
+
+    private var genderStep: some View {
+        VStack(alignment: .leading, spacing: 28) {
+            stepTitle("你的性別？", subtitle: "紫微大運方向需要。請擇一。")
             HStack(spacing: 16) {
                 genderChoice("女", value: "female")
                 genderChoice("男", value: "male")
+            }
+            if let validationHint, step == 2 {
+                Text(validationHint)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarCinnabar)
             }
             Spacer()
         }
@@ -112,56 +162,169 @@ struct OnboardingView: View {
     }
 
     private var birthDateStep: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            stepTitle("你何時出生？", subtitle: "西曆。稍後可再微調時辰。")
-            DatePicker(
-                "出生日期",
-                selection: $birthDate,
-                in: dateRange,
-                displayedComponents: .date
-            )
-            .datePickerStyle(.wheel)
-            .labelsHidden()
+        VStack(alignment: .leading, spacing: 18) {
+            stepTitle("你何時出生？", subtitle: "西曆或農曆 · 年份 1900–2100。")
+            Picker("曆法", selection: $calendarKind) {
+                ForEach(BirthCalendarKind.allCases, id: \.self) { kind in
+                    Text(kind.labelZh).tag(kind)
+                }
+            }
+            .pickerStyle(.segmented)
             .colorScheme(.dark)
-            .frame(maxWidth: .infinity)
+
+            if calendarKind == .solar {
+                DatePicker(
+                    "出生日期",
+                    selection: $birthDate,
+                    in: solarDateRange,
+                    displayedComponents: .date
+                )
+                .datePickerStyle(.wheel)
+                .labelsHidden()
+                .colorScheme(.dark)
+                .frame(maxWidth: .infinity)
+            } else {
+                lunarPickers
+                Toggle(isOn: $isLeapMonth) {
+                    Text("閏月")
+                        .font(NorthStarType.body(15, weight: .medium))
+                        .foregroundStyle(Color.northStarParchment)
+                }
+                .tint(Color.northStarCinnabar)
+            }
             Spacer()
         }
-        .padding(.top, 36)
+        .padding(.top, 28)
+    }
+
+    private var lunarPickers: some View {
+        HStack {
+            Picker("年", selection: $lunarYear) {
+                ForEach(OnboardingBirthValidation.minYear...OnboardingBirthValidation.maxYear, id: \.self) { y in
+                    Text("\(y)").tag(y)
+                }
+            }
+            .pickerStyle(.wheel)
+            Picker("月", selection: $lunarMonth) {
+                ForEach(1...12, id: \.self) { m in
+                    Text("\(m)月").tag(m)
+                }
+            }
+            .pickerStyle(.wheel)
+            Picker("日", selection: $lunarDay) {
+                ForEach(1...30, id: \.self) { d in
+                    Text("\(d)").tag(d)
+                }
+            }
+            .pickerStyle(.wheel)
+        }
+        .frame(height: 160)
+        .colorScheme(.dark)
     }
 
     private var birthTimeStep: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            stepTitle("幾點出生？", subtitle: "紫微對時辰敏感，盡量接近真實。")
-            HStack {
-                Picker("時", selection: $birthHour) {
-                    ForEach(0..<24, id: \.self) { Text("\($0)").tag($0) }
+        VStack(alignment: .leading, spacing: 18) {
+            stepTitle("出生時辰", subtitle: "先選十二時辰；確切鐘點可選。")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 10)], spacing: 10) {
+                ForEach(Shichen.all) { item in
+                    Button {
+                        selectedShichen = item
+                        if !useExactTime {
+                            birthHour = item.representativeHour
+                            birthMinute = 0
+                        }
+                    } label: {
+                        VStack(spacing: 4) {
+                            Text(item.branchZh)
+                                .font(NorthStarType.display(22, weight: .medium))
+                            Text(item.hourRangeLabelZh)
+                                .font(NorthStarType.caption(10))
+                                .opacity(0.7)
+                        }
+                        .foregroundStyle(
+                            selectedShichen.id == item.id
+                                ? Color.northStarParchment
+                                : Color.northStarParchment.opacity(0.45)
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .stroke(
+                                    selectedShichen.id == item.id
+                                        ? Color.northStarCinnabar
+                                        : Color.northStarParchment.opacity(0.15),
+                                    lineWidth: selectedShichen.id == item.id ? 1.5 : 1
+                                )
+                        )
+                    }
+                    .accessibilityLabel("\(item.branchZh)時 \(item.hourRangeLabelZh)")
                 }
-                .pickerStyle(.wheel)
-                Text("時")
-                    .foregroundStyle(Color.northStarGold)
-                Picker("分", selection: $birthMinute) {
-                    ForEach(0..<60, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
-                }
-                .pickerStyle(.wheel)
-                Text("分")
-                    .foregroundStyle(Color.northStarGold)
             }
-            .frame(height: 160)
-            .colorScheme(.dark)
-            Text(shichenHint)
-                .font(NorthStarType.caption(13))
-                .foregroundStyle(Color.northStarParchment.opacity(0.65))
-            Spacer()
+
+            Toggle(isOn: $useExactTime) {
+                Text("我知道確切時間（時／分）")
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment)
+            }
+            .tint(Color.northStarCinnabar)
+            .onChange(of: useExactTime) { _, on in
+                if on {
+                    birthHour = selectedShichen.representativeHour
+                } else {
+                    birthHour = selectedShichen.representativeHour
+                    birthMinute = 0
+                }
+            }
+
+            if useExactTime {
+                HStack {
+                    Picker("時", selection: $birthHour) {
+                        ForEach(0..<24, id: \.self) { Text("\($0)").tag($0) }
+                    }
+                    .pickerStyle(.wheel)
+                    .onChange(of: birthHour) { _, hour in
+                        selectedShichen = Shichen.containing(hour: hour)
+                    }
+                    Text("時").foregroundStyle(Color.northStarGold)
+                    Picker("分", selection: $birthMinute) {
+                        ForEach(0..<60, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                    }
+                    .pickerStyle(.wheel)
+                    Text("分").foregroundStyle(Color.northStarGold)
+                }
+                .frame(height: 120)
+                .colorScheme(.dark)
+            } else {
+                Text("已選 \(selectedShichen.branchZh)時（\(selectedShichen.hourRangeLabelZh)）· 以時辰中點入盤")
+                    .font(NorthStarType.caption(13))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.65))
+            }
+            Spacer(minLength: 0)
         }
-        .padding(.top, 36)
+        .padding(.top, 24)
     }
 
-    private var cityReminderStep: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            stepTitle("在哪裡出生？", subtitle: "用於真太陽時。先選城市即可。")
+    private var cityStep: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            stepTitle("在哪裡出生？", subtitle: "搜尋城市 · 用於真太陽時經緯度。")
+            TextField(
+                "",
+                text: $cityQuery,
+                prompt: Text("搜尋城市（中／英）").foregroundStyle(Color.northStarParchment.opacity(0.35))
+            )
+            .font(NorthStarType.body(17))
+            .foregroundStyle(Color.northStarParchment)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .padding(.bottom, 6)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(Color.northStarGold.opacity(0.35)).frame(height: 1)
+            }
+
             ScrollView {
                 VStack(spacing: 0) {
-                    ForEach(BirthCity.presets) { item in
+                    ForEach(filteredCities) { item in
                         Button {
                             city = item
                         } label: {
@@ -170,8 +333,8 @@ struct OnboardingView: View {
                                     Text(item.nameZh)
                                         .font(NorthStarType.body(17, weight: .medium))
                                         .foregroundStyle(Color.northStarParchment)
-                                    Text(item.nameEn)
-                                        .font(NorthStarType.caption(12))
+                                    Text(String(format: "%@ · %.4f, %.4f", item.nameEn, item.latitude, item.longitude))
+                                        .font(NorthStarType.caption(11))
                                         .foregroundStyle(Color.northStarGold.opacity(0.7))
                                 }
                                 Spacer()
@@ -181,42 +344,47 @@ struct OnboardingView: View {
                                         .frame(width: 8, height: 8)
                                 }
                             }
-                            .padding(.vertical, 14)
+                            .padding(.vertical, 12)
                         }
                         Rectangle().fill(Color.northStarParchment.opacity(0.08)).frame(height: 1)
                     }
+                    if filteredCities.isEmpty {
+                        Text("找不到城市，試試「台北」或 Taipei")
+                            .font(NorthStarType.caption(13))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.5))
+                            .padding(.vertical, 20)
+                    }
                 }
             }
-            .frame(maxHeight: 220)
+            .frame(maxHeight: 260)
 
             Toggle(isOn: $enableReminders) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("每天早上提醒我")
-                        .font(NorthStarType.body(16, weight: .medium))
+                    Text("每天早上提醒我（可略過）")
+                        .font(NorthStarType.body(15, weight: .medium))
                         .foregroundStyle(Color.northStarParchment)
-                    Text("本地 08:00 通知 · 不需伺服器")
+                    Text("本地通知 · 進入後再決定也可以")
                         .font(NorthStarType.caption(12))
                         .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
             }
             .tint(Color.northStarCinnabar)
-            .padding(.top, 8)
 
-            Text("\(Brand.privacyPromiseZh)每日核心建議可在裝置上完成。")
+            Text(Brand.privacyPromiseZh)
                 .font(NorthStarType.caption(11))
                 .foregroundStyle(Color.northStarParchment.opacity(0.45))
                 .lineSpacing(3)
-                .padding(.top, 4)
 
             Spacer(minLength: 0)
         }
-        .padding(.top, 28)
+        .padding(.top, 24)
     }
 
     private var footer: some View {
         HStack(spacing: 16) {
             if step > 0 {
                 Button("返回") {
+                    validationHint = nil
                     withAnimation(.easeInOut(duration: 0.28)) { step -= 1 }
                 }
                 .font(NorthStarType.body(16, weight: .medium))
@@ -228,15 +396,23 @@ struct OnboardingView: View {
                     if isSaving {
                         ProgressView().tint(Color.northStarParchment)
                     } else {
-                        Text(step == 0 ? "開始" : (step >= totalSteps - 1 ? "進入 \(Brand.appName)" : "繼續"))
+                        Text(primaryLabel)
                     }
                 }
                 .frame(minWidth: 132)
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
-            .disabled(isSaving)
+            .disabled(isSaving || (step == 2 && !canContinueFromGender && validationHint != nil))
         }
         .padding(24)
+    }
+
+    private var primaryLabel: String {
+        switch step {
+        case 0: return "開始"
+        case totalSteps - 1: return "進入 \(Brand.appName)"
+        default: return "繼續"
+        }
     }
 
     private func stepTitle(_ title: String, subtitle: String) -> some View {
@@ -253,6 +429,7 @@ struct OnboardingView: View {
     private func genderChoice(_ label: String, value: String) -> some View {
         Button {
             gender = value
+            validationHint = nil
         } label: {
             Text(label)
                 .font(NorthStarType.display(22, weight: .medium))
@@ -269,21 +446,20 @@ struct OnboardingView: View {
         }
     }
 
-    private var shichenHint: String {
-        let names = ["子", "丑", "丑", "寅", "寅", "卯", "卯", "辰", "辰", "巳", "巳", "午", "午", "未", "未", "申", "申", "酉", "酉", "戌", "戌", "亥", "亥", "子"]
-        let branch = names[min(max(birthHour, 0), 23)]
-        return "約對應 \(branch)時"
-    }
-
-    private var dateRange: ClosedRange<Date> {
+    private var solarDateRange: ClosedRange<Date> {
         let cal = Calendar.current
-        let start = cal.date(from: DateComponents(year: 1900, month: 1, day: 1))!
-        let end = cal.date(from: DateComponents(year: 2100, month: 12, day: 31))!
+        let start = cal.date(from: DateComponents(year: OnboardingBirthValidation.minYear, month: 1, day: 1))!
+        let end = cal.date(from: DateComponents(year: OnboardingBirthValidation.maxYear, month: 12, day: 31))!
         return start...end
     }
 
     private func primaryAction() {
+        if step == 2, !OnboardingBirthValidation.isGenderSelected(gender) {
+            validationHint = "請選擇性別後再繼續"
+            return
+        }
         if step < totalSteps - 1 {
+            validationHint = nil
             withAnimation(.easeInOut(duration: 0.28)) { step += 1 }
             return
         }
@@ -292,18 +468,45 @@ struct OnboardingView: View {
 
     @MainActor
     private func finish() async {
+        guard OnboardingBirthValidation.isGenderSelected(gender) else {
+            validationHint = "請選擇性別後再繼續"
+            step = 2
+            return
+        }
         isSaving = true
         defer { isSaving = false }
 
-        let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
+        let year: Int
+        let month: Int
+        let day: Int
+        if calendarKind == .solar {
+            let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
+            year = OnboardingBirthValidation.clampYear(parts.year ?? 1990)
+            month = parts.month ?? 1
+            day = parts.day ?? 1
+        } else {
+            year = OnboardingBirthValidation.clampYear(lunarYear)
+            month = lunarMonth
+            day = lunarDay
+        }
+
+        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
+        let minute = useExactTime ? birthMinute : 0
+        let precision = useExactTime
+            ? BirthTimePrecisionKind.exact.rawValue
+            : BirthTimePrecisionKind.shichen.rawValue
+
         let profile = LocalUserProfile(
             displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
             gender: gender,
-            birthYear: parts.year ?? 1990,
-            birthMonth: parts.month ?? 1,
-            birthDay: parts.day ?? 1,
-            birthHour: birthHour,
-            birthMinute: birthMinute
+            birthYear: year,
+            birthMonth: month,
+            birthDay: day,
+            birthHour: hour,
+            birthMinute: minute,
+            calendarKind: calendarKind.rawValue,
+            isLeapMonth: calendarKind == .lunar && isLeapMonth,
+            birthTimePrecision: precision
         )
         profile.apply(city: city)
         profile.hasCompletedOnboarding = true
@@ -321,7 +524,17 @@ struct OnboardingView: View {
             }
         }
 
-        // Dual-chart sync is optional upgrade — never gates daily 八字 guidance (NS-76).
         await environment.syncChartIfPossible(for: profile)
     }
+}
+
+#Preview {
+    OnboardingView()
+        .environmentObject(
+            AppEnvironment(
+                stage: .dev,
+                apiBaseURL: URL(string: "http://127.0.0.1:8000")!
+            )
+        )
+        .modelContainer(for: LocalUserProfile.self, inMemory: true)
 }

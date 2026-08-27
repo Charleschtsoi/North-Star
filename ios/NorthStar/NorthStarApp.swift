@@ -9,8 +9,8 @@ struct NorthStarApp: App {
         let schema = Schema([
             LocalUserProfile.self,
         ])
-        // v3: cachedNatalJSON for offline 八字 (NS-72); avoids migrate crash vs older stores.
-        let configuration = ModelConfiguration("northstar-v1", isStoredInMemoryOnly: false)
+        // v4: calendarKind / birthTimePrecision / isLeapMonth (NS-22).
+        let configuration = ModelConfiguration("northstar-v2", isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {

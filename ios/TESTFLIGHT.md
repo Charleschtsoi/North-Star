@@ -105,14 +105,17 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Current product note
 
-Marketing version **0.5.0** (build **5**) — what to verify in TestFlight:
+Marketing version **0.5.1** (build **6**) — what to verify in TestFlight:
 
-- Splash / home label / push title show **NorthStar**
+- Splash → Welcome → birth data onboarding (西曆/農曆, 十二時辰, city search) — NS-22
+- Sign in with Apple + logout from Profile (NS-04)
+- Splash / home label / push title show **NorthStar** / 北辰
 - Offline **每日** 流日 after onboarding (NS-72–76)
 - **命盤**: natal life brief (子平 日主×月令) + 格局／喜用 + sparse 神煞小注 (NS-12, NS-83–85)
 - No fear-based 災煞 chips (喪門／血刃 etc.)
 - Optional dual-chart sync when API reachable (`northstar-api.fly.dev`)
 
+Previous **0.5.0** — natal life brief + dual sync polish.  
 Previous **0.4.0** — offline 八字 daily only.  
 Previous **0.3.0** — Co-Star × 水墨 shell (tabs + offline ritual).
 
