@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-23",
+  "current_story": "NS-20",
   "status": "not_started",
   "completed_stories": [
     {
@@ -121,10 +121,15 @@
       "id": "NS-22",
       "completed_at": "2026-08-27T06:05:09Z",
       "branch": "feat/NS-22"
+    },
+    {
+      "id": "NS-23",
+      "completed_at": "2026-08-27T16:13:32Z",
+      "branch": "feat/NS-23"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-27T06:05:09Z",
-  "last_completed": "NS-22",
-  "note": "NS-22 onboarding complete (PR #30); iOS 0.5.1 build 6 TF candidate; next NS-23."
+  "last_sync_at": "2026-08-27T16:13:32Z",
+  "last_completed": "NS-23",
+  "note": "NS-23 定盤輔助 complete; next NS-20."
 }
