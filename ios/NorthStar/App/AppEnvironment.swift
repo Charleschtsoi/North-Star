@@ -18,8 +18,12 @@ final class AppEnvironment: ObservableObject {
     @Published var chartError: String?
     /// Dual-chart sync state — daily 八字 never waits on this (NS-76).
     @Published private(set) var chartSyncState: ChartSyncState = .offline
+    @Published private(set) var isAuthenticating = false
+    @Published var authError: String?
 
     let apiClient: APIClient
+    let authSessionStore: AuthSessionStore
+    let firebaseAuth: any FirebaseAuthWrapping
 
     var apiReachable: Bool {
         if case .healthy = healthStatus { return true }
@@ -49,10 +53,18 @@ final class AppEnvironment: ObservableObject {
         case unhealthy(message: String)
     }
 
-    init(stage: Stage, apiBaseURL: URL, apiClient: APIClient? = nil) {
+    init(
+        stage: Stage,
+        apiBaseURL: URL,
+        apiClient: APIClient? = nil,
+        authSessionStore: AuthSessionStore? = nil,
+        firebaseAuth: (any FirebaseAuthWrapping)? = nil
+    ) {
         self.stage = stage
         self.apiBaseURL = apiBaseURL
         self.apiClient = apiClient ?? APIClient(baseURL: apiBaseURL)
+        self.authSessionStore = authSessionStore ?? AuthSessionStore.shared
+        self.firebaseAuth = firebaseAuth ?? FirebaseAuthFactory.make()
     }
 
     static func bootstrap() -> AppEnvironment {
@@ -60,6 +72,38 @@ final class AppEnvironment: ObservableObject {
         let base = URL(string: Bundle.main.apiBaseURLString)
             ?? URL(string: "http://127.0.0.1:8000")!
         return AppEnvironment(stage: stage, apiBaseURL: base)
+    }
+
+    @MainActor
+    func signInWithApple(_ result: AppleSignInResult) async -> Bool {
+        isAuthenticating = true
+        authError = nil
+        defer { isAuthenticating = false }
+        do {
+            let body = AppleSignInRequestBody(
+                identityToken: result.identityToken,
+                authorizationCode: result.authorizationCode,
+                email: result.email,
+                fullName: result.fullName
+            )
+            let session = try await apiClient.signInWithApple(body)
+            authSessionStore.apply(session)
+            healthStatus = .healthy(service: Brand.appName, env: stage.rawValue)
+            return true
+        } catch {
+            authError = error.localizedDescription
+            return false
+        }
+    }
+
+    /// Clears local JWT session; best-effort server logout acknowledgement.
+    @MainActor
+    func logout() async {
+        let token = authSessionStore.bearerToken
+        authSessionStore.logout()
+        authError = nil
+        guard let token else { return }
+        _ = try? await apiClient.logout(accessToken: token)
     }
 
     @MainActor

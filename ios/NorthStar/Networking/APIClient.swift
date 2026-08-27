@@ -72,6 +72,51 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// Exchange Apple identity token for a backend JWT session (NS-04).
+    func signInWithApple(_ body: AppleSignInRequestBody) async throws -> AuthSession {
+        let url = baseURL.appending(path: "auth/apple")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 30
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(AuthSession.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchMe(accessToken: String) async throws -> AuthUser {
+        let url = baseURL.appending(path: "auth/me")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(AuthUser.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func logout(accessToken: String) async throws -> LogoutResponse {
+        let url = baseURL.appending(path: "auth/logout")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(LogoutResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     private func perform(_ request: URLRequest) async throws -> Data {
         let data: Data
         let response: URLResponse

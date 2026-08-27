@@ -1,8 +1,8 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-08T16:05:00Z",
-  "notion_spec_last_edited": "2026-07-28T09:06:03.015Z",
+  "synced_at": "2026-08-27T02:55:00Z",
+  "notion_spec_last_edited": "2026-08-26T16:03:58.364Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
     {
@@ -465,7 +465,35 @@
         "(Stretch) Firebase Auth wrapper ready for Google/WeChat later"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/auth/__init__.py",
+        "backend/app/auth/jwt_tokens.py",
+        "backend/app/auth/apple.py",
+        "backend/app/auth/deps.py",
+        "backend/app/auth/service.py",
+        "backend/app/auth/firebase_stub.py",
+        "backend/app/db.py",
+        "backend/app/api/auth.py",
+        "backend/app/schemas/auth.py",
+        "backend/app/config.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_auth_ns04.py",
+        "backend/requirements.txt",
+        "config/env.dev.example",
+        "ios/NorthStar/Auth/AuthSessionStore.swift",
+        "ios/NorthStar/Auth/AppleSignInCoordinator.swift",
+        "ios/NorthStar/Auth/FirebaseAuthWrapper.swift",
+        "ios/NorthStar/Views/SignInView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/App/AppEnvironment.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Info.plist",
+        "ios/project.yml",
+        "ios/NorthStar/NorthStar.entitlements",
+        "ios/NorthStarTests/AuthSessionTests.swift",
+        ".github/workflows/ci.yml"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -474,7 +502,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261817e91bdea66ca3eb90a",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-22",
@@ -2206,6 +2234,603 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b87161f126181858c7eef37458b5785",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-88",
+      "title": "Daily — scores as weather / agency (not casino meters)",
+      "description": "As someone opening 每日 each morning, I want today’s 事業 / 感情 / 體力 / 心情 (or Spec §3.3 事業/財運/感情/健康) scores to read like a calm weather briefing for my day — so I can choose how to move — not like a slot-machine luck meter or a fear alarm.",
+      "acceptance": [
+        "Meter labels match product copy bank (繁中 primary); document chosen set vs Spec naming if 體力/心情 vs 財運/健康 differ",
+        "Visual language: ink/金 accent bands — no red-flash \"danger\" states, no neon glow, no spinning/casino motion",
+        "Accessibility: VoiceOver announces domain + band in agency language (e.g. 「感情 · 今日宜緩」), never 「失敗」/「厄運」",
+        "One focus domain emphasized from engine focus tag; remaining meters visually quieter",
+        "Tap meter → one short why-line tied to 日主 × 流日 (reuse NS-73 fields); no paywall on the free focus domain",
+        "Free tier: at least one readable domain; others may soft-hint Premium per NS-42 — never blur fearfully",
+        "Copy ban list enforced in UI strings: no 大吉/大凶 grades, no medical/financial guarantees, no FOMO \"再不看會…\"",
+        "Analytics (when NS-50 exists): `daily_score_tap`, `daily_score_focus_view` — no dark-pattern \"score anxiety\" events"
+      ],
+      "depends_on": [
+        "NS-74",
+        "NS-73",
+        "NS-32",
+        "NS-40",
+        "NS-78",
+        "NS-42",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ba7161f126181db8178f7aa4e8283fb",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-89",
+      "title": "Daily — 宜忌 as 「可選 / 緩一緩」 agency options",
+      "description": "As someone reading today’s 宜忌 on 每日, I want a short, choosable set of life options — 「今日可選」and 「今日緩一緩」— so guidance feels like calm agency, not a 黃曆 doom list or superstition checklist.",
+      "acceptance": [
+        "Rename/present surface as 「今日可選」+ 「今日緩一緩」 (or equivalent agency 繁中); keep internal field names if needed but no 大吉/大凶 badges",
+        "Hard cap: max 2 items per column; empty column allowed; never scroll a long 黃曆 dump on Daily",
+        "Each row: short verb phrase (e.g. 「先寫下再說」/ 「少開多線對話」) — modern philosophical tone per §4.2",
+        "Optional tap → one why-line from NS-73 (日主 × today); no fear amplification on expand",
+        "Ban list in copy + QA: medical procedures as fate, investment guarantees, relationship ultimatums, death/illness, FOMO guilt",
+        "No UI that marks user \"failed\" for doing a 緩一緩 item; check-in / 「今日已讀」 remain independent (NS-78)",
+        "Free tier shows both columns for the daily free insight; do not lock 忌 behind paywall as a fear teaser",
+        "Dual-system later: when 紫微流日 merges (NS-32), still one unified agency list — not two competing 宜忌 walls"
+      ],
+      "depends_on": [
+        "NS-74",
+        "NS-73",
+        "NS-32",
+        "NS-40",
+        "NS-78",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ba7161f126181339782fb4d9592fa55",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-90",
+      "title": "合盤 — consent-first invite accept (QR / link)",
+      "description": "As a user inviting someone to 合盤, I want them to accept a private invite before any chart is shared or scored — so adding a friend feels safe, respectful, and worth doing again.",
+      "acceptance": [
+        "Empty 合盤 state shows one calm CTA: 「邀請好友合盤」with short agency copy (繁中 primary) — not ranking/fear teaser",
+        "Invite via QR + shareable link/token; payload contains no birth date/time/place/chart JSON",
+        "Invitee must accept before any 八字/紫微 compatibility is computed or shown to inviter",
+        "Pending state visible to both sides; invite auto-expires (default ≤7 days) with quiet copy — no guilt nudge",
+        "Free tier: still 1 active friend comparison (NS-35); invite can be resent after expire without dark-pattern pressure",
+        "Revoke / remove friend clears shared chart access for both; analytics: `hepan_invite_sent`, `hepan_invite_accepted`, `hepan_invite_expired`, `hepan_share_revoked`",
+        "Contacts sync (if ever offered) is opt-in and never auto-sends invites"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-03",
+        "NS-36",
+        "NS-22",
+        "NS-23"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3bb7161f126181bbba4be985ec8e8c70",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-91",
+      "title": "合盤 — relationship lens (友情 default · agency switch)",
+      "description": "As a user viewing a dual 合盤 result, I want to choose whether I’m reading this as 友情 / 愛情 / 事業夥伴 — defaulting to 友情 — so the score and copy match the real relationship and I want to reopen when I care about someone.",
+      "acceptance": [
+        "合盤 detail shows segmented lens control: 友情 (default) / 愛情 / 事業夥伴",
+        "Switching lens updates headline, factor emphasis, and 「今日可聊」prompts (NS-67) within the same session — no reload guilt",
+        "Copy banks are non-judgmental; never “不合婚 / 大凶 / 不宜往來”; prefer 「相處節奏 / 可練習的溝通」",
+        "Home, empty state, and push surfaces never rank friends by romance score",
+        "Analytics: `hepan_lens_view`, `hepan_lens_switch` with lens value",
+        "繁中 primary labels; English secondary optional"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-36",
+        "NS-67",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3bb7161f1261819a805ff981628ace5c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-92",
+      "title": "Onboarding — first wow → 今日指引 handoff",
+      "description": "As a new user who just saw my 日主·命宮 identity, I want one calm CTA into today's guidance — so my first wow becomes a life-guidance ritual, not a dead-end chart dump or a detour into friends/paywall.",
+      "acceptance": [
+        "Post-reveal climax screen shows only: 日主·命宮 identity (e.g. 「壬水 · 紫微天府」), one short agency sentence (繁中 primary / EN secondary), primary CTA 「看今日指引」 / \"See today's guidance\"",
+        "Primary CTA opens 今日 free 每日 content (NS-32 path) — never paywall-first, never empty Home chrome, never forced Add Friends",
+        "Secondary actions (「稍後再說」 skip friends, Profile later) are optional and visually quieter than the Daily CTA",
+        "No OS notification dialog and no hard paywall on this screen (see NS-93 / NS-86)",
+        "Climax copy stays agency/wellness — no 大凶, medical/financial guarantees, or superstition marketplace upsells",
+        "Dual-chart full grids remain optional drill-down; default does not dump jargon encyclopedia on first finish",
+        "Analytics (NS-50): `onboarding_wow_shown`, `onboarding_to_daily_tap`, `onboarding_wow_skipped_secondary`",
+        "QA: Reduce Motion still shows identity + CTA; VoiceOver reads identity + CTA clearly"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-26",
+        "NS-25",
+        "NS-32",
+        "NS-50",
+        "NS-93"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c07161f12618176bf14f3da784c7ab9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-93",
+      "title": "Onboarding — defer friends & strip mid-flow OS permission",
+      "description": "As a new user finishing chart setup, I want friends invites and notification permission out of the critical path — so I can reach today's guidance without burning iOS's one-shot Allow dialog or feeling socially pressured.",
+      "acceptance": [
+        "No `UNUserNotificationCenter.requestAuthorization` (or equivalent) during onboarding screens, including post-reveal",
+        "NS-34 implementation notes / AC treated as superseded on timing: opt-in happens via NS-86 post-value soft-ask, not mid-onboarding OS dialog",
+        "Add Friends step is optional: primary path can complete onboarding without adding anyone; copy is invitational (「有空再邀請」), never FOMO (「朋友都在等你」)",
+        "Contacts access is never auto-requested in onboarding; if offered later, stays opt-in (align NS-90)",
+        "If a lightweight \"remind me tomorrow\" teaser appears in onboarding, it is in-app only (no OS dialog) and may deep-link later to NS-86 soft-ask",
+        "Analytics: `onboarding_friends_skipped`, `onboarding_friends_started`, `onboarding_os_permission_blocked` (assert zero OS prompts from onboarding path in QA)",
+        "QA checklist proves cold install → complete onboarding → still `notDetermined` for notifications"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-86",
+        "NS-34",
+        "NS-35",
+        "NS-90",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c07161f1261814b8b85f77faabfec79",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-94",
+      "title": "Explore — first-open 「從你的盤開始」 anti-feed landing",
+      "description": "As a curious beginner opening 探索 for the first time, I want a single identity-grounded invitation to start learning from my 日主·命宮 — not a blank tab, encyclopedia dump, or trending feed — so I know what Explore is for and can finish one tiny step.",
+      "acceptance": [
+        "First-run Explore (`explore_lessons_completed == 0`) renders a dedicated landing — not a raw glossary index and not a community/trending feed",
+        "Landing includes: 日主·命宮 identity (reuse NS-63 data), headline e.g. 「從你的盤開始」, ≤1 supporting sentence, primary CTA 「學這一小步」 / \"Start this step\" into the current NS-68 suggested module",
+        "Optional secondary: 「稍後再說」 dismisses to a calm stub (still no feed); never forces a streak or guilt copy",
+        "Populated state after first complete: one suggested next module + list of completed (re-readable); max one new unlock suggestion / day (align NS-68)",
+        "繁中 primary / EN secondary; 水墨 tokens; no casino progress rings as the hero",
+        "Analytics: `explore_first_open`, `explore_landing_cta`, `explore_landing_dismiss` (NS-50 hooks)",
+        "Banned surfaces on this tab in MVP/Phase-2 engagement scope: infinite feed, FOMO \"others learned\", leaderboards, superstition marketplace cards"
+      ],
+      "depends_on": [
+        "NS-25",
+        "NS-68",
+        "NS-63",
+        "NS-47"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c17161f12618116bda4f8bbcd1c141e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-95",
+      "title": "Daily — 「這是什麼」 term chips → finite Explore explain",
+      "description": "As someone reading today’s 每日 insight, I want tappable jargon chips (e.g. 化忌、夫妻宮、丙火沖壬水) that open a ≤60-second 「這是什麼」 explain grounded in my chart — so curiosity deepens the morning ritual without dumping me into an encyclopedia or breaking the finite session.",
+      "acceptance": [
+        "Daily insight renderer marks known terms with chips (cap 3 per card); unmarked prose stays readable without taps",
+        "Chip tap → sheet with: title (term), ≤120字 繁中 explain (agency / self-understanding tone), one 「在你盤上」 grounding line when chart fact exists",
+        "Optional secondary CTA 「學多一點」 / \"Learn a bit more\" routes to NS-68 module or NS-47 entry via shared `glossary_key` (reuse NS-69 routing table)",
+        "Missing content → calm stub (\"之後會補上\"), never error spam or fear filler",
+        "No auto-open next term; no red-dot \"5 unread terms\"; no paywall on the first explain sheet",
+        "VoiceOver: chip announced as button 「這是什麼：{term}」",
+        "Analytics: `daily_term_chip_tap`, `daily_term_sheet_dismiss`, `daily_term_to_explore`",
+        "Copy bans: 大凶/倒霉 threats, medical/financial guarantees, superstition upsells inside explain"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-40",
+        "NS-69",
+        "NS-47",
+        "NS-68",
+        "NS-78",
+        "NS-38"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3c17161f1261811091a7ce03cce70fd5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-96",
+      "title": "Retention — soft widget-install education after first Daily value",
+      "description": "As someone who just finished today’s 每日 guidance, I want a calm, one-time invitation to put 北辰 on my Home / Lock Screen — with clear steps — so tomorrow’s glance can remind me of life guidance without another push.",
+      "acceptance": [
+        "Soft education sheet triggers once after first Daily value moment; never on cold launch before value; never when OS/widget gallery already shows an active NorthStar widget (detect via `WidgetCenter.getCurrentConfigurations` when available)",
+        "Sheet composition: identity line (日主·命宮) + one headline (e.g. 「把今日指引放在桌面」) + ≤2 short steps (iOS: long-press Home → 小組件 → 搜尋北辰) + primary CTA 「我知道了」 / secondary 「稍後」",
+        "Mentions Lock Screen and Home Screen as optional; does not require both; no Live Activities pitch",
+        "Promises teaser depth only (identity + first guidance line) — aligns with NS-62 ethical notes; no full Daily spoil on face",
+        "繁中 primary / EN secondary; 水墨; no red badge guilt, no streak protection copy, no “you’ll forget without this” fear",
+        "Analytics: `widget_edu_shown`, `widget_edu_dismiss`, `widget_edu_done` (NS-50); optional later `widget_installed` when configuration detectable",
+        "If user is in Pause (NS-70), skip sheet until Pause ends"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-78",
+        "NS-63",
+        "NS-70",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c37161f1261816bacb8ea75a60c19c0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-97",
+      "title": "Retention — evening soft-enable after 「今日已讀」",
+      "description": "As someone who finished this morning’s 每日 ritual, I want an optional, quiet invite to enable tonight’s wind-down — so evening reflection is discoverable without digging Profile toggles or getting a second fear push.",
+      "acceptance": [
+        "Trigger: once per install after first 「今日已讀」 while evening toggle is OFF; never mid-read; never if user already enabled NS-66",
+        "UI: secondary, calm sheet/banner — headline e.g. 「今晚想輕輕回顧嗎？」 + ≤1 sentence + CTA 「開啟今晚回顧」 / 「不用了」",
+        "Accept → sets NS-66 toggle ON; optional inline time picker constrained outside quiet hours; does not fire OS notification permission (defer to NS-86/NS-61)",
+        "Decline / dismiss → never guilt; do not auto-retry more than once ≥7 days later (Profile remains the durable control)",
+        "If evening enabled and cold-open occurs in evening daypart (e.g. local 19:00–22:00, owner-tunable), prefer wind-down card over random last tab — notification/deep-link destinations still outrank",
+        "Evening notification (if any) remains opt-in via NS-66 rules and counts toward NS-61 daily cap",
+        "繁中 primary / EN secondary; reflective not predictive; no sleep-anxiety / “bad night if you skip” copy",
+        "Analytics: `evening_soft_enable_shown`, `evening_soft_enable_accept`, `evening_soft_enable_decline`, `evening_cold_open` (NS-50)"
+      ],
+      "depends_on": [
+        "NS-66",
+        "NS-78",
+        "NS-61",
+        "NS-77",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c37161f126181508e0de60fa499eff8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-98",
+      "title": "Morning — same-day re-open 「已收到」 calm glance",
+      "description": "As a returning user who already finished this morning’s 「今日已讀」, when I open 北辰 again the same local day I want a calm 「已收到」 glance — so I can confirm today’s line is still with me and leave, without being pulled back into an unfinished scroll.",
+      "acceptance": [
+        "If `morning_ritual_complete` (NS-78) is true for local calendar day, cold/warm open to 每日 (incl. NS-77 morning land) shows 「已收到」 glance first — not a full unread stack",
+        "Glance includes: 日主·命宮 identity (NS-63 when available) + today’s primary one-line takeaway + soft copy e.g. 「今日指引已收到。需要時再展開。」 / “Today’s guidance is with you. Expand only if you want.”",
+        "One primary control: 「展開今日」 → existing full Daily; no auto-expand on open",
+        "No streak, no “come back to finish”, no missed-section badges, no paywall on this path",
+        "Notification / deep-link destinations that target a specific Daily section still work; after dismiss, return to glance if complete",
+        "Local midnight clears complete → next open uses fresh unread Daily path (NS-78 reset)",
+        "Analytics: `same_day_reopen_glance` with `expanded` bool (ties NS-50)",
+        "Works offline with cached today’s takeaway when available"
+      ],
+      "depends_on": [
+        "NS-78",
+        "NS-77",
+        "NS-32",
+        "NS-74",
+        "NS-63",
+        "NS-50",
+        "NS-62"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c47161f1261814d98d9d485a0cc1b8b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-99",
+      "title": "Morning — first-viewport 「今日一句」 skim hierarchy",
+      "description": "As a user opening 每日 in the morning, I want today’s life-guidance one sentence (with my 日主·命宮) in the first viewport so I get calm, useful orientation in under ~90 seconds — then choose to go deeper or mark 「今日已讀」.",
+      "acceptance": [
+        "Unread Daily (pre–NS-78 complete) first viewport shows only: brand-calm chrome + 日主·命宮 (NS-63) + one primary guidance sentence (八字×紫微 merged or clearly dual-aware) + short supporting clause ≤1 line",
+        "Scores (NS-88) and 宜忌 (NS-89) start below first fold on default phone sizes; no casino meter row in hero",
+        "Dual curiosity: one quiet control e.g. 「八字 · 紫微」 peek that reveals two short clauses without leaving Daily (counts toward dual engagement; not a Chart-tab replacement)",
+        "Path to NS-78 remains obvious within the skim (explicit 「今日已讀」 or defined scroll+control rule from NS-78)",
+        "Lead line uses Spec §4.2 agency tone; never 大凶/fear FOMO; never paywall-before-sentence",
+        "Analytics: `daily_first_viewport_impression`, `dual_peek_tap`, `time_to_first_guidance_ms` (NS-50)",
+        "Empty/loading: calm skeleton for identity + one line — no spinner-only void (align NS-60 calm states)"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-40",
+        "NS-75",
+        "NS-63",
+        "NS-88",
+        "NS-89",
+        "NS-78",
+        "NS-50",
+        "NS-95"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c47161f126181bea70ecbaf19fb8a9a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-100",
+      "title": "Push — suppress morning nudge when Daily already done",
+      "description": "As someone who already opened today's 每日 guidance before my reminder fires, I want the morning push skipped — so the habit stays an invitation, not a redundant nag that makes me turn notifications off.",
+      "acceptance": [
+        "Define ritual-done signal for local day: at least `daily_open` for today's date OR 「今日已讀」(NS-78) — document which events count",
+        "On ritual-done before pending morning fire: cancel that day's pending local morning notification (NS-75) without cancelling future days",
+        "Remote morning job (NS-34): re-check eligibility at send time; skip if ritual-done today in user TZ (do not trust enrollment snapshot alone)",
+        "If app is foreground at fire time, suppress presenting a redundant banner for the morning Daily nudge (still allow unrelated critical system alerts if any — none in MVP)",
+        "Suppression is silent — no \"you already read this\" shame push, no streak language, no substitute FOMO ping",
+        "Evening wind-down (NS-66/NS-97) is independent: morning suppress does not auto-disable evening if user opted in",
+        "Analytics (NS-50): `push_morning_suppressed_already_done`, `push_morning_suppressed_foreground`, `push_morning_sent`",
+        "QA: timezone midnight edge; Pause (NS-70) still wins; mute 24h/7d (NS-61) still wins; quiet hours still win"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-75",
+        "NS-61",
+        "NS-87",
+        "NS-78",
+        "NS-50",
+        "NS-70"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3c57161f126181c4869ed6673aa5eaa3",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-101",
+      "title": "Push — 「今日一句」 payload contract (no upsell / no FOMO teaser)",
+      "description": "As a user who allowed morning reminders, I want the lock-screen line to be the same calm 「今日一句」 I will see in 每日 — never a paywall tease, fear cliffhanger, or upsell disguised as guidance.",
+      "acceptance": [
+        "Single content source: push `body` built from the same 「今日一句」 string used by NS-99 (or approved ≤50-char truncation that does not change meaning)",
+        "Title/subtitle optional: brand or soft identity (e.g. 北辰 / 日主) — not a second contradictory claim",
+        "Hard bans in payload QA lint: paywall / trial / \"升級\" / \"unlock\" / \"open to see\" / streak guilt / medical-financial guarantees / 大凶 fear hooks",
+        "Deep-link opens 每日 for the notification's calendar day (NS-75 already); destination respects NS-98 glance if already complete — never force paywall-before-daily",
+        "Remote (NS-34) and local (NS-75) both obey the same contract",
+        "Extend NS-61 sample library with ≥10 push-ready lines that match §4.2 agency tone; fail CI/QA if banned phrases appear",
+        "Analytics: `push_tapped` → `daily_open` with `payload_source=jin_yi_ju`; monitor disable rate after copy changes"
+      ],
+      "depends_on": [
+        "NS-61",
+        "NS-75",
+        "NS-34",
+        "NS-99",
+        "NS-40",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "AI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c57161f126181e68140f1ab4b6160c8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-102",
+      "title": "Daily — 「何以如此」 dual provenance (八字×紫微 grounding)",
+      "description": "As someone reading 每日, I want a calm 「何以如此」 that shows today’s guidance is grounded in both 日主×流日 and 命宮×流日 — so I trust it is personal life guidance, not a recycled epigram, and I gently notice both systems without a jargon wall.",
+      "acceptance": [
+        "Control label 繁中 primary: 「何以如此」 (EN secondary OK); never 「揭開命運」/ fear cliffhangers",
+        "Expand shows exactly two grounding lines max: (1) 日主 × today’s 干支 interaction in plain language (2) 命宮/流日 star or palace cue in plain language — each ≤1–2 short sentences",
+        "Reuses existing daily payload fields (NS-73/74/32) — no new engine; if a field missing, hide that line (don’t invent)",
+        "No jargon dump: no full 四柱 or 十二宮 grid inside provenance; link/chip to Chart or NS-95 explain is optional and secondary",
+        "Ban list: 大凶, medical/financial guarantees, “再不看會…”, paywall-before-provenance, superstition marketplace CTAs",
+        "Free tier: provenance for the free daily lead is readable; never blur the why as a fear teaser",
+        "Analytics (NS-50): `daily_provenance_open`, `daily_provenance_bazi_view`, `daily_provenance_ziwei_view` — counts toward dual awareness without requiring 命盤 tab",
+        "Collapses cleanly; does not auto-expand on cold open (preserves NS-99 skim)"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-40",
+        "NS-75",
+        "NS-99",
+        "NS-63",
+        "NS-95",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c77161f12618174ac60f8b5db416972",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-103",
+      "title": "Daily — Phase-1 soft share of 「今日一句」 (system share / copy)",
+      "description": "As someone who finished today’s skim, I want a clear, one-tap soft share of my 「今日一句」 (system share sheet and/or copy) so I can send a calm line to a friend or keep it — without waiting for Phase-2 IG Stories cards or hitting ambiguous share chrome.",
+      "acceptance": [
+        "Affordance: visible share icon and/or 「分享今日一句」 / 「複製」 with clear labels (繁中 primary) — not an abstract unmarked glyph only",
+        "Actions: iOS system share sheet and copy-to-clipboard; both paste the same text contract",
+        "Payload contract: identity optional + one guidance sentence (± one short supporting line max); exclude full meter grid, long 宜忌, provenance dump, Premium upsell URLs",
+        "Placement: available from Daily when lead is loaded; never blocks first-open skim (NS-99); never auto-prompts share modal on open or on 「今日已讀」",
+        "Ban list in shared text: 大凶/fear FOMO, medical/financial guarantees, “你再不…”, superstition marketplace links",
+        "No share-to-unlock Daily; no punitive “you haven’t shared” UI",
+        "Analytics: `daily_soft_share_tap`, `daily_soft_share_copy`, `daily_soft_share_complete` (NS-50)",
+        "Explicit handoff note in code/docs: IG Stories layout + branded card = NS-46 only — this story must not grow into Stories templates"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-99",
+        "NS-78",
+        "NS-46",
+        "NS-101",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c77161f126181baa010e6d8458f0cfe",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-104",
+      "title": "合盤 — soft invite after first Daily value (post-defer)",
+      "description": "As a new user who just received my first calm 每日 guidance, I want a gentle, skippable invitation to invite one trusted friend for 合盤 — so social matching appears only after I felt personal value, and I still want to try it.",
+      "acceptance": [
+        "Trigger once after first Daily value event (`daily_open` or 「今日已讀」 — prefer after first meaningful read); never during onboarding birth/wow steps",
+        "Single composition sheet: one headline, one short sentence, two actions (邀請 / 稍後); 繁中 primary",
+        "「稍後」or dismiss → no re-show for ≥7 days (and never more than 2 total soft invites before a manual 合盤 visit)",
+        "「邀請」opens NS-90 invite flow (QR / share link); does not request Contacts permission",
+        "If user already has ≥1 accepted friendship, never show soft invite",
+        "No ranking teaser (“你還沒合盤”), no fear copy, no paywall gate on the sheet",
+        "Analytics: `hepan_soft_invite_shown`, `hepan_soft_invite_accept`, `hepan_soft_invite_dismiss`"
+      ],
+      "depends_on": [
+        "NS-93",
+        "NS-32",
+        "NS-78",
+        "NS-74",
+        "NS-90",
+        "NS-35"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c87161f1261819dae2ada5cc7f898dd",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-105",
+      "title": "合盤 — dual scores as 相處節奏 weather (not fate %)",
+      "description": "As a user viewing an accepted 合盤, I want dual 八字×紫微 results shown as calm 「相處節奏」dynamics — not a casino 0–100 fate percentage — so I reopen to understand the relationship, not to check a pass/fail score.",
+      "acceptance": [
+        "Primary UI: dual non-casino presentation (e.g. soft bars / weather labels 順暢·留意·可練習) for 八字 + 紫微 — not a single giant 0–100 fate ring as the hero",
+        "Headline + 2–4 factor bullets framed as 「相處節奏 / 可練習的溝通」; never 「不合婚 / 大凶 / 不宜往來」",
+        "If engine returns numeric overall, it is demoted (secondary or behind 「細節」) and never used to sort/rank friends on Home or push",
+        "Lens switch (NS-91) reweights emphasis without flipping to a pass/fail verdict",
+        "Free 1-friend MVP still shows full dual presentation (no paywall teaser that hides “bad news”)",
+        "Analytics: `hepan_score_view`, `hepan_score_detail_expand`",
+        "繁中 primary; English secondary optional"
+      ],
+      "depends_on": [
+        "NS-36",
+        "NS-35",
+        "NS-91",
+        "NS-67",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3c87161f1261818dba6deba44fe38ed8",
       "status": "not_started"
     }
   ]

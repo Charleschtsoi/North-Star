@@ -1,5 +1,24 @@
 # Spec sync log
 
+## 2026-08-27T02:55Z — Daily sync (NS-04 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-04](https://app.notion.com/p/3ab7161f1261817e91bdea66ca3eb90a) + Stories DB `collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c`
+- **Notion last edited (spec page):** view stamp 2026-08-26T16:03:58Z (fetched 2026-08-27)
+- **NS-04 AC vs backlog:** identical — no requirement drift
+  - Sign in with Apple works on iOS
+  - Backend issues JWT; protected routes reject unauthenticated calls
+  - User row created/upserted on first login
+  - Logout clears local session
+  - (Stretch) Firebase Auth wrapper ready for Google/WeChat later
+- **New stories in Notion not in backlog:** appended **NS-88–NS-105** (18 stories)
+  - Engagement / Daily weather ethics, 合盤 consent & lens, onboarding handoff, push payload contracts
+  - Local IDs follow Name prefix (`NS-88`…); Notion auto Story ID property still drifts
+  - Skipped orphan row 「Implement Agent skills」 (no NS-id)
+- **Current story:** NS-04 (depends_on [] — schema `users.apple_sub` from NS-03)
+- **Notion status:** NS-04 → In progress
+- **Files inferred (backlog `files` was empty):** backend `app/auth/**`, `app/api/auth.py`, `app/db.py`, `tests/test_auth_ns04.py`; iOS `Auth/**`, `SignInView`, entitlements, session tests
+
+
 ## 2026-08-12T16:10Z — Daily sync (NS-21 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-21](https://app.notion.com/p/3ab7161f126181ef8370dfde6af7f0ca) + Stories DB `collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c`
