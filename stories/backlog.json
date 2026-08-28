@@ -587,7 +587,16 @@
         "Integration tests assert both chart payloads present"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/chart_cache.py",
+        "backend/app/api/charts.py",
+        "backend/app/schemas/charts.py",
+        "backend/tests/test_charts_api.py",
+        "backend/requirements.txt",
+        "docs/api/charts_latency.md",
+        "backend/engine/ziwei/dingpan.py",
+        "backend/engine/ziwei/__init__.py"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -596,7 +605,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261810983ebc20186710661",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-25",

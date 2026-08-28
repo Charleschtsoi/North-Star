@@ -1,3 +1,24 @@
+## 2026-08-28T16:15Z — NS-20 run
+
+- **Source:** [NS-20](https://app.notion.com/p/3ab7161f1261810983ebc20186710661) + Product Spec §2.3 雙盤 / Tech Spec `chart_serializer`
+- **Product Spec last edited (fetch stamp):** 2026-08-27T16:04:39Z — no story-list drift vs local backlog
+- **NS-20 AC vs backlog:** identical — no requirement drift
+  - POST /charts/generate returns both 八字 + 紫微 JSON
+  - Redis cache by normalized birth inputs + school settings
+  - Identity summary: 日主 + 命宮主星 combo
+  - OpenAPI schema published
+  - Latency target documented for cached vs cold
+  - Integration tests assert both chart payloads present
+- **New stories in Notion not in backlog:** none detected for this run
+- **Gap vs prior partial NS-20:** generate + identity already existed; adding Redis cache, X-Cache headers, latency doc, OpenAPI identity schema, AC tests
+- **Files inferred (backlog `files` was empty):**
+  - `backend/app/chart_cache.py`
+  - `backend/app/api/charts.py`, `backend/app/schemas/charts.py`
+  - `backend/tests/test_charts_api.py`
+  - `backend/requirements.txt`
+  - `docs/api/charts_latency.md`
+- **Notion status:** NS-20 → In progress
+
 ## 2026-08-27T16:10Z — NS-23 run
 
 - **Source:** [NS-23](https://app.notion.com/p/3ab7161f126181fba7faeb539250aeb4) + Product Spec §3.1 / §10
