@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Response, status
 
+from app.chart_cache import get_cached_chart, set_cached_chart
 from app.schemas.charts import (
     ChartGenerateRequest,
     ChartGenerateResponse,
@@ -38,14 +39,41 @@ def _birth_from_body(body: ChartGenerateRequest) -> BirthInput:
     response_model=ChartGenerateResponse,
     response_model_by_alias=True,
     summary="Generate unified 八字 + 紫微 chart",
+    description=(
+        "Cast and serialize both 八字 and 紫微 for one birth payload. "
+        "Results are cached in Redis by normalized birth inputs + 四化 school. "
+        "Latency targets (cached ≤50ms p95 / cold ≤500ms p95): "
+        "see docs/api/charts_latency.md. "
+        "Response header `X-Cache` is `HIT` or `MISS`."
+    ),
+    responses={
+        200: {
+            "description": "Dual-chart JSON (八字 + 紫微) with 日主 · 命宮主星 identity",
+            "headers": {
+                "X-Cache": {
+                    "description": "HIT when served from Redis/memory cache; MISS on cold cast",
+                    "schema": {"type": "string", "enum": ["HIT", "MISS"]},
+                }
+            },
+        }
+    },
 )
-def generate_chart(body: ChartGenerateRequest) -> dict:
-    """Ephemeral dual-chart cast — no auth / DB required for TestFlight v0."""
+def generate_chart(body: ChartGenerateRequest, response: Response) -> dict:
+    """Ephemeral dual-chart cast — Redis-cached; no DB required for TestFlight v0."""
     try:
         birth = _birth_from_body(body)
+        cached = get_cached_chart(birth, sihua_school=body.sihua_school)
+        if cached is not None:
+            response.headers["X-Cache"] = "HIT"
+            return cached
+
         payload = generate_dual_chart(
             birth, sihua_school=body.sihua_school
         )
+        set_cached_chart(
+            birth, sihua_school=body.sihua_school, payload=payload
+        )
+        response.headers["X-Cache"] = "MISS"
     except (BaziChartError, DualChartError, ValueError) as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

@@ -26,12 +26,28 @@ class ChartGenerateRequest(BaseModel):
     display_name: str | None = Field(default=None, max_length=80)
 
 
+class ChartIdentitySummary(BaseModel):
+    """雙盤 identity — 日主 + 命宮主星 combo (e.g. 「壬水 · 紫微天府」)."""
+
+    day_master: str = Field(..., description="日主 label, e.g. 壬水")
+    ming_gong_stars: list[str] = Field(
+        ..., description="命宮主星 names in Traditional Chinese"
+    )
+    summary: str = Field(
+        ..., description="Combined identity string: 「{日主} · {命宮主星}」"
+    )
+    gender_zh: str | None = None
+    wuxing_ju: str | None = Field(
+        default=None, description="五行局 name when available"
+    )
+
+
 class ChartGenerateResponse(BaseModel):
-    """Unified dual-chart JSON (八字 + 紫微)."""
+    """Unified dual-chart JSON (八字 + 紫微) published via OpenAPI."""
 
     version: int
     schema_name: str = Field(alias="schema")
-    identity: dict[str, Any]
+    identity: ChartIdentitySummary
     bazi: dict[str, Any]
     ziwei: dict[str, Any]
 

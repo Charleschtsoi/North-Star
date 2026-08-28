@@ -40,6 +40,13 @@ from engine.ziwei.bureau import (
     life_palace_ganzhi,
     serialize_bureau,
 )
+from engine.ziwei.chart import (
+    ZiWeiChart,
+    ZiWeiChartError,
+    cast_ziwei_chart,
+    serialize_ziwei_chart,
+)
+# dingpan imports dual lazily; load after chart to keep package init acyclic.
 from engine.ziwei.dingpan import (
     DingpanError,
     DingpanVariant,
@@ -47,12 +54,6 @@ from engine.ziwei.dingpan import (
     compare_adjacent_shichen,
     representative_hour_for_shichen,
     serialize_dingpan,
-)
-from engine.ziwei.chart import (
-    ZiWeiChart,
-    ZiWeiChartError,
-    cast_ziwei_chart,
-    serialize_ziwei_chart,
 )
 from engine.ziwei.major_stars import (
     MAJOR_STARS_ZH,

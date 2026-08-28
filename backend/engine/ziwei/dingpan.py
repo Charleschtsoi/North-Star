@@ -13,7 +13,6 @@ from typing import Any, Literal, Sequence
 
 from engine.bazi.chart import BirthInput
 from engine.calendar.stem_branch import BRANCHES_ZH, hour_branch_index
-from engine.dual import DualChartError, generate_dual_chart
 from engine.ziwei.sihua import DEFAULT_SCHOOL
 
 ALGORITHM_SOURCE = (
@@ -133,6 +132,9 @@ def compare_adjacent_shichen(
     dict
         Serializable 定盤輔助 payload with three variants and highlight flags.
     """
+    # Lazy import avoids circular import: dual → ziwei.chart → ziwei.__init__ → dingpan.
+    from engine.dual import DualChartError, generate_dual_chart
+
     try:
         center_index = hour_branch_index(birth.hour, birth.minute)
     except Exception as exc:  # StemBranchError
