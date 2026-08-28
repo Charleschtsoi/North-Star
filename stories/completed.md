@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-20: Unified chart API — serialize 八字 + 紫微 (launch must-have)
+- Completed: 2026-08-28
+- Branch: feat/NS-20 → merged to main
+- Files: backend/app/chart_cache.py, backend/app/api/charts.py, backend/app/schemas/charts.py, backend/tests/test_charts_api.py, backend/requirements.txt, docs/api/charts_latency.md, backend/engine/ziwei/dingpan.py, backend/engine/ziwei/__init__.py
+- Notes: POST /charts/generate returns dual 八字+紫微 with 日主·命宮主星 identity; Redis cache (memory fallback) by normalized birth+school; X-Cache HIT/MISS; OpenAPI ChartGenerateResponse/Identity; latency doc cached ≤50ms / cold ≤500ms p95. Fixed dual↔dingpan circular import. 9 chart API tests green.
+
 ## NS-23: Onboarding — 定盤輔助 (時辰 verify)
 - Completed: 2026-08-27
 - Branch: feat/NS-23 → merged to main

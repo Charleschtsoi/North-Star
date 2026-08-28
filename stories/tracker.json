@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-20",
+  "current_story": "NS-25",
   "status": "not_started",
   "completed_stories": [
     {
@@ -126,10 +126,15 @@
       "id": "NS-23",
       "completed_at": "2026-08-27T16:13:32Z",
       "branch": "feat/NS-23"
+    },
+    {
+      "id": "NS-20",
+      "completed_at": "2026-08-28T16:25:00Z",
+      "branch": "feat/NS-20"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-27T16:13:32Z",
-  "last_completed": "NS-23",
-  "note": "NS-23 定盤輔助 complete; next NS-20."
+  "last_sync_at": "2026-08-28T16:25:00Z",
+  "last_completed": "NS-20",
+  "note": "NS-20 unified chart API complete; next NS-25 (5-tab shell)."
 }

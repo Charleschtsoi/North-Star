@@ -2,6 +2,9 @@
 
 Improvements noticed during implementation that are out of story scope.
 
+## Chores noticed 2026-08-28 (NS-20 run)
+- `tests/test_onboarding_ns22.py` still asserts `totalSteps = 6` but OnboardingView is `7` after NS-23 定盤 step — one-line test update.
+
 ## Engagement / retention (seeded to Notion 2026-08-07)
 
 Positive habit-loop stories live on the Development Stories board as **NS-60…NS-67** (morning ritual, ethical push, widgets, identity greeting, micro-lessons, kind re-engagement, evening wind-down, 合盤 prompts). Automation prompt: `.cursor/automations/engagement-research-writer.prompt.md`.
