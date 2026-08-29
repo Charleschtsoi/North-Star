@@ -52,5 +52,18 @@
 	<!-- Uses only HTTPS / standard Apple crypto; no custom encryption. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- NS-25: deep link into tab shell (northstar://tab/charts …). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.beichen.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>northstar</string>
+				<string>beichen</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

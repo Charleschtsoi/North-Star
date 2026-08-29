@@ -4,6 +4,7 @@ import SwiftData
 @main
 struct NorthStarApp: App {
     @StateObject private var appEnvironment = AppEnvironment.bootstrap()
+    @StateObject private var navigation = AppNavigationStore()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -22,7 +23,11 @@ struct NorthStarApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(appEnvironment)
+                .environmentObject(navigation)
                 .preferredColorScheme(.dark)
+                .onOpenURL { url in
+                    _ = navigation.open(url: url)
+                }
         }
         .modelContainer(sharedModelContainer)
     }
