@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-25",
+  "current_story": "NS-26",
   "status": "not_started",
   "completed_stories": [
     {
@@ -131,10 +131,15 @@
       "id": "NS-20",
       "completed_at": "2026-08-28T16:25:00Z",
       "branch": "feat/NS-20"
+    },
+    {
+      "id": "NS-25",
+      "completed_at": "2026-08-29T16:16:09Z",
+      "branch": "feat/NS-25"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-28T16:25:00Z",
-  "last_completed": "NS-20",
-  "note": "NS-20 unified chart API complete; next NS-25 (5-tab shell)."
+  "last_sync_at": "2026-08-29T16:16:09Z",
+  "last_completed": "NS-25",
+  "note": "NS-25 5-tab shell complete; next NS-26 (雙盤 summary identity card)."
 }

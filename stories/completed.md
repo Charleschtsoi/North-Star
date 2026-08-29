@@ -120,3 +120,9 @@
 - Branch: feat/NS-21 → merged to main
 - Files: backend/engine/validation/**, backend/engine/data/ziwei_full_chart_snapshots.json, backend/engine/tests/test_engine_validation.py, docs/engine/golden-cases.md, .github/workflows/ci.yml, stories/backlog.json, stories/sync.md
 - Notes: 25 full 紫微 goldens (every MVP star × 12 palaces) + 22 八字 cases; path-level VALIDATION MISMATCH diffs; regenerate module + domain-expert process doc; CI dedicated validation step. 57 new tests; engine suite 552 green. Backlog appended NS-79–87 from Notion.
+
+## NS-25: App shell — 5-tab navigation
+- Completed: 2026-08-29
+- Branch: feat/NS-25 → merged to main (PR #31)
+- Files: ios/NorthStar/Navigation/AppTab.swift, AppNavigationStore.swift, InkTabBarAppearance.swift, ios/NorthStar/Views/MainTabView.swift, NorthStarApp.swift, RootView.swift, Info.plist, ios/NorthStarTests/AppTabShellTests.swift, stories/backlog.json, stories/sync.md
+- Notes: Spec §3.2 order 命盤/每日/合盤/探索/我的; tab persistence + northstar:// deep links; 水墨 tab bar; Explore placeholder; dual 八字+紫微 on 命盤. Synced Notion NS-106…NS-111 into backlog.
