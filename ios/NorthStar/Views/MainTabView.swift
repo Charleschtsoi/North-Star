@@ -1,47 +1,50 @@
 import SwiftUI
-import UIKit
 
-/// Product Spec §3.2 five-tab shell — Daily first (Co-Star habit loop).
+/// Product Spec §3.2 five-tab shell — 命盤 / 每日 / 合盤 / 探索 / 我的.
+///
+/// - Explore remains a placeholder in MVP (NS-25).
+/// - Selected tab persists across relaunch via `AppNavigationStore`.
+/// - Deep links (`northstar://tab/…`) update selection through the same store.
 struct MainTabView: View {
-    @State private var tab = 0
+    @EnvironmentObject private var navigation: AppNavigationStore
 
     var body: some View {
-        TabView(selection: $tab) {
-            DailyHomeView()
-                .tabItem { Label("每日", systemImage: "sun.min") }
-                .tag(0)
+        TabView(selection: $navigation.selectedTab) {
             ChartHomeView()
-                .tabItem { Label("命盤", systemImage: "square.grid.3x3") }
-                .tag(1)
+                .tabItem { Label(AppTab.charts.titleZh, systemImage: AppTab.charts.systemImage) }
+                .tag(AppTab.charts)
+
+            DailyHomeView()
+                .tabItem { Label(AppTab.daily.titleZh, systemImage: AppTab.daily.systemImage) }
+                .tag(AppTab.daily)
+
             PlaceholderTabView(
-                title: "合盤",
+                title: AppTab.match.titleZh,
                 eyebrow: "PHASE 1",
                 bodyText: "加入一位朋友，用八字與紫微一起看你們的相處節奏。社交合盤即將開放。"
             )
-            .tabItem { Label("合盤", systemImage: "person.2") }
-            .tag(2)
+            .tabItem { Label(AppTab.match.titleZh, systemImage: AppTab.match.systemImage) }
+            .tag(AppTab.match)
+
             PlaceholderTabView(
-                title: "探索",
+                title: AppTab.explore.titleZh,
                 eyebrow: "PHASE 2",
                 bodyText: """
                 命理學堂即將開放。神煞只是小標籤，十神跟日主才是骨架。\
                 \(Brand.appName) 會把傾向與常見代價說清楚，但不會拿喪門、血刃這類名字嚇你。
                 """
             )
-            .tabItem { Label("探索", systemImage: "sparkles") }
-            .tag(3)
+            .tabItem { Label(AppTab.explore.titleZh, systemImage: AppTab.explore.systemImage) }
+            .tag(AppTab.explore)
+
             ProfileView()
-                .tabItem { Label("我的", systemImage: "person") }
-                .tag(4)
+                .tabItem { Label(AppTab.profile.titleZh, systemImage: AppTab.profile.systemImage) }
+                .tag(AppTab.profile)
         }
         .tint(Color.northStarCinnabar)
         .preferredColorScheme(.dark)
         .onAppear {
-            let appearance = UITabBarAppearance()
-            appearance.configureWithOpaqueBackground()
-            appearance.backgroundColor = UIColor(Color.northStarVoid)
-            UITabBar.appearance().standardAppearance = appearance
-            UITabBar.appearance().scrollEdgeAppearance = appearance
+            InkTabBarAppearance.apply()
         }
     }
 }

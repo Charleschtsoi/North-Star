@@ -1,3 +1,25 @@
+## 2026-08-29T16:20Z — NS-25 run
+
+- **Source:** [NS-25](https://app.notion.com/p/3ab7161f12618112a0fbca0a2c23a230) + Product Spec §3.2 / §4.1
+- **Product Spec last edited (fetch stamp):** 2026-08-29T16:06:32Z — story-list drift detected
+- **NS-25 AC vs backlog:** identical — no requirement drift
+  - Tabs: 命盤 / 每日 / 合盤 / 探索 / 我的
+  - Explore tab can be placeholder shell in MVP
+  - Deep link / state restored on relaunch
+  - Tab bar styled per 水墨 design system
+  - Dual 八字 + 紫微 available from 命盤 at launch
+- **New stories in Notion not in backlog:** appended **NS-106…NS-111** (engagement/retention follow-ups). Local was 104 stories; Notion Stories DB count 112 rows (auto-id ≠ Name id). NS-82 still absent from Notion Name query — left uncreated.
+- **Gap vs prior MainTabView:** tab order was 每日-first (Co-Star habit); Spec §3.2 / NS-25 require 命盤-first; no AppStorage restore; no URL scheme / deep-link router; Explore already placeholder
+- **Files inferred (backlog `files` was empty):**
+  - `ios/NorthStar/Navigation/AppTab.swift`
+  - `ios/NorthStar/Navigation/AppNavigationStore.swift`
+  - `ios/NorthStar/Navigation/InkTabBarAppearance.swift`
+  - `ios/NorthStar/Views/MainTabView.swift`
+  - `ios/NorthStar/NorthStarApp.swift`, `ios/NorthStar/Views/RootView.swift`
+  - `ios/NorthStar/Info.plist`
+  - `ios/NorthStarTests/AppTabShellTests.swift`
+- **Notion status:** NS-25 → In progress
+
 ## 2026-08-28T16:15Z — NS-20 run
 
 - **Source:** [NS-20](https://app.notion.com/p/3ab7161f1261810983ebc20186710661) + Product Spec §2.3 雙盤 / Tech Spec `chart_serializer`

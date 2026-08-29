@@ -1,8 +1,8 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-27T02:55:00Z",
-  "notion_spec_last_edited": "2026-08-26T16:03:58.364Z",
+  "synced_at": "2026-08-29T16:14:43Z",
+  "notion_spec_last_edited": "2026-08-29T16:06:32.359Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
   "stories": [
     {
@@ -619,7 +619,16 @@
         "Dual 八字 + 紫微 available from 命盤 at launch"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Navigation/AppTab.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/Navigation/InkTabBarAppearance.swift",
+        "ios/NorthStar/Views/MainTabView.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Info.plist",
+        "ios/NorthStarTests/AppTabShellTests.swift"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -628,7 +637,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618112a0fbca0a2c23a230",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-26",
@@ -2864,6 +2873,202 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3c87161f1261818dba6deba44fe38ed8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-106",
+      "title": "Explore — mid-lesson 「接著上次」 one-tap resume",
+      "description": "As someone who started an Explore micro-lesson but left mid-way, I want a one-tap 「接著上次」 resume to the exact step I stopped on — so learning stays a calm habit I can finish later, not a restart wall or unread-guilt pile.",
+      "acceptance": [
+        "Persist in_progress_lesson_id + step_index (+ optional scroll offset) when user leaves a lesson before 「學完了」",
+        "On Explore open / NS-94 path-progress state: if in-progress exists, primary CTA is 「接著上次」 into that step; secondary 「從頭再看」 resets step to 0 for that module only",
+        "Cleared when lesson completes (「學完了」) or user discards via explicit 「不繼續了」 (optional; never auto-expire into FOMO countdown)",
+        "Max one in-progress pointer (latest lesson only) — no multi-item unfinished queue / red-dot badge count",
+        "繁中 primary / EN secondary; 水墨 tokens; no XP / streak / leaderboard chrome",
+        "Analytics: explore_resume_shown, explore_resume_tap, explore_restart_tap (NS-50 hooks)",
+        "Banned: “你還有 3 課未完成” guilt, unread lesson red dots, punitive missed-day copy, paywall before resume"
+      ],
+      "depends_on": [
+        "NS-68",
+        "NS-94",
+        "NS-25",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c97161f12618142aa5bd15baadde7cb",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-107",
+      "title": "Explore — in-lesson 「找找你的盤」 guided locate practice",
+      "description": "As a beginner finishing an Explore micro-module, I want a single guided 「找找你的盤」 locate of today’s concept on my 八字 or 紫微 chart — so the lesson sticks as self-understanding, and I’m gently invited to peek the other system without a jargon dump.",
+      "acceptance": [
+        "NS-68 lesson schema supports optional locate step: { system: bazi|ziwei, target_key, hint_zh, hint_en }",
+        "UI shows mini chart / palace-pillar focus with one highlight; tap-correct or 「找到了」 advances; wrong tap shows gentle nudge (hint), never shame",
+        "Skip control always visible; skip still allows 「學完了」",
+        "Optional 「另一盤怎麼說」 appears at most once per lesson when dual mapping exists; opens finite peek sheet (≤60s), not a second full lesson",
+        "No XP, timed races, leaderboards, or score-as-grade for the locate step",
+        "繁中 primary / EN secondary; agency / self-understanding tone; no 大凶 / doom framing on locate miss",
+        "Analytics: explore_locate_shown, explore_locate_success, explore_locate_skip, explore_locate_dual_peek",
+        "Banned: forcing both systems every lesson, paywall before first locate, FOMO “others found it,” casino quiz streak"
+      ],
+      "depends_on": [
+        "NS-68",
+        "NS-28",
+        "NS-29",
+        "NS-69"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3c97161f12618130a366fda5b055f510",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-108",
+      "title": "Onboarding — 「時辰不確定」 honesty path (no silent fake precision)",
+      "description": "As a new user who does not know my exact birth time, I want an honest 「時辰不確定 / 不詳」 path — so I can still reach today's guidance without inventing a fake minute or being shown a confident 紫微 命宮 built on silence.",
+      "acceptance": [
+        "Birth-time step offers an explicit 「時辰不詳 / 不確定」 choice (not only exact vs 時辰 picker); selecting it sets birthTimePrecision = unknown",
+        "No silent default presented as the user's birth time: do not show noon / mid-時辰 as if the user chose it; any internal calculation reference stays internal and labeled in UI as 不詳",
+        "Post-reveal / climax identity (NS-92 / NS-24 summary): when precision is unknown, do not present a confident 「命宮主星 = X」 as fact; show honesty chip e.g. 「時辰待確認 · 今日以日主為主」",
+        "Primary path still reaches free 每日 (NS-92) — unknown time is not a blocker and not a paywall/rectification marketplace gate",
+        "Soft refine CTA (「稍後用定盤確認」) deep-links to NS-23 / Profile — invitational, skippable, no FOMO",
+        "Daily / chart surfaces that depend on 時辰 show a visible confidence note when unknown; 八字 日主-led day guidance remains available",
+        "Analytics (NS-50): onboarding_time_precision_unknown, onboarding_unknown_to_daily, onboarding_dingpan_invite_tap",
+        "QA: unknown path completes onboarding with notDetermined notifications still intact (pairs NS-93); VoiceOver announces honesty chip"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-92",
+        "NS-72",
+        "NS-32",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3ca7161f12618153bb75ece7697fa517",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-109",
+      "title": "Onboarding — soft Sign in with Apple after first Daily (try-before-account)",
+      "description": "As a new user who just finished my first 今日指引, I want a calm, skippable invite to Sign in with Apple — so I can save/sync my 命盤 when I choose, without an account wall before my first wow.",
+      "acceptance": [
+        "Completing onboarding / reaching first Daily never requires Sign in with Apple (guest path remains valid)",
+        "Soft sheet triggers once after first Daily value moment (aligned with NS-86/NS-104 timing)",
+        "Copy is benefit-framed (「登入以同步與備份你的命盤」), 繁中 primary / EN secondary; no FOMO, no paywall, no notification OS dialog on this sheet",
+        "Primary actions: 「使用 Apple 登入」 → NS-04 coordinator; 「稍後」 dismisses and sets appleSoftAskDeferred = true",
+        "If user already has a valid Apple session, sheet never shows",
+        "Re-ask only on a new intentional trigger (e.g. Sync in Profile) — not on a calendar nag timer",
+        "Analytics: auth_soft_ask_shown, auth_soft_ask_accepted, auth_soft_ask_deferred",
+        "QA: cold install → onboarding → Daily works offline/guest; soft ask appears once; 「稍後」 never blocks Home/每日"
+      ],
+      "depends_on": [
+        "NS-04",
+        "NS-22",
+        "NS-92",
+        "NS-32",
+        "NS-78",
+        "NS-76",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ca7161f12618181abd9eb2087325ed2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-110",
+      "title": "Retention — widget day-bound freshness & deep-link contract",
+      "description": "As someone who placed 北辰 on my Home / Lock Screen, I want the widget to always show today’s calm teaser and open straight into 今日指引 — so the glance keeps earning its place and tapping never dumps me on a random tab.",
+      "acceptance": [
+        "App Group publish payload includes calendar_day (local) + identity + teaser one-liner (+ optional 「已讀」 flag); widget TimelineProvider ignores non-today cache for the “today” face",
+        "Timeline policy: at least one midnight (or post-midnight) entry so rollover happens without requiring an app open; also reloadTimelines after Daily generation / 「今日已讀」",
+        "If no fresh today payload yet: calm waiting copy — not yesterday’s guidance line, not fear chrome, not paywall teaser",
+        "widgetURL (and cold onOpenURL + warm URL handler) routes to Daily for that calendar day; never bare root/Home as the success path when Daily exists",
+        "While Pause (NS-70): paused face or identity-only — no “bad luck,” no countdown-guilt, no FOMO",
+        "After 「今日已讀」 (NS-78) when flag present: optional calm face variant that still deep-links to the finished Daily glance",
+        "Analytics: widget_freshness_ok, widget_stale_waiting, widget_tap, widget_deeplink_miss",
+        "繁中 primary / EN secondary; 水墨; teaser-not-full"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-96",
+        "NS-70",
+        "NS-78",
+        "NS-99",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3cb7161f12618141b1dcf9aa73632b2f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-111",
+      "title": "Retention — evening 「今晚已收」 finite wind-down close",
+      "description": "As someone who opted into evening wind-down, I want a clear, kind finish for tonight’s reflection — and a way to snooze or skip the evening nudge without guilt — so the night bookend stays a finite ritual I willingly reopen for.",
+      "acceptance": [
+        "When NS-66 toggle ON and evening card has been opened + primary action taken (save note or explicit 「收起今晚」), show 「今晚已收」 complete state",
+        "Same calendar night: re-open shows the completed glance (not an unread restart)",
+        "If evening local notif is scheduled: actions include at least open card, snooze once, and 「今晚略過」",
+        "Skip / snooze / complete never show “streak broken,” “bad night if you skip,” or missed-night counters",
+        "Counts toward NS-61 daily cap; Pause (NS-70) still suppresses evening entirely",
+        "Analytics: evening_complete, evening_snooze, evening_skip, evening_reopen_glance (NS-50)",
+        "繁中 primary / EN secondary; reflective not predictive; no sleep-anxiety medical claims"
+      ],
+      "depends_on": [
+        "NS-66",
+        "NS-97",
+        "NS-78",
+        "NS-61",
+        "NS-70",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3cb7161f126181c69e08e843416d4671",
       "status": "not_started"
     }
   ]

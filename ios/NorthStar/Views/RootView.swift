@@ -36,5 +36,6 @@ struct RootView: View {
                 apiBaseURL: URL(string: "http://127.0.0.1:8000")!
             )
         )
+        .environmentObject(AppNavigationStore())
         .modelContainer(for: LocalUserProfile.self, inMemory: true)
 }
