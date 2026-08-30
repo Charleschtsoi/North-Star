@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-26: 命盤 — 雙盤 summary identity card
+- Completed: 2026-08-30
+- Branch: feat/NS-26 → merged to main
+- Files: ios/NorthStar/Models/DualIdentitySummary.swift, DualIdentityCard.swift, ChartHomeView.swift, AppEnvironment.swift, ProfileView.swift, NatalBaZi.swift, DualIdentityCardTests.swift
+- Notes: Persistent 「日主 · 命宮主星」 card always at top of 命盤; format matches engine/dual.py (e.g. 壬水 · 紫微天府); birth/定盤 invalidates stale chart so identity updates. Offline shows 日主 · 命宮 until 紫微 sync. PR #33. Linux smoke green; XCTest on macOS.
+
 ## NS-20: Unified chart API — serialize 八字 + 紫微 (launch must-have)
 - Completed: 2026-08-28
 - Branch: feat/NS-20 → merged to main

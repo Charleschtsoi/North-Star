@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-26",
+  "current_story": "NS-27",
   "status": "not_started",
   "completed_stories": [
     {
@@ -136,10 +136,15 @@
       "id": "NS-25",
       "completed_at": "2026-08-29T16:16:09Z",
       "branch": "feat/NS-25"
+    },
+    {
+      "id": "NS-26",
+      "completed_at": "2026-08-30T16:08:05Z",
+      "branch": "feat/NS-26"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-29T16:16:09Z",
-  "last_completed": "NS-25",
-  "note": "NS-25 5-tab shell complete; next NS-26 (雙盤 summary identity card)."
+  "last_sync_at": "2026-08-30T16:08:05Z",
+  "last_completed": "NS-26",
+  "note": "NS-26 雙盤 identity card complete; next NS-27 (八字/紫微 toggle)."
 }
