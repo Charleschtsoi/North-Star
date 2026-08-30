@@ -169,12 +169,10 @@ struct ProfileView: View {
         profile.birthHour = clock.hour
         profile.birthMinute = clock.minute
         profile.birthTimePrecision = clock.precision.rawValue
-        if let natal = NatalBaZiCaster.cast(from: profile) {
-            NatalBaZiCaster.persist(natal, onto: profile)
-        }
         try? modelContext.save()
         statusMessage = "已確認 \(Shichen.containing(hour: clock.hour).branchZh)時命盤"
-        Task { await environment.syncChartIfPossible(for: profile) }
+        // NS-26: birth change must refresh 雙盤 identity (clear stale chart first).
+        Task { await environment.applyBirthDataChange(on: profile) }
     }
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {

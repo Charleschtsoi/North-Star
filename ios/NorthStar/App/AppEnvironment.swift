@@ -106,6 +106,25 @@ final class AppEnvironment: ObservableObject {
         _ = try? await apiClient.logout(accessToken: token)
     }
 
+    /// Clear cached dual chart after birth fields change so identity re-resolves (NS-26).
+    @MainActor
+    func invalidateCachedDualChart(on profile: LocalUserProfile) {
+        chart = nil
+        chartError = nil
+        profile.cachedChartJSON = nil
+        if let natal = NatalBaZiCaster.cast(from: profile) {
+            NatalBaZiCaster.persist(natal, onto: profile)
+        }
+        chartSyncState = .offline
+    }
+
+    /// Birth data changed (定盤 / edits) — drop stale identity, then best-effort re-sync.
+    @MainActor
+    func applyBirthDataChange(on profile: LocalUserProfile) async {
+        invalidateCachedDualChart(on: profile)
+        await syncChartIfPossible(for: profile)
+    }
+
     @MainActor
     func refreshHealth() async {
         healthStatus = .checking

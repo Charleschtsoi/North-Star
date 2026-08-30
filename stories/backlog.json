@@ -649,7 +649,15 @@
         "Updates when birth data changes"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DualIdentitySummary.swift",
+        "ios/NorthStar/Views/DualIdentityCard.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/App/AppEnvironment.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Engine/BaZi/NatalBaZi.swift",
+        "ios/NorthStarTests/DualIdentityCardTests.swift"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -658,7 +666,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181de980eddfdbb6b8c12",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-27",

@@ -7,12 +7,22 @@ struct ChartHomeView: View {
     @Query private var profiles: [LocalUserProfile]
     @State private var system: ChartSystem = .bazi
     @State private var appear = false
+    @State private var lastBirthFingerprint: String = ""
 
     private var profile: LocalUserProfile? { profiles.first }
 
     enum ChartSystem: String, CaseIterable {
         case bazi = "八字"
         case ziwei = "紫微"
+    }
+
+    /// 雙盤 identity always at top of 命盤 (NS-26).
+    private var dualIdentity: DualIdentitySummary? {
+        DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: profile.flatMap { NatalBaZiCaster.resolve(for: $0, cachedChart: environment.chart) },
+            profile: profile
+        )
     }
 
     var body: some View {
@@ -22,8 +32,11 @@ struct ChartHomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 28) {
                         header
+                        // Spec §3.3 — 雙盤 Summary Card always visible at top.
+                        if let dualIdentity {
+                            DualIdentityCard(identity: dualIdentity, appear: appear)
+                        }
                         if let chart = environment.chart {
-                            identity(chart.identity)
                             systemPicker
                             switch system {
                             case .bazi: baziSection(chart.bazi)
@@ -47,11 +60,30 @@ struct ChartHomeView: View {
             .navigationBarHidden(true)
             .task {
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
+                lastBirthFingerprint = birthFingerprint
                 if let profile {
                     await environment.syncChartIfPossible(for: profile)
                 }
             }
+            .onChange(of: birthFingerprint) { _, newValue in
+                // Re-resolve identity when birth fields change (定盤 / profile edits).
+                guard !newValue.isEmpty,
+                      !lastBirthFingerprint.isEmpty,
+                      newValue != lastBirthFingerprint
+                else {
+                    lastBirthFingerprint = newValue
+                    return
+                }
+                lastBirthFingerprint = newValue
+                guard let profile else { return }
+                Task { await environment.applyBirthDataChange(on: profile) }
+            }
         }
+    }
+
+    /// Triggers identity refresh when birth data that affects 排盤 changes.
+    private var birthFingerprint: String {
+        profile.map { DualIdentitySummary.birthFingerprint(for: $0) } ?? ""
     }
 
     private var header: some View {
@@ -70,17 +102,6 @@ struct ChartHomeView: View {
                 .font(NorthStarType.caption(13))
                 .foregroundStyle(Color.northStarCinnabar)
                 .disabled(environment.isGeneratingChart || profile == nil)
-        }
-    }
-
-    private func identity(_ identity: ChartIdentity) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(identity.summary)
-                .font(NorthStarType.display(30))
-                .foregroundStyle(Color.northStarParchment)
-            Text("你的雙盤身份。從這裡開始讀自己。")
-                .font(NorthStarType.body(14))
-                .foregroundStyle(Color.northStarParchment.opacity(0.65))
         }
     }
 
@@ -120,10 +141,6 @@ struct ChartHomeView: View {
                 .lineSpacing(5)
 
             if let natal {
-                Text(natal.identitySummary)
-                    .font(NorthStarType.display(24, weight: .medium))
-                    .foregroundStyle(Color.northStarParchment)
-                    .padding(.top, 4)
                 Text("四柱（裝置計算）")
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarGold)
