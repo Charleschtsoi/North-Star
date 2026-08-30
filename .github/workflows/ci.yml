@@ -71,6 +71,7 @@ jobs:
           test -f ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
           test -f ios/fastlane/Fastfile
           test -f ios/TESTFLIGHT.md
+          test -f ios/scripts/push_testflight_0_5_1.sh
           test -f ios/NorthStar/Views/OnboardingView.swift
           grep -q 'welcomeStep' ios/NorthStar/Views/OnboardingView.swift
           grep -q 'BirthCalendarKind' ios/NorthStar/Views/OnboardingView.swift
@@ -88,7 +89,13 @@ jobs:
           grep -q 'ITSAppUsesNonExemptEncryption' ios/NorthStar/Info.plist
           grep -q 'CFBundleDisplayName' ios/NorthStar/Info.plist
           grep -q '北辰' ios/NorthStar/Info.plist
+          test -f ios/NorthStar/Design/Brand.swift
+          test -f ios/NorthStar/Design/BrandMark.swift
           grep -q 'static let appName = "北辰"' ios/NorthStar/Design/Brand.swift
+          grep -q 'struct BrandMark' ios/NorthStar/Design/BrandMark.swift
+          grep -q 'BrandMark' ios/NorthStar/Views/OnboardingView.swift
+          grep -q 'BrandMark' ios/NorthStar/Views/SignInView.swift
+          python3 -c "from pathlib import Path; import struct; data=Path('ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png').read_bytes(); assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n'; w,h=struct.unpack('>II', data[16:24]); assert (w,h)==(1024,1024), (w,h); assert data[25]==2, data[25]"
           grep -q 'NotificationCopyStore' ios/NorthStar/Services/NotificationCopyStore.swift
           grep -q 'SignInWithAppleButton' ios/NorthStar/Views/SignInView.swift
           grep -q 'POST /charts/generate' ios/TESTFLIGHT.md || true

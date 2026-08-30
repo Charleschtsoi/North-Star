@@ -122,6 +122,9 @@ struct OnboardingView: View {
     private var splashStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
+            BrandMark(size: 72)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 12)
             Text(Brand.appName)
                 .font(NorthStarType.display(64))
                 .foregroundStyle(Color.northStarParchment)

@@ -27,7 +27,7 @@ export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
 export BETA_UPLOAD_RETRIES
-export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.5.0 — 命盤 brief + 格局/喜用/神煞}"
+export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.5.1 — onboarding + 定盤 assist}"
 
 # Default path after a -19232 duplicate-version error: rebuild with next build #.
 if [[ "${FORCE_IPA_RETRY:-0}" != "1" ]]; then
@@ -35,7 +35,7 @@ if [[ "${FORCE_IPA_RETRY:-0}" != "1" ]]; then
   echo "(Set FORCE_IPA_RETRY=1 only if ASC never registered the previous CFBundleVersion.)"
   # Drop stale artifacts so we don't accidentally re-upload build ≤3.
   rm -f "$ROOT/build/NorthStar.ipa" "$ROOT/build/NorthStar.app.dSYM.zip" 2>/dev/null || true
-  exec ./scripts/push_testflight_0_4_0.sh
+  exec ./scripts/push_testflight_0_5_1.sh
 fi
 
 bundle config set --local path 'vendor/bundle'
@@ -56,7 +56,7 @@ done
 
 if [[ -z "$IPA" || ! -f "$IPA" ]]; then
   echo "No IPA to force-retry — running full beta…"
-  exec ./scripts/push_testflight_0_4_0.sh
+  exec ./scripts/push_testflight_0_5_1.sh
 fi
 
 echo "FORCE_IPA_RETRY=1 — re-uploading $IPA"

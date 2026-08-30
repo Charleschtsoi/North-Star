@@ -74,9 +74,9 @@ export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat ~/Downloads/AuthKey_KR4MQ2XVQW.p
 
 brew install xcodegen
 bundle install
-chmod +x scripts/push_testflight_0_5_0.sh scripts/beta_testflight.sh
+chmod +x scripts/push_testflight_0_5_1.sh scripts/beta_testflight.sh
 ./scripts/generate_project.sh
-./scripts/push_testflight_0_5_0.sh
+./scripts/push_testflight_0_5_1.sh
 # Staging build:
 # bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
 ```
@@ -108,6 +108,7 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 Marketing version **0.5.1** (build **6**) — what to verify in TestFlight:
 
 - Splash → Welcome → birth data onboarding (西曆/農曆, 十二時辰, city search) — NS-22
+- Home-screen icon is **北辰 Polaris** (gold four-point star + cinnabar ring on ink void)
 - Sign in with Apple + logout from Profile (NS-04)
 - Splash / home label / push title show **NorthStar** / 北辰
 - Offline **每日** 流日 after onboarding (NS-72–76)
@@ -123,7 +124,7 @@ Optional API (full dual chart):
 
 1. `cd backend && ./scripts/fly_deploy.sh` (or `./scripts/run_api.sh` locally)
 2. Confirm `API_BASE_URL` in `ios/Config/Release.xcconfig` → `https://northstar-api.fly.dev`
-3. Re-run `./scripts/push_testflight_0_5_0.sh`
+3. Re-run `./scripts/push_testflight_0_5_1.sh`
 
 App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
 
@@ -143,7 +144,7 @@ cd ios
 If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
 
 ```bash
-./scripts/push_testflight_0_5_0.sh
+./scripts/push_testflight_0_5_1.sh
 ```
 
 Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.
