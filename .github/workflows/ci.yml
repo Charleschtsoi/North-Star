@@ -71,6 +71,7 @@ jobs:
           test -f ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
           test -f ios/fastlane/Fastfile
           test -f ios/TESTFLIGHT.md
+          test -f ios/scripts/push_testflight_0_5_1.sh
           test -f ios/NorthStar/Views/OnboardingView.swift
           grep -q 'welcomeStep' ios/NorthStar/Views/OnboardingView.swift
           grep -q 'BirthCalendarKind' ios/NorthStar/Views/OnboardingView.swift

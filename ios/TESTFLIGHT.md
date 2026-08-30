@@ -74,9 +74,9 @@ export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat ~/Downloads/AuthKey_KR4MQ2XVQW.p
 
 brew install xcodegen
 bundle install
-chmod +x scripts/push_testflight_0_5_0.sh scripts/beta_testflight.sh
+chmod +x scripts/push_testflight_0_5_1.sh scripts/beta_testflight.sh
 ./scripts/generate_project.sh
-./scripts/push_testflight_0_5_0.sh
+./scripts/push_testflight_0_5_1.sh
 # Staging build:
 # bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
 ```
@@ -123,7 +123,7 @@ Optional API (full dual chart):
 
 1. `cd backend && ./scripts/fly_deploy.sh` (or `./scripts/run_api.sh` locally)
 2. Confirm `API_BASE_URL` in `ios/Config/Release.xcconfig` → `https://northstar-api.fly.dev`
-3. Re-run `./scripts/push_testflight_0_5_0.sh`
+3. Re-run `./scripts/push_testflight_0_5_1.sh`
 
 App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
 
@@ -143,7 +143,7 @@ cd ios
 If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
 
 ```bash
-./scripts/push_testflight_0_5_0.sh
+./scripts/push_testflight_0_5_1.sh
 ```
 
 Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.

@@ -26,7 +26,8 @@ def test_splash_welcome_birth_data_screens() -> None:
     assert "birthDateStep" in text
     assert "birthTimeStep" in text
     assert "cityStep" in text
-    assert "totalSteps = 6" in text
+    assert "dingpanStep" in text
+    assert "totalSteps = 7" in text
 
 
 def test_solar_lunar_toggle_and_year_range() -> None:
