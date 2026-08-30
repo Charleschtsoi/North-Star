@@ -20,6 +20,6 @@ fi
 export BEICHEN_DEVELOPMENT_TEAM
 export APP_STORE_CONNECT_API_KEY_ID
 export APP_STORE_CONNECT_API_ISSUER_ID
-export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.5.1 — birth onboarding (西曆/農曆, 十二時辰, city search) + 定盤 assist (NS-22, NS-23); NorthStar branding}"
+export BETA_CHANGELOG="${BETA_CHANGELOG:-NorthStar 0.5.1 — 北辰 Polaris icon; birth onboarding + 定盤 assist (NS-22, NS-23)}"
 
 ./scripts/beta_testflight.sh

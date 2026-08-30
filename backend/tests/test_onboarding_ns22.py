@@ -21,6 +21,7 @@ def _read(path: Path) -> str:
 def test_splash_welcome_birth_data_screens() -> None:
     text = _read(ONBOARDING)
     assert "splashStep" in text
+    assert "BrandMark" in text
     assert "welcomeStep" in text
     assert "genderStep" in text
     assert "birthDateStep" in text
@@ -28,6 +29,20 @@ def test_splash_welcome_birth_data_screens() -> None:
     assert "cityStep" in text
     assert "dingpanStep" in text
     assert "totalSteps = 7" in text
+
+
+def test_app_icon_is_1024_rgb_png() -> None:
+    import struct
+
+    icon = IOS / "Assets.xcassets" / "AppIcon.appiconset" / "AppIcon.png"
+    data = icon.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    width, height = struct.unpack(">II", data[16:24])
+    assert (width, height) == (1024, 1024)
+    assert data[25] == 2  # RGB, no alpha — App Store requirement
+    mark = _read(IOS / "Design" / "BrandMark.swift")
+    assert "struct BrandMark" in mark
+    assert "struct PolarStar" in mark
 
 
 def test_solar_lunar_toggle_and_year_range() -> None:
@@ -84,6 +99,7 @@ def test_unit_tests_cover_acceptance() -> None:
         "testBirthCitySearchByZhAndEn",
         "testCalendarKindLabelsTraditionalChinese",
         "testExactTimeOptionalPrecisionKinds",
+        "testPolarStarIsClosedFourPointMark",
     ):
         assert needle in tests
 

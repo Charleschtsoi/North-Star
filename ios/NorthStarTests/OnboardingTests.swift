@@ -87,4 +87,12 @@ final class OnboardingTests: XCTestCase {
         XCTAssertEqual(Brand.appName, "北辰")
         XCTAssertFalse(Brand.taglineZh.isEmpty)
     }
+
+    func testPolarStarIsClosedFourPointMark() {
+        let path = PolarStar().path(in: CGRect(x: 0, y: 0, width: 100, height: 140))
+        XCTAssertFalse(path.isEmpty)
+        XCTAssertGreaterThan(path.boundingRect.height, path.boundingRect.width)
+        XCTAssertTrue(path.contains(CGPoint(x: 50, y: 4)))
+        XCTAssertTrue(path.contains(CGPoint(x: 50, y: 70)))
+    }
 }

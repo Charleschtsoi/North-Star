@@ -13,6 +13,7 @@ struct SignInView: View {
         ZStack {
             InkWashBackground(accent: .northStarGold)
             VStack(alignment: .leading, spacing: 28) {
+                BrandMark(size: 56)
                 Text(Brand.appName)
                     .font(NorthStarType.display(40))
                     .foregroundStyle(Color.northStarParchment)
