@@ -14,6 +14,7 @@
   - `ios/NorthStar/Views/ChartHomeView.swift`
   - `ios/NorthStar/App/AppEnvironment.swift`
   - `ios/NorthStar/Views/ProfileView.swift`
+  - `ios/NorthStar/Engine/BaZi/NatalBaZi.swift`
   - `ios/NorthStarTests/DualIdentityCardTests.swift`
 - **Notion status:** NS-26 → In progress
 
