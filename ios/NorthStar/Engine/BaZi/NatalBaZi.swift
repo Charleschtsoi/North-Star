@@ -82,8 +82,9 @@ enum NatalBaZiCaster {
         }
         let stem = pillars.dayMaster
         let element = pillars.day.stemElement
-        let name = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let who = name.isEmpty ? (gender == "male" ? "旅人" : "旅人") : name
+        let dayMasterLabel = "\(stem)\(element)"
+        // displayName / gender reserved for profile context; identity is 日主 · 命宮 only (NS-26).
+        _ = (displayName, gender)
         return NatalBaZi(
             yearLabel: pillars.year.label,
             monthLabel: pillars.month.label,
@@ -91,8 +92,12 @@ enum NatalBaZiCaster {
             hourLabel: pillars.hour.label,
             dayMasterStem: stem,
             dayMasterElementZh: element,
-            dayMasterLabelZh: "\(stem)\(element)",
-            identitySummary: "\(who) · \(stem)\(element)日主",
+            dayMasterLabelZh: dayMasterLabel,
+            // Offline: 日主 ready; 命宮 placeholder until dual chart sync (NS-26).
+            identitySummary: DualIdentitySummary.format(
+                dayMaster: dayMasterLabel,
+                mingGongStars: []
+            ),
             approximatedTime: approximatedTime,
             algorithm: "on-device TST + 节气 table + JDN day pillar (parity with engine/bazi)"
         )

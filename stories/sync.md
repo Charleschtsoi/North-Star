@@ -1,3 +1,22 @@
+## 2026-08-30T16:05Z — NS-26 run
+
+- **Source:** [NS-26](https://app.notion.com/p/3ab7161f126181de980eddfdbb6b8c12) + Product Spec §3.3 Tab 1 雙盤 Summary Card
+- **Product Spec last edited (fetch stamp):** 2026-08-29T16:06:32Z — no story-list drift vs local backlog (NS-01…NS-111)
+- **NS-26 AC vs backlog:** identical — no requirement drift
+  - Shows e.g. 「壬水 · 紫微天府」
+  - Always visible at top of 命盤 tab
+  - Updates when birth data changes
+- **New stories in Notion not in backlog:** none (max Name still NS-111)
+- **Gap vs prior ChartHomeView:** identity only rendered when `environment.chart` synced; offline path used `"旅人 · 乙木日主"` not dual 日主·命宮主星; no dedicated always-on card; birth/定盤 change did not clear stale chart identity before re-sync
+- **Files inferred (backlog `files` was empty):**
+  - `ios/NorthStar/Models/DualIdentitySummary.swift`
+  - `ios/NorthStar/Views/DualIdentityCard.swift`
+  - `ios/NorthStar/Views/ChartHomeView.swift`
+  - `ios/NorthStar/App/AppEnvironment.swift`
+  - `ios/NorthStar/Views/ProfileView.swift`
+  - `ios/NorthStarTests/DualIdentityCardTests.swift`
+- **Notion status:** NS-26 → In progress
+
 ## 2026-08-29T16:20Z — NS-25 run
 
 - **Source:** [NS-25](https://app.notion.com/p/3ab7161f12618112a0fbca0a2c23a230) + Product Spec §3.2 / §4.1
