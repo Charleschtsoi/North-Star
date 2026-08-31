@@ -132,3 +132,9 @@
 - Branch: feat/NS-25 → merged to main (PR #31)
 - Files: ios/NorthStar/Navigation/AppTab.swift, AppNavigationStore.swift, InkTabBarAppearance.swift, ios/NorthStar/Views/MainTabView.swift, NorthStarApp.swift, RootView.swift, Info.plist, ios/NorthStarTests/AppTabShellTests.swift, stories/backlog.json, stories/sync.md
 - Notes: Spec §3.2 order 命盤/每日/合盤/探索/我的; tab persistence + northstar:// deep links; 水墨 tab bar; Explore placeholder; dual 八字+紫微 on 命盤. Synced Notion NS-106…NS-111 into backlog.
+
+## NS-27: 命盤 — 八字 / 紫微 toggle (launch must-have)
+- Completed: 2026-08-31
+- Branch: feat/NS-27 → merged to main (PR #34)
+- Files: ios/NorthStar/Navigation/ChartSystem.swift, ChartSystemStore.swift, Views/ChartSystemSegmentedControl.swift, ChartHomeView.swift, NorthStarApp.swift, AppTab.swift, NorthStarTests/ChartSystemToggleTests.swift, AppTabShellTests.swift, backend/tests/test_chart_system_ns27.py, .github/workflows/ci.yml
+- Notes: Session-scoped ChartSystemStore (in-memory) drives [八字]|[紫微] segmented control; smooth 0.28s content transition; persists across tab switches within process. Synced NS-112/113 from Notion. 10 Linux AC smoke tests + XCTest suite for macOS.
