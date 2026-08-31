@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-29T16:14:43Z",
-  "notion_spec_last_edited": "2026-08-29T16:06:32.359Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06).",
+  "synced_at": "2026-08-31T16:05:36Z",
+  "notion_spec_last_edited": "2026-08-30T16:08:03.309Z",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -678,7 +678,17 @@
         "Smooth transition between views"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Navigation/ChartSystem.swift",
+        "ios/NorthStar/Navigation/ChartSystemStore.swift",
+        "ios/NorthStar/Views/ChartSystemSegmentedControl.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Navigation/AppTab.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStarTests/ChartSystemToggleTests.swift",
+        "ios/NorthStarTests/AppTabShellTests.swift",
+        "backend/tests/test_chart_system_ns27.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -686,7 +696,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181b4a051ddfe78a4abc6",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-28",
@@ -3077,6 +3087,74 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3cb7161f126181c69e08e843416d4671",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-112",
+      "title": "Morning — 「今日可做」 one-breath micro-intent before 「今日已讀」",
+      "description": "As a user finishing my morning skim of 今日指引, I want one optional 「今日可做」 micro-intent — a single agency action I can choose or skip — so the ritual turns calm guidance into a tiny life practice, then I can mark 「今日已讀」 and leave.",
+      "acceptance": [
+        "On unread Daily (pre–NS-78), after first-viewport lead (NS-99), surface at most one 「今日可做」 micro-intent control before or adjacent to 「今日已讀」",
+        "Intent copy is agency-framed (e.g. 「今天可選：先把一件小事做完再回覆」) — never 必須 / 大凶 / fear FOMO",
+        "Source pool: reuse NS-89 「可選」 items or a single derived soft action from the daily payload — no new engine; no superstition marketplace upsell",
+        "Skip is first-class: 「略過」 / tap 「今日已讀」 without selecting still completes the ritual (NS-78)",
+        "Selecting an intent is optional acknowledgment only — no forced timer, checklist streak, XP, or “did you do it?” guilt ping later that day",
+        "Same-day re-open after complete (NS-98) does not re-ask the micro-intent; glance may optionally show “today’s chosen line” if one was picked",
+        "Analytics: morning_micro_intent_shown, morning_micro_intent_chosen, morning_micro_intent_skipped (NS-50)",
+        "繁中 primary / English secondary; Spec §4.2 tone"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-78",
+        "NS-89",
+        "NS-32",
+        "NS-74",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3cc7161f126181649008c9b97062e115",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-113",
+      "title": "Morning — in-app day-bound Daily freshness (midnight / foreground rollover)",
+      "description": "As a returning user opening 北辰 on a new local calendar day (or leaving the app open past midnight), I want 每日 to show today’s life guidance — never yesterday’s 「今日一句」 labeled as today — so my morning ritual stays trustworthy and worth forming.",
+      "acceptance": [
+        "Daily content is keyed by local calendar day (same day key strategy as NS-110 App Group where applicable)",
+        "On scenePhase → .active, if stored bound_day ≠ today’s local day, reload/bind today’s Daily (cached offline engine OK) before first meaningful paint of lead copy",
+        "Subscribe to .NSCalendarDayChanged and/or significantTimeChangeNotification while app is foregrounded so an overnight open session rolls to the new day without kill-relaunch",
+        "New day ⇒ unread morning path (NS-99) — do not carry yesterday’s NS-78 complete / NS-98 glance / NS-112 micro-intent into the new day",
+        "Never show yesterday’s 「今日一句」 with today’s date chrome; if today’s payload not yet ready, calm skeleton (NS-99 loading) — not stale text",
+        "Notification/deep-link destinations still resolve to the intended day’s section when explicitly dated; undated morning opens always mean today",
+        "Analytics: daily_day_rollover with props trigger = foreground | calendar_day_changed | cold_open (NS-50)",
+        "No Live Activities; no fear “you missed yesterday” banner on rollover"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-73",
+        "NS-78",
+        "NS-98",
+        "NS-112",
+        "NS-110",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3cc7161f1261815db340e27b4d08f017",
       "status": "not_started"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "current_story": "NS-27",
-  "status": "not_started",
+  "status": "in_progress",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -146,5 +146,5 @@
   "blocked_stories": [],
   "last_sync_at": "2026-08-30T16:08:05Z",
   "last_completed": "NS-26",
-  "note": "NS-26 雙盤 identity card complete; next NS-27 (八字/紫微 toggle)."
+  "note": "NS-27 八字/紫微 toggle in progress."
 }

@@ -130,7 +130,7 @@ final class AppTabShellTests: XCTestCase {
         XCTAssertTrue(ChartLaunchSystems.isDualAvailableAtLaunch)
         XCTAssertEqual(ChartLaunchSystems.titlesZh, ["八字", "紫微"])
         XCTAssertEqual(
-            ChartHomeView.ChartSystem.allCases.map(\.rawValue),
+            ChartSystem.allCases.map(\.rawValue),
             ChartLaunchSystems.titlesZh
         )
     }

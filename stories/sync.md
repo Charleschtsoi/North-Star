@@ -1,3 +1,15 @@
+## 2026-08-31T16:05Z — Daily sync (NS-27 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-27](https://app.notion.com/p/3ab7161f126181b4a051ddfe78a4abc6) + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-30T16:08:03Z — no requirement drift for NS-27
+- **NS-27 AC vs backlog:** identical
+  - Segmented control: [八字] | [紫微]
+  - State persists within session
+  - Smooth transition between views
+- **New stories in Notion not in backlog:** **NS-112**, **NS-113** appended (morning micro-intent + Daily day-bound freshness)
+- **Current story:** NS-27 (depends_on [] ✅)
+- **Notion status:** NS-27 → In progress
+
 ## 2026-08-30T16:05Z — NS-26 run
 
 - **Source:** [NS-26](https://app.notion.com/p/3ab7161f126181de980eddfdbb6b8c12) + Product Spec §3.3 Tab 1 雙盤 Summary Card
