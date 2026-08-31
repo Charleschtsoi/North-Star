@@ -5,6 +5,8 @@ import SwiftData
 struct NorthStarApp: App {
     @StateObject private var appEnvironment = AppEnvironment.bootstrap()
     @StateObject private var navigation = AppNavigationStore()
+    /// NS-27 — 八字/紫微 selection lives for the app session (not disk).
+    @StateObject private var chartSystems = ChartSystemStore()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -24,6 +26,7 @@ struct NorthStarApp: App {
             RootView()
                 .environmentObject(appEnvironment)
                 .environmentObject(navigation)
+                .environmentObject(chartSystems)
                 .preferredColorScheme(.dark)
                 .onOpenURL { url in
                     _ = navigation.open(url: url)

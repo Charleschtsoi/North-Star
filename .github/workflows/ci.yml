@@ -79,6 +79,13 @@ jobs:
           grep -q 'BirthCity.search' ios/NorthStar/Views/OnboardingView.swift
           test -f ios/NorthStar/Views/ChartHomeView.swift
           test -f ios/NorthStar/Views/DailyHomeView.swift
+          test -f ios/NorthStar/Navigation/ChartSystem.swift
+          test -f ios/NorthStar/Navigation/ChartSystemStore.swift
+          test -f ios/NorthStar/Views/ChartSystemSegmentedControl.swift
+          test -f ios/NorthStarTests/ChartSystemToggleTests.swift
+          grep -q 'ChartSystemStore' ios/NorthStar/NorthStarApp.swift
+          grep -q 'segmentedTitlesZh' ios/NorthStar/Navigation/ChartSystem.swift
+          grep -q 'contentTransition' ios/NorthStar/Views/ChartHomeView.swift
           test -f ios/NorthStar/Services/DailyGuidanceLibrary.swift
           test -f backend/app/api/charts.py
           test -f backend/app/api/auth.py

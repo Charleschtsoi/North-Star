@@ -114,10 +114,10 @@ enum AppTab: Int, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// Dual chart systems available from 命盤 at launch (NS-25 / Spec §3.3).
+/// Dual chart systems available from 命盤 at launch (NS-25 / NS-27 / Spec §3.3).
 enum ChartLaunchSystems {
-    /// Segment titles shown on the Charts tab at MVP launch.
-    static let titlesZh: [String] = ["八字", "紫微"]
+    /// Segment titles shown on the Charts tab at MVP launch — mirrors `ChartSystem`.
+    static var titlesZh: [String] { ChartSystem.segmentedTitlesZh }
 
     static var isDualAvailableAtLaunch: Bool {
         titlesZh.count == 2

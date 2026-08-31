@@ -2,19 +2,17 @@ import SwiftUI
 import SwiftData
 
 /// 命盤 — dual summary + 八字/紫微 toggle (Co-Star restraint × 水墨).
+///
+/// NS-27: segmented [八字] | [紫微] driven by session-scoped `ChartSystemStore`
+/// with a smooth content transition between systems.
 struct ChartHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var chartSystems: ChartSystemStore
     @Query private var profiles: [LocalUserProfile]
-    @State private var system: ChartSystem = .bazi
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
 
     private var profile: LocalUserProfile? { profiles.first }
-
-    enum ChartSystem: String, CaseIterable {
-        case bazi = "八字"
-        case ziwei = "紫微"
-    }
 
     /// 雙盤 identity always at top of 命盤 (NS-26).
     private var dualIdentity: DualIdentitySummary? {
@@ -37,11 +35,10 @@ struct ChartHomeView: View {
                             DualIdentityCard(identity: dualIdentity, appear: appear)
                         }
                         if let chart = environment.chart {
-                            systemPicker
-                            switch system {
-                            case .bazi: baziSection(chart.bazi)
-                            case .ziwei: ziweiSection(chart.ziwei)
-                            }
+                            ChartSystemSegmentedControl(store: chartSystems)
+                            chartSystemContent(chart)
+                                .id(chartSystems.selected)
+                                .transition(ChartSystem.contentTransition)
                         } else if let profile {
                             offline(profile)
                         }
@@ -55,6 +52,7 @@ struct ChartHomeView: View {
                     .padding(.bottom, 40)
                     .opacity(appear ? 1 : 0)
                     .offset(y: appear ? 0 : 12)
+                    .animation(ChartSystem.transitionAnimation, value: chartSystems.selected)
                 }
             }
             .navigationBarHidden(true)
@@ -81,6 +79,18 @@ struct ChartHomeView: View {
         }
     }
 
+    @ViewBuilder
+    private func chartSystemContent(_ chart: DualChartResponse) -> some View {
+        switch chartSystems.selected {
+        case .bazi:
+            baziSection(chart.bazi)
+                .accessibilityIdentifier("chartSystem.content.八字")
+        case .ziwei:
+            ziweiSection(chart.ziwei)
+                .accessibilityIdentifier("chartSystem.content.紫微")
+        }
+    }
+
     /// Triggers identity refresh when birth data that affects 排盤 changes.
     private var birthFingerprint: String {
         profile.map { DualIdentitySummary.birthFingerprint(for: $0) } ?? ""
@@ -102,30 +112,6 @@ struct ChartHomeView: View {
                 .font(NorthStarType.caption(13))
                 .foregroundStyle(Color.northStarCinnabar)
                 .disabled(environment.isGeneratingChart || profile == nil)
-        }
-    }
-
-    private var systemPicker: some View {
-        HStack(spacing: 0) {
-            ForEach(ChartSystem.allCases, id: \.self) { item in
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) { system = item }
-                } label: {
-                    Text(item.rawValue)
-                        .font(NorthStarType.body(15, weight: .semibold))
-                        .foregroundStyle(system == item ? Color.northStarParchment : Color.northStarParchment.opacity(0.4))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .overlay(alignment: .bottom) {
-                            Rectangle()
-                                .fill(system == item ? Color.northStarCinnabar : Color.clear)
-                                .frame(height: 2)
-                        }
-                }
-            }
-        }
-        .overlay(alignment: .bottom) {
-            Rectangle().fill(Color.northStarParchment.opacity(0.1)).frame(height: 1)
         }
     }
 
