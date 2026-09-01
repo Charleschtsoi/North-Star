@@ -15,3 +15,8 @@ Positive habit-loop stories live on the Development Stories board as **NS-60…N
 - Align `config/env.dev.example` DATABASE_URL with `infra/docker-compose.yml` credentials (beichen_dev_only / db `beichen`)
 - ECS one-shot migrate task definition that runs `alembic upgrade head` before new API tasks receive traffic
 - Alex Bazi mock JSON day pillar 丙午 vs engine/sxtwl 乙未 (1992-07-18): parked as product narrative; NS-09 golden fixtures use 乙未 — consider updating the Alex Notion mock JSON in a future docs pass (not an engine bug)
+
+## NS-28 follow-ups (2026-09-01)
+- NS-11 should absorb `DayunEngine` with golden tests vs reference 起運 ages; UI currently uses deterministic classical 順/逆 + days/3.
+- Optional: animate pillar flip on first 八字 reveal (Spec §4.1 Motion) — out of NS-28 scope.
+

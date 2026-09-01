@@ -127,22 +127,18 @@ struct ChartHomeView: View {
                 .lineSpacing(5)
 
             if let natal {
-                Text("四柱（裝置計算）")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarGold)
-                    .tracking(2)
-                HStack(spacing: 10) {
-                    pillar("年", natal.yearLabel)
-                    pillar("月", natal.monthLabel)
-                    pillar("日", natal.dayLabel)
-                    pillar("時", natal.hourLabel)
-                }
+                // NS-28 interactive 八字 (offline / pre-sync).
+                BaZiInteractiveChartView(
+                    natal: natal,
+                    gender: profile.gender,
+                    birthYear: profile.birthYear,
+                    birthMonth: profile.birthMonth,
+                    birthDay: profile.birthDay,
+                    birthHour: profile.birthHour,
+                    birthMinute: profile.birthMinute
+                )
                 NatalLifeBriefSection(brief: NatalLifeBriefEngine.brief(for: natal))
                     .padding(.top, 12)
-                ChartPatternSection(snapshot: ChartPatternEngine.snapshot(for: natal))
-                    .padding(.top, 8)
-                ShenShaSection(hits: ShenShaEngine.annotate(natal: natal))
-                    .padding(.top, 8)
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -171,82 +167,28 @@ struct ChartHomeView: View {
 
     private func baziSection(_ bazi: BaziChartPayload) -> some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("四柱")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-                .tracking(3)
-            HStack(spacing: 10) {
-                pillar("年", bazi.labels.year)
-                pillar("月", bazi.labels.month)
-                pillar("日", bazi.labels.day)
-                pillar("時", bazi.labels.hour)
-            }
-            if let strength = bazi.elementStrength?.strengthLabelZh {
-                Text("日主氣象  ·  \(strength)")
-                    .font(NorthStarType.body(15))
-                    .foregroundStyle(Color.northStarParchment)
-            }
-            if let lunar = bazi.birth?.lunar?.labelZh {
-                Text(lunar)
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.55))
-            }
-            if let ratios = bazi.elementStrength?.fiveElements?.ratiosZh {
-                Text("五行")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarGold)
-                    .tracking(3)
-                    .padding(.top, 4)
-                ForEach(Array(ratios.keys.sorted()), id: \.self) { key in
-                    let value = ratios[key] ?? 0
-                    HStack(spacing: 10) {
-                        Text(key)
-                            .font(NorthStarType.body(14, weight: .medium))
-                            .frame(width: 22, alignment: .leading)
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Rectangle().fill(Color.northStarParchment.opacity(0.08))
-                                Rectangle()
-                                    .fill(Color.northStarCinnabar.opacity(0.9))
-                                    .frame(width: max(3, geo.size.width * value))
-                            }
-                        }
-                        .frame(height: 3)
-                        Text("\(Int((value * 100).rounded()))")
-                            .font(NorthStarType.caption(12))
-                            .monospacedDigit()
-                            .frame(width: 28, alignment: .trailing)
-                    }
-                    .foregroundStyle(Color.northStarParchment)
-                }
+            if let profile,
+               let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart) {
+                // NS-28 interactive 八字 chart view.
+                BaZiInteractiveChartView(
+                    natal: natal,
+                    gender: profile.gender,
+                    birthYear: profile.birthYear,
+                    birthMonth: profile.birthMonth,
+                    birthDay: profile.birthDay,
+                    birthHour: profile.birthHour,
+                    birthMinute: profile.birthMinute,
+                    apiFiveElementRatios: bazi.elementStrength?.fiveElements?.ratiosZh,
+                    lunarLabelZh: bazi.birth?.lunar?.labelZh,
+                    dayMasterStrengthLabelZh: bazi.elementStrength?.strengthLabelZh
+                )
             }
             if let profile,
                let brief = NatalLifeBriefEngine.brief(for: profile, cachedChart: environment.chart) {
                 NatalLifeBriefSection(brief: brief)
-                    .padding(.top, 12)
-            }
-            if let profile,
-               let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart) {
-                ChartPatternSection(snapshot: ChartPatternEngine.snapshot(for: natal))
-                    .padding(.top, 8)
-                ShenShaSection(hits: ShenShaEngine.annotate(natal: natal))
-                    .padding(.top, 8)
+                    .padding(.top, 4)
             }
         }
-    }
-
-    private func pillar(_ title: String, _ value: String) -> some View {
-        VStack(spacing: 10) {
-            Text(title)
-                .font(NorthStarType.caption(11))
-                .foregroundStyle(Color.northStarGold.opacity(0.8))
-            Text(value)
-                .font(NorthStarType.display(22, weight: .medium))
-                .foregroundStyle(Color.northStarParchment)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .overlay(Rectangle().stroke(Color.northStarGold.opacity(0.2), lineWidth: 1))
     }
 
     private func ziweiSection(_ ziwei: ZiWeiChartPayload) -> some View {

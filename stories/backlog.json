@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-08-31T16:05:36Z",
-  "notion_spec_last_edited": "2026-08-30T16:08:03.309Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB.",
+  "synced_at": "2026-09-01T16:05:00Z",
+  "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -711,7 +711,15 @@
         "五行 radar + 格局/喜用神 summary"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Design/WuXingColors.swift",
+        "ios/NorthStar/Engine/BaZi/DayunEngine.swift",
+        "ios/NorthStar/Views/WuXingRadarView.swift",
+        "ios/NorthStar/Views/BaZiInteractiveChartView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStarTests/BaZiInteractiveChartTests.swift",
+        "backend/tests/test_bazi_interactive_ns28.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -720,7 +728,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618105941bce0090489325",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-29",
@@ -3155,6 +3163,76 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3cc7161f1261815db340e27b4d08f017",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-114",
+      "title": "Push — auto-cooldown after consecutive ignores (kind pause until return)",
+      "description": "As someone who sometimes swipes away morning reminders without opening them, I want 北辰 to quietly pause the pings after a few ignored days — and resume kindly when I return — so I keep notifications on instead of killing the whole channel out of fatigue.",
+      "acceptance": [
+        "Define ignore signal for a morning nudge: notification dismissed OR delivered + no daily_open / 「今日已讀」 for that local calendar day before next send window (document exact events)",
+        "After N=3 consecutive ignored morning nudges (configurable constant, default 3), auto-enter push_cooldown — cancel pending local morning requests and skip remote morning dispatch",
+        "One calm notice max when entering cooldown (繁中 primary): e.g. 「提醒先歇一下。你回來時，我們再輕輕接上。」 — never guilt, streaks, FOMO, or 「you missed」",
+        "Exit cooldown on next meaningful open: daily_open OR Profile notifications visit OR master toggle interaction — resume schedule at NS-87 clock; no backlog / catch-up multi-push",
+        "Precedence: Pause (NS-70) → user mute 24h/7d (NS-61) → quiet hours → already-done (NS-100) → cooldown → send",
+        "Cooldown ≠ OS denied and ≠ soft-ask re-fire (NS-86); permission stays granted; Profile shows 「晨間提醒：暫時休息中」 with one-tap 「恢復提醒」",
+        "Analytics (NS-50): push_ignore_streak, push_cooldown_entered, push_cooldown_exited, push_opt_out",
+        "QA: timezone edges; evening opt-in (NS-66/97) independent; NS-101 payload still applies when resumed"
+      ],
+      "depends_on": [
+        "NS-61",
+        "NS-34",
+        "NS-75",
+        "NS-87",
+        "NS-100",
+        "NS-70",
+        "NS-50",
+        "NS-101"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3cd7161f126181248511e15f975bebe2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-115",
+      "title": "Push — purpose-driven category prefs (晨間 / 晚間) with benefit copy",
+      "description": "As a user who wants calm morning guidance but not every optional ping, I want clear notification categories with benefit language in 我的 — so I can keep 「晨間指引」 on without all-or-nothing OS disable when evening (or other) isn't for me.",
+      "acceptance": [
+        "Notifications prefs screen lists categories as separate toggles: at minimum 晨間指引 (MVP required) and 晚間收束 (default OFF; enabled path respects NS-97)",
+        "Each category shows benefit copy (繁中 / EN secondary)",
+        "Category OFF cancels that category's pending locals / skips dispatch; does not revoke OS permission or other categories",
+        "Quiet hours (NS-61), ritual clock (NS-87), Pause (NS-70), already-done (NS-100), cooldown (NS-114) still apply per category rules",
+        "Soft-ask (NS-86) promises the morning category only at first grant; evening never bundled as required for Allow",
+        "No marketing / promo / 「升級」 category in MVP; no unread red-dot badge on Settings as FOMO",
+        "Analytics: push_category_toggled with category, on|off; correlate with push_opt_out",
+        "QA: VoiceOver; bilingual; Reduce Motion; ink-wash prefs — not a dense card wall"
+      ],
+      "depends_on": [
+        "NS-61",
+        "NS-37",
+        "NS-86",
+        "NS-87",
+        "NS-34",
+        "NS-97",
+        "NS-66",
+        "NS-114"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3cd7161f12618154bb5bddfe5f9f9a4d",
       "status": "not_started"
     }
   ]
