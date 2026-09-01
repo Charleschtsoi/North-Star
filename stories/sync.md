@@ -1,3 +1,26 @@
+## 2026-09-01T16:05Z — Daily sync (NS-28 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-28](https://app.notion.com/p/3ab7161f12618105941bce0090489325) + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09Z — no requirement drift for NS-28 八字 View
+- **NS-28 AC vs backlog:** identical
+  - 四柱 display with color-coded 五行
+  - 十神 overlay toggle
+  - Horizontal 大運 timeline (tappable decades)
+  - 流年/流月 drill-down
+  - 神煞 tap → explanation (reframe glossary per 神煞恐懼清單 policy)
+  - 五行 radar + 格局/喜用神 summary
+- **New stories in Notion not in backlog:** **NS-114**, **NS-115** appended (push cooldown + category prefs)
+- **Current story:** NS-28 (depends_on [] ✅)
+- **Notion status:** NS-28 → In progress
+- **Files inferred (backlog `files` was empty):**
+  - `ios/NorthStar/Design/WuXingColors.swift`
+  - `ios/NorthStar/Engine/BaZi/DayunEngine.swift`
+  - `ios/NorthStar/Views/WuXingRadarView.swift`
+  - `ios/NorthStar/Views/BaZiInteractiveChartView.swift`
+  - `ios/NorthStar/Views/ChartHomeView.swift`
+  - `ios/NorthStarTests/BaZiInteractiveChartTests.swift`
+  - `backend/tests/test_bazi_interactive_ns28.py`
+
 ## 2026-08-31T16:05Z — Daily sync (NS-27 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-27](https://app.notion.com/p/3ab7161f126181b4a051ddfe78a4abc6) + Stories DB
