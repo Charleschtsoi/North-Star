@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-28",
+  "current_story": "NS-29",
   "status": "not_started",
   "completed_stories": [
     {
@@ -146,10 +146,15 @@
       "id": "NS-27",
       "completed_at": "2026-08-31T16:06:54Z",
       "branch": "feat/NS-27"
+    },
+    {
+      "id": "NS-28",
+      "completed_at": "2026-09-01T16:06:58Z",
+      "branch": "feat/NS-28"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-08-30T16:08:05Z",
-  "last_completed": "NS-26",
-  "note": "NS-27 八字/紫微 toggle complete; next NS-28."
+  "last_sync_at": "2026-09-01T16:06:58Z",
+  "last_completed": "NS-28",
+  "note": "NS-28 interactive 八字 chart complete; next NS-29 紫微 12-palace grid."
 }

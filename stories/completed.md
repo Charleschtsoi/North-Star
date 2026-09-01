@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-28: 命盤 — 八字 interactive chart view (launch must-have)
+- Completed: 2026-09-01
+- Branch: feat/NS-28 → merged to main
+- Files: WuXingColors.swift, DayunEngine.swift, WuXingRadarView.swift, BaZiInteractiveChartView.swift, ChartHomeView.swift, BaZiInteractiveChartTests.swift, test_bazi_interactive_ns28.py
+- Notes: Color-coded 四柱; 十神 overlay toggle; horizontal 大運 + 流年/流月 drill-down; 五行 radar; 神煞/格局/喜用神 wired. PR #35. Linux smoke 14 + full backend/tests 98 green; XCTest on macOS.
+
+
 ## NS-26: 命盤 — 雙盤 summary identity card
 - Completed: 2026-08-30
 - Branch: feat/NS-26 → merged to main
