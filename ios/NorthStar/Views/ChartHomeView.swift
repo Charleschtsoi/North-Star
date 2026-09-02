@@ -192,57 +192,8 @@ struct ChartHomeView: View {
     }
 
     private func ziweiSection(_ ziwei: ZiWeiChartPayload) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if let ju = ziwei.wuxingJu?.nameZh {
-                Text(ju)
-                    .font(NorthStarType.body(15, weight: .medium))
-                    .foregroundStyle(Color.northStarCinnabar)
-            }
-            Text("十二宮")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-                .tracking(3)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-                ForEach(ziwei.palaces) { palace in
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(palace.name)
-                                .font(NorthStarType.caption(11))
-                                .foregroundStyle(palace.isLife ? Color.northStarCinnabar : Color.northStarGold)
-                            Spacer()
-                            Text(palace.branch)
-                                .font(NorthStarType.caption(10))
-                                .foregroundStyle(Color.northStarParchment.opacity(0.5))
-                        }
-                        Text(palace.stars.map(\.nameZh).joined(separator: " "))
-                            .font(NorthStarType.caption(10))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
-                            .lineLimit(3)
-                            .frame(maxWidth: .infinity, minHeight: 34, alignment: .topLeading)
-                    }
-                    .padding(8)
-                    .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
-                    .overlay(
-                        Rectangle().stroke(
-                            palace.isLife ? Color.northStarCinnabar.opacity(0.7) : Color.northStarGold.opacity(0.18),
-                            lineWidth: palace.isLife ? 1.2 : 1
-                        )
-                    )
-                }
-            }
-            if let transforms = ziwei.sihua?.transforms, !transforms.isEmpty {
-                Text("生年四化")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarGold)
-                    .tracking(3)
-                    .padding(.top, 6)
-                ForEach(Array(transforms.enumerated()), id: \.offset) { _, t in
-                    Text("\(t.kindZh ?? "")  ·  \(t.starNameZh ?? "")")
-                        .font(NorthStarType.body(14))
-                        .foregroundStyle(Color.northStarParchment)
-                }
-            }
-        }
+        // NS-29 interactive 紫微 12-palace traditional grid.
+        ZiWeiPalaceGridView(ziwei: ziwei)
     }
 
     @MainActor

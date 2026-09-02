@@ -15,6 +15,11 @@ from engine.ziwei.auxiliary_stars import (
     place_auxiliary_stars,
     serialize_auxiliary_stars,
 )
+from engine.ziwei.brightness import (
+    annotate_major_stars,
+    serialize_brightness,
+    tag_stars_with_brightness,
+)
 from engine.ziwei.bureau import determine_bureau, serialize_bureau
 from engine.ziwei.major_stars import place_major_stars, serialize_major_stars
 from engine.ziwei.palaces import layout_palaces, serialize_palace_layout
@@ -29,7 +34,7 @@ ZIWEI_CHART_SCHEMA_VERSION = 1
 
 ALGORITHM_SOURCE = (
     "紫微排盤 = 八字真太陽時/農曆 + NS-13 十二宮 + NS-14 五行局 + "
-    "NS-15 十四主星 + NS-16 輔煞 + NS-17 四化 (NS-20)"
+    "NS-15 十四主星 + NS-16 輔煞 + NS-17 四化 + NS-18 亮度 (NS-20/NS-29)"
 )
 
 
@@ -94,14 +99,18 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
     majors_payload = serialize_major_stars(chart.majors)
     aux_payload = serialize_auxiliary_stars(chart.auxiliaries)
     sihua_payload = serialize_sihua(chart.sihua)
+    brightness_chart = annotate_major_stars(chart.majors)
+    brightness_payload = serialize_brightness(brightness_chart)
 
     majors_tagged = tag_stars_with_sihua(
         majors_payload["major_stars"], chart.sihua
     )
+    majors_tagged = tag_stars_with_brightness(majors_tagged)
     aux_tagged = tag_stars_with_sihua(
         aux_payload["auxiliary_stars"] + aux_payload["malefic_stars"],
         chart.sihua,
     )
+    aux_tagged = tag_stars_with_brightness(aux_tagged)
 
     # Stars sitting in 命宮 (by earthly-branch cell).
     ming_branch = chart.palaces.ming_gong_position
@@ -122,6 +131,7 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
                 "name_zh": star.get("name_zh") or star.get("name"),
                 "class": star.get("class") or star.get("star_class"),
                 "sihua": star.get("sihua"),
+                "brightness": star.get("brightness"),
             }
         )
 
@@ -145,6 +155,7 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
         "major_stars": majors_tagged,
         "auxiliary_stars": aux_tagged,
         "sihua": sihua_payload,
+        "brightness": brightness_payload,
         "layout": {
             "lunar_month": palaces_payload["lunar_month"],
             "hour_branch": palaces_payload["hour_branch"],
