@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-29",
+  "current_story": "NS-32",
   "status": "not_started",
   "completed_stories": [
     {
@@ -151,10 +151,15 @@
       "id": "NS-28",
       "completed_at": "2026-09-01T16:06:58Z",
       "branch": "feat/NS-28"
+    },
+    {
+      "id": "NS-29",
+      "completed_at": "2026-09-02T16:20:00Z",
+      "branch": "feat/NS-29"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-01T16:06:58Z",
-  "last_completed": "NS-28",
-  "note": "NS-28 interactive 八字 chart complete; next NS-29 紫微 12-palace grid."
+  "last_sync_at": "2026-09-02T16:20:00Z",
+  "last_completed": "NS-29",
+  "note": "NS-29 紫微 12-palace grid complete; next NS-32 unified daily fortune screen."
 }

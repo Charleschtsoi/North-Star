@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-29: 命盤 — 紫微 12-palace grid (launch must-have)
+- Completed: 2026-09-02
+- Branch: feat/NS-29 → merged to main (PR #36)
+- Files: StarBrightness.swift, ZiWeiGridLayout.swift, ZiWeiPalaceGridView.swift, DualChart.swift, ChartHomeView.swift, chart.py (brightness wire), ZiWeiPalaceGridTests.swift, test_ziwei_palace_grid_ns29.py
+- Notes: Traditional 4×3 ring + center panel; 14 majors + MVP 輔/煞; brightness badges 廟…陷 with 水墨 glow/mute; tap star/palace sheets; API palace stars now carry brightness. Synced NS-116/117 from Notion. Linux smoke + engine brightness; full suite 672 green.
+
 ## NS-28: 命盤 — 八字 interactive chart view (launch must-have)
 - Completed: 2026-09-01
 - Branch: feat/NS-28 → merged to main
