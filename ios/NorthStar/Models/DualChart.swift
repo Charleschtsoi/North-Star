@@ -126,12 +126,40 @@ struct ZiWeiChartPayload: Codable, Equatable, Sendable {
     let palaces: [PalacePayload]
     let wuxingJu: WuXingJuPayload?
     let sihua: SiHuaPayload?
+    let brightness: BrightnessPayload?
 
     enum CodingKeys: String, CodingKey {
         case mingGongStars = "ming_gong_stars"
         case palaces
         case wuxingJu = "wuxing_ju"
         case sihua
+        case brightness
+    }
+}
+
+struct BrightnessPayload: Codable, Equatable, Sendable {
+    let tableVersion: Int?
+    let byStarId: [String: BrightnessLevelPayload]?
+
+    enum CodingKeys: String, CodingKey {
+        case tableVersion = "table_version"
+        case byStarId = "by_star_id"
+    }
+}
+
+struct BrightnessLevelPayload: Codable, Equatable, Sendable {
+    let level: String?
+    let levelZh: String?
+    let rank: Int?
+    let branch: String?
+    let branchIndex: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case level
+        case levelZh = "level_zh"
+        case rank
+        case branch
+        case branchIndex = "branch_index"
     }
 }
 
@@ -170,14 +198,22 @@ struct PalacePayload: Codable, Equatable, Sendable, Identifiable {
     let index: Int
     let name: String
     let branch: String
+    let branchIndex: Int?
     let isLife: Bool
     let isBody: Bool
     let stars: [PalaceStar]
 
     enum CodingKeys: String, CodingKey {
         case index, name, branch, stars
+        case branchIndex = "branch_index"
         case isLife = "is_life"
         case isBody = "is_body"
+    }
+
+    /// Resolved 地支 index (子=0…亥=11) for traditional grid placement.
+    var resolvedBranchIndex: Int {
+        if let branchIndex { return branchIndex }
+        return ZiWeiGridLayout.branchIndex(for: branch) ?? index
     }
 }
 
@@ -186,11 +222,37 @@ struct PalaceStar: Codable, Equatable, Sendable, Identifiable {
     let nameZh: String
     let className: String?
     let sihua: PalaceStarSiHua?
+    let brightness: StarBrightnessPayload?
 
     enum CodingKeys: String, CodingKey {
         case nameZh = "name_zh"
         case className = "class"
         case sihua
+        case brightness
+    }
+
+    var isMajor: Bool { className == "major" || StarBrightness.majorStarsZh.contains(nameZh) }
+    var isAuxiliary: Bool { className == "auxiliary" || StarBrightness.auxiliaryStarsZh.contains(nameZh) }
+    var isMalefic: Bool { className == "malefic" || StarBrightness.maleficStarsZh.contains(nameZh) }
+
+    /// Brightness 廟/旺/…/陷 — API first, then classical table for majors.
+    func resolvedBrightnessZh(branch: String) -> String? {
+        if let level = brightness?.levelZh, !level.isEmpty { return level }
+        return StarBrightness.lookup(starNameZh: nameZh, branchZh: branch)
+    }
+}
+
+struct StarBrightnessPayload: Codable, Equatable, Sendable {
+    let level: String?
+    let levelZh: String?
+    let rank: Int?
+    let tableVersion: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case level
+        case levelZh = "level_zh"
+        case rank
+        case tableVersion = "table_version"
     }
 }
 

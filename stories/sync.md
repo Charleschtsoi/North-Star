@@ -1,3 +1,26 @@
+## 2026-09-02T16:05Z — Daily sync (NS-29 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-29](https://app.notion.com/p/3ab7161f126181fb9fa7fc763db524e5) + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09Z — no requirement drift for NS-29 紫微 View
+- **NS-29 AC vs backlog:** identical
+  - Traditional 4×3 square grid + center info panel
+  - 14 majors + MVP 輔/煞 stars rendered
+  - Brightness badges (廟/旺/…/陷)
+  - Tap star → detail sheet; tap palace → palace analysis
+  - Responsive on iPhone sizes; 水墨 glow for 廟/旺, muted for 陷
+- **New stories in Notion not in backlog:** **NS-116**, **NS-117** appended (free ritual paywall policy + 「兩種天氣」 soft-divergence)
+- **Current story:** NS-29 (depends_on [] ✅)
+- **Notion status:** NS-29 → In progress
+- **Files inferred (backlog `files` was empty):**
+  - `ios/NorthStar/Engine/ZiWei/StarBrightness.swift`
+  - `ios/NorthStar/Engine/ZiWei/ZiWeiGridLayout.swift`
+  - `ios/NorthStar/Views/ZiWeiPalaceGridView.swift`
+  - `ios/NorthStar/Models/DualChart.swift`
+  - `ios/NorthStar/Views/ChartHomeView.swift`
+  - `backend/engine/ziwei/chart.py`
+  - `ios/NorthStarTests/ZiWeiPalaceGridTests.swift`
+  - `backend/tests/test_ziwei_palace_grid_ns29.py`
+
 ## 2026-09-01T16:05Z — Daily sync (NS-28 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-28](https://app.notion.com/p/3ab7161f12618105941bce0090489325) + Stories DB

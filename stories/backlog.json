@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-01T16:05:00Z",
+  "synced_at": "2026-09-02T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -742,7 +742,16 @@
         "Responsive on iPhone sizes; 水墨 glow for 廟/旺, muted for 陷"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Engine/ZiWei/StarBrightness.swift",
+        "ios/NorthStar/Engine/ZiWei/ZiWeiGridLayout.swift",
+        "ios/NorthStar/Views/ZiWeiPalaceGridView.swift",
+        "ios/NorthStar/Models/DualChart.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "backend/engine/ziwei/chart.py",
+        "ios/NorthStarTests/ZiWeiPalaceGridTests.swift",
+        "backend/tests/test_ziwei_palace_grid_ns29.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -751,7 +760,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181fb9fa7fc763db524e5",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-32",
@@ -3233,6 +3242,72 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3cd7161f12618154bb5bddfe5f9f9a4d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-116",
+      "title": "Daily — free morning ritual never mid-interrupted by paywall",
+      "description": "As someone opening 每日 for today’s life guidance, I want the free morning ritual (「今日一句」 → skim → optional depth → 「今日已讀」) to finish without a paywall modal in the middle — so I trust 北辰 as a calm daily companion, not a bait-and-switch.",
+      "acceptance": [
+        "Cold open / morning land on 每日: no StoreKit / soft-paywall modal before the lead is readable (coordinates with NS-77/99)",
+        "Mid-scroll of 「今日一句」, dual peek, 「何以如此」(NS-102), scores, or 宜忌: no interrupting paywall sheet",
+        "Free daily lead + at least one focus domain + 宜忌 agency list remain fully readable on free tier (align NS-42 / NS-88 / NS-89)",
+        "Allowed soft-ask moments only: (a) after user taps 「今日已讀」, optional dismissible banner/sheet; (b) user-initiated tap on a Premium-labeled depth control; never (c) timed pop after N seconds of reading",
+        "Copy ban: no “今日運勢將過期”, no blur-as-fear-teaser on the lead, no medical/financial guarantees, no superstition marketplace CTAs",
+        "Analytics (NS-50): daily_paywall_blocked_mid_ritual (assert 0 in happy path tests), daily_soft_upsell_after_complete, daily_soft_upsell_dismiss",
+        "Snapshot / UI tests prove lead path completes to 「今日已讀」 with Premium=false and no modal presented"
+      ],
+      "depends_on": [
+        "NS-42",
+        "NS-32",
+        "NS-74",
+        "NS-99",
+        "NS-78",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ce7161f1261812eb800f15201143c6a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-117",
+      "title": "Daily — 「兩種天氣」 dual-lens when 八字×紫微 soft-diverge",
+      "description": "As someone reading 每日 on a day when 八字流日 and 紫微流日 gently pull in different directions, I want a calm 「兩種天氣」 dual-lens note — so I feel the dual-core product’s honesty, keep agency, and get curious about both systems without a “which fate is correct?” panic.",
+      "acceptance": [
+        "Divergence state is payload-driven (e.g. divergence: soft | none) from existing daily merge — no new engine math in this story; if flag absent, treat as none",
+        "When none: UI identical to current Daily (no empty 「兩種天氣」 chrome)",
+        "When soft: show label 繁中 「兩種天氣」 (EN secondary OK); two lens lines ≤1–2 sentences each + one bridge ≤1 sentence in agency language",
+        "Ban list: no 「互相矛盾所以不准」, no “pick the true fate”, no 大凶/red-alert conflict styling, no paywall-before-divergence, no FOMO “unlock the hidden conflict”",
+        "Free tier: soft-divergence readable when present (trust differentiator — never blur the disagreement)",
+        "Does not auto-expand on cold open if it would push lead below first viewport; prefer below lead / after dual peek (respect NS-99)",
+        "Optional secondary: chip to 命盤 toggle or NS-102 provenance — one hop max; no infinite compare tree",
+        "Analytics (NS-50): daily_divergence_shown, daily_divergence_bazi_focus, daily_divergence_ziwei_focus, daily_divergence_chart_handoff"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-40",
+        "NS-99",
+        "NS-102",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ce7161f126181cda3c4cec7af9a009c",
       "status": "not_started"
     }
   ]
