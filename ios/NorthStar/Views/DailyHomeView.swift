@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Co-Star-style daily surface × 水墨 (NS-32 / NS-60).
+/// Co-Star-style daily surface × 水墨 — unified 八字流日 + 紫微流日 (NS-32).
 struct DailyHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @Query private var profiles: [LocalUserProfile]
@@ -27,6 +27,8 @@ struct DailyHomeView: View {
                             topBar(profile, guidance: guidance)
                             hero(guidance)
                                 .padding(.top, 28)
+                            ziweiTransit(guidance)
+                                .padding(.top, 24)
                             categoryPager(guidance)
                                 .padding(.top, 36)
                             yiJi(guidance)
@@ -104,6 +106,44 @@ struct DailyHomeView: View {
                 .tracking(1.5)
                 .opacity(appear ? 1 : 0)
         }
+    }
+
+    /// 紫微流日 section — shows which natal palace today activates (NS-32 AC2).
+    private func ziweiTransit(_ guidance: DailyGuidance) -> some View {
+        Group {
+            if let chart = environment.chart,
+               let dayPillar = guidance.dayPillarLabel {
+                let palaceName = liuriPalaceName(dayPillar: dayPillar, chart: chart)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("紫微流日")
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.8))
+                        .tracking(2)
+
+                    Text("今日流日入\(palaceName)")
+                        .font(NorthStarType.body(17))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.9))
+                        .lineSpacing(4)
+                }
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 8)
+            }
+        }
+    }
+
+    private func liuriPalaceName(dayPillar: String, chart: DualChartResponse) -> String {
+        guard dayPillar.count >= 2 else { return "命宮" }
+        let branchChar = String(dayPillar.suffix(1))
+        let branches = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"]
+        guard let branchIdx = branches.firstIndex(of: branchChar) else { return "命宮" }
+        if let palaces = chart.ziwei?["palaces"] as? [[String: Any]] {
+            for palace in palaces {
+                if let bi = palace["branch_index"] as? Int, bi == branchIdx {
+                    return (palace["name"] as? String) ?? "命宮"
+                }
+            }
+        }
+        return "命宮"
     }
 
     private func categoryPager(_ guidance: DailyGuidance) -> some View {
