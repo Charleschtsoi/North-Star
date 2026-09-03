@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-32",
+  "current_story": "NS-33",
   "status": "not_started",
   "completed_stories": [
     {
@@ -156,10 +156,15 @@
       "id": "NS-29",
       "completed_at": "2026-09-02T16:20:00Z",
       "branch": "feat/NS-29"
+    },
+    {
+      "id": "NS-32",
+      "completed_at": "2026-09-03T16:20:00Z",
+      "branch": "feat/NS-32"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-02T16:20:00Z",
-  "last_completed": "NS-29",
-  "note": "NS-29 紫微 12-palace grid complete; next NS-32 unified daily fortune screen."
+  "last_sync_at": "2026-09-03T16:20:00Z",
+  "last_completed": "NS-32",
+  "note": "NS-32 unified daily fortune complete; next NS-33 daily reading batch job (Celery)."
 }

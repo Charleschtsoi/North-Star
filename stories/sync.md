@@ -1,3 +1,14 @@
+## 2026-09-03T16:05Z — Daily sync (NS-32 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-32](https://app.notion.com/p/3ab7161f126181fa91d7c36c31cff005) + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-07-28T09:06:01Z — no requirement drift for NS-32
+- **NS-32 AC vs backlog:** identical
+- **New stories in Notion not in backlog:** none
+- **Current story:** NS-32 (depends_on [] ✅) → **completed**
+- **Next story:** NS-33 (Daily reading batch job — Celery)
+- **Notion status:** NS-32 → Done; all AC checkboxes marked complete
+- **Delivered:** backend/engine/daily/transit.py, POST /daily/fortune, DailyHomeView 紫微流日 section, 30 tests (702 total green)
+
 ## 2026-09-02T16:05Z — Daily sync (NS-29 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-29](https://app.notion.com/p/3ab7161f126181fb9fa7fc763db524e5) + Stories DB

@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-32: 每日 — unified daily fortune screen
+- Completed: 2026-09-03
+- Branch: feat/NS-32 → merged to main
+- Files: backend/engine/daily/transit.py, backend/app/api/daily.py, backend/app/schemas/daily.py, backend/app/api/router.py, backend/tests/test_daily_transit_ns32.py, ios/NorthStar/Views/DailyHomeView.swift
+- Notes: Backend daily transit engine merges 八字流日 (day 干支 × 日主 十神) + 紫微流日 (day branch → natal 流日宮). POST /daily/fortune returns unified scores 事業/財運/感情/健康, 宜忌, Co-Star-style one-liner. SwiftUI DailyHomeView adds 紫微流日 section. 30 new tests; full suite 702 green.
+
 ## NS-29: 命盤 — 紫微 12-palace grid (launch must-have)
 - Completed: 2026-09-02
 - Branch: feat/NS-29 → merged to main (PR #36)
