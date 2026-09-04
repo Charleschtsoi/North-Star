@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-33: Daily reading batch job (Celery)
+- Completed: 2026-09-04
+- Branch: feat/NS-33 → merged to main (PR #37)
+- Files: backend/app/celery_app.py, backend/app/tasks/daily_readings.py, backend/app/services/daily_batch.py, backend/app/services/daily_batch_sql.py, backend/app/daily_reading_cache.py, backend/app/observability.py, backend/requirements.txt, infra/docker-compose.yml, backend/tests/test_daily_batch_ns33.py
+- Notes: Celery Beat hourly dispatch → ~4:00am per-timezone cohorts; generates transit_data + reading_text via NS-32 engine; Redis cache + daily_readings persistence; idempotent user+date; Sentry/ERROR alerting + autoretry. 28 new tests; app suite 170 + engine 560 green.
+
 ## NS-32: 每日 — unified daily fortune screen
 - Completed: 2026-09-03
 - Branch: feat/NS-32 → merged to main

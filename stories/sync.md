@@ -9,7 +9,10 @@
   - Idempotent for same user+date
   - Failure alerting + retry
 - **New stories in Notion not in backlog:** none (max still NS-117)
-- **Current story:** NS-33 (depends_on [] ✅)
+- **Current story:** NS-33 (depends_on [] ✅) → **completed**
+- **Next story:** NS-34 (Push — daily personalized notification)
+- **Notion status:** NS-33 → Done; all AC checkboxes marked complete
+- **Delivered:** Celery Beat/worker, daily_batch service, Redis daily reading cache, docker-compose celery services, 28 tests (170 app + 560 engine green)
 - **Files inferred (backlog `files` was empty):**
   - `backend/app/celery_app.py`
   - `backend/app/tasks/daily_readings.py`
