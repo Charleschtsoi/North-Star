@@ -1,3 +1,26 @@
+## 2026-09-04T16:05Z — Daily sync (NS-33 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-33](https://app.notion.com/p/3ab7161f126181eba0e3fc0722ea3bc0) + Tech Spec §4.4 + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09.840Z — no requirement drift vs backlog `notion_spec_last_edited`
+- **NS-33 AC vs backlog:** identical
+  - Scheduled ~4:00am per user timezone
+  - Generates transit_data + reading_text
+  - Cached in Redis; persisted in daily_readings
+  - Idempotent for same user+date
+  - Failure alerting + retry
+- **New stories in Notion not in backlog:** none (max still NS-117)
+- **Current story:** NS-33 (depends_on [] ✅)
+- **Files inferred (backlog `files` was empty):**
+  - `backend/app/celery_app.py`
+  - `backend/app/tasks/daily_readings.py`
+  - `backend/app/services/daily_batch.py`
+  - `backend/app/services/daily_batch_sql.py`
+  - `backend/app/daily_reading_cache.py`
+  - `backend/app/observability.py`
+  - `backend/requirements.txt`
+  - `infra/docker-compose.yml`
+  - `backend/tests/test_daily_batch_ns33.py`
+
 ## 2026-09-03T16:05Z — Daily sync (NS-32 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-32](https://app.notion.com/p/3ab7161f126181fa91d7c36c31cff005) + Stories DB

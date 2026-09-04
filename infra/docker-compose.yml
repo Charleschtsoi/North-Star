@@ -37,6 +37,50 @@ services:
       timeout: 3s
       retries: 10
 
+  # NS-33: Celery worker — daily reading batch (+ future push dispatch)
+  celery-worker:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: beichen-celery-worker
+    restart: unless-stopped
+    command: ["celery", "-A", "app.celery_app.celery_app", "worker", "--loglevel=INFO"]
+    healthcheck:
+      disable: true
+    environment:
+      APP_ENV: dev
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql+asyncpg://beichen:beichen_dev_only@postgres:5432/beichen
+      AUTH_PERSIST_DB: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  # NS-33: Celery Beat — hourly tick → ~4:00am per-timezone dispatch
+  celery-beat:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: beichen-celery-beat
+    restart: unless-stopped
+    command: ["celery", "-A", "app.celery_app.celery_app", "beat", "--loglevel=INFO"]
+    healthcheck:
+      disable: true
+    environment:
+      APP_ENV: dev
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql+asyncpg://beichen:beichen_dev_only@postgres:5432/beichen
+      AUTH_PERSIST_DB: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
+      celery-worker:
+        condition: service_started
+
 volumes:
   beichen_pg_data:
   beichen_redis_data:
