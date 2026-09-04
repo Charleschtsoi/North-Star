@@ -64,14 +64,23 @@ def init_sentry() -> bool:
         logging.getLogger(__name__).warning("sentry-sdk not installed; skipping Sentry init")
         return False
 
+    integrations: list[Any] = [
+        FastApiIntegration(),
+        LoggingIntegration(level=logging.INFO, event_level=logging.ERROR),
+    ]
+    # Celery worker failures surface as Sentry events (NS-33 alerting).
+    try:
+        from sentry_sdk.integrations.celery import CeleryIntegration
+
+        integrations.append(CeleryIntegration())
+    except ImportError:
+        pass
+
     sentry_sdk.init(
         dsn=dsn,
         environment=os.getenv("APP_ENV", "dev"),
         traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
-        integrations=[
-            FastApiIntegration(),
-            LoggingIntegration(level=logging.INFO, event_level=logging.ERROR),
-        ],
+        integrations=integrations,
         send_default_pii=False,
     )
     return True

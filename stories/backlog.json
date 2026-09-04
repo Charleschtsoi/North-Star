@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-02T16:05:00Z",
+  "synced_at": "2026-09-04T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB.",
   "stories": [
@@ -799,7 +799,19 @@
         "Failure alerting + retry"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/celery_app.py",
+        "backend/app/tasks/__init__.py",
+        "backend/app/tasks/daily_readings.py",
+        "backend/app/services/__init__.py",
+        "backend/app/services/daily_batch.py",
+        "backend/app/services/daily_batch_sql.py",
+        "backend/app/daily_reading_cache.py",
+        "backend/app/observability.py",
+        "backend/requirements.txt",
+        "infra/docker-compose.yml",
+        "backend/tests/test_daily_batch_ns33.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -809,7 +821,7 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181eba0e3fc0722ea3bc0",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-34",
