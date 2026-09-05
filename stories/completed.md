@@ -163,3 +163,9 @@
 - Branch: feat/NS-27 → merged to main (PR #34)
 - Files: ios/NorthStar/Navigation/ChartSystem.swift, ChartSystemStore.swift, Views/ChartSystemSegmentedControl.swift, ChartHomeView.swift, NorthStarApp.swift, AppTab.swift, NorthStarTests/ChartSystemToggleTests.swift, AppTabShellTests.swift, backend/tests/test_chart_system_ns27.py, .github/workflows/ci.yml
 - Notes: Session-scoped ChartSystemStore (in-memory) drives [八字]|[紫微] segmented control; smooth 0.28s content transition; persists across tab switches within process. Synced NS-112/113 from Notion. 10 Linux AC smoke tests + XCTest suite for macOS.
+
+## NS-34: Push — daily personalized notification
+- Completed: 2026-09-05
+- Branch: feat/NS-34 → merged to main
+- Files: backend push API/services/tasks/migration/tests; iOS PushNotificationService, entitlements, APIClient, onboarding/profile hooks, dual-system copy
+- Notes: APNs device registration + ~08:00 local dispatch after daily reading batch; copy merges 八字+紫微 without fear language; opt-in in onboarding + Profile toggle.

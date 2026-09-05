@@ -98,9 +98,11 @@ enum BaZiDailyEngine {
         dayMaster: String,
         dayPillar: String,
         tenGod: String,
-        line: String
+        line: String,
+        ziweiFragment: String = "紫微流日"
     ) -> String {
-        "\(dayMaster) · 流日\(dayPillar)遇\(tenGod) · \(line)"
+        // NS-34: morning push copy merges 八字 + 紫微 (Co-Star tone, no fear language).
+        "\(dayMaster) · 流日\(dayPillar)遇\(tenGod) · \(ziweiFragment) · \(line)"
     }
 
     private static func pickVariant(

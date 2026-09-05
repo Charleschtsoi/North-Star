@@ -17,6 +17,7 @@ from app.models.base import Base, TimestampMixin
 if TYPE_CHECKING:
     from app.models.chart import Chart
     from app.models.daily_reading import DailyReading
+    from app.models.push_device import PushDevice
 
 
 class BirthTimePrecision(str, enum.Enum):
@@ -93,6 +94,11 @@ class User(Base, TimestampMixin):
     )
     daily_readings: Mapped[list[DailyReading]] = relationship(
         "DailyReading",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+    push_devices: Mapped[list["PushDevice"]] = relationship(
+        "PushDevice",
         back_populates="user",
         cascade="all, delete-orphan",
     )

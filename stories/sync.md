@@ -1,3 +1,35 @@
+## 2026-09-05T16:05Z — Daily sync (NS-34 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-34](https://app.notion.com/p/3ab7161f126181cba034fa613aae93ca) + Tech Spec F8 + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09.840Z — no requirement drift vs backlog
+- **NS-34 AC vs backlog:** identical
+  - APNs integrated in SwiftUI app
+  - Default send ~8:00am local
+  - Copy merges 八字 + 紫微; Co-Star-style tone; no fear-based language
+  - Opt-in requested during onboarding
+  - Preference toggle in Profile
+  - Backend dispatch job after daily reading batch
+- **New stories in Notion not in backlog:** none (max still NS-117)
+- **Current story:** NS-34 (depends_on [] ✅)
+- **Notion status:** NS-34 → In progress
+- **Files inferred (backlog `files` was empty):**
+  - `backend/app/models/push_device.py`
+  - `backend/app/schemas/push.py`
+  - `backend/app/api/push.py`
+  - `backend/app/services/push_copy.py`
+  - `backend/app/services/push_dispatch.py`
+  - `backend/app/services/apns.py`
+  - `backend/app/tasks/push_notifications.py`
+  - `backend/alembic/versions/20260905_ns34_push_devices.py`
+  - `backend/tests/test_push_ns34.py`
+  - `ios/NorthStar/Services/PushNotificationService.swift`
+  - `ios/NorthStar/Services/DailyReminderScheduler.swift`
+  - `ios/NorthStar/Services/DailyGuidanceLibrary.swift`
+  - `ios/NorthStar/Engine/BaZi/BaZiDailyEngine.swift`
+  - `ios/NorthStar/NorthStar.entitlements`
+  - `ios/NorthStar/NorthStarApp.swift`
+  - `ios/NorthStarTests/PushNotificationTests.swift`
+
 ## 2026-09-04T16:05Z — Daily sync (NS-33 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-33](https://app.notion.com/p/3ab7161f126181eba0e3fc0722ea3bc0) + Tech Spec §4.4 + Stories DB

@@ -5,6 +5,7 @@ from app.models.chart import Chart
 from app.models.compatibility_report import CompatibilityReport
 from app.models.daily_reading import DailyReading
 from app.models.friendship import Friendship
+from app.models.push_device import PushDevice
 from app.models.user import BirthTimePrecision, User
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "DailyReading",
     "Friendship",
     "CompatibilityReport",
+    "PushDevice",
 ]

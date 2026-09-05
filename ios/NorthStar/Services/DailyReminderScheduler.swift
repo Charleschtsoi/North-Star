@@ -1,8 +1,9 @@
 import Foundation
 import UserNotifications
 
-/// Local morning reminder (NS-34 / NS-61 slice) — no APNs server required.
+/// Morning reminder (NS-34 / NS-61) — local 08:00 + optional APNs via `PushNotificationService`.
 enum DailyReminderScheduler {
+    static let defaultHour = 8
     static let notificationID = "northstar.daily.morning"
     private static let enabledKey = "northstar.daily.remindersEnabled"
 
@@ -20,11 +21,13 @@ enum DailyReminderScheduler {
         }
     }
 
-    static func scheduleMorningReminder(profile: LocalUserProfile, hour: Int = 8, minute: Int = 0) async {
+    static func scheduleMorningReminder(profile: LocalUserProfile, hour: Int = defaultHour, minute: Int = 0) async {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [notificationID])
 
         guard isEnabled else { return }
+        // Also request APNs so backend can deliver personalized copy after the daily batch.
+        await MainActor.run { PushNotificationService.registerForRemoteNotifications() }
 
         // Schedule the next morning with that day's BaZi line; refresh on foreground (NS-75).
         let nextFire = nextMorning(hour: hour, minute: minute)

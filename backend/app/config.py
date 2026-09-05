@@ -51,6 +51,13 @@ class Settings(BaseSettings):
     auth_persist_db: bool = False
     firebase_project_id: str = ""
 
+    # APNs (NS-34). Empty key_id → log-only client.
+    apns_key_id: str = ""
+    apns_team_id: str = ""
+    apns_bundle_id: str = "app.beichen.ios"
+    apns_key_path: str = ""
+    apns_use_sandbox: bool = True
+
     model_config = SettingsConfigDict(
         env_file_encoding="utf-8",
         case_sensitive=False,

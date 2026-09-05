@@ -582,6 +582,10 @@ struct OnboardingView: View {
             if granted {
                 DailyReminderScheduler.isEnabled = true
                 await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+                await PushNotificationService.enableRemotePush(
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
             }
         }
 

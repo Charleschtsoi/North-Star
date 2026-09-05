@@ -54,7 +54,7 @@ struct ProfileView: View {
                                         Text("每日早上提醒")
                                             .font(NorthStarType.body(16, weight: .medium))
                                             .foregroundStyle(Color.northStarParchment)
-                                        Text("本地 08:00 · 無需伺服器")
+                                        Text("早上 08:00 · 本地提醒 + 個人化推播")
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.75))
                                     }
@@ -206,6 +206,10 @@ struct ProfileView: View {
             if granted {
                 DailyReminderScheduler.isEnabled = true
                 await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+                await PushNotificationService.enableRemotePush(
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
                 statusMessage = "已開啟每日 08:00 提醒"
             } else {
                 remindersOn = false
@@ -214,6 +218,10 @@ struct ProfileView: View {
             }
         } else {
             DailyReminderScheduler.disable()
+            await PushNotificationService.disableRemotePush(
+                apiClient: environment.apiClient,
+                accessToken: environment.authSessionStore.bearerToken
+            )
             statusMessage = "已關閉提醒"
         }
     }
