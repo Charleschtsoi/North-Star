@@ -134,6 +134,63 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+
+    // MARK: - Push (NS-34)
+
+    /// Register or refresh the APNs device token (`PUT /push/device`).
+    func registerPushDevice(
+        _ body: DeviceRegistrationRequest,
+        accessToken: String
+    ) async throws -> DeviceRegistrationResponse {
+        let url = baseURL.appending(path: "push/device")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 30
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(DeviceRegistrationResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchPushPreferences(accessToken: String) async throws -> PushPreferencesResponse {
+        let url = baseURL.appending(path: "push/preferences")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(PushPreferencesResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func updatePushPreferences(
+        accessToken: String,
+        dailyPushEnabled: Bool
+    ) async throws -> PushPreferencesResponse {
+        let url = baseURL.appending(path: "push/preferences")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PATCH"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(PushPreferencesRequest(dailyPushEnabled: dailyPushEnabled))
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(PushPreferencesResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     private func perform(_ request: URLRequest) async throws -> Data {
         let data: Data
         let response: URLResponse

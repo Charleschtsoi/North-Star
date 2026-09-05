@@ -153,10 +153,10 @@ def test_alembic_ini_and_env_exist() -> None:
     assert (BACKEND / "alembic" / "README.md").is_file()
 
 
-def test_alembic_heads_to_ns03_revision() -> None:
+def test_alembic_heads_to_latest_revision() -> None:
     script = _alembic_script_dir()
     heads = script.get_heads()
-    assert heads == ["20260730_ns03"]
+    assert heads == ["20260905_ns34"]
 
 
 def test_alembic_env_rewrites_asyncpg_url_for_sync_driver() -> None:

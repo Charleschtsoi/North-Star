@@ -89,7 +89,8 @@ enum DailyGuidanceLibrary {
             let candidates = BaZiDailyEngine.notificationCandidates(natal: natal, on: date)
             let chosen = candidates.first { !recentLines.contains($0.lineKey) }
                 ?? candidates.first
-            let body = chosen?.body ?? seedPushPool(for: date, profile: profile)[0]
+            let rawBody = chosen?.body ?? seedPushPool(for: date, profile: profile)[0]
+            let body = mergingZiwei(into: rawBody, chart: cachedChart)
             let lineKey = chosen?.lineKey ?? body
             if record {
                 NotificationCopyStore.record(
@@ -118,16 +119,17 @@ enum DailyGuidanceLibrary {
         )
         let pool = seedPushCandidates(for: date, profile: profile)
         let chosen = pool.first { !recentLines.contains($0.lineKey) } ?? pool[0]
+        let body = mergingZiwei(into: chosen.body, chart: cachedChart)
         if record {
             NotificationCopyStore.record(
                 fingerprint: fingerprint,
                 day: date,
-                body: chosen.body,
+                body: body,
                 lineKey: chosen.lineKey,
                 defaults: defaults
             )
         }
-        return chosen.body
+        return body
     }
 
     // MARK: - Seed fallback (pre-natal / cast failure only)
@@ -241,4 +243,19 @@ enum DailyGuidanceLibrary {
     private static func seedPushPool(for date: Date, profile: LocalUserProfile) -> [String] {
         seedPushCandidates(for: date, profile: profile).map(\.body)
     }
+
+    /// NS-34 — 紫微 fragment for dual-system morning copy.
+    static func ziweiPushFragment(from chart: DualChartResponse?) -> String {
+        if let palace = chart?.ziwei.palaces.first(where: \.isLife) {
+            return "紫微入\(palace.name)"
+        }
+        return "紫微流日"
+    }
+
+    /// Ensure push body names both 八字流日 cues and 紫微.
+    static func mergingZiwei(into body: String, chart: DualChartResponse?) -> String {
+        if body.contains("紫微") { return body }
+        return "\(body) · \(ziweiPushFragment(from: chart))"
+    }
+
 }

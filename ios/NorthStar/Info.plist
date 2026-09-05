@@ -52,6 +52,10 @@
 	<!-- Uses only HTTPS / standard Apple crypto; no custom encryption. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<!-- NS-25: deep link into tab shell (northstar://tab/charts …). -->
 	<key>CFBundleURLTypes</key>
 	<array>

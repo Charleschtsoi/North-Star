@@ -24,7 +24,7 @@ def create_celery_app() -> Celery:
         "northstar",
         broker=_broker_url(),
         backend=_broker_url(),
-        include=["app.tasks.daily_readings"],
+        include=["app.tasks.daily_readings", "app.tasks.push_notifications"],
     )
     app.conf.update(
         timezone="UTC",
@@ -41,6 +41,10 @@ def create_celery_app() -> Celery:
             "dispatch-daily-reading-batches": {
                 "task": "app.tasks.daily_readings.dispatch_due_timezone_batches",
                 "schedule": crontab(minute=0),  # every hour at :00 UTC
+            },
+            "dispatch-morning-pushes": {
+                "task": "app.tasks.push_notifications.dispatch_due_timezone_pushes",
+                "schedule": crontab(minute=0),  # every hour — filters to ~08:00 local
             },
         },
     )
