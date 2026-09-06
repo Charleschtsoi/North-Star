@@ -191,6 +191,45 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+
+    // MARK: - Profile settings (NS-37)
+
+    func fetchProfileSettings(accessToken: String) async throws -> ProfileSettingsResponse {
+        let url = baseURL.appending(path: "profile/settings")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ProfileSettingsResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func updateProfileSettings(
+        accessToken: String,
+        locale: String,
+        appearance: String
+    ) async throws -> ProfileSettingsResponse {
+        let url = baseURL.appending(path: "profile/settings")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PATCH"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(
+            ProfileSettingsRequest(locale: locale, appearance: appearance)
+        )
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ProfileSettingsResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     private func perform(_ request: URLRequest) async throws -> Data {
         let data: Data
         let response: URLResponse

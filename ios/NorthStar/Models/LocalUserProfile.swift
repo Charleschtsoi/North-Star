@@ -25,6 +25,10 @@ final class LocalUserProfile {
     var longitude: Double
     var timezoneName: String
     var hasCompletedOnboarding: Bool
+    /// Primary "self" chart vs additional saved people (NS-37).
+    var isPrimary: Bool
+    /// Relationship / display label — e.g. 自己、母親、朋友 (NS-37).
+    var relationshipLabel: String
     /// Cached dual-chart JSON for offline reopen (best-effort).
     var cachedChartJSON: Data?
     /// Cached on-device natal 八字 (NS-72); daily guidance never requires API.
@@ -49,6 +53,8 @@ final class LocalUserProfile {
         longitude: Double = BirthCity.default.longitude,
         timezoneName: String = BirthCity.default.timezoneName,
         hasCompletedOnboarding: Bool = false,
+        isPrimary: Bool = true,
+        relationshipLabel: String = "自己",
         cachedChartJSON: Data? = nil,
         cachedNatalJSON: Data? = nil
     ) {
@@ -70,8 +76,22 @@ final class LocalUserProfile {
         self.longitude = longitude
         self.timezoneName = timezoneName
         self.hasCompletedOnboarding = hasCompletedOnboarding
+        self.isPrimary = isPrimary
+        self.relationshipLabel = relationshipLabel
         self.cachedChartJSON = cachedChartJSON
         self.cachedNatalJSON = cachedNatalJSON
+    }
+
+    /// Stable list title for Profile multi-chart picker.
+    var chartListTitle: String {
+        let name = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if name.isEmpty {
+            return relationshipLabel
+        }
+        if relationshipLabel == "自己" || relationshipLabel.isEmpty {
+            return name
+        }
+        return "\(relationshipLabel) · \(name)"
     }
 
     func apply(city: BirthCity) {

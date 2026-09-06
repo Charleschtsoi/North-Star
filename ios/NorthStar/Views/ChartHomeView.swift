@@ -7,12 +7,13 @@ import SwiftData
 /// with a smooth content transition between systems.
 struct ChartHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var chartSystems: ChartSystemStore
     @Query private var profiles: [LocalUserProfile]
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
 
-    private var profile: LocalUserProfile? { profiles.first }
+    private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
     /// 雙盤 identity always at top of 命盤 (NS-26).
     private var dualIdentity: DualIdentitySummary? {

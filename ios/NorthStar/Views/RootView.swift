@@ -3,6 +3,8 @@ import SwiftData
 
 struct RootView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var preferences: AppPreferencesStore
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @Environment(\.scenePhase) private var scenePhase
     @Query private var profiles: [LocalUserProfile]
 
@@ -18,7 +20,7 @@ struct RootView: View {
                 OnboardingView()
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(preferences.appearance.colorScheme)
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, let profile = onboarded else { return }
             Task {

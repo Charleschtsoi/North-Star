@@ -37,13 +37,15 @@ struct NorthStarApp: App {
     @StateObject private var navigation = AppNavigationStore()
     /// NS-27 — 八字/紫微 selection lives for the app session (not disk).
     @StateObject private var chartSystems = ChartSystemStore()
+    @StateObject private var preferences = AppPreferencesStore()
+    @StateObject private var activeProfileStore = ActiveProfileStore()
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             LocalUserProfile.self,
         ])
         // v4: calendarKind / birthTimePrecision / isLeapMonth (NS-22).
-        let configuration = ModelConfiguration("northstar-v2", isStoredInMemoryOnly: false)
+        let configuration = ModelConfiguration("northstar-v3", isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {
@@ -57,7 +59,9 @@ struct NorthStarApp: App {
                 .environmentObject(appEnvironment)
                 .environmentObject(navigation)
                 .environmentObject(chartSystems)
-                .preferredColorScheme(.dark)
+                .environmentObject(preferences)
+                .environmentObject(activeProfileStore)
+                .preferredColorScheme(preferences.appearance.colorScheme)
                 .onOpenURL { url in
                     _ = navigation.open(url: url)
                 }
