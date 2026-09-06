@@ -3,13 +3,24 @@ import SwiftData
 
 struct ProfileView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var preferences: AppPreferencesStore
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @Environment(\.modelContext) private var modelContext
-    @Query private var profiles: [LocalUserProfile]
+    @Query(sort: \LocalUserProfile.createdAt) private var profiles: [LocalUserProfile]
     @State private var remindersOn = DailyReminderScheduler.isEnabled
     @State private var statusMessage: String?
     @State private var showDingpan = false
+    @State private var showBirthEditor = false
+    @State private var editorProfile: LocalUserProfile?
+    @State private var showAddChart = false
 
-    private var profile: LocalUserProfile? { profiles.first }
+    private var savedCharts: [LocalUserProfile] {
+        profiles.filter(\.hasCompletedOnboarding)
+    }
+
+    private var profile: LocalUserProfile? {
+        activeProfileStore.resolve(from: profiles)
+    }
 
     var body: some View {
         NavigationStack {
@@ -32,6 +43,21 @@ struct ProfileView: View {
                                     row("日主", natal.dayMasterLabelZh)
                                     row("四柱", "\(natal.yearLabel) \(natal.monthLabel) \(natal.dayLabel) \(natal.hourLabel)")
                                 }
+                                Button {
+                                    editorProfile = profile
+                                } label: {
+                                    Text(preferences.text(zh: "編輯出生資料", en: "Edit birth data"))
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                        .foregroundStyle(Color.northStarParchment)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 14)
+                                        .overlay(
+                                            Rectangle()
+                                                .stroke(Color.northStarGold.opacity(0.45), lineWidth: 1)
+                                        )
+                                }
+                                .accessibilityLabel("編輯出生資料並重排盤")
+
                                 Button {
                                     showDingpan = true
                                 } label: {
@@ -62,6 +88,68 @@ struct ProfileView: View {
                                 .tint(Color.northStarCinnabar)
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
+                                }
+                            }
+
+                            section("已存命盤") {
+                                ForEach(savedCharts, id: \.id) { chart in
+                                    Button {
+                                        selectChart(chart)
+                                    } label: {
+                                        HStack {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Text(chart.chartListTitle)
+                                                    .font(NorthStarType.body(15, weight: .medium))
+                                                    .foregroundStyle(Color.northStarParchment)
+                                                Text("\(chart.birthYear).\(chart.birthMonth).\(chart.birthDay)")
+                                                    .font(NorthStarType.caption(12))
+                                                    .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                            }
+                                            Spacer()
+                                            if chart.id == profile.id {
+                                                Text("使用中")
+                                                    .font(NorthStarType.caption(11))
+                                                    .foregroundStyle(Color.northStarCinnabar)
+                                            }
+                                        }
+                                        .padding(.vertical, 6)
+                                    }
+                                }
+
+                                Button {
+                                    showAddChart = true
+                                } label: {
+                                    Text("新增命盤")
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                        .foregroundStyle(Color.northStarParchment)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 14)
+                                        .overlay(
+                                            Rectangle()
+                                                .stroke(Color.northStarGold.opacity(0.45), lineWidth: 1)
+                                        )
+                                }
+                            }
+
+                            section("顯示") {
+                                Picker("語言", selection: $preferences.language) {
+                                    ForEach(AppPreferencesStore.Language.allCases) { language in
+                                        Text(language.labelZh).tag(language)
+                                    }
+                                }
+                                .tint(Color.northStarGold)
+
+                                Picker("外觀", selection: $preferences.appearance) {
+                                    ForEach(AppPreferencesStore.Appearance.allCases) { mode in
+                                        Text(mode.labelZh).tag(mode)
+                                    }
+                                }
+                                .tint(Color.northStarGold)
+                                .onChange(of: preferences.language) { _, language in
+                                    Task { await syncRemotePreferences(language: language) }
+                                }
+                                .onChange(of: preferences.appearance) { _, appearance in
+                                    Task { await syncRemotePreferences(appearance: appearance) }
                                 }
                             }
 
@@ -122,12 +210,58 @@ struct ProfileView: View {
                 }
             }
             .navigationBarHidden(true)
-            .task { await environment.refreshHealth() }
+            .preferredColorScheme(preferences.appearance.colorScheme)
+            .task {
+                await environment.refreshHealth()
+                _ = activeProfileStore.resolve(from: profiles)
+            }
             .sheet(isPresented: $showDingpan) {
                 if let profile {
                     dingpanSheet(for: profile)
                 }
             }
+            .sheet(isPresented: $showBirthEditor) {
+                if let editorProfile {
+                    BirthDataEditorView(profile: editorProfile) { updated in
+                        statusMessage = "已更新出生資料並重排盤"
+                        activeProfileStore.select(updated)
+                    }
+                    .environmentObject(environment)
+                    .environmentObject(preferences)
+                }
+            }
+            .sheet(isPresented: $showAddChart) {
+                AddSavedChartView { created in
+                    activeProfileStore.select(created)
+                    statusMessage = "已新增命盤"
+                    Task { await environment.applyBirthDataChange(on: created) }
+                }
+                .environmentObject(preferences)
+            }
+        }
+    }
+
+    @MainActor
+    private func selectChart(_ chart: LocalUserProfile) {
+        activeProfileStore.select(chart)
+        Task { await environment.applyBirthDataChange(on: chart) }
+        statusMessage = "已切換命盤"
+    }
+
+    @MainActor
+    private func syncRemotePreferences(
+        language: AppPreferencesStore.Language? = nil,
+        appearance: AppPreferencesStore.Appearance? = nil
+    ) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            _ = try await environment.apiClient.updateProfileSettings(
+                accessToken: token,
+                locale: (language ?? preferences.language).rawValue,
+                appearance: (appearance ?? preferences.appearance).rawValue
+            )
+        } catch {
+            // Local prefs remain source of truth offline / for guests.
         }
     }
 
@@ -159,7 +293,7 @@ struct ProfileView: View {
                         .foregroundStyle(Color.northStarGold)
                 }
             }
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(preferences.appearance.colorScheme)
         }
     }
 
@@ -231,5 +365,97 @@ struct ProfileView: View {
         statusMessage = nil
         let ok = await environment.generateChart(for: profile)
         statusMessage = ok ? "雙盤已同步" : (environment.chartError ?? "同步失敗，可先看每日指引")
+    }
+}
+
+
+struct AddSavedChartView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var preferences: AppPreferencesStore
+
+    let onCreated: (LocalUserProfile) -> Void
+
+    @State private var displayName = ""
+    @State private var relationshipLabel = "朋友"
+    @State private var gender = "female"
+    @State private var birthYear = 1992
+    @State private var birthMonth = 8
+    @State private var birthDay = 15
+    @State private var birthHour = 10
+    @State private var birthMinute = 0
+
+    private let relationshipPresets = ["朋友", "母親", "父親", "伴侶", "家人"]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                InkWashBackground(accent: .northStarGold)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text("為其他人建立命盤")
+                            .font(NorthStarType.body(15))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
+
+                        TextField("稱呼", text: $displayName)
+                            .padding(12)
+                            .background(Color.northStarParchment.opacity(0.08))
+                            .foregroundStyle(Color.northStarParchment)
+
+                        Picker("關係", selection: $relationshipLabel) {
+                            ForEach(relationshipPresets, id: \.self) { Text($0).tag($0) }
+                        }
+                        .tint(Color.northStarGold)
+
+                        Picker("性別", selection: $gender) {
+                            Text("女").tag("female")
+                            Text("男").tag("male")
+                        }
+                        .pickerStyle(.segmented)
+
+                        Stepper("年 \(birthYear)", value: $birthYear, in: 1900...2100)
+                            .foregroundStyle(Color.northStarParchment)
+                        Stepper("月 \(birthMonth)", value: $birthMonth, in: 1...12)
+                            .foregroundStyle(Color.northStarParchment)
+                        Stepper("日 \(birthDay)", value: $birthDay, in: 1...31)
+                            .foregroundStyle(Color.northStarParchment)
+                        Stepper("時 \(birthHour)", value: $birthHour, in: 0...23)
+                            .foregroundStyle(Color.northStarParchment)
+
+                        Button("新增") { create() }
+                            .buttonStyle(NorthStarPrimaryButtonStyle())
+                    }
+                    .padding(22)
+                }
+            }
+            .navigationTitle("新增命盤")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .foregroundStyle(Color.northStarGold)
+                }
+            }
+            .preferredColorScheme(preferences.appearance.colorScheme)
+        }
+    }
+
+    private func create() {
+        let profile = LocalUserProfile(
+            displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
+            gender: gender,
+            birthYear: birthYear,
+            birthMonth: birthMonth,
+            birthDay: birthDay,
+            birthHour: birthHour,
+            birthMinute: birthMinute,
+            hasCompletedOnboarding: true,
+            isPrimary: false,
+            relationshipLabel: relationshipLabel
+        )
+        modelContext.insert(profile)
+        try? modelContext.save()
+        onCreated(profile)
+        dismiss()
     }
 }

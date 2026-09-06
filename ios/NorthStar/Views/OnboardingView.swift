@@ -571,6 +571,8 @@ struct OnboardingView: View {
         )
         profile.apply(city: city)
         profile.hasCompletedOnboarding = true
+        profile.isPrimary = true
+        profile.relationshipLabel = "自己"
         if let natal = NatalBaZiCaster.cast(from: profile) {
             NatalBaZiCaster.persist(natal, onto: profile)
         }

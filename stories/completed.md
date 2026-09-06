@@ -169,3 +169,10 @@
 - Branch: feat/NS-34 → merged to main
 - Files: backend push API/services/tasks/migration/tests; iOS PushNotificationService, entitlements, APIClient, onboarding/profile hooks, dual-system copy
 - Notes: APNs device registration + ~08:00 local dispatch after daily reading batch; copy merges 八字+紫微 without fear language; opt-in in onboarding + Profile toggle.
+
+## NS-37: Profile — birth data, prefs, multi-charts
+- Completed: 2026-09-06
+- Branch: feat/NS-37 → merged to main
+- Files: ios ProfileView/BirthDataEditorView/AppPreferencesStore/ActiveProfileStore/LocalUserProfile; APIClient profile settings; backend /profile/settings; tests
+- Notes: Edit birth → applyBirthDataChange regenerates charts; 定盤輔助 kept; notification prefs; zh-TW/en stub + dark/light (default dark); saved charts self+1 via ActiveProfileStore.
+

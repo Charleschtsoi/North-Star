@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-04T16:05:00Z",
+  "synced_at": "2026-09-06T16:34:44Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB.",
   "stories": [
@@ -860,7 +860,28 @@
         "Saved charts for multiple people (at least self + 1)"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/LocalUserProfile.swift",
+        "ios/NorthStar/App/AppPreferencesStore.swift",
+        "ios/NorthStar/App/ActiveProfileStore.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/BirthDataEditorView.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Views/MainTabView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/ProfileSettingsTests.swift",
+        "backend/app/schemas/profile.py",
+        "backend/app/services/profile_settings.py",
+        "backend/app/api/profile.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_profile_ns37.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -869,7 +890,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618135840bd73c68a287b2",
-      "status": "not_started"
+      "status": "completed"
     },
     {
       "id": "NS-38",
@@ -3320,6 +3341,229 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3ce7161f126181cda3c4cec7af9a009c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-118",
+      "title": "合盤 — 「今日相處」 day-bound mutual glance (finite social ritual)",
+      "description": "As someone with a friend on 北辰, I want a day-bound 「今日相處」 mutual glance — so 合盤 feels like a finite daily social ritual, not an endless compare-and-judge feed.",
+      "acceptance": [
+        "今日相處 is scoped to the local calendar day and resets next day",
+        "Shows a short dual-system mutual note (八字×紫微) without ranking people",
+        "Finite ritual: clear start/end; no infinite scroll of friend comparisons",
+        "Ban list: no 大凶 compatibility, no scarcity FOMO, no public leaderboard"
+      ],
+      "priority": "P1",
+      "phase": "Phase 1 MVP",
+      "epic": "7-Compatibility",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "AI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "https://app.notion.com/p/3ab7161f12618119a4cfb8b8c1e8f0a1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-119",
+      "title": "合盤 — mutual visibility scope (摘要 default · full 命盤 opt-in)",
+      "description": "As a user sharing with a friend, I want mutual visibility to default to 摘要 with full 命盤 only on explicit opt-in — so intimacy stays consensual.",
+      "acceptance": [
+        "Default share scope is 摘要 (not full natal chart)",
+        "Full 命盤 requires explicit bilateral or owner opt-in",
+        "UI copy explains what the friend can see in 繁中",
+        "Changing scope is reversible without deleting the friendship"
+      ],
+      "priority": "P1",
+      "phase": "Phase 1 MVP",
+      "epic": "7-Compatibility",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-120",
+      "title": "Explore 「問問你的盤」 conversational chart Q&A (finite, chart-grounded)",
+      "description": "As a curious learner, I want a finite 「問問你的盤」 Q&A grounded in my chart — so Explore teaches without open-ended fortune chatbot sprawl.",
+      "acceptance": [
+        "Questions are answered with chart-grounded citations (palace/star/pillar)",
+        "Session is finite (turn cap or clear done state)",
+        "No medical/legal/fear predictions",
+        "Works offline with canned educational fallback when AI unavailable"
+      ],
+      "priority": "P2",
+      "phase": "Phase 2",
+      "epic": "5-Chart UI",
+      "layers": [
+        "SwiftUI",
+        "AI",
+        "Backend"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-121",
+      "title": "Explore post-lesson 「下一個好奇」 adjacent-concept nudge",
+      "description": "As someone finishing a micro-lesson, I want one 「下一個好奇」 adjacent nudge — so learning continues without binge pressure.",
+      "acceptance": [
+        "After lesson complete, show one adjacent concept suggestion",
+        "Dismissible; never auto-chains more than one nudge",
+        "No streak/FOMO language",
+        "繁中 primary"
+      ],
+      "priority": "P3",
+      "phase": "Phase 2",
+      "epic": "5-Chart UI",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-122",
+      "title": "Onboarding — mid-flow draft resume 「接著排盤」",
+      "description": "As someone who quit mid-onboarding, I want 「接著排盤」 to resume my draft — so I do not re-enter birth data from scratch.",
+      "acceptance": [
+        "Draft birth fields persist across app kill mid-onboarding",
+        "Resume CTA copy 繁中 「接著排盤」",
+        "User can discard draft and start fresh",
+        "No account required to resume draft"
+      ],
+      "priority": "P1",
+      "phase": "Phase 1 MVP",
+      "epic": "4-Auth & Onboarding",
+      "layers": [
+        "SwiftUI"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-123",
+      "title": "Onboarding — 「排盤用性別」 why-first + after birth date",
+      "description": "As a new user, I want gender asked why-first and after birth date — so 「排盤用性別」 feels technical, not identity-policing.",
+      "acceptance": [
+        "Gender step appears after birth date",
+        "Why copy explains 排盤/起運用途 in 繁中 before control",
+        "Does not block other onboarding if skipped only when engine allows; otherwise required with clear reason",
+        "No marketing gender stereotypes"
+      ],
+      "priority": "P1",
+      "phase": "Phase 1 MVP",
+      "epic": "4-Auth & Onboarding",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-124",
+      "title": "Retention — post-Pause 「暫停結束」 agency-affirming resume",
+      "description": "As someone ending a Pause, I want 「暫停結束」 to affirm agency — so return feels kind, not punitive.",
+      "acceptance": [
+        "Resume copy affirms user choice; no guilt streak language",
+        "Does not backfill fear-based missed-day messaging",
+        "One-tap return to 每日",
+        "繁中 primary"
+      ],
+      "priority": "P2",
+      "phase": "Phase 2",
+      "epic": "6-Daily Fortune",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-125",
+      "title": "Retention — widget glance-mode preference (face picker)",
+      "description": "As a widget user, I want a glance-mode face picker — so the home-screen widget matches how much I want to see at a glance.",
+      "acceptance": [
+        "Settings/Profile exposes widget face / glance-mode options",
+        "Selection persists and updates widget timeline",
+        "Includes at least a minimal and a richer face",
+        "No paywall in front of basic glance mode"
+      ],
+      "priority": "P2",
+      "phase": "Phase 2",
+      "epic": "6-Daily Fortune",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-126",
+      "title": "Morning — optional real-world cue stack 「接在…之後」 (habit anchor, not push)",
+      "description": "As someone building a morning ritual, I want optional 「接在…之後」 real-world cue stacking — so habit anchors without more push notifications.",
+      "acceptance": [
+        "User can opt into a cue stack phrase (e.g. after coffee)",
+        "Does not schedule additional pushes by itself",
+        "Editable/dismissible in Profile or Daily settings",
+        "Copy stays agency-first; no streak guilt"
+      ],
+      "priority": "P1",
+      "phase": "Phase 1 MVP",
+      "epic": "6-Daily Fortune",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-127",
+      "title": "Morning — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (no streak)",
+      "description": "As a returning morning reader, I want a soft 「昨日已收 · 今日新氣」 bridge — so continuity feels calm without streak mechanics.",
+      "acceptance": [
+        "Shows only when prior day was completed and today is fresh",
+        "No numeric streak counter",
+        "Ban list: no ‘don’t break the chain’, no red urgency",
+        "Dismissible; does not block 今日一句"
+      ],
+      "priority": "P2",
+      "phase": "Phase 1 MVP",
+      "epic": "6-Daily Fortune",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "depends_on": [],
+      "files": [],
+      "notion_url": "",
       "status": "not_started"
     }
   ]

@@ -7,6 +7,7 @@ import SwiftUI
 /// - Deep links (`northstar://tab/…`) update selection through the same store.
 struct MainTabView: View {
     @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var preferences: AppPreferencesStore
 
     var body: some View {
         TabView(selection: $navigation.selectedTab) {
@@ -42,7 +43,7 @@ struct MainTabView: View {
                 .tag(AppTab.profile)
         }
         .tint(Color.northStarCinnabar)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(preferences.appearance.colorScheme)
         .onAppear {
             InkTabBarAppearance.apply()
         }

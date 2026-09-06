@@ -4,6 +4,7 @@ import SwiftData
 /// Co-Star-style daily surface × 水墨 — unified 八字流日 + 紫微流日 (NS-32).
 struct DailyHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @Query private var profiles: [LocalUserProfile]
 
     @State private var checkedIn = DailyCheckInStore.hasCheckedIn()
@@ -11,7 +12,7 @@ struct DailyHomeView: View {
     @State private var selectedCategory = 0
     @State private var appear = false
 
-    private var profile: LocalUserProfile? { profiles.first }
+    private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
     var body: some View {
         NavigationStack {

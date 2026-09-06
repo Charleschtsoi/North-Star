@@ -1,3 +1,18 @@
+## 2026-09-06T16:20Z — Daily sync (NS-37 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-37](https://app.notion.com/p/3ab7161f12618135840bd73c68a287b2) + Tech Spec F9 + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09.840Z — no requirement drift vs backlog
+- **NS-37 AC vs backlog:** identical
+  - Edit birth data → regenerates charts
+  - 定盤輔助 entry point
+  - Notification preferences
+  - Language: zh-TW primary; en secondary stub OK
+  - Dark/light mode (default dark)
+  - Saved charts for multiple people (at least self + 1)
+- **New stories in Notion not in backlog:** NS-118, NS-119, NS-120, NS-121, NS-122, NS-123, NS-124, NS-125, NS-126, NS-127 appended (NS-118…NS-127)
+- **Current story:** NS-37 (depends_on [] ✅)
+- **Notion status:** NS-37 → In progress
+
 ## 2026-09-05T16:05Z — Daily sync (NS-34 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-34](https://app.notion.com/p/3ab7161f126181cba034fa613aae93ca) + Tech Spec F8 + Stories DB

@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-37",
+  "current_story": "NS-38",
   "status": "not_started",
   "completed_stories": [
     {
@@ -171,10 +171,16 @@
       "id": "NS-34",
       "completed_at": "2026-09-05T16:29:17Z",
       "branch": "feat/NS-34"
+    },
+    {
+      "id": "NS-37",
+      "completed_at": "2026-09-06T16:34:44Z",
+      "branch": "feat/NS-37"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-05T16:29:17Z",
-  "last_completed": "NS-34",
-  "note": "NS-34 completed; next NS-37 Profile — birth data, prefs, multi-charts"
+  "last_sync_at": "2026-09-06T16:34:44Z",
+  "last_completed": "NS-37",
+  "note": "NS-37 completed; next NS-38 AI — star/palace interpretation cards",
+  "updated_at": "2026-09-06T16:34:44Z"
 }
