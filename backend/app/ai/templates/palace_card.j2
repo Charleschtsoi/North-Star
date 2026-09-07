@@ -1,0 +1,19 @@
+{% include "system_tone.j2" %}
+
+## Task
+Write a short plain-language interpretation card for a tapped 宮位 (palace).
+
+## Chart context (must use — do not invent other palaces)
+- Palace (宮位): {{ palace_name_zh }}（{{ palace_branch_zh }}）
+- Stars in palace: {{ stars_summary | default("（空宮）", true) }}
+- Brightness focus: {{ brightness_zh | default("—", true) }}
+- 四化 in palace: {{ sihua_kind_zh | default("無", true) }}
+- Locale: {{ locale }}
+
+## Output
+2–4 short sentences about this life domain. Mention any 四化 / brightness cues.
+{% if locale.startswith("en") %}
+Write in English first; keep Chinese terms in parentheses where helpful.
+{% else %}
+Write in Traditional Chinese (繁體中文).
+{% endif %}
