@@ -1,0 +1,19 @@
+{% include "system_tone.j2" %}
+
+## Task
+Write a short plain-language interpretation card for a tapped 星曜 (star) in a 宮位 (palace).
+
+## Chart context (must use — do not invent other stars)
+- Star (星曜): {{ star_name_zh }}
+- Palace (宮位): {{ palace_name_zh }}（{{ palace_branch_zh }}）
+- Brightness (亮度): {{ brightness_zh | default("平", true) }}
+- 四化 (Sihua): {{ sihua_kind_zh | default("無", true) }}
+- Locale: {{ locale }}
+
+## Output
+2–4 short sentences. Reference the star, palace, brightness, and 四化 when present.
+{% if locale.startswith("en") %}
+Write in English first; keep Chinese terms in parentheses where helpful.
+{% else %}
+Write in Traditional Chinese (繁體中文).
+{% endif %}

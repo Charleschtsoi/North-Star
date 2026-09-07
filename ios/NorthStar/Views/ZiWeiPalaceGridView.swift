@@ -160,7 +160,7 @@ struct ZiWeiPalaceGridView: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(orderedStars(palace.stars)) { star in
-                            starGlyph(star, branch: palace.branch, compact: cellSize < 88)
+                            starGlyph(star, palace: palace, compact: cellSize < 88)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -196,11 +196,16 @@ struct ZiWeiPalaceGridView: View {
 
     // MARK: - Star glyph + brightness badge
 
-    private func starGlyph(_ star: PalaceStar, branch: String, compact: Bool) -> some View {
-        let level = star.resolvedBrightnessZh(branch: branch)
+    private func starGlyph(_ star: PalaceStar, palace: PalacePayload, compact: Bool) -> some View {
+        let level = star.resolvedBrightnessZh(branch: palace.branch)
         let glowing = StarBrightness.isGlowing(level)
         return Button {
-            selectedStar = StarSelection(star: star, palaceBranch: branch, brightnessZh: level)
+            selectedStar = StarSelection(
+                star: star,
+                palaceName: palace.name,
+                palaceBranch: palace.branch,
+                brightnessZh: level
+            )
         } label: {
             HStack(spacing: 3) {
                 Text(star.nameZh)
@@ -261,8 +266,9 @@ struct ZiWeiPalaceGridView: View {
 // MARK: - Selection models
 
 struct StarSelection: Identifiable, Equatable {
-    var id: String { "\(star.nameZh)-\(palaceBranch)" }
+    var id: String { "\(star.nameZh)-\(palaceName)-\(palaceBranch)" }
     let star: PalaceStar
+    let palaceName: String
     let palaceBranch: String
     let brightnessZh: String?
 }
@@ -299,14 +305,18 @@ struct StarDetailSheet: View {
                                     .foregroundStyle(Color.northStarCinnabar)
                             }
                         }
-                        Text("落於 \(selection.palaceBranch) 宮位")
+                        Text("落於 \(selection.palaceName)（\(selection.palaceBranch)）")
                             .font(NorthStarType.body(15))
                             .foregroundStyle(Color.northStarParchment.opacity(0.75))
-                        Text(detailCopy)
-                            .font(NorthStarType.body(15))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
-                            .lineSpacing(5)
-                        Text("此處是星曜在你命盤裡的位置說明，不是吉凶判決。深度解讀稍後由 AI 依宮位補上。")
+                        InterpretationCardLoader(
+                            target: "star",
+                            starNameZh: star.nameZh,
+                            palaceNameZh: selection.palaceName,
+                            palaceBranchZh: selection.palaceBranch,
+                            brightnessZh: selection.brightnessZh,
+                            sihuaKindZh: star.sihua?.kindZh
+                        )
+                        Text("此處是星曜在你命盤裡的位置說明，不是吉凶判決。")
                             .font(NorthStarType.caption(12))
                             .foregroundStyle(Color.northStarParchment.opacity(0.45))
                             .padding(.top, 8)
@@ -333,19 +343,6 @@ struct StarDetailSheet: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .overlay(Rectangle().stroke(Color.northStarGold.opacity(0.4), lineWidth: 1))
-    }
-
-    private var detailCopy: String {
-        if star.isMajor {
-            return "\(star.nameZh)是十四主星之一。亮度「\(selection.brightnessZh ?? "—")」描述它在\(selection.palaceBranch)宮的發揮空間——廟旺較能展開本質，陷不則需要更多照顧與節奏。"
-        }
-        if star.isAuxiliary {
-            return "\(star.nameZh)屬輔星，常帶來資源、名聲或協助的質地。它修飾主星，而不是單獨定調整宮。"
-        }
-        if star.isMalefic {
-            return "\(star.nameZh)屬煞星，標示張力、推動或變動——不是自動的不幸。把它讀成需要留意的節奏會更有用。"
-        }
-        return "\(star.nameZh)落在此宮，與同宮主星一起形成這個生活領域的質地。"
     }
 }
 
@@ -434,7 +431,15 @@ struct PalaceAnalysisSheet: View {
                                 .font(NorthStarType.body(14))
                                 .foregroundStyle(Color.northStarParchment.opacity(0.8))
                         }
-                        Text("宫位描述生活領域；三方四正提示相關宮如何互相影響。這是地圖，不是判決。")
+                        InterpretationCardLoader(
+                            target: "palace",
+                            palaceNameZh: palace.name,
+                            palaceBranchZh: palace.branch,
+                            brightnessZh: palace.stars.compactMap { $0.resolvedBrightnessZh(branch: palace.branch) }.first,
+                            sihuaKindZh: palace.stars.compactMap(\.sihua?.kindZh).first,
+                            starsSummary: palace.stars.map(\.nameZh).joined(separator: "、")
+                        )
+                        Text("宮位描述生活領域；三方四正提示相關宮如何互相影響。這是地圖，不是判決。")
                             .font(NorthStarType.caption(12))
                             .foregroundStyle(Color.northStarParchment.opacity(0.45))
                             .padding(.top, 10)

@@ -151,9 +151,10 @@ final class ZiWeiPalaceGridTests: XCTestCase {
 
     func testStarSelectionIdentifiable() {
         let star = sampleZiWei().palaces[0].stars[0]
-        let sel = StarSelection(star: star, palaceBranch: "午", brightnessZh: "廟")
-        XCTAssertEqual(sel.id, "紫微-午")
+        let sel = StarSelection(star: star, palaceName: "命宮", palaceBranch: "午", brightnessZh: "廟")
+        XCTAssertEqual(sel.id, "紫微-命宮-午")
         XCTAssertEqual(sel.brightnessZh, "廟")
+        XCTAssertEqual(sel.palaceName, "命宮")
     }
 
     func testSanHeAndOpposite() {

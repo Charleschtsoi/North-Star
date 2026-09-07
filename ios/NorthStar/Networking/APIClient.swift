@@ -192,6 +192,24 @@ final class APIClient: @unchecked Sendable {
     }
 
 
+    // MARK: - AI interpretation cards (NS-38)
+
+    func fetchInterpretation(_ body: InterpretationRequestBody) async throws -> InterpretationResponseDTO {
+        let url = baseURL.appending(path: "ai/interpret")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 45
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(InterpretationResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - Profile settings (NS-37)
 
     func fetchProfileSettings(accessToken: String) async throws -> ProfileSettingsResponse {

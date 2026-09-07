@@ -1,3 +1,16 @@
+## 2026-09-07T16:04Z — Daily sync (NS-38 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-38](https://app.notion.com/p/3ab7161f126181538219c93a9007cfa2) + Tech Spec F4 / §4.4 + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09.840Z — no requirement drift vs backlog (`notion_spec_last_edited` unchanged)
+- **NS-38 AC vs backlog:** identical
+  - Tap star/palace → bottom sheet with AI text
+  - Prompt injects star + palace + brightness + 四化 context
+  - Tone: modern, philosophical; bilingual-ready
+  - Safety filter: no death/illness/fear predictions
+  - Cache repeated explanations
+- **Stories DB:** no new Story IDs beyond backlog; NS-38 Status → In progress
+- **Current story:** NS-38 (depends_on [] ✅)
+
 ## 2026-09-06T16:20Z — Daily sync (NS-37 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-37](https://app.notion.com/p/3ab7161f12618135840bd73c68a287b2) + Tech Spec F9 + Stories DB
