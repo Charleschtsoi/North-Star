@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-38",
+  "current_story": "NS-39",
   "status": "not_started",
   "completed_stories": [
     {
@@ -176,11 +176,16 @@
       "id": "NS-37",
       "completed_at": "2026-09-06T16:34:44Z",
       "branch": "feat/NS-37"
+    },
+    {
+      "id": "NS-38",
+      "completed_at": "2026-09-07T16:20:00Z",
+      "branch": "feat/NS-38"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-06T16:34:44Z",
-  "last_completed": "NS-37",
-  "note": "NS-37 completed; next NS-38 AI — star/palace interpretation cards",
-  "updated_at": "2026-09-06T16:34:44Z"
+  "last_sync_at": "2026-09-07T16:20:00Z",
+  "last_completed": "NS-38",
+  "note": "NS-38 completed; next NS-39 AI — RAG knowledge base for 命理 interpretations",
+  "updated_at": "2026-09-07T16:20:00Z"
 }

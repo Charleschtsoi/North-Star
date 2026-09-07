@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-38: AI — star/palace interpretation cards
+- Completed: 2026-09-07
+- Branch: feat/NS-38 → merged to main (PR #40)
+- Files: backend/app/ai/* (prompts, safety, composer, cache, service); POST /ai/interpret; iOS InterpretationCardLoader + sheets; tests
+- Notes: Jinja2 prompts inject star/palace/brightness/四化; modern philosophical bilingual copy; death/illness/fear filter; repeated explanations cached. 11 new tests; app suite 204 + engine 560 green.
+
 ## NS-33: Daily reading batch job (Celery)
 - Completed: 2026-09-04
 - Branch: feat/NS-33 → merged to main (PR #37)
