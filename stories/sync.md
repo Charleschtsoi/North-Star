@@ -1,3 +1,27 @@
+## 2026-09-08T16:02Z — Daily sync (NS-39 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-39](https://app.notion.com/p/3ab7161f1261816283b3c5bd624a9f9c) + Tech Spec §4.4 RAG + Stories DB
+- **Product Spec last edited (fetch stamp):** 2026-08-10T07:49:09.840Z — no requirement drift vs backlog
+- **NS-39 AC vs backlog:** identical
+  - Curated corpus chunked by (star, palace, aspect) / 十神 themes
+  - Embeddings in pgvector or Pinecone
+  - Retrieval used in daily + card prompts
+  - Domain expert review workflow for new chunks
+- **New stories in Notion not in backlog:** **NS-128**, **NS-129** appended (push TZ day-key; provisional quiet trial)
+- **Current story:** NS-39 (depends_on [] ✅)
+- **Notion status:** NS-39 → In progress
+- **Files inferred (backlog `files` was empty):**
+  - `backend/app/ai/rag/**` (corpus, embeddings, store, retrieve, review)
+  - `backend/app/ai/rag/data/curated_corpus.json`
+  - `backend/app/ai/prompts.py` + Jinja templates (star/palace/daily)
+  - `backend/app/ai/service.py`
+  - `backend/app/models/knowledge_chunk.py`
+  - `backend/app/schemas/rag.py`, `backend/app/api/rag.py`
+  - `backend/app/services/daily_batch.py`
+  - `backend/alembic/versions/20260908_ns39_knowledge_chunks.py`
+  - `backend/tests/test_rag_ns39.py`
+
+
 ## 2026-09-07T16:04Z — Daily sync (NS-38 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-38](https://app.notion.com/p/3ab7161f126181538219c93a9007cfa2) + Tech Spec F4 / §4.4 + Stories DB

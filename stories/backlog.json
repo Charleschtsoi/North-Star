@@ -951,7 +951,29 @@
         "Domain expert review workflow for new chunks"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/ai/rag/__init__.py",
+        "backend/app/ai/rag/models.py",
+        "backend/app/ai/rag/corpus.py",
+        "backend/app/ai/rag/embeddings.py",
+        "backend/app/ai/rag/store.py",
+        "backend/app/ai/rag/retrieve.py",
+        "backend/app/ai/rag/review.py",
+        "backend/app/ai/rag/data/curated_corpus.json",
+        "backend/app/ai/prompts.py",
+        "backend/app/ai/service.py",
+        "backend/app/ai/templates/star_card.j2",
+        "backend/app/ai/templates/palace_card.j2",
+        "backend/app/ai/templates/daily_insight.j2",
+        "backend/app/models/knowledge_chunk.py",
+        "backend/app/schemas/rag.py",
+        "backend/app/api/rag.py",
+        "backend/app/api/router.py",
+        "backend/app/services/daily_batch.py",
+        "backend/alembic/versions/20260908_ns39_knowledge_chunks.py",
+        "backend/requirements.txt",
+        "backend/tests/test_rag_ns39.py"
+      ],
       "epic": "10-AI Layer",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -3588,6 +3610,80 @@
       "depends_on": [],
       "files": [],
       "notion_url": "",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-128",
+      "title": "Push — IANA timezone travel-aware quiet hours + ritual day-key (defer, never 3am)",
+      "description": "As someone who travels or whose device clock drifts across timezones, I want 北辰’s morning nudge and quiet hours to follow my current local day — never fire at 3am hotel time, and never double-send on a TZ jump — so I keep notifications on as a calm ritual.",
+      "acceptance": [
+        "Persist timezone_iana (e.g. Asia/Taipei) on client + server — not raw +08:00 alone; refresh from device on significant change",
+        "Quiet hours (NS-61) and ritual clock (NS-87) evaluate in timezone_iana at send time",
+        "If morning would fire inside quiet hours after TZ shift: defer to next allowed local window — never silent-drop, never fire through",
+        "Define ritual_local_date = YYYY-MM-DD in timezone_iana; use for morning send idempotency and shared day-key",
+        "On TZ change: cancel pending locals, reschedule next eligible morning once; no catch-up multi-push",
+        "DST: one send max for that ritual local date",
+        "Low-confidence TZ: conservative defer; mark for overwrite on next reliable device read",
+        "Analytics: push_tz_updated, push_deferred_quiet_hours, push_ritual_day_key",
+        "Precedence unchanged: Pause → mute → quiet hours → already-done → cooldown → send"
+      ],
+      "depends_on": [
+        "NS-61",
+        "NS-87",
+        "NS-34",
+        "NS-75",
+        "NS-100",
+        "NS-113",
+        "NS-110",
+        "NS-50",
+        "NS-114"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3d47161f12618107bfc0dc9d17cf9a10",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-129",
+      "title": "Push — provisional quiet trial → soft-ask upgrade (opt-in without cold OS burn)",
+      "description": "As a new iOS user who isn’t ready for banners yet, I want a quiet trial of 「今日一句」 in Notification Center — then a calm soft-ask to upgrade to alert delivery — so I can judge the ritual before granting interruptive permission.",
+      "acceptance": [
+        "If authorization is .notDetermined after first Daily value: prefer provisional request without interruptive dialog (or document skip)",
+        "While .provisional: at most 1× morning 「今日一句」; no evening/promo/badge FOMO",
+        "Soft-ask (NS-86) distinguishes provisional → upgrade vs notDetermined → Allow vs denied → Settings",
+        "Never call non-provisional requestAuthorization from onboarding (NS-93)",
+        "If user Turns Off provisional notification: treat as denied — Settings recovery only",
+        "Profile shows honest status: 通知中心試用中 / 鎖屏提醒已開 / 已關閉",
+        "Analytics: push_auth_status, push_provisional_granted, push_upgrade_soft_ask_*",
+        "QA: Reduce Motion; 繁中; provisional lines pass NS-101 lint; Pause/mute/quiet hours still apply"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-93",
+        "NS-101",
+        "NS-61",
+        "NS-75",
+        "NS-34",
+        "NS-115",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d47161f1261816a92c7cb383ffb078d",
       "status": "not_started"
     }
   ]

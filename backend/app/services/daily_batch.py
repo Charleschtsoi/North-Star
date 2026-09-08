@@ -241,6 +241,72 @@ def gender_from_chart_json(chart_json: dict[str, Any] | None) -> str | None:
     return None
 
 
+def _transit_rag_cues(transit_data: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
+    """Extract 紫微 star/palace + 八字 十神 cues for RAG retrieval (NS-39)."""
+    ziwei = transit_data.get("ziwei") if isinstance(transit_data.get("ziwei"), dict) else {}
+    bazi = transit_data.get("bazi") if isinstance(transit_data.get("bazi"), dict) else {}
+    star = None
+    palace = None
+    if isinstance(ziwei, dict):
+        star = ziwei.get("focus_star") or ziwei.get("star") or ziwei.get("major_star")
+        palace = ziwei.get("focus_palace") or ziwei.get("palace") or ziwei.get("ming_palace")
+        # Common nested shapes from daily transit serializer.
+        overlay = ziwei.get("overlay") if isinstance(ziwei.get("overlay"), dict) else {}
+        star = star or overlay.get("star")
+        palace = palace or overlay.get("palace")
+    shishen = None
+    if isinstance(bazi, dict):
+        shishen = bazi.get("day_master_shishen") or bazi.get("shishen") or bazi.get("ten_god")
+        day = bazi.get("day") if isinstance(bazi.get("day"), dict) else {}
+        shishen = shishen or day.get("shishen") or day.get("ten_god")
+    return (
+        str(star) if star else None,
+        str(palace) if palace else None,
+        str(shishen) if shishen else None,
+    )
+
+
+def ground_daily_reading_text(
+    one_liner: str,
+    transit_data: dict[str, Any],
+    *,
+    locale: str = "zh-TW",
+) -> tuple[str, str]:
+    """Ground daily copy with RAG fragments; return (reading_text, prompt).
+
+    Retrieval is injected into the daily Jinja prompt (Tech Spec §4.4).
+    """
+    from app.ai.prompts import render_daily_prompt
+    from app.ai.rag.retrieve import format_rag_context, retrieve_for_daily
+    from app.ai.safety import sanitize_interpretation
+
+    star, palace, shishen = _transit_rag_cues(transit_data)
+    # Prefer explicit cues; fall back to common daily themes so RAG always fires.
+    hits = retrieve_for_daily(
+        ziwei_star=star or "太陽",
+        ziwei_palace=palace or "遷移",
+        shishen=shishen or "正官",
+    )
+    rag_context = format_rag_context(hits, locale=locale)
+    prompt = render_daily_prompt(
+        one_liner=one_liner,
+        ziwei_star=star,
+        ziwei_palace=palace,
+        shishen=shishen,
+        locale=locale,
+        rag_context=rag_context,
+    )
+    # Deterministic grounded line: seed + top fragment (LLM polish = NS-40).
+    top = hits[0].chunk if hits else None
+    if top:
+        fragment = top.text_en if locale.lower().startswith("en") and top.text_en else top.text_zh
+        grounded = f"{one_liner} {fragment}".strip()
+    else:
+        grounded = one_liner
+    grounded = sanitize_interpretation(grounded, locale=locale)
+    return grounded, prompt
+
+
 def build_reading_payload(
     user: DailyBatchUser,
     reading_date: date,
@@ -249,14 +315,14 @@ def build_reading_payload(
 ) -> tuple[dict[str, Any], str]:
     """Generate ``transit_data`` + ``reading_text`` for one user/date.
 
-    ``reading_text`` uses the Co-Star-style one-liner from the transit engine
-    (deterministic seed for pushes; full LLM polish lands with AI stories).
+    ``reading_text`` starts from the transit engine one-liner, then is grounded
+    with RAG knowledge fragments (NS-39) before cache/persist.
     """
     result = compute_daily_transit(
         user.birth, reading_date, sihua_school=sihua_school
     )
     transit_data = serialize_daily_transit(result)
-    reading_text = result.one_liner
+    reading_text, _prompt = ground_daily_reading_text(result.one_liner, transit_data)
     return transit_data, reading_text
 
 
