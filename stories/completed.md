@@ -182,3 +182,8 @@
 - Files: ios ProfileView/BirthDataEditorView/AppPreferencesStore/ActiveProfileStore/LocalUserProfile; APIClient profile settings; backend /profile/settings; tests
 - Notes: Edit birth → applyBirthDataChange regenerates charts; 定盤輔助 kept; notification prefs; zh-TW/en stub + dark/light (default dark); saved charts self+1 via ActiveProfileStore.
 
+## NS-39: AI — RAG knowledge base for 命理 interpretations
+- Completed: 2026-09-08
+- Branch: feat/NS-39 → merged to main (PR #41)
+- Files: backend/app/ai/rag/**, curated_corpus.json, prompts/templates, service.py, daily_batch.py, knowledge_chunk model, alembic 20260908_ns39, api/rag.py, tests/test_rag_ns39.py
+- Notes: Curated 紫微/八字 chunks by (star,palace,aspect)/十神; pgvector(64) migration + in-memory store; retrieval in daily+card prompts; expert review workflow. 17 new tests; backend suite 221 green. Synced NS-128/129 into backlog.

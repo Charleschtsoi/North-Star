@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-39",
+  "current_story": "NS-40",
   "status": "not_started",
   "completed_stories": [
     {
@@ -181,11 +181,16 @@
       "id": "NS-38",
       "completed_at": "2026-09-07T16:20:00Z",
       "branch": "feat/NS-38"
+    },
+    {
+      "id": "NS-39",
+      "completed_at": "2026-09-08T16:09:32Z",
+      "branch": "feat/NS-39"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-07T16:20:00Z",
-  "last_completed": "NS-38",
-  "note": "NS-38 completed; next NS-39 AI — RAG knowledge base for 命理 interpretations",
-  "updated_at": "2026-09-07T16:20:00Z"
+  "last_sync_at": "2026-09-08T16:09:32Z",
+  "last_completed": "NS-39",
+  "note": "NS-39 completed; next NS-40 AI — dual-system daily insight prompts + safety",
+  "updated_at": "2026-09-08T16:09:32Z"
 }
