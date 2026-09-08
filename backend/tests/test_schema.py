@@ -156,7 +156,7 @@ def test_alembic_ini_and_env_exist() -> None:
 def test_alembic_heads_to_latest_revision() -> None:
     script = _alembic_script_dir()
     heads = script.get_heads()
-    assert heads == ["20260905_ns34"]
+    assert heads == ["20260908_ns39"]
 
 
 def test_alembic_env_rewrites_asyncpg_url_for_sync_driver() -> None:

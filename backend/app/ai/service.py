@@ -1,4 +1,4 @@
-"""Star/palace interpretation service — prompt → compose → safety → cache (NS-38)."""
+"""Star/palace interpretation service — RAG → prompt → compose → safety → cache (NS-38/39)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,11 @@ from app.ai.cache import (
 )
 from app.ai.composer import compose_palace_card, compose_star_card
 from app.ai.prompts import render_palace_prompt, render_star_prompt
+from app.ai.rag.retrieve import (
+    format_rag_context,
+    retrieve_for_palace,
+    retrieve_for_star,
+)
 from app.ai.safety import sanitize_interpretation
 
 TargetKind = Literal["star", "palace"]
@@ -30,6 +35,7 @@ class InterpretationResult:
     prompt: str
     cache_key: str
     context: dict[str, Any]
+    rag_chunk_ids: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -37,6 +43,17 @@ class InterpretationResult:
 
 def _select_text(text_zh: str, text_en: str, locale: str) -> str:
     return text_en if locale.lower().startswith("en") else text_zh
+
+
+def _blend_rag(base_zh: str, base_en: str, rag_zh: str | None, rag_en: str | None) -> tuple[str, str]:
+    """Append the top RAG fragment so card copy stays grounded."""
+    zh = base_zh
+    en = base_en
+    if rag_zh:
+        zh = f"{base_zh}{rag_zh}"
+    if rag_en:
+        en = f"{base_en} {rag_en}".strip()
+    return zh, en
 
 
 def interpret_star(
@@ -72,7 +89,17 @@ def interpret_star(
             prompt=payload["prompt"],
             cache_key=key,
             context=context,
+            rag_chunk_ids=tuple(payload.get("rag_chunk_ids") or ()),
         )
+
+    rag_hits = retrieve_for_star(
+        star_name_zh=star_name_zh,
+        palace_name_zh=palace_name_zh,
+        aspect="sihua" if sihua_kind_zh else "nature",
+        sihua_kind_zh=sihua_kind_zh,
+    )
+    rag_context = format_rag_context(rag_hits, locale=locale)
+    rag_ids = tuple(h.chunk.id for h in rag_hits)
 
     prompt = render_star_prompt(
         star_name_zh=star_name_zh,
@@ -81,6 +108,7 @@ def interpret_star(
         brightness_zh=brightness_zh,
         sihua_kind_zh=sihua_kind_zh,
         locale=locale,
+        rag_context=rag_context,
     )
     composed = compose_star_card(
         star_name_zh=star_name_zh,
@@ -89,9 +117,15 @@ def interpret_star(
         brightness_zh=brightness_zh,
         sihua_kind_zh=sihua_kind_zh,
     )
-    text_zh = sanitize_interpretation(composed.text_zh, locale="zh-TW")
-    text_en = sanitize_interpretation(composed.text_en, locale="en")
-    # Ensure selected locale output also passes safety.
+    top = rag_hits[0].chunk if rag_hits else None
+    text_zh, text_en = _blend_rag(
+        composed.text_zh,
+        composed.text_en,
+        top.text_zh if top else None,
+        top.text_en if top else None,
+    )
+    text_zh = sanitize_interpretation(text_zh, locale="zh-TW")
+    text_en = sanitize_interpretation(text_en, locale="en")
     _ = sanitize_interpretation(_select_text(text_zh, text_en, locale), locale=locale)
 
     result = InterpretationResult(
@@ -103,11 +137,17 @@ def interpret_star(
         prompt=prompt,
         cache_key=key,
         context=context,
+        rag_chunk_ids=rag_ids,
     )
     cache.set(
         key,
         json.dumps(
-            {"text_zh": text_zh, "text_en": text_en, "prompt": prompt},
+            {
+                "text_zh": text_zh,
+                "text_en": text_en,
+                "prompt": prompt,
+                "rag_chunk_ids": list(rag_ids),
+            },
             ensure_ascii=False,
         ),
         ttl_seconds=60 * 60 * 24 * 7,
@@ -148,7 +188,15 @@ def interpret_palace(
             prompt=payload["prompt"],
             cache_key=key,
             context=context,
+            rag_chunk_ids=tuple(payload.get("rag_chunk_ids") or ()),
         )
+
+    rag_hits = retrieve_for_palace(
+        palace_name_zh=palace_name_zh,
+        stars_summary=stars_summary,
+    )
+    rag_context = format_rag_context(rag_hits, locale=locale)
+    rag_ids = tuple(h.chunk.id for h in rag_hits)
 
     prompt = render_palace_prompt(
         palace_name_zh=palace_name_zh,
@@ -157,6 +205,7 @@ def interpret_palace(
         brightness_zh=brightness_zh,
         sihua_kind_zh=sihua_kind_zh,
         locale=locale,
+        rag_context=rag_context,
     )
     composed = compose_palace_card(
         palace_name_zh=palace_name_zh,
@@ -165,8 +214,15 @@ def interpret_palace(
         brightness_zh=brightness_zh,
         sihua_kind_zh=sihua_kind_zh,
     )
-    text_zh = sanitize_interpretation(composed.text_zh, locale="zh-TW")
-    text_en = sanitize_interpretation(composed.text_en, locale="en")
+    top = rag_hits[0].chunk if rag_hits else None
+    text_zh, text_en = _blend_rag(
+        composed.text_zh,
+        composed.text_en,
+        top.text_zh if top else None,
+        top.text_en if top else None,
+    )
+    text_zh = sanitize_interpretation(text_zh, locale="zh-TW")
+    text_en = sanitize_interpretation(text_en, locale="en")
 
     result = InterpretationResult(
         target="palace",
@@ -177,11 +233,17 @@ def interpret_palace(
         prompt=prompt,
         cache_key=key,
         context=context,
+        rag_chunk_ids=rag_ids,
     )
     cache.set(
         key,
         json.dumps(
-            {"text_zh": text_zh, "text_en": text_en, "prompt": prompt},
+            {
+                "text_zh": text_zh,
+                "text_en": text_en,
+                "prompt": prompt,
+                "rag_chunk_ids": list(rag_ids),
+            },
             ensure_ascii=False,
         ),
         ttl_seconds=60 * 60 * 24 * 7,

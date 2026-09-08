@@ -10,8 +10,12 @@ Write a short plain-language interpretation card for a tapped 星曜 (star) in a
 - 四化 (Sihua): {{ sihua_kind_zh | default("無", true) }}
 - Locale: {{ locale }}
 
+## RAG knowledge fragments (ground your wording — do not contradict)
+{{ rag_context | default("(no curated fragments retrieved)", true) }}
+
 ## Output
 2–4 short sentences. Reference the star, palace, brightness, and 四化 when present.
+Stay consistent with the RAG fragments above.
 {% if locale.startswith("en") %}
 Write in English first; keep Chinese terms in parentheses where helpful.
 {% else %}

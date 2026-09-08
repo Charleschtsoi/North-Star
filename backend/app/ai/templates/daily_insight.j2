@@ -1,0 +1,22 @@
+{% include "system_tone.j2" %}
+
+## Task
+Polish a dual-system daily insight (八字流日 + 紫微流日) into 1–3 short sentences.
+
+## Transit context
+- Seed one-liner: {{ one_liner }}
+- 紫微 star cue: {{ ziwei_star | default("—", true) }}
+- 紫微 palace cue: {{ ziwei_palace | default("—", true) }}
+- 八字 十神 cue: {{ shishen | default("—", true) }}
+- Locale: {{ locale }}
+
+## RAG knowledge fragments (ground your wording — do not contradict)
+{{ rag_context | default("(no curated fragments retrieved)", true) }}
+
+## Output
+Modern, philosophical, agency-first. No fortune-teller clichés. No fear language.
+{% if locale.startswith("en") %}
+Write in English first; keep Chinese terms in parentheses where helpful.
+{% else %}
+Write in Traditional Chinese (繁體中文).
+{% endif %}

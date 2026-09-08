@@ -1,4 +1,4 @@
-"""Jinja2 prompt builder for star/palace interpretation cards (NS-38)."""
+"""Jinja2 prompt builder for star/palace/daily interpretation (NS-38/39)."""
 
 from __future__ import annotations
 
@@ -25,8 +25,9 @@ def render_star_prompt(
     brightness_zh: str | None,
     sihua_kind_zh: str | None,
     locale: str = "zh-TW",
+    rag_context: str = "",
 ) -> str:
-    """Render the star-card prompt with injected chart context."""
+    """Render the star-card prompt with injected chart + RAG context."""
     template = _env.get_template("star_card.j2")
     return template.render(
         star_name_zh=star_name_zh,
@@ -35,6 +36,7 @@ def render_star_prompt(
         brightness_zh=brightness_zh or "",
         sihua_kind_zh=sihua_kind_zh or "",
         locale=locale,
+        rag_context=rag_context,
     )
 
 
@@ -46,8 +48,9 @@ def render_palace_prompt(
     brightness_zh: str | None,
     sihua_kind_zh: str | None,
     locale: str = "zh-TW",
+    rag_context: str = "",
 ) -> str:
-    """Render the palace-card prompt with injected chart context."""
+    """Render the palace-card prompt with injected chart + RAG context."""
     template = _env.get_template("palace_card.j2")
     return template.render(
         palace_name_zh=palace_name_zh,
@@ -56,6 +59,28 @@ def render_palace_prompt(
         brightness_zh=brightness_zh or "",
         sihua_kind_zh=sihua_kind_zh or "",
         locale=locale,
+        rag_context=rag_context,
+    )
+
+
+def render_daily_prompt(
+    *,
+    one_liner: str,
+    ziwei_star: str | None = None,
+    ziwei_palace: str | None = None,
+    shishen: str | None = None,
+    locale: str = "zh-TW",
+    rag_context: str = "",
+) -> str:
+    """Render the daily insight prompt grounded in RAG fragments (NS-39)."""
+    template = _env.get_template("daily_insight.j2")
+    return template.render(
+        one_liner=one_liner,
+        ziwei_star=ziwei_star or "",
+        ziwei_palace=ziwei_palace or "",
+        shishen=shishen or "",
+        locale=locale,
+        rag_context=rag_context,
     )
 
 
