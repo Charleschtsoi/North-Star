@@ -996,7 +996,19 @@
         "zh-TW primary; en secondary generation path stubbed"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/ai/templates/daily_insight.j2",
+        "backend/app/ai/templates/system_tone.j2",
+        "backend/app/ai/prompts.py",
+        "backend/app/ai/composer.py",
+        "backend/app/ai/safety.py",
+        "backend/app/ai/sample_library.py",
+        "backend/app/ai/data/approved_daily_lines.json",
+        "backend/app/ai/daily_insight.py",
+        "backend/app/ai/__init__.py",
+        "backend/app/services/daily_batch.py",
+        "backend/tests/test_daily_insight_ns40.py"
+      ],
       "epic": "10-AI Layer",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -1004,7 +1016,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181b4a341db5582bdaa5c",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-41",
@@ -3684,6 +3696,73 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d47161f1261816a92c7cb383ffb078d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-130",
+      "title": "Daily — 「今天我關心」 day-bound user focus lens (agency domain pick)",
+      "description": "As someone opening 每日 with a specific life question in mind, I want to pick 「今天我關心」 — one domain for today (事業 / 財運 / 感情 / 健康) — so the card’s focus, why-line, and 宜忌 skim feel useful for my day.",
+      "acceptance": [
+        "Surface a compact 「今天我關心」 picker below the lead / near score weather (繁中 primary); never blocks first paint of 「今日一句」(NS-99)",
+        "Domains = shipped meter set (document naming vs Spec if 體力/心情 still open from NS-88 Q)",
+        "Default selection = engine focus from NS-88; user override is day-keyed via same ritual date as NS-113/NS-128",
+        "On override: primary visual emphasis + one why-line + optional 宜忌 reorder for that domain; other meters stay secondary (no neon compare)",
+        "Override does not rewrite 「今日一句」 into fear FOMO or domain-locked paywall bait",
+        "No streak / XP / “wrong focus yesterday”; no push nag about unused domains",
+        "Free tier: picker + free focus domain readable (align NS-116 / NS-42)",
+        "Analytics (NS-50): daily_focus_lens_shown, daily_focus_lens_changed, daily_focus_lens_domain={…}"
+      ],
+      "depends_on": [
+        "NS-88",
+        "NS-89",
+        "NS-99",
+        "NS-113",
+        "NS-128",
+        "NS-50",
+        "NS-42"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d57161f12618145aefbea1a60ed220b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-131",
+      "title": "Daily — Stories share composition 「只帶一句」 meter-off default (NS-46 ethics)",
+      "description": "As someone sharing today’s guidance, I want the Stories / image card to default to 「只帶一句」 — identity + one calm sentence, no luck meters or 忌 lists — so sharing feels reflective and private-by-default.",
+      "acceptance": [
+        "Default composition template = sentence-first; meters hidden; 忌/緩 lists hidden; no blur-teaser half-cards",
+        "Optional toggle 「附上今日氣象」 (off by default) adds ≤1 agency band label from NS-88 focus (user lens NS-130 if set) — no 大吉/大凶, no percents",
+        "Ban list on rasterized text: medical/financial guarantees, FOMO scarcity, superstition marketplace CTAs, full birth datetime PII (NS-46 PII rule stands)",
+        "Stories aspect + system share sheet remain NS-46 delivery; this story owns what is drawn",
+        "No share-to-unlock Daily; no “share or lose streak” chrome",
+        "Analytics: daily_stories_share_render, daily_stories_share_meter_opt_in (expect opt-in rare)",
+        "Snapshot fixtures prove default PNG/JPEG contains no meter glyphs / no 忌 column"
+      ],
+      "depends_on": [
+        "NS-46",
+        "NS-103",
+        "NS-99",
+        "NS-88",
+        "NS-130",
+        "NS-63",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d57161f126181e6a3bfd033ac0294c9",
       "status": "not_started"
     }
   ]
