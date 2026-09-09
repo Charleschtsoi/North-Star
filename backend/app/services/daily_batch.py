@@ -242,27 +242,14 @@ def gender_from_chart_json(chart_json: dict[str, Any] | None) -> str | None:
 
 
 def _transit_rag_cues(transit_data: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
-    """Extract 紫微 star/palace + 八字 十神 cues for RAG retrieval (NS-39)."""
-    ziwei = transit_data.get("ziwei") if isinstance(transit_data.get("ziwei"), dict) else {}
-    bazi = transit_data.get("bazi") if isinstance(transit_data.get("bazi"), dict) else {}
-    star = None
-    palace = None
-    if isinstance(ziwei, dict):
-        star = ziwei.get("focus_star") or ziwei.get("star") or ziwei.get("major_star")
-        palace = ziwei.get("focus_palace") or ziwei.get("palace") or ziwei.get("ming_palace")
-        # Common nested shapes from daily transit serializer.
-        overlay = ziwei.get("overlay") if isinstance(ziwei.get("overlay"), dict) else {}
-        star = star or overlay.get("star")
-        palace = palace or overlay.get("palace")
-    shishen = None
-    if isinstance(bazi, dict):
-        shishen = bazi.get("day_master_shishen") or bazi.get("shishen") or bazi.get("ten_god")
-        day = bazi.get("day") if isinstance(bazi.get("day"), dict) else {}
-        shishen = shishen or day.get("shishen") or day.get("ten_god")
+    """Extract 紫微 star/palace + 八字 十神 cues for RAG retrieval (NS-39/40)."""
+    from app.ai.daily_insight import extract_dual_transit_context
+
+    ctx = extract_dual_transit_context(transit_data)
     return (
-        str(star) if star else None,
-        str(palace) if palace else None,
-        str(shishen) if shishen else None,
+        ctx.focus_stars or None,
+        ctx.liuri_palace or None,
+        ctx.ten_god or None,
     )
 
 
@@ -272,40 +259,21 @@ def ground_daily_reading_text(
     *,
     locale: str = "zh-TW",
 ) -> tuple[str, str]:
-    """Ground daily copy with RAG fragments; return (reading_text, prompt).
+    """Ground + polish daily copy via dual-system AI path (NS-39/40).
 
-    Retrieval is injected into the daily Jinja prompt (Tech Spec §4.4).
+    NS-39 injects RAG fragments into the Jinja prompt; NS-40 polishes the
+    dual-chart transit into modern tone and runs the moderation gate.
+    Returns ``(reading_text, prompt)``.
     """
-    from app.ai.prompts import render_daily_prompt
-    from app.ai.rag.retrieve import format_rag_context, retrieve_for_daily
-    from app.ai.safety import sanitize_interpretation
+    from app.ai.daily_insight import generate_daily_insight
 
-    star, palace, shishen = _transit_rag_cues(transit_data)
-    # Prefer explicit cues; fall back to common daily themes so RAG always fires.
-    hits = retrieve_for_daily(
-        ziwei_star=star or "太陽",
-        ziwei_palace=palace or "遷移",
-        shishen=shishen or "正官",
-    )
-    rag_context = format_rag_context(hits, locale=locale)
-    prompt = render_daily_prompt(
+    result = generate_daily_insight(
         one_liner=one_liner,
-        ziwei_star=star,
-        ziwei_palace=palace,
-        shishen=shishen,
+        transit_data=transit_data,
         locale=locale,
-        rag_context=rag_context,
+        include_rag=True,
     )
-    # Deterministic grounded line: seed + top fragment (LLM polish = NS-40).
-    top = hits[0].chunk if hits else None
-    if top:
-        fragment = top.text_en if locale.lower().startswith("en") and top.text_en else top.text_zh
-        grounded = f"{one_liner} {fragment}".strip()
-    else:
-        grounded = one_liner
-    grounded = sanitize_interpretation(grounded, locale=locale)
-    return grounded, prompt
-
+    return result.text, result.prompt
 
 def build_reading_payload(
     user: DailyBatchUser,
@@ -316,7 +284,8 @@ def build_reading_payload(
     """Generate ``transit_data`` + ``reading_text`` for one user/date.
 
     ``reading_text`` starts from the transit engine one-liner, then is grounded
-    with RAG knowledge fragments (NS-39) before cache/persist.
+    with RAG (NS-39) and polished/moderated by the dual-system daily insight
+    path (NS-40) before cache/persist.
     """
     result = compute_daily_transit(
         user.birth, reading_date, sihua_school=sihua_school

@@ -1,8 +1,8 @@
-"""Deterministic local composer for interpretation cards (NS-38).
+"""Deterministic local composer for interpretation cards + daily insights (NS-38/40).
 
 Produces modern, philosophical copy from injected chart context without
 calling an external LLM. The Jinja2 prompt is still rendered so the
-generation path is LLM-ready (NS-39/40 can swap the composer).
+generation path is LLM-ready.
 """
 
 from __future__ import annotations
@@ -120,4 +120,85 @@ def compose_palace_card(
         )
     zh += "三方四正是相關宮的對話，不是單獨的判決。"
     en += " 三方四正 (san-fang) is a conversation among related palaces, not a lone verdict."
+    return ComposedCard(text_zh=zh, text_en=en)
+
+
+def compose_daily_insight(
+    *,
+    one_liner: str,
+    day_master: str | None = None,
+    day_ganzhi: str | None = None,
+    ten_god: str | None = None,
+    liuri_palace: str | None = None,
+    focus_stars: str | None = None,
+    rag_fragment_zh: str | None = None,
+    rag_fragment_en: str | None = None,
+) -> ComposedCard:
+    """Polish a dual-system daily insight from 八字流日 + 紫微流日 cues (NS-40).
+
+    Deterministic stand-in for LLM polish: merges both systems into a short
+    modern line while remaining agency-first (maps, not verdicts).
+    """
+    seed = (one_liner or "").strip()
+    dm = (day_master or "").strip()
+    gz = (day_ganzhi or "").strip()
+    god = (ten_god or "").strip()
+    palace = (liuri_palace or "").strip()
+    stars = (focus_stars or "").strip()
+
+    bazi_zh = ""
+    if dm and gz:
+        bazi_zh = f"{dm}遇流日{gz}"
+    elif dm:
+        bazi_zh = f"日主{dm}"
+    elif gz:
+        bazi_zh = f"流日{gz}"
+    if god:
+        if bazi_zh:
+            bazi_zh = f"{bazi_zh}·{god}"
+        else:
+            bazi_zh = f"流日{god}"
+
+    ziwei_zh = ""
+    if stars and palace:
+        ziwei_zh = f"{stars}入{palace}"
+    elif palace:
+        ziwei_zh = f"紫微流日宮在{palace}"
+    elif stars:
+        ziwei_zh = f"流日見{stars}"
+
+    if bazi_zh and ziwei_zh:
+        zh = f"{bazi_zh}；{ziwei_zh}。地圖不是判決——選一個焦點就好。"
+    elif seed:
+        zh = seed if seed.endswith(("。", "！", "？", ".")) else f"{seed}。"
+        if bazi_zh or ziwei_zh:
+            zh = f"{zh}{'；'.join(p for p in (bazi_zh, ziwei_zh) if p)}。"
+    else:
+        zh = "八字給節奏，紫微給場域——今天先照顧自己的界限。"
+
+    if rag_fragment_zh:
+        # Keep the polish short: append at most a concise grounded clause.
+        frag = rag_fragment_zh.strip().rstrip("。．")
+        if frag and frag not in zh:
+            zh = f"{zh.rstrip('。．')}——{frag}。"
+
+    en_bits: list[str] = []
+    if dm or gz or god:
+        en_bits.append(
+            "BaZi " + " · ".join(p for p in (dm, f"day {gz}" if gz else "", god) if p)
+        )
+    if stars and palace:
+        en_bits.append(f"Zi Wei {stars} in {palace}")
+    elif palace:
+        en_bits.append(f"Zi Wei palace {palace}")
+    elif stars:
+        en_bits.append(f"Zi Wei {stars}")
+    en = (
+        "; ".join(en_bits) + ". A map, not a verdict — pick one focus."
+        if en_bits
+        else "Today’s dual transit is a tempo cue, not a verdict—pick one focus."
+    )
+    if rag_fragment_en:
+        en = f"{en} {rag_fragment_en.strip()}".strip()
+
     return ComposedCard(text_zh=zh, text_en=en)

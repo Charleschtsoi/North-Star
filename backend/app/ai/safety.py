@@ -1,12 +1,15 @@
-"""Content safety for AI chart interpretations (NS-38 / Tech Spec §4.4).
+"""Content safety + moderation for AI copy (NS-38/40 / Tech Spec §4.4).
 
 Never predict death, serious illness, or use fear-based language.
 Reuses the morning-push fear lexicon and adds illness / fatalism terms.
+NS-40 adds an explicit moderation gate that *rejects* harmful outputs
+(instead of only silently scrubbing) and falls back to approved sample lines.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 from app.services.push_copy import FEAR_TERMS, contains_fear_language
 
@@ -37,7 +40,21 @@ ILLNESS_DEATH_TERMS: tuple[str, ...] = (
     "cancer",
 )
 
-_ALL_BANNED = tuple(dict.fromkeys((*FEAR_TERMS, *ILLNESS_DEATH_TERMS)))
+# Relationship destruction / guarantee clichés (Tech Spec §4.4 / NS-40).
+HARMFUL_RELATION_TERMS: tuple[str, ...] = (
+    "必分手",
+    "必定離婚",
+    "愛情必死",
+    "徹底完蛋",
+    "傾家蕩產",
+    "保證發財",
+    "必中大奖",
+    "不看會倒霉",
+)
+
+_ALL_BANNED = tuple(
+    dict.fromkeys((*FEAR_TERMS, *ILLNESS_DEATH_TERMS, *HARMFUL_RELATION_TERMS))
+)
 _BANNED_RE = re.compile(
     "|".join(re.escape(t) for t in _ALL_BANNED if t.strip()),
     re.IGNORECASE,
@@ -51,6 +68,15 @@ _SAFE_FALLBACK_EN = (
     "This placement reads more like a tempo cue than a verdict—"
     "tend your breath and boundaries before pushing outward."
 )
+
+
+@dataclass(frozen=True, slots=True)
+class ModerationResult:
+    """Outcome of the content-safety moderation gate."""
+
+    accepted: bool
+    text: str
+    reason: str | None = None
 
 
 def is_unsafe(text: str) -> bool:
@@ -71,3 +97,27 @@ def sanitize_interpretation(text: str, *, locale: str = "zh-TW") -> str:
     if not cleaned or is_unsafe(cleaned):
         return _SAFE_FALLBACK_EN if locale.startswith("en") else _SAFE_FALLBACK_ZH
     return cleaned
+
+
+def moderate_output(text: str, *, locale: str = "zh-TW") -> ModerationResult:
+    """Reject harmful outputs; replace with an approved sample-library fallback.
+
+    Unlike :func:`sanitize_interpretation`, this gate reports ``accepted=False``
+    when the draft fails safety so callers can log / QA the rejection.
+    """
+    from app.ai.sample_library import pick_safe_fallback
+
+    draft = (text or "").strip()
+    if not draft:
+        return ModerationResult(
+            accepted=False,
+            text=pick_safe_fallback(locale=locale),
+            reason="empty",
+        )
+    if is_unsafe(draft):
+        return ModerationResult(
+            accepted=False,
+            text=pick_safe_fallback(locale=locale),
+            reason="harmful_content",
+        )
+    return ModerationResult(accepted=True, text=draft, reason=None)

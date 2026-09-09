@@ -1,5 +1,13 @@
-"""AI interpretation layer for 紫微 star/palace cards (NS-38)."""
+"""AI interpretation layer — star/palace cards + dual-system daily insights."""
 
+from app.ai.daily_insight import (
+    DailyInsightResult,
+    DualTransitContext,
+    EN_GENERATION_STUBBED,
+    EN_STUB_NOTE,
+    extract_dual_transit_context,
+    generate_daily_insight,
+)
 from app.ai.service import (
     InterpretationResult,
     interpret_palace,
@@ -8,7 +16,13 @@ from app.ai.service import (
 )
 
 __all__ = [
+    "DailyInsightResult",
+    "DualTransitContext",
+    "EN_GENERATION_STUBBED",
+    "EN_STUB_NOTE",
     "InterpretationResult",
+    "extract_dual_transit_context",
+    "generate_daily_insight",
     "interpret_palace",
     "interpret_star",
     "reset_interpretation_cache",

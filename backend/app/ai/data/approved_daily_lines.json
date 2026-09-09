@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "description": "QA sample library of approved push/daily lines (NS-40). Tone: modern, philosophical, agency-first; Traditional Chinese primary.",
+  "lines": [
+    {
+      "id": "spec-bazi-01",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi"],
+      "text": "今天丙火沖你的壬水。別急著說服別人，先說服自己。",
+      "approved": true,
+      "source": "Product Spec §4.2"
+    },
+    {
+      "id": "spec-ziwei-01",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["ziwei"],
+      "text": "貪狼化忌入遷移宮——今天不適合出遠門，但適合向內探索。",
+      "approved": true,
+      "source": "Product Spec §4.2"
+    },
+    {
+      "id": "spec-dual-01",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "壬水遇貪狼化忌：你的慾望和本質在拉扯。選一個就好。",
+      "approved": true,
+      "source": "Product Spec §4.2"
+    },
+    {
+      "id": "spec-dual-02",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "今天廉貞化忌入你的夫妻宮，加上丙火沖壬水。別在今天談判感情的事。",
+      "approved": true,
+      "source": "Product Spec §3.3"
+    },
+    {
+      "id": "dual-agency-01",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "流日十神與紫微流日宮同時提醒：慢一點不是退縮，是把力氣留給真正重要的事。",
+      "approved": true,
+      "source": "NS-40 QA"
+    },
+    {
+      "id": "dual-agency-02",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "八字給節奏，紫微給場域——今天先照顧自己的界限，再決定要往外用力多少。",
+      "approved": true,
+      "source": "NS-40 QA"
+    },
+    {
+      "id": "dual-agency-03",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "今日一句：地圖不是判決。順著流日這股氣走，不必硬談不該硬談的事。",
+      "approved": true,
+      "source": "NS-40 QA"
+    },
+    {
+      "id": "en-stub-01",
+      "kind": "daily",
+      "locale": "en",
+      "systems": ["bazi", "ziwei"],
+      "text": "Today’s dual transit is a tempo cue, not a verdict—choose one focus and keep your boundaries.",
+      "approved": true,
+      "source": "NS-40 EN stub QA"
+    }
+  ]
+}

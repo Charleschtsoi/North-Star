@@ -1,3 +1,18 @@
+## 2026-09-09T16:05Z — Daily sync (NS-40 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-40](https://app.notion.com/p/3ab7161f126181b4a341db5582bdaa5c) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-40 AC vs backlog:** identical — no AC updates required
+  - Jinja2 prompt templates inject dual-chart transit context
+  - System prompt enforces tone + safety rules
+  - Moderation rejects harmful outputs
+  - Sample library of approved push/daily lines for QA
+  - zh-TW primary; en secondary generation path stubbed
+- **New stories in Notion not in backlog:** **NS-130**, **NS-131** appended (focus lens; Stories 「只帶一句」 composition)
+- **Files list for NS-40:** filled (was empty) with AI daily-insight modules + tests
+- **Current story:** NS-40 (depends_on [] ✅)
+- **Notion status:** NS-40 → In progress
+
 ## 2026-09-08T16:02Z — Daily sync (NS-39 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-39](https://app.notion.com/p/3ab7161f1261816283b3c5bd624a9f9c) + Tech Spec §4.4 RAG + Stories DB

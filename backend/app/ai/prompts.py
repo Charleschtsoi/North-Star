@@ -1,4 +1,4 @@
-"""Jinja2 prompt builder for star/palace/daily interpretation (NS-38/39)."""
+"""Jinja2 prompt builder for star/palace/daily interpretation (NS-38/39/40)."""
 
 from __future__ import annotations
 
@@ -71,8 +71,23 @@ def render_daily_prompt(
     shishen: str | None = None,
     locale: str = "zh-TW",
     rag_context: str = "",
+    transit_date: str | None = None,
+    day_master: str | None = None,
+    day_ganzhi: str | None = None,
+    ten_god: str | None = None,
+    ten_god_group: str | None = None,
+    liuri_palace: str | None = None,
+    focus_stars: str | None = None,
+    scores_summary: str | None = None,
+    yi_summary: str | None = None,
+    ji_summary: str | None = None,
 ) -> str:
-    """Render the daily insight prompt grounded in RAG fragments (NS-39)."""
+    """Render the dual-system daily insight prompt (NS-39/40).
+
+    Injects 八字流日 + 紫微流日 transit fields plus optional RAG fragments.
+    ``ziwei_star`` / ``ziwei_palace`` / ``shishen`` remain for NS-39 callers;
+    richer dual-chart fields are preferred when present.
+    """
     template = _env.get_template("daily_insight.j2")
     return template.render(
         one_liner=one_liner,
@@ -81,6 +96,16 @@ def render_daily_prompt(
         shishen=shishen or "",
         locale=locale,
         rag_context=rag_context,
+        transit_date=transit_date or "",
+        day_master=day_master or "",
+        day_ganzhi=day_ganzhi or "",
+        ten_god=ten_god or shishen or "",
+        ten_god_group=ten_god_group or "",
+        liuri_palace=liuri_palace or ziwei_palace or "",
+        focus_stars=focus_stars or ziwei_star or "",
+        scores_summary=scores_summary or "",
+        yi_summary=yi_summary or "",
+        ji_summary=ji_summary or "",
     )
 
 
