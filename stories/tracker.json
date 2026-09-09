@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-40",
+  "current_story": "NS-41",
   "status": "not_started",
   "completed_stories": [
     {
@@ -186,11 +186,16 @@
       "id": "NS-39",
       "completed_at": "2026-09-08T16:09:32Z",
       "branch": "feat/NS-39"
+    },
+    {
+      "id": "NS-40",
+      "completed_at": "2026-09-09T16:21:15Z",
+      "branch": "feat/NS-40"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-08T16:09:32Z",
-  "last_completed": "NS-39",
-  "note": "NS-39 completed; next NS-40 AI — dual-system daily insight prompts + safety",
-  "updated_at": "2026-09-08T16:09:32Z"
+  "last_sync_at": "2026-09-09T16:21:15Z",
+  "last_completed": "NS-40",
+  "note": "NS-40 completed; next NS-41 Design system — 水墨 tokens, type, motion",
+  "updated_at": "2026-09-09T16:21:15Z"
 }

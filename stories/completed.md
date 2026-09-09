@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-40: AI — dual-system daily insight prompts + safety
+- Completed: 2026-09-09
+- Branch: feat/NS-40 → merged to main (PR #42)
+- Files: backend/app/ai/daily_insight.py, sample_library.py, data/approved_daily_lines.json, prompts/composer/safety/templates, daily_batch wire-up, test_daily_insight_ns40.py
+- Notes: Jinja2 dual-transit prompts + system tone/safety; moderation rejects harmful outputs; approved push/daily QA library; zh-TW primary / EN stubbed; batch polish path. 14 new tests; full backend 235 green.
+
 ## NS-38: AI — star/palace interpretation cards
 - Completed: 2026-09-07
 - Branch: feat/NS-38 → merged to main (PR #40)
