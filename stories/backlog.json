@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-07T16:20:00Z",
+  "synced_at": "2026-09-10T16:05:32Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1031,7 +1031,18 @@
         "Iconography: line-art 水墨; unique glyphs for 十四主星"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Design/Theme.swift",
+        "ios/NorthStar/Design/InkMotion.swift",
+        "ios/NorthStar/Design/MajorStarIcons.swift",
+        "ios/NorthStar/Design/DesignTokens.swift",
+        "ios/NorthStar/Assets.xcassets/Ink.colorset/Contents.json",
+        "ios/NorthStar/Assets.xcassets/Cinnabar.colorset/Contents.json",
+        "ios/NorthStar/Assets.xcassets/Gold.colorset/Contents.json",
+        "ios/NorthStar/Assets.xcassets/Parchment.colorset/Contents.json",
+        "ios/NorthStarTests/DesignSystemTests.swift",
+        "backend/tests/test_design_system_ns41.py"
+      ],
       "epic": "12-Design System",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -1040,7 +1051,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181e5bdf8dbba0d1b1b7a",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-35",
@@ -3763,6 +3774,76 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d57161f126181e6a3bfd033ac0294c9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-132",
+      "title": "合盤 — invitee 「收到合盤邀請」 calm land → personal wow → informed accept",
+      "description": "As someone who receives a 北辰 合盤 invite, I want a calm land that shows my chart identity first and explains what accept means — so I can join a friendship for useful relationship guidance without feeling ambushed into contacts, OS permissions, or full 命盤 overshare.",
+      "acceptance": [
+        "Deep link / QR opens invitee land (繁中 primary) showing inviter display name + relationship intent (友情 default language; never “soulmate fate”)",
+        "If invitee has no chart: minimal birth capture or NS-122 draft resume → generate → personal identity wow (日主·命宮) before Accept CTA",
+        "If invitee already has a chart: skip capture; still show short identity confirm + 「接受後會怎樣」 before Accept",
+        "「接受後會怎樣」 copy states: dual 合盤摘要 unlocks; full 命盤 peek requires later mutual opt-in (NS-119); either can revoke (NS-90)",
+        "Accept calls NS-90 consent path; Not now / Close dismisses without guilt, without deleting invitee’s own chart, without contacts prompts",
+        "No mid-flow OS Contacts or Notification permission; no paywall on accepting the free first friendship",
+        "Analytics: hepan_invitee_land_open, hepan_invitee_wow_shown, hepan_invitee_accept, hepan_invitee_defer"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-35",
+        "NS-63",
+        "NS-92",
+        "NS-119",
+        "NS-93",
+        "NS-104"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d67161f1261812abfb7e3604d3d5506",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-133",
+      "title": "合盤 — 「何以如此」 dual provenance for 相處節奏 (八字×紫微 why)",
+      "description": "As a user reading 合盤 weather or 「今日相處」, I want a calm 「何以如此」 that shows how 八字 + 紫微 jointly support the guidance — so the social ritual feels trustworthy and curious, not a random compatibility percentage.",
+      "acceptance": [
+        "「何以如此」 control visible on 合盤 detail near weather / today glance (繁中 primary); English secondary optional",
+        "Sheet shows both systems when factors exist: ≥1 八字 bullet + ≥1 紫微 bullet (or explicit soft-diverge note if one side thin — never invent)",
+        "Copy is agency / weather language — no fate %, no 「不合該分手」, no medical/financial guarantees, no 神煞 fear list",
+        "Finite: one sheet, dismissible; no nested infinite “ask more” feed in MVP (Explore Q&A is separate)",
+        "Respects NS-119 scope: provenance explains summary dynamics, never dumps the friend’s raw birth strings or full palace grid",
+        "Free 1-friend MVP includes provenance (not a paywall teaser that hides the “real why”)",
+        "Analytics: hepan_why_open, hepan_why_complete, hepan_why_dual_shown",
+        "Soft link: optional 「在命盤看看」 only for self chart loci (NS-69 pattern); never deep-link into friend’s full chart unless NS-119 mutual opt-in"
+      ],
+      "depends_on": [
+        "NS-36",
+        "NS-105",
+        "NS-118",
+        "NS-91",
+        "NS-119",
+        "NS-102",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "AI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d67161f126181bdb7b1e7bd0f63518e",
       "status": "not_started"
     }
   ]
