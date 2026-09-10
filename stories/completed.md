@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-41: Design system — 水墨 tokens, type, motion
+- Completed: 2026-09-10
+- Branch: feat/NS-41 → merged to main (PR #43)
+- Files: DesignTokens.swift, Theme.swift, InkMotion.swift, MajorStarIcons.swift, Asset Catalog colorsets (Ink/Cinnabar/Gold/Parchment), DesignSystemTests.swift, test_design_system_ns41.py
+- Notes: Spec §4.1 tokens + Asset Catalog; Noto/PingFang/篆書 type contracts with fallbacks; dark default + light InkWash; Style modifiers; motion primitives (ink dissolve / 太極 / pillar flip / star shimmer); unique 十四主星 glyphs. 7 Linux smoke + XCTest; full backend 242 green. Synced NS-132/133 from Notion.
+
 ## NS-40: AI — dual-system daily insight prompts + safety
 - Completed: 2026-09-09
 - Branch: feat/NS-40 → merged to main (PR #42)

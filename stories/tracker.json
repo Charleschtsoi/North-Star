@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-41",
+  "current_story": "NS-35",
   "status": "not_started",
   "completed_stories": [
     {
@@ -191,11 +191,16 @@
       "id": "NS-40",
       "completed_at": "2026-09-09T16:21:15Z",
       "branch": "feat/NS-40"
+    },
+    {
+      "id": "NS-41",
+      "completed_at": "2026-09-10T16:09:52Z",
+      "branch": "feat/NS-41"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-09T16:21:15Z",
-  "last_completed": "NS-40",
-  "note": "NS-40 completed; next NS-41 Design system — 水墨 tokens, type, motion",
-  "updated_at": "2026-09-09T16:21:15Z"
+  "last_sync_at": "2026-09-10T16:09:52Z",
+  "last_completed": "NS-41",
+  "note": "NS-41 completed; next NS-35 合盤 — add friend + dual compatibility (1 friend MVP)",
+  "updated_at": "2026-09-10T16:09:52Z"
 }
