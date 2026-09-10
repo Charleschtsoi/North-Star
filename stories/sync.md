@@ -1,3 +1,19 @@
+## 2026-09-10T16:05Z — Daily sync (NS-41 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-41](https://app.notion.com/p/3ab7161f126181e5bdf8dbba0d1b1b7a) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-41 AC vs backlog:** identical — no AC updates required
+  - Tokens: 墨黑 `#1A1A1A`, 硃紅 `#C41E3A`, Gold `#D4AF37`, Parchment `#F5F0E8`
+  - Fonts: 思源宋體 / Noto Serif CJK · 蘋方 / PingFang · decorative 篆書
+  - Dark mode default (宣紙 on ink stone); light mode variant
+  - SwiftUI design tokens / Asset Catalog + shared Style modifiers
+  - Motion: ink dissolve, 太極 spinner, pillar flip, star shimmer
+  - Iconography: line-art 水墨; unique glyphs for 十四主星
+- **New stories in Notion not in backlog:** **NS-132**, **NS-133** appended (合盤 invitee land; 「何以如此」 dual provenance)
+- **Files list for NS-41:** filled (was empty) with Design + Assets + tests
+- **Current story:** NS-41 (depends_on [] ✅)
+- **Notion status:** NS-41 → In progress
+
 ## 2026-09-09T16:05Z — Daily sync (NS-40 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-40](https://app.notion.com/p/3ab7161f126181b4a341db5582bdaa5c) + Stories DB
