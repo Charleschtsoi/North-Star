@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-35",
-  "status": "in_progress",
+  "current_story": "NS-36",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -196,11 +196,16 @@
       "id": "NS-41",
       "completed_at": "2026-09-10T16:09:52Z",
       "branch": "feat/NS-41"
+    },
+    {
+      "id": "NS-35",
+      "completed_at": "2026-09-11T16:18:53Z",
+      "branch": "feat/NS-35"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-11T16:06:37Z",
-  "last_completed": "NS-41",
-  "note": "NS-35 in progress — 合盤 add friend + dual compatibility (1 friend MVP)",
-  "updated_at": "2026-09-11T16:06:37Z"
+  "last_sync_at": "2026-09-11T16:18:53Z",
+  "last_completed": "NS-35",
+  "note": "NS-35 completed; next NS-36 合盤 — scoring engine (八字 + 紫微)",
+  "updated_at": "2026-09-11T16:18:53Z"
 }

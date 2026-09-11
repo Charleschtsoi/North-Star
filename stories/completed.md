@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-35: 合盤 — add friend + dual compatibility (1 friend MVP)
+- Completed: 2026-09-11
+- Branch: feat/NS-35 → merged to main (PR #44)
+- Files: friendships API + compatibility_score, MatchHomeView, FriendshipDTOs, APIClient, MainTabView, MatchHomeTests, test_friendships_ns35.py
+- Notes: Username/QR friend invites; free 1-friend limit; mutual chart-share permissions; dual 八字+紫微 scores for 愛情/友情/事業夥伴. 14 new tests; full backend 256 green. Synced NS-134/135 from Notion.
+
 ## NS-41: Design system — 水墨 tokens, type, motion
 - Completed: 2026-09-10
 - Branch: feat/NS-41 → merged to main (PR #43)
