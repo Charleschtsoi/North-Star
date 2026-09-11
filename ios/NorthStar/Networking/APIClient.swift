@@ -210,6 +210,136 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - 合盤 friendships (NS-35)
+
+    func claimFriendUsername(
+        _ body: ClaimUsernameRequestBody,
+        accessToken: String
+    ) async throws -> ClaimUsernameResponseDTO {
+        let url = baseURL.appending(path: "friends/username")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ClaimUsernameResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func upsertFriendChart(
+        _ chart: ChartIdentityDTO,
+        accessToken: String
+    ) async throws -> ClaimUsernameResponseDTO {
+        let url = baseURL.appending(path: "friends/chart")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(UpsertFriendChartRequestBody(chart: chart))
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ClaimUsernameResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchFriends(accessToken: String) async throws -> FriendsBundleDTO {
+        let url = baseURL.appending(path: "friends")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(FriendsBundleDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func addFriend(
+        _ body: AddFriendRequestBody,
+        accessToken: String
+    ) async throws -> FriendshipEdgeDTO {
+        let url = baseURL.appending(path: "friends/add")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(FriendshipEdgeDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func respondFriend(
+        _ body: RespondFriendRequestBody,
+        accessToken: String
+    ) async throws -> FriendshipEdgeDTO {
+        let url = baseURL.appending(path: "friends/respond")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(FriendshipEdgeDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func updateFriendSharePermissions(
+        _ body: SharePermissionsRequestBody,
+        accessToken: String
+    ) async throws -> SharePermissionsResponseDTO {
+        let url = baseURL.appending(path: "friends/permissions")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PATCH"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(SharePermissionsResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func compareFriend(
+        _ body: CompareFriendRequestBody,
+        accessToken: String
+    ) async throws -> CompatibilityCompareDTO {
+        let url = baseURL.appending(path: "friends/compare")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(CompatibilityCompareDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - Profile settings (NS-37)
 
     func fetchProfileSettings(accessToken: String) async throws -> ProfileSettingsResponse {

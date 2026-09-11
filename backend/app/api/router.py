@@ -1,6 +1,16 @@
 from fastapi import APIRouter
 
-from app.api import auth, charts, daily, health, interpretation, profile, push, rag
+from app.api import (
+    auth,
+    charts,
+    daily,
+    friendships,
+    health,
+    interpretation,
+    profile,
+    push,
+    rag,
+)
 
 api_router = APIRouter()
 api_router.include_router(health.router)
@@ -11,3 +21,4 @@ api_router.include_router(push.router)
 api_router.include_router(profile.router)
 api_router.include_router(interpretation.router)
 api_router.include_router(rag.router)
+api_router.include_router(friendships.router)

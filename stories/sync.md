@@ -1,3 +1,18 @@
+## 2026-09-11T16:05Z — Daily sync (NS-35 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-35](https://app.notion.com/p/3ab7161f1261818abd7fc770c04caeea) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-35 AC vs backlog:** identical — no AC updates required
+  - Add friend via username or QR (contacts optional)
+  - Free: 1 friend comparison
+  - Dual score: 八字 + 紫微
+  - Categories: 愛情/友情/事業夥伴
+  - Permission model for sharing chart data
+- **New stories in Notion not in backlog:** **NS-134**, **NS-135** appended (白話先 jargon disclosure; 溫故 soft resurfacing)
+- **Files list for NS-35:** filled (was empty) with friendships API + dual score + MatchHomeView + tests
+- **Current story:** NS-35 (depends_on [] ✅)
+- **Notion status:** NS-35 → In progress
+
 ## 2026-09-10T16:05Z — Daily sync (NS-41 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-41](https://app.notion.com/p/3ab7161f126181e5bdf8dbba0d1b1b7a) + Stories DB
