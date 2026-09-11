@@ -1,0 +1,431 @@
+import SwiftUI
+import CoreImage.CIFilterBuiltins
+
+/// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 MVP).
+///
+/// Free plan: 1 friend comparison. Chart data is shared only after mutual
+/// permission grants (summary + 八字 and/or 紫微).
+struct MatchHomeView: View {
+    @EnvironmentObject private var environment: AppEnvironment
+
+    @State private var usernameDraft = ""
+    @State private var addUsername = ""
+    @State private var addQR = ""
+    @State private var bundle: FriendsBundleDTO?
+    @State private var selectedFriend: FriendListItemDTO?
+    @State private var selectedCategory: HepanCategory = .friendship
+    @State private var compareResult: CompatibilityCompareDTO?
+    @State private var shareBazi = true
+    @State private var shareZiwei = true
+    @State private var errorMessage: String?
+    @State private var busy = false
+    @State private var appear = false
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                InkWashBackground(accent: .northStarGold)
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 28) {
+                        header
+                        if let me = bundle?.me {
+                            identityCard(me)
+                            addFriendSection
+                            pendingSection
+                            friendsSection
+                            if let friend = selectedFriend {
+                                compareSection(friend)
+                            }
+                        } else {
+                            claimUsernameSection
+                        }
+                        if let errorMessage {
+                            Text(errorMessage)
+                                .font(NorthStarType.body(14))
+                                .foregroundStyle(Color.northStarCinnabar)
+                        }
+                    }
+                    .padding(.horizontal, 22)
+                    .padding(.top, 12)
+                    .padding(.bottom, 48)
+                    .opacity(appear ? 1 : 0)
+                }
+            }
+            .navigationBarHidden(true)
+            .task { await refresh() }
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.8)) { appear = true }
+            }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Brand.appName)
+                .font(NorthStarType.display(34))
+                .foregroundStyle(Color.northStarParchment)
+            Text("合盤")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+                .tracking(2)
+            Text("用八字與紫微一起看你們的相處節奏。免費版可合一位朋友。")
+                .font(NorthStarType.body(15))
+                .foregroundStyle(Color.northStarParchment.opacity(0.75))
+                .lineSpacing(4)
+        }
+    }
+
+    private var claimUsernameSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("設定使用者名稱")
+                .font(NorthStarType.display(22))
+                .foregroundStyle(Color.northStarParchment)
+            Text("朋友可用使用者名稱或掃描你的 QR 邀請加入。通訊錄為選用。")
+                .font(NorthStarType.body(14))
+                .foregroundStyle(Color.northStarParchment.opacity(0.7))
+            TextField("username", text: $usernameDraft)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.northStarInkElevated)
+                .foregroundStyle(Color.northStarParchment)
+            Button(busy ? "處理中…" : "確認") {
+                Task { await claimUsername() }
+            }
+            .buttonStyle(.plain)
+            .font(NorthStarType.body(16, weight: .medium))
+            .foregroundStyle(Color.northStarInk)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .background(Color.northStarGold)
+            .disabled(busy || usernameDraft.count < 3)
+        }
+    }
+
+    private func identityCard(_ me: ClaimUsernameResponseDTO) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("@\(me.username)")
+                .font(NorthStarType.display(24))
+                .foregroundStyle(Color.northStarParchment)
+            Text("QR 邀請")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+            if let image = qrImage(me.qrPayload) {
+                Image(uiImage: image)
+                    .interpolation(.none)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 160, height: 160)
+                    .padding(12)
+                    .background(Color.northStarParchment)
+            }
+            Text(me.qrPayload)
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarParchment.opacity(0.55))
+                .textSelection(.enabled)
+            Text("免費合盤上限：\(bundle?.freeFriendLimit ?? 1) 位朋友")
+                .font(NorthStarType.body(13))
+                .foregroundStyle(Color.northStarParchment.opacity(0.65))
+        }
+    }
+
+    private var addFriendSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("加入朋友")
+                .font(NorthStarType.display(22))
+                .foregroundStyle(Color.northStarParchment)
+            TextField("使用者名稱", text: $addUsername)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.northStarInkElevated)
+                .foregroundStyle(Color.northStarParchment)
+            Button("以使用者名稱加入") {
+                Task { await addFriend(username: addUsername, qr: nil) }
+            }
+            .buttonStyle(.plain)
+            .font(NorthStarType.body(15, weight: .medium))
+            .foregroundStyle(Color.northStarGold)
+            TextField("貼上 QR 內容", text: $addQR)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.northStarInkElevated)
+                .foregroundStyle(Color.northStarParchment)
+            Button("以 QR 加入") {
+                Task { await addFriend(username: nil, qr: addQR) }
+            }
+            .buttonStyle(.plain)
+            .font(NorthStarType.body(15, weight: .medium))
+            .foregroundStyle(Color.northStarGold)
+        }
+    }
+
+    @ViewBuilder
+    private var pendingSection: some View {
+        if let pending = bundle?.pendingIncoming, !pending.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("待確認邀請")
+                    .font(NorthStarType.display(20))
+                    .foregroundStyle(Color.northStarParchment)
+                ForEach(pending) { req in
+                    HStack {
+                        Text("@\(req.username)")
+                            .foregroundStyle(Color.northStarParchment)
+                        Spacer()
+                        Button("接受") {
+                            Task { await respond(to: req, accept: true) }
+                        }
+                        .foregroundStyle(Color.northStarGold)
+                        Button("婉拒") {
+                            Task { await respond(to: req, accept: false) }
+                        }
+                        .foregroundStyle(Color.northStarParchment.opacity(0.6))
+                    }
+                    .font(NorthStarType.body(15))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var friendsSection: some View {
+        if let friends = bundle?.friends {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("已合盤朋友")
+                    .font(NorthStarType.display(20))
+                    .foregroundStyle(Color.northStarParchment)
+                if friends.isEmpty {
+                    Text("還沒有朋友。用使用者名稱或 QR 邀請一位開始。")
+                        .font(NorthStarType.body(14))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.65))
+                } else {
+                    ForEach(friends) { friend in
+                        Button {
+                            selectedFriend = friend
+                            compareResult = nil
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("@\(friend.username)")
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                    Text(friend.canCompare ? "可合盤" : "需雙方開啟分享權限")
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarGold.opacity(0.85))
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(Color.northStarParchment.opacity(0.4))
+                            }
+                            .foregroundStyle(Color.northStarParchment)
+                            .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    private func compareSection(_ friend: FriendListItemDTO) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("與 @\(friend.username) 合盤")
+                .font(NorthStarType.display(22))
+                .foregroundStyle(Color.northStarParchment)
+
+            Text("分享權限（你的命盤）")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+            Toggle("分享八字", isOn: $shareBazi)
+                .tint(Color.northStarCinnabar)
+                .foregroundStyle(Color.northStarParchment)
+            Toggle("分享紫微", isOn: $shareZiwei)
+                .tint(Color.northStarCinnabar)
+                .foregroundStyle(Color.northStarParchment)
+            Button("更新分享權限") {
+                Task { await updatePermissions(for: friend) }
+            }
+            .font(NorthStarType.body(14, weight: .medium))
+            .foregroundStyle(Color.northStarGold)
+
+            Text("關係類型")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+            HStack(spacing: 10) {
+                ForEach(HepanCategory.allCases) { cat in
+                    Button(cat.rawValue) {
+                        selectedCategory = cat
+                    }
+                    .font(NorthStarType.body(13, weight: .medium))
+                    .foregroundStyle(
+                        selectedCategory == cat
+                            ? Color.northStarInk : Color.northStarParchment
+                    )
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(
+                        selectedCategory == cat
+                            ? Color.northStarGold : Color.northStarInkElevated
+                    )
+                }
+            }
+
+            Button(busy ? "計算中…" : "查看雙盤分數") {
+                Task { await compare(with: friend) }
+            }
+            .buttonStyle(.plain)
+            .font(NorthStarType.body(16, weight: .medium))
+            .foregroundStyle(Color.northStarInk)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .background(Color.northStarCinnabar)
+            .disabled(busy)
+
+            if let compareResult {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(compareResult.summaryZh)
+                        .font(NorthStarType.display(20))
+                        .foregroundStyle(Color.northStarParchment)
+                    Text("八字 \(compareResult.baziScore) · 紫微 \(compareResult.ziweiScore)")
+                        .font(NorthStarType.body(15))
+                        .foregroundStyle(Color.northStarGold)
+                    ForEach(HepanCategory.allCases) { cat in
+                        let score = compareResult.categories[cat.rawValue] ?? 0
+                        Text("\(cat.rawValue)：\(score)")
+                            .font(NorthStarType.body(14))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                    }
+                }
+                .padding(.top, 8)
+            }
+        }
+    }
+
+    // MARK: - Networking
+
+    @MainActor
+    private func refresh() async {
+        guard let token = environment.authSessionStore.bearerToken else {
+            errorMessage = "請先登入後使用合盤"
+            return
+        }
+        do {
+            bundle = try await environment.apiClient.fetchFriends(accessToken: token)
+            errorMessage = nil
+            if let chart = environment.chart {
+                let identity = ChartIdentityDTO(
+                    dayMasterStem: String(chart.identity.dayMaster.prefix(1)),
+                    dayMasterElement: chart.bazi.dayMaster.elementZh,
+                    mingGongStars: chart.identity.mingGongStars
+                )
+                _ = try? await environment.apiClient.upsertFriendChart(
+                    identity,
+                    accessToken: token
+                )
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func claimUsername() async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        busy = true
+        defer { busy = false }
+        do {
+            _ = try await environment.apiClient.claimFriendUsername(
+                ClaimUsernameRequestBody(username: usernameDraft, displayName: nil),
+                accessToken: token
+            )
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func addFriend(username: String?, qr: String?) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        busy = true
+        defer { busy = false }
+        do {
+            let body = AddFriendRequestBody(
+                username: username?.isEmpty == false ? username : nil,
+                qrPayload: qr?.isEmpty == false ? qr : nil
+            )
+            _ = try await environment.apiClient.addFriend(body, accessToken: token)
+            addUsername = ""
+            addQR = ""
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func respond(to req: PendingFriendRequestDTO, accept: Bool) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            _ = try await environment.apiClient.respondFriend(
+                RespondFriendRequestBody(requesterId: req.requesterId, accept: accept),
+                accessToken: token
+            )
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func updatePermissions(for friend: FriendListItemDTO) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            _ = try await environment.apiClient.updateFriendSharePermissions(
+                SharePermissionsRequestBody(
+                    friendId: friend.userId,
+                    shareSummary: true,
+                    shareBazi: shareBazi,
+                    shareZiwei: shareZiwei
+                ),
+                accessToken: token
+            )
+            await refresh()
+            if let refreshed = bundle?.friends.first(where: { $0.userId == friend.userId }) {
+                selectedFriend = refreshed
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func compare(with friend: FriendListItemDTO) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        busy = true
+        defer { busy = false }
+        do {
+            compareResult = try await environment.apiClient.compareFriend(
+                CompareFriendRequestBody(
+                    friendId: friend.userId,
+                    category: selectedCategory.rawValue
+                ),
+                accessToken: token
+            )
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func qrImage(_ payload: String) -> UIImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(payload.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage else { return nil }
+        let scaled = output.transformed(by: CGAffineTransform(scaleX: 8, y: 8))
+        let context = CIContext()
+        guard let cg = context.createCGImage(scaled, from: scaled.extent) else { return nil }
+        return UIImage(cgImage: cg)
+    }
+}

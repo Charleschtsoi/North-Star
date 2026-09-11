@@ -19,13 +19,9 @@ struct MainTabView: View {
                 .tabItem { Label(AppTab.daily.titleZh, systemImage: AppTab.daily.systemImage) }
                 .tag(AppTab.daily)
 
-            PlaceholderTabView(
-                title: AppTab.match.titleZh,
-                eyebrow: "PHASE 1",
-                bodyText: "加入一位朋友，用八字與紫微一起看你們的相處節奏。社交合盤即將開放。"
-            )
-            .tabItem { Label(AppTab.match.titleZh, systemImage: AppTab.match.systemImage) }
-            .tag(AppTab.match)
+            MatchHomeView()
+                .tabItem { Label(AppTab.match.titleZh, systemImage: AppTab.match.systemImage) }
+                .tag(AppTab.match)
 
             PlaceholderTabView(
                 title: AppTab.explore.titleZh,

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-10T16:05:32Z",
+  "synced_at": "2026-09-11T16:06:37Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1065,7 +1065,19 @@
         "Permission model for sharing chart data"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/services/friendships.py",
+        "backend/app/services/compatibility_score.py",
+        "backend/app/schemas/friendships.py",
+        "backend/app/api/friendships.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_friendships_ns35.py",
+        "ios/NorthStar/Models/FriendshipDTOs.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Views/MainTabView.swift",
+        "ios/NorthStarTests/MatchHomeTests.swift"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1074,7 +1086,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261818abd7fc770c04caeea",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-36",
@@ -3844,6 +3856,70 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d67161f126181bdb7b1e7bd0f63518e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-134",
+      "title": "Explore — 「白話先 · 想學再說」 progressive jargon disclosure",
+      "description": "As a beginner opening Explore glossary or a chart/Daily explain card, I want the first screen in plain modern 繁中 — with an optional 「想學再說」 expand into 干支 / 宮星 terms — so I feel guided today and can grow literacy without jargon walls or opaque black-box copy.",
+      "acceptance": [
+        "Every Explore glossary entry and every chart/Daily 「這是什麼」 explain card defaults to a 白話 block (≤80 words, Spec §4.2 tone, no fortune guarantees)",
+        "Secondary control 「想學再說 / Learn the terms」 expands in place to matching 術語 (e.g. 日主壬水、命宮貪狼) + one-line mechanic — not a new infinite article feed",
+        "Expanded state cites the user’s own placement when available (「在你的盤：…」); if missing, falls back to generic definition + link into NS-47/NS-68",
+        "Preference remembered per device: last mode (白話 / 術語) for subsequent cards in the same session; never force jargon on cold open",
+        "Dual-system cards show 白話 first for both lenses, then optional 術語 for 八字 and 紫微 separately",
+        "Telemetry: expand rate, time-on-card, return-to-Explore within 24h — no XP/streaks",
+        "Copy ban list enforced: fear FOMO, medical/financial guarantees, superstition marketplace CTAs"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-38",
+        "NS-95",
+        "NS-68"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3d77161f126181ea8762da97fa7252aa",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-135",
+      "title": "Explore — 「溫故」 soft resurfacing when a learned term reappears",
+      "description": "As someone who already finished an Explore micro-lesson or glossary expand on a term, I want a calm 「溫故」 moment when that same term reappears in today’s Daily or 命盤 — so literacy compounds into recognition and I reopen the app for “I know this,” not a new homework pile.",
+      "acceptance": [
+        "Client or backend stores a small learned_term_ids set when user completes NS-68 module step, NS-95 explain, NS-134 術語 expand, or NS-107 locate practice for that term",
+        "When Daily (or 命盤 highlight) references a term in learned_term_ids, show at most one day-bound 「溫故 · 你學過」 chip/card — never a stack",
+        "Tap opens a finite sheet: 白話 refresh (≤60 words) + optional 「再看術語」 (reuse NS-134) + CTA back to Daily; auto-dismiss path 「先回到今日」",
+        "Frequency caps: ≤1 溫故 surface/day; suppress if user already opened that term today; no push notification for 溫故 alone",
+        "Copy is recognition/anticipation only — never “you forgot,” streak loss, quiz fail, or homework guilt",
+        "If no learned terms intersect today’s content, show nothing (do not invent filler lessons)",
+        "Telemetry: 溫故 show → open → return-to-Daily; distinct from NS-64 / NS-121 events"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-64",
+        "NS-95",
+        "NS-68",
+        "NS-107",
+        "NS-134"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d77161f1261810ea547ef80e4137a94",
       "status": "not_started"
     }
   ]
