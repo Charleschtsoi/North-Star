@@ -11,13 +11,38 @@ CategoryLiteral = Literal["愛情", "友情", "事業夥伴"]
 
 
 class ChartIdentityBody(BaseModel):
-    """Lightweight dual-chart identity used for MVP scoring."""
+    """Dual-chart identity for 合盤 scoring (NS-35 + NS-36)."""
 
     day_master_stem: str | None = Field(default=None, description="日干, e.g. 壬")
     day_master_element: str | None = Field(default=None, description="日主五行, e.g. 水")
     ming_gong_stars: list[str] = Field(
         default_factory=list,
         description="命宮主星 list, e.g. [紫微, 天府]",
+    )
+    # NS-36 optional detail — unlocks 干支合沖刑害 / 夫妻宮 / 四化互飛.
+    stems: list[str] = Field(
+        default_factory=list,
+        description="四柱天干 list, e.g. [甲, 丙, 壬, 庚]",
+    )
+    branches: list[str] = Field(
+        default_factory=list,
+        description="四柱地支 list, e.g. [子, 寅, 午, 戌]",
+    )
+    pillars: list[str] = Field(
+        default_factory=list,
+        description="Optional 四柱 labels, e.g. [甲子, 丙寅, 壬午, 庚戌]",
+    )
+    spouse_palace_stars: list[str] = Field(
+        default_factory=list,
+        description="夫妻宮主星 list",
+    )
+    year_stem: str | None = Field(
+        default=None,
+        description="生年天干 for 四化互飛, e.g. 甲",
+    )
+    sihua: dict[str, str] | None = Field(
+        default=None,
+        description="Optional precomputed 四化 map, e.g. {化祿: 廉貞}",
     )
 
 

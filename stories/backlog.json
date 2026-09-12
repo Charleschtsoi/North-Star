@@ -1099,7 +1099,18 @@
         "Engine logic unit-tested"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/compatibility/__init__.py",
+        "backend/engine/compatibility/bazi_relations.py",
+        "backend/engine/compatibility/ziwei_relations.py",
+        "backend/engine/compatibility/scoring.py",
+        "backend/engine/tests/test_compatibility_ns36.py",
+        "backend/app/services/compatibility_score.py",
+        "backend/app/schemas/friendships.py",
+        "backend/tests/test_compatibility_ns36.py",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1108,7 +1119,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261813b8240cd6908e74ffd",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-42",
@@ -3920,6 +3931,131 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d77161f1261810ea547ef80e4137a94",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-136",
+      "title": "Onboarding — dual-core first-wow 「兩種視角」 beat (八字節奏 · 紫微領域)",
+      "description": "As a new user who just saw my 命盤 reveal, I want one calm beat that shows why 北辰 carries both 八字 and 紫微 — so I understand the dual identity before Daily.",
+      "acceptance": [
+        "Insert one finite post-reveal beat before NS-92 Daily handoff (after NS-24 animation + 日主·命宮 line)",
+        "Copy (繁中 primary / EN secondary): 八字 = 時間節奏 / 紫微 = 人生領域 — modern philosophical tone, no 大吉大利",
+        "Optional soft actions: 「先看八字」 / 「先看紫微」 open chart glance then return; primary continue = 「看看今日指引」",
+        "Beat is skippable via primary continue; never blocks Daily; no quiz, XP, or streak",
+        "No OS notification, Apple Sign In, friends, or paywall on this beat",
+        "Does not dump full 十二宮 or 十神 glossary — one breath only",
+        "Analytics: onboarding_dual_lens_shown, onboarding_dual_lens_peek_bazi, onboarding_dual_lens_peek_zwds, onboarding_dual_lens_continued",
+        "QA: Reduce Motion keeps copy readable; VoiceOver reads both lens lines + CTAs"
+      ],
+      "depends_on": [
+        "NS-24",
+        "NS-92"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d87161f1261811e8e08f8664036f1da",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-137",
+      "title": "Onboarding — birth place 「為何要出生地」 why-first + searchable city (no forced GPS)",
+      "description": "As a new user entering birth data, I want birth place asked with a clear why, via searchable city — so I can improve 真太陽時 accuracy without surrendering live location.",
+      "acceptance": [
+        "City step copy is why-first for 真太陽時 / 時辰校正 — 繁中 primary / EN secondary; calm, not fear",
+        "Primary input = searchable city / region list; do not require OS Location to continue",
+        "Optional 「用目前位置填入」 is secondary; denial never blocks onboarding",
+        "If user skips / unknown place: show honest reduced-precision note; never invent coordinates silently",
+        "Persist chosen place name + lat/lon (if known) into profile / draft",
+        "No notification, Apple, friends, or paywall on this step",
+        "Analytics: onboarding_city_shown, onboarding_city_selected, onboarding_city_skipped, onboarding_city_gps_tapped, onboarding_city_gps_denied",
+        "QA: VoiceOver reads why-copy; search works offline for top cities; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-108",
+        "NS-122",
+        "NS-123"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3d87161f1261814685b7ff21c3228027",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-138",
+      "title": "Retention — interactive widget 「今日已收」 App Intent (finite, no open)",
+      "description": "As someone who put 北辰 on the Home Screen, I want to mark today’s guidance as 「已收」 from the widget without opening the app.",
+      "acceptance": [
+        "WidgetKit AppIntent sets day-bound received for the ritual day-key",
+        "Intent perform() is fast, writes via App Group shared store, reloads timelines — does not openAppWhenRun",
+        "Widget UI: one primary interactive receipt control; after success, finite done state for that day",
+        "Shared state is the same source of truth as NS-78",
+        "Non-control tap still opens Daily; control tap never launches app solely to mark received",
+        "No streak count, flame, progress-to-reward bar, or don’t-break-the-chain copy",
+        "Marking received never requires paywall",
+        "Analytics: widget_mark_received, widget_mark_received_already_done",
+        "Home Screen medium is the MVP target"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d97161f12618181bdcbda980da42763",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-139",
+      "title": "Retention — mid-quiet 「今天就好」 return (≈7–13 days, no catch-up homework)",
+      "description": "As someone who quietly stepped away for about a week, I want to reopen 北辰 and land on today’s guidance only — with a kind one-line welcome.",
+      "acceptance": [
+        "Extend ReentryPolicy with mid-quiet band: default daysSilent ∈ [7, 13], configurable",
+        "Mid-quiet UI: one-shot welcome — 繁中 primary / EN secondary — never “你已離開 N 天”",
+        "Primary CTA → today’s Daily; sheet/banner dismissible; no paywall first frame",
+        "Explicitly omit NS-65 multi-bullet catch-up for this band",
+        "Do not use NS-71 long-chapter framing for mid-quiet",
+        "If Pause just ended, NS-124 wins over this band",
+        "Analytics: mid_quiet_reentry_shown, mid_quiet_reentry_continue, mid_quiet_reentry_dismiss",
+        "Finite: show at most once per return episode"
+      ],
+      "depends_on": [
+        "NS-65",
+        "NS-71",
+        "NS-124",
+        "NS-70",
+        "NS-63",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3d97161f126181a88286d877b9e3c431",
       "status": "not_started"
     }
   ]

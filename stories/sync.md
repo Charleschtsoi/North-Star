@@ -1,3 +1,17 @@
+## 2026-09-12T16:05Z — Daily sync (NS-36 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-36](https://app.notion.com/p/3ab7161f1261813b8240cd6908e74ffd) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-36 AC vs backlog:** identical — no AC updates required
+  - 八字: 五行互補, 天干合, 地支合/沖/刑/害
+  - 紫微: 命宮主星配對, 夫妻宮交叉, 四化互飛 (basic)
+  - Overall score + category breakdowns
+  - Engine logic unit-tested
+- **New stories in Notion not in backlog:** **NS-136, NS-137, NS-138, NS-139** appended
+- **Files list for NS-36:** filled (was empty) with compatibility engine + service bridge + tests
+- **Current story:** NS-36 (depends_on [] ✅)
+- **Notion status:** NS-36 → In progress
+
 ## 2026-09-11T16:05Z — Daily sync (NS-35 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-35](https://app.notion.com/p/3ab7161f1261818abd7fc770c04caeea) + Stories DB
