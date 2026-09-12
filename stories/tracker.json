@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-36",
+  "current_story": "NS-42",
   "status": "not_started",
   "completed_stories": [
     {
@@ -201,11 +201,16 @@
       "id": "NS-35",
       "completed_at": "2026-09-11T16:18:53Z",
       "branch": "feat/NS-35"
+    },
+    {
+      "id": "NS-36",
+      "completed_at": "2026-09-12T16:19:56Z",
+      "branch": "feat/NS-36"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-11T16:18:53Z",
-  "last_completed": "NS-35",
-  "note": "NS-35 completed; next NS-36 合盤 — scoring engine (八字 + 紫微)",
-  "updated_at": "2026-09-11T16:18:53Z"
+  "last_sync_at": "2026-09-12T16:19:56Z",
+  "last_completed": "NS-36",
+  "note": "NS-36 completed; next NS-42 Freemium entitlements — $7.99/mo soft paywall",
+  "updated_at": "2026-09-12T16:19:56Z"
 }

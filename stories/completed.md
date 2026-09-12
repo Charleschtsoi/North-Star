@@ -205,3 +205,10 @@
 - Branch: feat/NS-39 → merged to main (PR #41)
 - Files: backend/app/ai/rag/**, curated_corpus.json, prompts/templates, service.py, daily_batch.py, knowledge_chunk model, alembic 20260908_ns39, api/rag.py, tests/test_rag_ns39.py
 - Notes: Curated 紫微/八字 chunks by (star,palace,aspect)/十神; pgvector(64) migration + in-memory store; retrieval in daily+card prompts; expert review workflow. 17 new tests; backend suite 221 green. Synced NS-128/129 into backlog.
+
+## NS-36: 合盤 — scoring engine (八字 + 紫微)
+- Completed: 2026-09-12
+- Branch: feat/NS-36 → merged to main (PR #45)
+- Files: backend/engine/compatibility/*, backend/app/services/compatibility_score.py, backend/app/schemas/friendships.py, backend/engine/tests/test_compatibility_ns36.py, backend/tests/test_compatibility_ns36.py
+- Notes: Dual 合盤 relationship engine — 八字 五行互補/天干合/地支合沖刑害 + 紫微 命宮主星配對/夫妻宮交叉/四化互飛; overall + 愛情/友情/事業夥伴. 19 new tests; full suite 835 green. Synced NS-136–139 into backlog.
+
