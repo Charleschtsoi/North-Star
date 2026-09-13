@@ -1133,7 +1133,24 @@
         "Dual-system features remain available on free for 本命盤 (launch must-have)"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/services/entitlements.py",
+        "backend/app/schemas/entitlements.py",
+        "backend/app/api/entitlements.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_entitlements_ns42.py",
+        "ios/NorthStar/Models/EntitlementDTOs.swift",
+        "ios/NorthStar/Services/EntitlementStore.swift",
+        "ios/NorthStar/Views/SoftPaywallView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/BaZiInteractiveChartView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/App/AppEnvironment.swift",
+        "ios/NorthStarTests/EntitlementTests.swift",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "11-Premium",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1142,7 +1159,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181e39e94d8ae8a60ecb8",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-11",
@@ -4056,6 +4073,74 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d97161f126181a88286d877b9e3c431",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-140",
+      "title": "Morning — 「昨夜所念」 optional evening→morning anticipation handoff",
+      "description": "As someone who sometimes winds down with 北辰 at night, I want an optional one-line seed I leave for tomorrow to greet me calmly on the next morning open — so reopening Daily feels like a gentle continuation I chose, not a cold restart or a FOMO push.",
+      "acceptance": [
+        "Optional seed: one text field ≤40 字 (繁中) or ≤80 chars EN; placeholder e.g. 「明天想慢一點開始…」; default unset",
+        "Entry points (either/both): (a) NS-66 evening card before 「今晚已收」; (b) soft sheet after first NS-78 complete — always dismissible 「先不用」",
+        "Next local calendar morning unread Daily first-open shows seed once as secondary calm line labeled 「昨夜所念」 — tap dismisses; auto-clears after first morning impression or day rollover",
+        "No seed → zero UI chrome (no empty dashed box nag)",
+        "Seed is not a push payload, streak, score modifier, or paywall teaser",
+        "Settings → 晨間儀式 can clear pending seed; clearing removes morning line immediately",
+        "Copy agency tone — never guilt/missed-seed language; no medical/financial claims",
+        "Analytics: morning_seed_set, morning_seed_shown, morning_seed_dismissed, morning_seed_cleared (length bucket only — no raw free-text)"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-77",
+        "NS-99",
+        "NS-63",
+        "NS-78",
+        "NS-66",
+        "NS-111"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3da7161f12618138a7c0f12c4cab4327",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-141",
+      "title": "Morning — 「醒神漸顯」 half-awake staged first-open",
+      "description": "As a user who often opens 北辰 half-awake, I want today’s Daily to reveal in calm stages — identity + 「今日一句」 first, then depth only when I scroll or tap 「展開今日」 — so the ritual stays doable when willpower is low.",
+      "acceptance": [
+        "Staging applies only when: unread Daily + first open of local calendar day + local hour in configurable morning window (default 05:00–10:59); else full layout",
+        "Stage A (first paint): identity + 「今日一句」 + soft CTA cluster only — no score meters, 宜忌 lists, Explore promos, or paywall sheets",
+        "Stage B: scores, 宜忌, dual peek, micro-intent appear after scroll ~50% past Stage A or tap 「展開今日」",
+        "Optional ≤1.5s ink settle respects Reduce Motion",
+        "Settings → 晨間儀式: toggle 「醒神漸顯」 default ON; OFF = always full layout",
+        "Same-day re-open after complete still uses glance — staging never restarts a completed day",
+        "Analytics: morning_staged_open, morning_stage_b_expand, morning_stage_b_scroll",
+        "Copy 繁中 primary; never frames staging as a game level or streak unlock"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-63",
+        "NS-88",
+        "NS-89",
+        "NS-78",
+        "NS-98",
+        "NS-113"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3da7161f1261817e90b8e45254cf55a2",
       "status": "not_started"
     }
   ]

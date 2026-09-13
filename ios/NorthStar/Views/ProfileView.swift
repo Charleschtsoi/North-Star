@@ -3,6 +3,7 @@ import SwiftData
 
 struct ProfileView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var entitlements: EntitlementStore
     @EnvironmentObject private var preferences: AppPreferencesStore
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @Environment(\.modelContext) private var modelContext
@@ -13,6 +14,7 @@ struct ProfileView: View {
     @State private var showBirthEditor = false
     @State private var editorProfile: LocalUserProfile?
     @State private var showAddChart = false
+    @State private var showPaywall = false
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -153,6 +155,29 @@ struct ProfileView: View {
                                 }
                             }
 
+                            section("訂閱") {
+                                row(
+                                    "方案",
+                                    entitlements.isPremium ? "星命（進階）" : "免費"
+                                )
+                                row("價格", EntitlementDTO.lockedMonthlyPriceDisplay)
+                                if entitlements.isPremium {
+                                    Button {
+                                        Task { await entitlements.clearPremium() }
+                                    } label: {
+                                        Text("恢復免費（測試）")
+                                    }
+                                    .buttonStyle(NorthStarPrimaryButtonStyle())
+                                } else {
+                                    Button {
+                                        showPaywall = true
+                                    } label: {
+                                        Text("了解星命方案 · \(EntitlementDTO.lockedMonthlyPriceDisplay)")
+                                    }
+                                    .buttonStyle(NorthStarPrimaryButtonStyle())
+                                }
+                            }
+
                             section("帳號") {
                                 if environment.authSessionStore.isSignedIn {
                                     let user = environment.authSessionStore.session?.user
@@ -237,6 +262,13 @@ struct ProfileView: View {
                     Task { await environment.applyBirthDataChange(on: created) }
                 }
                 .environmentObject(preferences)
+            }
+            .sheet(isPresented: $showPaywall) {
+                SoftPaywallView(highlight: .fullTimelines)
+                    .environmentObject(entitlements)
+            }
+            .task {
+                await entitlements.refresh()
             }
         }
     }

@@ -1,3 +1,13 @@
+## 2026-09-13T16:05Z — Daily sync (NS-42 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-42](https://app.notion.com/p/3ab7161f126181e39e94d8ae8a60ecb8) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-42 AC vs backlog:** aligned to Notion — Free dual 本命盤 + daily + 1 friend + summaries; Premium gates timelines / unlimited friends / deep AI / 四化 overlays / cross-analysis; soft paywall **$7.99/mo**; entitlement → `premium_until`; dual 本命盤 stays free
+- **New stories in Notion not in backlog:** **NS-140, NS-141** appended
+- **Files list for NS-42:** filled (was empty) with entitlements API + soft paywall + tests
+- **Current story:** NS-42 (depends_on [] ✅)
+- **Notion status:** NS-42 → In progress
+
 ## 2026-09-12T16:05Z — Daily sync (NS-36 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-36](https://app.notion.com/p/3ab7161f1261813b8240cd6908e74ffd) + Stories DB

@@ -356,6 +356,62 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - Entitlements (NS-42)
+
+    func fetchEntitlements(accessToken: String) async throws -> EntitlementDTO {
+        let url = baseURL.appending(path: "entitlements")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(EntitlementDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func syncEntitlements(
+        _ body: EntitlementSyncRequestDTO,
+        accessToken: String
+    ) async throws -> EntitlementDTO {
+        let url = baseURL.appending(path: "entitlements/sync")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(EntitlementDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func checkEntitlementGate(
+        feature: String,
+        accessToken: String
+    ) async throws -> EntitlementGateDTO {
+        var components = URLComponents(
+            url: baseURL.appending(path: "entitlements/gate"),
+            resolvingAgainstBaseURL: false
+        )!
+        components.queryItems = [URLQueryItem(name: "feature", value: feature)]
+        var request = URLRequest(url: components.url!)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(EntitlementGateDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     func updateProfileSettings(
         accessToken: String,
         locale: String,

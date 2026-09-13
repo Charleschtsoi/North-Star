@@ -24,6 +24,8 @@ final class AppEnvironment: ObservableObject {
     let apiClient: APIClient
     let authSessionStore: AuthSessionStore
     let firebaseAuth: any FirebaseAuthWrapping
+    /// Freemium gates + soft paywall state (NS-42).
+    let entitlementStore: EntitlementStore
 
     var apiReachable: Bool {
         if case .healthy = healthStatus { return true }
@@ -62,9 +64,15 @@ final class AppEnvironment: ObservableObject {
     ) {
         self.stage = stage
         self.apiBaseURL = apiBaseURL
-        self.apiClient = apiClient ?? APIClient(baseURL: apiBaseURL)
-        self.authSessionStore = authSessionStore ?? AuthSessionStore.shared
+        let client = apiClient ?? APIClient(baseURL: apiBaseURL)
+        let session = authSessionStore ?? AuthSessionStore.shared
+        self.apiClient = client
+        self.authSessionStore = session
         self.firebaseAuth = firebaseAuth ?? FirebaseAuthFactory.make()
+        self.entitlementStore = EntitlementStore(
+            apiClient: client,
+            authSessionStore: session
+        )
     }
 
     static func bootstrap() -> AppEnvironment {
@@ -88,6 +96,7 @@ final class AppEnvironment: ObservableObject {
             )
             let session = try await apiClient.signInWithApple(body)
             authSessionStore.apply(session)
+            await entitlementStore.refresh()
             healthStatus = .healthy(service: Brand.appName, env: stage.rawValue)
             return true
         } catch {
@@ -102,6 +111,9 @@ final class AppEnvironment: ObservableObject {
         let token = authSessionStore.bearerToken
         authSessionStore.logout()
         authError = nil
+        await entitlementStore.clearPremium()
+        // Reset to free snapshot after local clear (ignore network).
+        await entitlementStore.refresh()
         guard let token else { return }
         _ = try? await apiClient.logout(accessToken: token)
     }
