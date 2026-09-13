@@ -212,3 +212,8 @@
 - Files: backend/engine/compatibility/*, backend/app/services/compatibility_score.py, backend/app/schemas/friendships.py, backend/engine/tests/test_compatibility_ns36.py, backend/tests/test_compatibility_ns36.py
 - Notes: Dual 合盤 relationship engine — 八字 五行互補/天干合/地支合沖刑害 + 紫微 命宮主星配對/夫妻宮交叉/四化互飛; overall + 愛情/友情/事業夥伴. 19 new tests; full suite 835 green. Synced NS-136–139 into backlog.
 
+## NS-42: Freemium entitlements — $7.99/mo soft paywall
+- Completed: 2026-09-13
+- Branch: feat/NS-42 → merged to main (PR #46)
+- Files: backend entitlements service/schemas/API + tests; iOS EntitlementDTOs/EntitlementStore/SoftPaywallView; Profile/BaZi/MatchHome gates; APIClient; AppEnvironment; NorthStarApp
+- Notes: Free keeps dual natal + daily + 1 friend + summaries; soft paywall shows $7.99/mo; sync via premium_until (StoreKit = NS-43). 16 entitlement tests; backend/tests 276 green. Synced NS-140/141 into backlog.
