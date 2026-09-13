@@ -18,6 +18,8 @@ struct BaZiInteractiveChartView: View {
     @State private var selectedDecadeIndex: Int = 0
     @State private var selectedAnnualYear: Int?
     @State private var selectedMonthlyIndex: Int?
+    @State private var showPaywall = false
+    @EnvironmentObject private var entitlements: EntitlementStore
 
     private var pattern: ChartPatternEngine.Snapshot {
         ChartPatternEngine.snapshot(for: natal)
@@ -70,6 +72,10 @@ struct BaZiInteractiveChartView: View {
         }
         .onAppear {
             bootstrapSelection()
+        }
+        .sheet(isPresented: $showPaywall) {
+            SoftPaywallView(highlight: .fullTimelines)
+                .environmentObject(entitlements)
         }
         .accessibilityIdentifier("bazi.interactiveChart")
     }
@@ -168,18 +174,36 @@ struct BaZiInteractiveChartView: View {
                     .foregroundStyle(Color.northStarParchment.opacity(0.45))
             }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(decades) { decade in
-                        decadeChip(decade, selected: decade.index == selectedDecadeIndex)
+            if entitlements.allows(.fullTimelines) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(decades) { decade in
+                            decadeChip(decade, selected: decade.index == selectedDecadeIndex)
+                        }
                     }
+                    .padding(.vertical, 2)
                 }
-                .padding(.vertical, 2)
-            }
-            .accessibilityIdentifier("bazi.dayunTimeline")
+                .accessibilityIdentifier("bazi.dayunTimeline")
 
-            if let decade = decades.first(where: { $0.index == selectedDecadeIndex }) {
-                drillDown(for: decade)
+                if let decade = decades.first(where: { $0.index == selectedDecadeIndex }) {
+                    drillDown(for: decade)
+                }
+            } else {
+                // Soft gate — natal 四柱 stays free; full 大運 drill-down is premium.
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("完整大運／流年時間軸屬於星命方案。")
+                        .font(NorthStarType.body(14))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.75))
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        Text("查看方案 · \(EntitlementDTO.lockedMonthlyPriceDisplay)")
+                            .font(NorthStarType.body(14, weight: .medium))
+                            .foregroundStyle(Color.northStarGold)
+                    }
+                    .accessibilityIdentifier("bazi.dayunPaywall")
+                }
+                .padding(.vertical, 8)
             }
         }
     }

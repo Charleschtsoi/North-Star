@@ -57,6 +57,7 @@ struct NorthStarApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(appEnvironment)
+                .environmentObject(appEnvironment.entitlementStore)
                 .environmentObject(navigation)
                 .environmentObject(chartSystems)
                 .environmentObject(preferences)

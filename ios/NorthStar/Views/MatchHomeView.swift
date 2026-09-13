@@ -20,6 +20,7 @@ struct MatchHomeView: View {
     @State private var errorMessage: String?
     @State private var busy = false
     @State private var appear = false
+    @State private var showPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -55,6 +56,10 @@ struct MatchHomeView: View {
             .task { await refresh() }
             .onAppear {
                 withAnimation(.easeOut(duration: 0.8)) { appear = true }
+            }
+            .sheet(isPresented: $showPaywall) {
+                SoftPaywallView(highlight: .unlimitedFriends)
+                    .environmentObject(environment.entitlementStore)
             }
         }
     }
@@ -347,6 +352,14 @@ struct MatchHomeView: View {
     @MainActor
     private func addFriend(username: String?, qr: String?) async {
         guard let token = environment.authSessionStore.bearerToken else { return }
+        if !environment.entitlementStore.allows(.unlimitedFriends) {
+            let accepted = bundle?.friends.count ?? 0
+            if accepted >= environment.entitlementStore.snapshot.freeFriendLimit {
+                showPaywall = true
+                errorMessage = "免費版可合一位朋友。升級星命方案可解鎖更多合盤。"
+                return
+            }
+        }
         busy = true
         defer { busy = false }
         do {
@@ -360,6 +373,11 @@ struct MatchHomeView: View {
             await refresh()
         } catch {
             errorMessage = error.localizedDescription
+            if error.localizedDescription.localizedCaseInsensitiveContains("limit")
+                || error.localizedDescription.contains("免費")
+            {
+                showPaywall = true
+            }
         }
     }
 
