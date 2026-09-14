@@ -1,0 +1,191 @@
+{
+  "algorithm": "NS-11 大運/流年/流月 vs engine self-consistency + classical direction rules",
+  "cases": [
+    {
+      "id": "alex_hk_male",
+      "note": "壬申 male → 陽男順行; month 丁未 → first 戊申",
+      "birth": {
+        "year": 1992,
+        "month": 7,
+        "day": 18,
+        "hour": 14,
+        "minute": 5,
+        "gender": "male",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "tz": "Asia/Hong_Kong"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "順行",
+        "year_stem_yang": true,
+        "start_age_rounded": 7,
+        "adjacent_jie_zh": "立秋",
+        "decades": [
+          {
+            "index": 0,
+            "label": "戊申",
+            "start_age": 7,
+            "end_age": 16,
+            "start_year": 1999
+          },
+          {
+            "index": 1,
+            "label": "己酉",
+            "start_age": 17,
+            "end_age": 26,
+            "start_year": 2009
+          },
+          {
+            "index": 2,
+            "label": "庚戌",
+            "start_age": 27,
+            "end_age": 36,
+            "start_year": 2019
+          },
+          {
+            "index": 3,
+            "label": "辛亥",
+            "start_age": 37,
+            "end_age": 46,
+            "start_year": 2029
+          }
+        ],
+        "current_decade_label": "庚戌",
+        "current_liunian_label": "甲辰",
+        "current_liunian_year": 2024,
+        "liuyue_yin_label": "丙寅"
+      }
+    },
+    {
+      "id": "alex_hk_female",
+      "note": "壬申 female → 陽女逆行; month 丁未 → first 丙午",
+      "birth": {
+        "year": 1992,
+        "month": 7,
+        "day": 18,
+        "hour": 14,
+        "minute": 5,
+        "gender": "female",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "tz": "Asia/Hong_Kong"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "逆行",
+        "year_stem_yang": true,
+        "start_age_rounded": 4,
+        "adjacent_jie_zh": "小暑",
+        "decades": [
+          {
+            "index": 0,
+            "label": "丙午",
+            "start_age": 4,
+            "end_age": 13,
+            "start_year": 1996
+          },
+          {
+            "index": 1,
+            "label": "乙巳",
+            "start_age": 14,
+            "end_age": 23,
+            "start_year": 2006
+          },
+          {
+            "index": 2,
+            "label": "甲辰",
+            "start_age": 24,
+            "end_age": 33,
+            "start_year": 2016
+          },
+          {
+            "index": 3,
+            "label": "癸卯",
+            "start_age": 34,
+            "end_age": 43,
+            "start_year": 2026
+          }
+        ],
+        "current_decade_label": "甲辰",
+        "current_liunian_year": 2024
+      }
+    },
+    {
+      "id": "jiazi_male_taipei",
+      "note": "甲子 male → 陽男順行",
+      "birth": {
+        "year": 1984,
+        "month": 5,
+        "day": 10,
+        "hour": 10,
+        "minute": 0,
+        "gender": "male",
+        "lat": 25.033,
+        "lng": 121.5654,
+        "tz": "Asia/Taipei"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "順行",
+        "year_stem_yang": true,
+        "start_age_rounded": 9,
+        "decades": [
+          {
+            "index": 0,
+            "label": "庚午",
+            "start_age": 9
+          },
+          {
+            "index": 1,
+            "label": "辛未",
+            "start_age": 19
+          },
+          {
+            "index": 2,
+            "label": "壬申",
+            "start_age": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "yichou_male_shanghai",
+      "note": "乙 year male → 陰男逆行",
+      "birth": {
+        "year": 1985,
+        "month": 8,
+        "day": 20,
+        "hour": 8,
+        "minute": 30,
+        "gender": "male",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "tz": "Asia/Shanghai"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "逆行",
+        "year_stem_yang": false,
+        "start_age_rounded": 4,
+        "decades": [
+          {
+            "index": 0,
+            "label": "癸未",
+            "start_age": 4
+          },
+          {
+            "index": 1,
+            "label": "壬午",
+            "start_age": 14
+          },
+          {
+            "index": 2,
+            "label": "辛巳",
+            "start_age": 24
+          }
+        ]
+      }
+    }
+  ]
+}

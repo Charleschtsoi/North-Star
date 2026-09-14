@@ -1,3 +1,18 @@
+## 2026-09-14T16:05Z — Daily sync (NS-11 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-11](https://app.notion.com/p/3ab7161f126181f08ca8f123bb47c055) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-11 AC vs backlog:** identical — no AC updates required
+  - 大運起運 from gender + year stem yin/yang
+  - Sequence of 10-year 大運 pillars
+  - 流年 for selected decade; 流月 for selected year
+  - Current period flagged
+  - Golden tests vs reference engine
+- **New stories in Notion not in backlog:** **NS-142, NS-143** appended
+- **Files list for NS-11:** filled (was empty) with `dayun.py` + reference JSON + tests
+- **Current story:** NS-11 (depends_on [] ✅)
+- **Notion status:** NS-11 → In progress
+
 ## 2026-09-13T16:05Z — Daily sync (NS-42 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-42](https://app.notion.com/p/3ab7161f126181e39e94d8ae8a60ecb8) + Stories DB
