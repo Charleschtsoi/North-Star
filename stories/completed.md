@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-11: 八字 — 大運 / 流年 / 流月 timeline
+- Completed: 2026-09-14
+- Branch: feat/NS-11 → merged to main (PR #47)
+- Files: backend/engine/bazi/dayun.py, bazi/__init__.py, data/bazi_dayun_reference.json, tests/test_bazi_dayun_ns11.py
+- Notes: 起運 from gender×year-stem yin/yang (陽男陰女順行); 節距÷3; 10-year 大運 from month pillar; 流年 + 五虎遁 流月; current decade/年/月 flags; 4 golden cases. 24 new tests; engine suite 599 green. Synced NS-142/143 from Notion.
+
 ## NS-35: 合盤 — add friend + dual compatibility (1 friend MVP)
 - Completed: 2026-09-11
 - Branch: feat/NS-35 → merged to main (PR #44)
