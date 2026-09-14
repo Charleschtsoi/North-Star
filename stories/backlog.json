@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-11T16:06:37Z",
+  "synced_at": "2026-09-14T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1173,7 +1173,12 @@
         "Golden tests vs reference engine"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/bazi/dayun.py",
+        "backend/engine/bazi/__init__.py",
+        "backend/engine/data/bazi_dayun_reference.json",
+        "backend/engine/tests/test_bazi_dayun_ns11.py"
+      ],
       "epic": "2-BaZi Engine",
       "phase": "Phase 1 MVP",
       "priority": "P0",
@@ -1181,7 +1186,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181f08ca8f123bb47c055",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-12",
@@ -4141,6 +4146,77 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3da7161f1261817e90b8e45254cf55a2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-142",
+      "title": "Push — interruption level Passive default · never Time Sensitive / Critical for Daily",
+      "description": "As someone who keeps Focus / Sleep / Reduce Interruptions on, I want 北辰’s morning guidance nudge to arrive as a calm, non-breakthrough alert — never as Time Sensitive or Critical — so I trust notifications enough to leave them on.",
+      "acceptance": [
+        "Define PushInterruptionPolicy: Daily morning + evening guidance → passive by default; Active only if product later proves a need — still never Time Sensitive / Critical for guidance",
+        "APNs payload always sets interruption-level explicitly",
+        "Local UNMutableNotificationContent.interruptionLevel matches remote policy",
+        "Xcode: do not enable Time Sensitive Notifications entitlement for guidance; do not request Critical Alerts entitlement",
+        "QA: with Sleep / DND / Reduce Interruptions Focus on, guidance does not breakthrough",
+        "Settings copy (繁中): 北辰「不會用緊急通知打斷你」 next to notification prefs",
+        "Analytics: push_interruption_level dimension; alert if guidance tagged time-sensitive/critical",
+        "Regression: NS-101 payload + NS-61 caps + NS-128 quiet defer still apply"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-61",
+        "NS-75",
+        "NS-101",
+        "NS-128",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/3db7161f126181c78bfbe4eacbc193fc",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-143",
+      "title": "Push — 「稍後再看」 snooze to next calm window (agency defer, not mute guilt)",
+      "description": "As someone who got the morning nudge at a busy moment, I want a one-tap 「稍後再看」 that reschedules today’s guidance to the next calm window — without turning notifications off or feeling punished — so I keep the ritual instead of disabling the app.",
+      "acceptance": [
+        "Notification category action (and matching in-app control): 「稍後再看」 + default open Daily",
+        "Same ritual local day: at most one snooze reschedule; second ignore → NS-114 cooldown",
+        "Reschedule target = next calm window: max(now + defaultOffset, quietHoursEnd, ritualClock) in timezone_iana",
+        "If Daily already completed: snooze hidden / no-ops",
+        "Copy 繁中: 「稍後再看」 / 「等一下再提醒我」 — no FOMO",
+        "After snooze fires: still Passive (NS-142); NS-101 payload; max two attempts same ritual day",
+        "Analytics: push_snooze_tapped, push_snooze_delivered",
+        "Settings: optional short explanation; snooze does not require new OS permission"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-61",
+        "NS-87",
+        "NS-100",
+        "NS-101",
+        "NS-114",
+        "NS-128",
+        "NS-142",
+        "NS-50",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3db7161f126181e88e2bded9c056e664",
       "status": "not_started"
     }
   ]
