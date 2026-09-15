@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-19: 紫微 — 大限 / 流年 / 流月 / 流日 transits
+- Completed: 2026-09-15
+- Branch: feat/NS-19 → merged to main (PR #48)
+- Files: `backend/engine/ziwei/transits.py`, `backend/engine/ziwei/__init__.py`, `backend/engine/data/ziwei_transits_reference.json`, `backend/engine/tests/test_ziwei_transits_ns19.py`
+- Notes: 大限方向 = gender×年干陰陽; 起限虛歲 = 五行局; palace 逆布 for 大限/流年/流月/流日; transit 四化 (中州); current flags; 流時 Phase 2. 28 new tests; engine suite 627 green. Notion MCP unavailable this run — status update skipped.
+
+
 ## NS-11: 八字 — 大運 / 流年 / 流月 timeline
 - Completed: 2026-09-14
 - Branch: feat/NS-11 → merged to main (PR #47)

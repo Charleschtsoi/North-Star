@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-19",
+  "current_story": "NS-24",
   "status": "not_started",
   "completed_stories": [
     {
@@ -216,11 +216,16 @@
       "id": "NS-11",
       "completed_at": "2026-09-14T16:11:24Z",
       "branch": "feat/NS-11"
+    },
+    {
+      "id": "NS-19",
+      "completed_at": "2026-09-15T16:12:43Z",
+      "branch": "feat/NS-19"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-14T16:11:24Z",
-  "last_completed": "NS-11",
-  "note": "NS-11 completed; next NS-19 紫微 — 大限 / 流年 / 流月 / 流日 transits",
-  "updated_at": "2026-09-14T16:11:24Z"
+  "last_sync_at": "2026-09-15T16:12:43Z",
+  "last_completed": "NS-19",
+  "note": "NS-19 completed; next NS-24 Onboarding — dual chart reveal animation",
+  "updated_at": "2026-09-15T16:12:43Z"
 }
