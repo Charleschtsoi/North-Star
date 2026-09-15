@@ -1,0 +1,193 @@
+{
+  "algorithm": "NS-19 大限/流年/流月/流日 — gender×年干方向 + 五行局起限; branch→palace; 中州四化",
+  "mvp_note": "本命+大限+流年 required; 流月/流日 helpers included; 流時 = Phase 2",
+  "meta": {
+    "bureau_start_ages": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6
+    },
+    "direction_matrix": [
+      {
+        "gender": "male",
+        "stem": "甲",
+        "forward": true
+      },
+      {
+        "gender": "female",
+        "stem": "乙",
+        "forward": true
+      },
+      {
+        "gender": "male",
+        "stem": "乙",
+        "forward": false
+      },
+      {
+        "gender": "female",
+        "stem": "甲",
+        "forward": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "alex_hk_male",
+      "note": "壬申 male 陽男順行; 木三局; 命宮子",
+      "birth": {
+        "year": 1992,
+        "month": 7,
+        "day": 18,
+        "hour": 14,
+        "minute": 5,
+        "gender": "male",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "tz": "Asia/Hong_Kong"
+      },
+      "chart": {
+        "year_stem": "壬",
+        "year_stem_index": 8,
+        "ming_gong_position": 0,
+        "bureau_number": 3,
+        "bureau_name_zh": "木三局"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "順行",
+        "start_age": 3,
+        "reference_age": 33,
+        "decades": [
+          {
+            "index": 0,
+            "label": "壬子",
+            "start_age": 3,
+            "end_age": 12,
+            "start_year": 1994,
+            "life_branch_index": 0,
+            "stem_index": 8
+          },
+          {
+            "index": 1,
+            "label": "癸丑",
+            "start_age": 13,
+            "end_age": 22,
+            "start_year": 2004,
+            "life_branch_index": 1,
+            "stem_index": 9
+          },
+          {
+            "index": 2,
+            "label": "壬寅",
+            "start_age": 23,
+            "end_age": 32,
+            "start_year": 2014,
+            "life_branch_index": 2,
+            "stem_index": 8
+          },
+          {
+            "index": 3,
+            "label": "癸卯",
+            "start_age": 33,
+            "end_age": 42,
+            "start_year": 2024,
+            "life_branch_index": 3,
+            "stem_index": 9
+          }
+        ],
+        "current_daxian_label": "癸卯",
+        "current_liunian_label": "甲辰",
+        "current_liunian_year": 2024,
+        "current_liuyue_label": "庚午",
+        "current_liuri_label": "庚戌",
+        "current_daxian_sihua": {
+          "lu": "破軍",
+          "quan": "巨門",
+          "ke": "太陰",
+          "ji": "貪狼"
+        },
+        "current_daxian_life_branch_index": 3
+      }
+    },
+    {
+      "id": "alex_hk_female",
+      "note": "壬申 female 陽女逆行; 木三局; 命宮子",
+      "birth": {
+        "year": 1992,
+        "month": 7,
+        "day": 18,
+        "hour": 14,
+        "minute": 5,
+        "gender": "female",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "tz": "Asia/Hong_Kong"
+      },
+      "chart": {
+        "year_stem": "壬",
+        "year_stem_index": 8,
+        "ming_gong_position": 0,
+        "bureau_number": 3,
+        "bureau_name_zh": "木三局"
+      },
+      "reference": "2024-06-15T12:00:00+08:00",
+      "expected": {
+        "direction_zh": "逆行",
+        "start_age": 3,
+        "reference_age": 33,
+        "decades": [
+          {
+            "index": 0,
+            "label": "壬子",
+            "start_age": 3,
+            "end_age": 12,
+            "start_year": 1994,
+            "life_branch_index": 0,
+            "stem_index": 8
+          },
+          {
+            "index": 1,
+            "label": "辛亥",
+            "start_age": 13,
+            "end_age": 22,
+            "start_year": 2004,
+            "life_branch_index": 11,
+            "stem_index": 7
+          },
+          {
+            "index": 2,
+            "label": "庚戌",
+            "start_age": 23,
+            "end_age": 32,
+            "start_year": 2014,
+            "life_branch_index": 10,
+            "stem_index": 6
+          },
+          {
+            "index": 3,
+            "label": "己酉",
+            "start_age": 33,
+            "end_age": 42,
+            "start_year": 2024,
+            "life_branch_index": 9,
+            "stem_index": 5
+          }
+        ],
+        "current_daxian_label": "己酉",
+        "current_liunian_label": "甲辰",
+        "current_liunian_year": 2024,
+        "current_liuyue_label": "庚午",
+        "current_liuri_label": "庚戌",
+        "current_daxian_sihua": {
+          "lu": "武曲",
+          "quan": "貪狼",
+          "ke": "天梁",
+          "ji": "文曲"
+        },
+        "current_daxian_life_branch_index": 9
+      }
+    }
+  ]
+}
