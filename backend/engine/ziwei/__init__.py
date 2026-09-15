@@ -8,6 +8,7 @@ Submodules
 - ``auxiliary_stars`` — 輔星 / 煞星 placement (NS-16)
 - ``sihua`` — 四化飛星 (中州派 birth-year 祿權科忌) (NS-17)
 - ``brightness`` — 星曜亮度 lookup (廟旺得利平不陷) (NS-18)
+- ``transits`` — 大限 / 流年 / 流月 / 流日 overlays (NS-19)
 - ``chart`` — full 紫微 chart cast for dual-chart API
 - ``dingpan`` — 定盤輔助 adjacent 時辰 comparison (NS-23)
 """
@@ -83,6 +84,23 @@ from engine.ziwei.sihua import (
     tag_stars_with_sihua,
     zhongzhou_table,
 )
+from engine.ziwei.transits import (
+    DaxianDecade,
+    TransitOverlay,
+    ZiWeiTransitError,
+    ZiWeiTransitTimeline,
+    build_daxian_timeline,
+    build_transits_from_chart,
+    daxian_direction,
+    flag_current_periods,
+    liunian_for_decade,
+    liuri_for_date,
+    liuyue_for_year,
+    overlay_for_daxian,
+    overlay_for_period,
+    rotate_palaces_from_life_branch,
+    serialize_timeline,
+)
 
 __all__ = [
     "AUXILIARY_STARS_ZH",
@@ -96,6 +114,7 @@ __all__ = [
     "AuxStarPlacement",
     "AuxiliaryStarChart",
     "BrightnessChart",
+    "DaxianDecade",
     "DingpanError",
     "DingpanVariant",
     "MajorStarChart",
@@ -105,27 +124,40 @@ __all__ = [
     "SiHuaTransform",
     "StarBrightness",
     "StarPlacement",
+    "TransitOverlay",
     "WuXingJu",
     "ZiWeiChart",
     "ZiWeiChartError",
+    "ZiWeiTransitError",
+    "ZiWeiTransitTimeline",
     "adjacent_shichen_indices",
     "annotate_major_stars",
     "brightness_levels_catalog",
     "brightness_table",
+    "build_daxian_timeline",
+    "build_transits_from_chart",
     "cast_ziwei_chart",
     "compare_adjacent_shichen",
     "compute_sihua",
+    "daxian_direction",
     "determine_bureau",
+    "flag_current_periods",
     "life_palace_ganzhi",
+    "liunian_for_decade",
+    "liuri_for_date",
+    "liuyue_for_year",
     "locate_body_palace",
     "locate_life_palace",
     "locate_tianfu",
     "locate_ziwei",
     "layout_palaces",
     "lookup_brightness",
+    "overlay_for_daxian",
+    "overlay_for_period",
     "place_auxiliary_stars",
     "place_major_stars",
     "representative_hour_for_shichen",
+    "rotate_palaces_from_life_branch",
     "school_catalog",
     "serialize_auxiliary_stars",
     "serialize_brightness",
@@ -134,6 +166,7 @@ __all__ = [
     "serialize_major_stars",
     "serialize_palace_layout",
     "serialize_sihua",
+    "serialize_timeline",
     "serialize_ziwei_chart",
     "star_set_catalog",
     "tag_stars_with_brightness",

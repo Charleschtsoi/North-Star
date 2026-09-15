@@ -1,3 +1,18 @@
+## 2026-09-15T16:05Z — Daily sync (NS-19 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-19](https://app.notion.com/p/3ab7161f126181c2a4bdd6fd5d011885) + local `stories/backlog.json`
+- **Notion MCP:** namespace reported `ready` but **no tools exposed** this run (`GetDynamicTools` → empty; `CallDynamicTool` → server missing). Spec page HTML fetch returned shell only (no AC text). **Unable to live-diff Notion** — used local backlog AC (last synced 2026-09-14; `notion_spec_last_edited` still `2026-08-10T07:49:09.840Z`).
+- **NS-19 AC vs backlog:** unchanged
+  - 大限 start + direction from gender + 五行局
+  - Palace rotation for 大限 / 流年 / 流月 / 流日
+  - Transit 四化 for selected period
+  - Current periods flagged for daily reading
+  - MVP: 本命+大限+流年 required; 流時 = Phase 2
+- **New stories in Notion not in backlog:** not checked (MCP unavailable) — no append
+- **Files list for NS-19:** filled (was empty) with `transits.py` + reference JSON + tests + `__init__` exports
+- **Current story:** NS-19 (depends_on [] ✅)
+- **Notion status:** deferred to Step 9 if MCP recovers; else note in completion log
+
 ## 2026-09-14T16:05Z — Daily sync (NS-11 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-11](https://app.notion.com/p/3ab7161f126181f08ca8f123bb47c055) + Stories DB
