@@ -11,7 +11,7 @@
 - **New stories in Notion not in backlog:** not checked (MCP unavailable) — no append
 - **Files list for NS-19:** filled (was empty) with `transits.py` + reference JSON + tests + `__init__` exports
 - **Current story:** NS-19 (depends_on [] ✅)
-- **Notion status:** deferred to Step 9 if MCP recovers; else note in completion log
+- **Notion status:** NS-19 → Done (ACs checked + completion notes); MCP recovered mid-run
 
 ## 2026-09-14T16:05Z — Daily sync (NS-11 run)
 
