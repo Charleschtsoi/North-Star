@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-15T16:12:43Z",
+  "synced_at": "2026-09-16T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1248,7 +1248,14 @@
         "Loading/error states; reduced-motion support"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Onboarding/DualChartRevealModel.swift",
+        "ios/NorthStar/Views/DualChartRevealView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStarTests/DualChartRevealTests.swift",
+        "backend/tests/test_dual_chart_reveal_ns24.py",
+        "backend/tests/test_onboarding_ns22.py"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1257,7 +1264,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181dc9267c0b4d1afc7ea",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-30",
@@ -4222,6 +4229,77 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3db7161f126181e88e2bded9c056e664",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-144",
+      "title": "Daily — 「難日天氣」 hard-day composition (useful friction, never cruelty)",
+      "description": "As someone opening 每日 on a challenging day, I want the card to name 難日天氣 with useful friction — one concrete frame + one optional gentle move — so I feel oriented, not beaten up or doomed.",
+      "acceptance": [
+        "Define HardDaySignal from existing Daily payload (e.g. ≥2 meters in low band or primary 忌 present) — document thresholds; no new casino UI",
+        "Hard-day layout: calm weather framing + one concrete lead sentence + one 「可選」 move; ban strings like 「今天什麼都別做」「大凶」「你注定」 and Co-Star-style totalizing doom",
+        "Low meters use muted weather chrome (NS-88), never red-alert strobing, countdown, or streak-at-risk",
+        "忌 items render only via NS-89 「緩一緩」 agency labels — never as fate bans or fear FOMO sharebait",
+        "Hard-day copy still offers optional NS-102 provenance; never medical/financial guarantees",
+        "Free tier: hard-day path fully readable (NS-116)",
+        "QA fixture pack: ≥5 hard-day + ≥5 soft-day golden screens; moderation rejects cruelty samples",
+        "Analytics (NS-50): daily_hard_day_shown, daily_hard_day_optional_move_tapped"
+      ],
+      "depends_on": [
+        "NS-40",
+        "NS-88",
+        "NS-89",
+        "NS-102",
+        "NS-99",
+        "NS-116",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3dc7161f12618111a5f4dd332d4ddfdf",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-145",
+      "title": "Daily — 「這句留下」 private bookmark of 今日一句 (same-day return)",
+      "description": "As someone who found today’s 「今日一句」 useful, I want an optional 「這句留下」 private bookmark so I can glance it again later today — without sharing, without a second fortune, and without social pressure.",
+      "acceptance": [
+        "Control labeled 「這句留下」 / 「已留下」 (繁中 primary); sits near 「今日一句」 without blocking first paint (NS-99)",
+        "Toggle stores bookmarkedDailyLine + day-key (NS-113); clearing unbookmarks; max one line per day",
+        "Bookmark is private local (or user-scoped sync later); never auto-posts, never appears in 合盤",
+        "Same-day re-open path shows kept line once in calm glance; not a second full Daily generation",
+        "No streak / XP / “you didn’t keep yesterday”; no push “reopen your line” FOMO",
+        "Soft optional: if evening card available, show kept line as context — user can dismiss; does not replace NS-140 authored seed",
+        "Free tier fully available (NS-116)",
+        "Analytics (NS-50): daily_line_bookmark_set, daily_line_bookmark_cleared, daily_line_bookmark_reshown"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-98",
+        "NS-113",
+        "NS-66",
+        "NS-140",
+        "NS-103",
+        "NS-50",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3dc7161f1261816f982be0b06838f2f2",
       "status": "not_started"
     }
   ]

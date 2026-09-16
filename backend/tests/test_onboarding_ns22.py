@@ -28,7 +28,10 @@ def test_splash_welcome_birth_data_screens() -> None:
     assert "birthTimeStep" in text
     assert "cityStep" in text
     assert "dingpanStep" in text
-    assert "totalSteps = 7" in text
+    # NS-24 adds dual-chart reveal after 定盤 (Splash…定盤 + reveal = 8).
+    assert "totalSteps = 8" in text
+    assert "DualChartRevealView" in text
+    assert "revealStep" in text
 
 
 def test_app_icon_is_1024_rgb_png() -> None:
