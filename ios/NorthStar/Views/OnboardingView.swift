@@ -27,9 +27,13 @@ struct OnboardingView: View {
     @State private var appear = false
     @State private var validationHint: String?
     @State private var dingpanRequest: ChartGenerateRequest?
+    @StateObject private var revealController = DualChartRevealController()
+    /// Draft profile held through the dual-chart reveal before marking onboarding complete (NS-24).
+    @State private var pendingProfile: LocalUserProfile?
 
-    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助
-    private let totalSteps = 7
+    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示
+    private let totalSteps = 8
+    private let revealStep = 7
 
     private var filteredCities: [BirthCity] {
         BirthCity.search(cityQuery)
@@ -75,25 +79,35 @@ struct OnboardingView: View {
                 progress
                     .padding(.top, 16)
                     .opacity(step <= 1 ? 0 : 1)
-                Group {
-                    switch step {
-                    case 0: splashStep
-                    case 1: welcomeStep
-                    case 2: genderStep
-                    case 3: birthDateStep
-                    case 4: birthTimeStep
-                    case 5: cityStep
-                    default: dingpanStep
+                if step == revealStep {
+                    DualChartRevealView(
+                        controller: revealController,
+                        onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
+                        onContinue: { Task { await completeAfterReveal() } }
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(.opacity)
+                } else {
+                    Group {
+                        switch step {
+                        case 0: splashStep
+                        case 1: welcomeStep
+                        case 2: genderStep
+                        case 3: birthDateStep
+                        case 4: birthTimeStep
+                        case 5: cityStep
+                        default: dingpanStep
+                        }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.horizontal, 24)
+                    .id(step)
+                    .transition(.asymmetric(
+                        insertion: .opacity.combined(with: .move(edge: .trailing)),
+                        removal: .opacity.combined(with: .move(edge: .leading))
+                    ))
+                    footer
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .padding(.horizontal, 24)
-                .id(step)
-                .transition(.asymmetric(
-                    insertion: .opacity.combined(with: .move(edge: .trailing)),
-                    removal: .opacity.combined(with: .move(edge: .leading))
-                ))
-                footer
             }
         }
         .preferredColorScheme(.dark)
@@ -104,17 +118,20 @@ struct OnboardingView: View {
 
     private var progress: some View {
         GeometryReader { geo in
-            let t = CGFloat(max(step - 1, 1)) / CGFloat(totalSteps - 2)
+            // Progress covers birth steps only (Welcome…定盤); reveal is a climax beat.
+            let birthSteps = CGFloat(revealStep - 1)
+            let t = CGFloat(max(step - 1, 1)) / birthSteps
             ZStack(alignment: .leading) {
                 Rectangle().fill(Color.northStarParchment.opacity(0.08))
                 Rectangle()
                     .fill(Color.northStarCinnabar)
-                    .frame(width: geo.size.width * t)
+                    .frame(width: geo.size.width * min(t, 1))
                     .animation(.easeInOut(duration: 0.35), value: step)
             }
         }
         .frame(height: 2)
         .padding(.horizontal, 24)
+        .opacity(step == revealStep ? 0 : 1)
     }
 
     // MARK: - Steps
@@ -461,7 +478,7 @@ struct OnboardingView: View {
     private var primaryLabel: String {
         switch step {
         case 0: return "開始"
-        case totalSteps - 1: return "確認此盤"
+        case revealStep - 1: return "確認此盤"
         default: return "繼續"
         }
     }
@@ -525,19 +542,24 @@ struct OnboardingView: View {
             validationHint = "請選擇性別後再繼續"
             return
         }
-        if step < totalSteps - 1 {
+        // After 定盤 → dual chart reveal (NS-24), not yet Home.
+        if step == revealStep - 1 {
+            Task { await beginReveal() }
+            return
+        }
+        if step < revealStep - 1 {
             validationHint = nil
-            if step + 1 == totalSteps - 1 {
+            if step + 1 == revealStep - 1 {
                 dingpanRequest = draftGenerateRequest
             }
             withAnimation(.easeInOut(duration: 0.28)) { step += 1 }
             return
         }
-        Task { await finish() }
     }
 
+    /// Persist draft profile (onboarding incomplete), then enter reveal + generate charts.
     @MainActor
-    private func finish() async {
+    private func beginReveal() async {
         guard OnboardingBirthValidation.isGenderSelected(gender) else {
             validationHint = "請選擇性別後再繼續"
             step = 2
@@ -546,37 +568,60 @@ struct OnboardingView: View {
         isSaving = true
         defer { isSaving = false }
 
-        let ymd = draftBirthYMD()
-        let year = ymd.year
-        let month = ymd.month
-        let day = ymd.day
+        let profile = makeDraftProfile(markComplete: false)
+        if pendingProfile == nil {
+            modelContext.insert(profile)
+            pendingProfile = profile
+        } else if let pending = pendingProfile {
+            copyBirthFields(from: profile, onto: pending)
+        }
+        if let pending = pendingProfile, let natal = NatalBaZiCaster.cast(from: pending) {
+            NatalBaZiCaster.persist(natal, onto: pending)
+        }
+        try? modelContext.save()
 
-        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
-        let minute = useExactTime ? birthMinute : 0
-        let precision = useExactTime
-            ? BirthTimePrecisionKind.exact.rawValue
-            : BirthTimePrecisionKind.shichen.rawValue
+        withAnimation(.easeInOut(duration: 0.28)) { step = revealStep }
+        await runRevealGeneration(forceRetry: false)
+    }
 
-        let profile = LocalUserProfile(
-            displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
-            gender: gender,
-            birthYear: year,
-            birthMonth: month,
-            birthDay: day,
-            birthHour: hour,
-            birthMinute: minute,
-            calendarKind: calendarKind.rawValue,
-            isLeapMonth: calendarKind == .lunar && isLeapMonth,
-            birthTimePrecision: precision
-        )
-        profile.apply(city: city)
+    @MainActor
+    private func runRevealGeneration(forceRetry: Bool) async {
+        guard let profile = pendingProfile else { return }
+        if forceRetry {
+            revealController.retryLoading()
+        } else {
+            revealController.beginLoading()
+        }
+
+        let ok = await environment.generateChart(for: profile)
+        let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart)
+            ?? NatalBaZiCaster.cast(from: profile)
+
+        if let content = DualChartRevealContent.from(chart: environment.chart, natal: natal) {
+            revealController.present(content: content)
+            return
+        }
+
+        let message = environment.chartError
+            ?? (ok ? "無法解析命盤" : "網路或伺服器暫時無法排盤")
+        // Offline natal still lets the user finish onboarding.
+        if let natal, let offline = DualChartRevealContent.from(chart: nil, natal: natal) {
+            revealController.present(content: offline)
+            return
+        }
+        revealController.fail(message)
+    }
+
+    /// Mark onboarding complete after summary / offline continue (NS-24).
+    @MainActor
+    private func completeAfterReveal() async {
+        guard let profile = pendingProfile else { return }
+        isSaving = true
+        defer { isSaving = false }
+
         profile.hasCompletedOnboarding = true
         profile.isPrimary = true
         profile.relationshipLabel = "自己"
-        if let natal = NatalBaZiCaster.cast(from: profile) {
-            NatalBaZiCaster.persist(natal, onto: profile)
-        }
-        modelContext.insert(profile)
         try? modelContext.save()
 
         if enableReminders {
@@ -591,7 +636,55 @@ struct OnboardingView: View {
             }
         }
 
-        await environment.syncChartIfPossible(for: profile)
+        // Best-effort sync if reveal used offline content.
+        if environment.chart == nil {
+            await environment.syncChartIfPossible(for: profile)
+        }
+    }
+
+    private func makeDraftProfile(markComplete: Bool) -> LocalUserProfile {
+        let ymd = draftBirthYMD()
+        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
+        let minute = useExactTime ? birthMinute : 0
+        let precision = useExactTime
+            ? BirthTimePrecisionKind.exact.rawValue
+            : BirthTimePrecisionKind.shichen.rawValue
+
+        let profile = LocalUserProfile(
+            displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
+            gender: gender,
+            birthYear: ymd.year,
+            birthMonth: ymd.month,
+            birthDay: ymd.day,
+            birthHour: hour,
+            birthMinute: minute,
+            calendarKind: calendarKind.rawValue,
+            isLeapMonth: calendarKind == .lunar && isLeapMonth,
+            birthTimePrecision: precision
+        )
+        profile.apply(city: city)
+        profile.hasCompletedOnboarding = markComplete
+        profile.isPrimary = true
+        profile.relationshipLabel = "自己"
+        return profile
+    }
+
+    private func copyBirthFields(from source: LocalUserProfile, onto target: LocalUserProfile) {
+        target.displayName = source.displayName
+        target.gender = source.gender
+        target.birthYear = source.birthYear
+        target.birthMonth = source.birthMonth
+        target.birthDay = source.birthDay
+        target.birthHour = source.birthHour
+        target.birthMinute = source.birthMinute
+        target.calendarKind = source.calendarKind
+        target.isLeapMonth = source.isLeapMonth
+        target.birthTimePrecision = source.birthTimePrecision
+        target.cityId = source.cityId
+        target.cityNameZh = source.cityNameZh
+        target.latitude = source.latitude
+        target.longitude = source.longitude
+        target.timezoneName = source.timezoneName
     }
 }
 

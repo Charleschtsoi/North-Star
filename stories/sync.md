@@ -1,3 +1,17 @@
+## 2026-09-16T16:10Z — Daily sync (NS-24 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-24](https://app.notion.com/p/3ab7161f126181dc9267c0b4d1afc7ea) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-24 AC vs backlog:** identical — no AC updates required
+  - 八字四柱 card-flip animation
+  - 紫微十二宮 build animation
+  - Summary card: 五行 + 命宮主星
+  - Loading/error states; reduced-motion support
+- **New stories in Notion not in backlog:** **NS-144**, **NS-145** appended
+- **Files list for NS-24:** filled (was empty) with DualChartReveal model/view + onboarding wire + tests
+- **Current story:** NS-24 (depends_on [] ✅)
+- **Notion status:** NS-24 → In progress
+
 ## 2026-09-15T16:05Z — Daily sync (NS-19 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-19](https://app.notion.com/p/3ab7161f126181c2a4bdd6fd5d011885) + local `stories/backlog.json`
