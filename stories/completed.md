@@ -230,3 +230,9 @@
 - Branch: feat/NS-42 → merged to main (PR #46)
 - Files: backend entitlements service/schemas/API + tests; iOS EntitlementDTOs/EntitlementStore/SoftPaywallView; Profile/BaZi/MatchHome gates; APIClient; AppEnvironment; NorthStarApp
 - Notes: Free keeps dual natal + daily + 1 friend + summaries; soft paywall shows $7.99/mo; sync via premium_until (StoreKit = NS-43). 16 entitlement tests; backend/tests 276 green. Synced NS-140/141 into backlog.
+
+## NS-24: Onboarding — dual chart reveal animation
+- Completed: 2026-09-16
+- Branch: feat/NS-24 → merged to main (PR #49)
+- Files: ios/NorthStar/Onboarding/DualChartRevealModel.swift, ios/NorthStar/Views/DualChartRevealView.swift, ios/NorthStar/Views/OnboardingView.swift, ios/NorthStarTests/DualChartRevealTests.swift, backend/tests/test_dual_chart_reveal_ns24.py, backend/tests/test_onboarding_ns22.py
+- Notes: After 定盤, staged reveal — 八字四柱 card-flip → 紫微十二宮 radial build → 五行+命宮主星 summary; loading/error + reduce-motion. 10 Linux AC smoke tests; backend/tests 286 green. Synced NS-144/145 into backlog.

@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-24",
+  "current_story": "NS-30",
   "status": "not_started",
   "completed_stories": [
     {
@@ -221,11 +221,16 @@
       "id": "NS-19",
       "completed_at": "2026-09-15T16:12:43Z",
       "branch": "feat/NS-19"
+    },
+    {
+      "id": "NS-24",
+      "completed_at": "2026-09-16T16:09:51Z",
+      "branch": "feat/NS-24"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-15T16:12:43Z",
-  "last_completed": "NS-19",
-  "note": "NS-19 completed; next NS-24 Onboarding — dual chart reveal animation",
-  "updated_at": "2026-09-15T16:12:43Z"
+  "last_sync_at": "2026-09-16T16:09:51Z",
+  "last_completed": "NS-24",
+  "note": "NS-24 completed; next NS-30 命盤 — 四化 overlay toggles + 三易合一",
+  "updated_at": "2026-09-16T16:09:51Z"
 }

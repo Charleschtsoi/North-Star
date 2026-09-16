@@ -10,7 +10,7 @@
 - **New stories in Notion not in backlog:** **NS-144**, **NS-145** appended
 - **Files list for NS-24:** filled (was empty) with DualChartReveal model/view + onboarding wire + tests
 - **Current story:** NS-24 (depends_on [] ✅)
-- **Notion status:** NS-24 → In progress
+- **Notion status:** NS-24 → Done (ACs checked + completion notes); merged PR #49
 
 ## 2026-09-15T16:05Z — Daily sync (NS-19 run)
 
