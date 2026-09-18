@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-30: 命盤 — 四化 overlay toggles + 三易合一
+- Completed: 2026-09-18
+- Branch: feat/NS-30 → merged to main (PR #50)
+- Files: `ios/NorthStar/Engine/ZiWei/SiHuaOverlayLayer.swift`, `SiHuaOverlayEngine.swift`, `ZiWeiPalaceGridView.swift`, `ChartHomeView.swift`, `SiHuaOverlayTests.swift`, `backend/tests/test_sihua_overlay_ns30.py`
+- Notes: Color-coded 本命(紅)/大限(綠)/流年(藍)/流月(橘) toggles; combine overlays; free tier 本命 only via `sihua_overlays` + SoftPaywall; 「三易合一」 when 流年 on. 12 Linux smoke + XCTest; full backend/tests **298** green. Notion NS-30 Status=Done; ACs checked.
+
+
 ## NS-19: 紫微 — 大限 / 流年 / 流月 / 流日 transits
 - Completed: 2026-09-15
 - Branch: feat/NS-19 → merged to main (PR #48)

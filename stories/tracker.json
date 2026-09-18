@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-30",
+  "current_story": "NS-31",
   "status": "not_started",
   "completed_stories": [
     {
@@ -226,11 +226,16 @@
       "id": "NS-24",
       "completed_at": "2026-09-16T16:09:51Z",
       "branch": "feat/NS-24"
+    },
+    {
+      "id": "NS-30",
+      "completed_at": "2026-09-18T16:09:30Z",
+      "branch": "feat/NS-30"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-16T16:09:51Z",
-  "last_completed": "NS-24",
-  "note": "NS-24 completed; next NS-30 命盤 — 四化 overlay toggles + 三易合一",
-  "updated_at": "2026-09-16T16:09:51Z"
+  "last_sync_at": "2026-09-18T16:09:30Z",
+  "last_completed": "NS-30",
+  "note": "NS-30 completed; next NS-31 命盤 — 紫微 大限 timeline UI",
+  "updated_at": "2026-09-18T16:09:30Z"
 }
