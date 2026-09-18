@@ -1,15 +1,39 @@
 import SwiftUI
 
-/// Interactive 紫微 十二宮 traditional grid (NS-29).
+/// Interactive 紫微 十二宮 traditional grid (NS-29 + NS-30 四化 overlays).
 ///
 /// Traditional square ring (4×3 outer palaces) + center info panel;
-/// 14 majors + MVP 輔/煞 with brightness badges; tap star / palace sheets.
+/// 14 majors + MVP 輔/煞 with brightness badges; color-coded 四化 toggles
+/// (本命紅 / 大限綠 / 流年藍 / 流月橘) with 「三易合一」 when 流年 is on.
 struct ZiWeiPalaceGridView: View {
     let ziwei: ZiWeiChartPayload
+    /// Overlay bundle (natal + current transit layers). When nil, natal-only from chart.
+    var overlayBundle: SiHuaOverlayEngine.Bundle? = nil
+    /// Year 天干 for fallback natal 四化 when API omits transforms.
+    var yearStemZh: String = "甲"
+    var gender: String = "male"
+    var birthYear: Int = 1990
 
+    @EnvironmentObject private var entitlements: EntitlementStore
     @State private var selectedStar: StarSelection?
     @State private var selectedPalace: PalacePayload?
     @State private var shimmer = false
+    @State private var overlaySelection = SiHuaOverlaySelection.freeDefault
+    @State private var showPaywall = false
+
+    private var resolvedBundle: SiHuaOverlayEngine.Bundle {
+        if let overlayBundle { return overlayBundle }
+        return SiHuaOverlayEngine.buildBundle(
+            ziwei: ziwei,
+            yearStemZh: yearStemZh,
+            gender: gender,
+            birthYear: birthYear
+        )
+    }
+
+    private var isPremiumOverlays: Bool {
+        entitlements.allows(.sihuaOverlays)
+    }
 
     private var byBranch: [Int: PalacePayload] {
         ZiWeiGridLayout.palaceByBranch(ziwei.palaces)
@@ -26,6 +50,7 @@ struct ZiWeiPalaceGridView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             header
+            sihuaOverlayToggles
             GeometryReader { geo in
                 let side = min(geo.size.width, geo.size.height)
                 let cell = side / CGFloat(ZiWeiGridLayout.gridSize)
@@ -53,13 +78,20 @@ struct ZiWeiPalaceGridView: View {
             .aspectRatio(1, contentMode: .fit)
             .accessibilityIdentifier("ziwei.palaceGrid")
 
-            if let transforms = ziwei.sihua?.transforms, !transforms.isEmpty {
-                sihuaSection(transforms)
-            }
+            activeSihuaFootnote
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
                 shimmer = true
+            }
+            // Free tier: keep 本命 on; strip transit layers if entitlement lapsed.
+            if !isPremiumOverlays {
+                overlaySelection = .freeDefault
+            }
+        }
+        .onChange(of: isPremiumOverlays) { _, premium in
+            if !premium {
+                overlaySelection = .freeDefault
             }
         }
         .sheet(item: $selectedStar) { selection in
@@ -71,10 +103,14 @@ struct ZiWeiPalaceGridView: View {
             PalaceAnalysisSheet(
                 palace: palace,
                 allPalaces: ziwei.palaces,
-                wuxingJu: ziwei.wuxingJu?.nameZh
+                wuxingJu: ziwei.wuxingJu?.nameZh,
+                sanYiHeYi: sanYiLabel(for: palace)
             )
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showPaywall) {
+            SoftPaywallView(highlight: .sihuaOverlays)
         }
     }
 
@@ -92,6 +128,67 @@ struct ZiWeiPalaceGridView: View {
                 .foregroundStyle(Color.northStarGold)
                 .tracking(3)
         }
+    }
+
+    // MARK: - 四化 overlay toggles (NS-30)
+
+    private var sihuaOverlayToggles: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("四化疊加")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold)
+                .tracking(3)
+            HStack(spacing: 8) {
+                ForEach(SiHuaOverlayLayer.allCases) { layer in
+                    overlayChip(layer)
+                }
+            }
+            .accessibilityIdentifier("ziwei.sihuaOverlayToggles")
+            if !isPremiumOverlays {
+                Text("免費版可看本命四化；大限／流年／流月疊加屬星命方案。")
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.5))
+            }
+        }
+    }
+
+    private func overlayChip(_ layer: SiHuaOverlayLayer) -> some View {
+        let on = overlaySelection.isOn(layer)
+        let locked = layer.requiresPremium && !isPremiumOverlays
+        return Button {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                let result = overlaySelection.toggle(layer, isPremium: isPremiumOverlays)
+                if result == .paywall {
+                    showPaywall = true
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Circle()
+                    .fill(layer.accentColor.opacity(on ? 1 : 0.35))
+                    .frame(width: 7, height: 7)
+                Text(layer.titleZh)
+                    .font(NorthStarType.caption(12))
+                if locked {
+                    Text("鎖")
+                        .font(NorthStarType.caption(9))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                }
+            }
+            .foregroundStyle(on ? layer.accentColor : Color.northStarParchment.opacity(0.55))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .overlay(
+                Rectangle().stroke(
+                    on ? layer.accentColor.opacity(0.75) : Color.northStarGold.opacity(0.25),
+                    lineWidth: on ? 1.2 : 0.8
+                )
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(layer.accessibilityIdentifier)
+        .accessibilityValue(on ? "開" : (locked ? "鎖定" : "關"))
+        .accessibilityLabel("\(layer.titleZh)四化，\(layer.colorHintZh)")
     }
 
     // MARK: - Center panel
@@ -138,7 +235,8 @@ struct ZiWeiPalaceGridView: View {
     // MARK: - Palace cell
 
     private func palaceCell(_ palace: PalacePayload, cellSize: CGFloat) -> some View {
-        Button {
+        let sanYi = sanYiLabel(for: palace)
+        return Button {
             selectedPalace = palace
         } label: {
             VStack(alignment: .leading, spacing: 3) {
@@ -156,6 +254,14 @@ struct ZiWeiPalaceGridView: View {
                             .font(NorthStarType.caption(8))
                             .foregroundStyle(Color.northStarGold.opacity(0.8))
                     }
+                }
+                if let sanYi {
+                    Text(sanYi)
+                        .font(NorthStarType.caption(cellSize < 88 ? 7 : 8))
+                        .foregroundStyle(SiHuaOverlayLayer.liunian.accentColor.opacity(0.9))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
+                        .accessibilityIdentifier("ziwei.sanYiHeYi.\(palace.resolvedBranchIndex)")
                 }
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -178,7 +284,16 @@ struct ZiWeiPalaceGridView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("ziwei.palace.\(palace.name)")
-        .accessibilityLabel("\(palace.name)，\(palace.branch)")
+        .accessibilityLabel(sanYi.map { "\(palace.name)，\(palace.branch)，三易合一 \($0)" } ?? "\(palace.name)，\(palace.branch)")
+    }
+
+    private func sanYiLabel(for palace: PalacePayload) -> String? {
+        SiHuaOverlayEngine.sanYiHeYiLabel(
+            branchIndex: palace.resolvedBranchIndex,
+            natalName: palace.name,
+            bundle: resolvedBundle,
+            liunianEnabled: overlaySelection.isOn(.liunian)
+        )
     }
 
     private func orderedStars(_ stars: [PalaceStar]) -> [PalaceStar] {
@@ -227,10 +342,11 @@ struct ZiWeiPalaceGridView: View {
                         )
                         .accessibilityIdentifier("ziwei.brightness.\(star.nameZh)")
                 }
-                if let kind = star.sihua?.kindZh, !kind.isEmpty {
-                    Text(String(kind.suffix(1)))
+                ForEach(overlayMarks(for: star)) { mark in
+                    Text(mark.compactGlyph)
                         .font(NorthStarType.caption(7))
-                        .foregroundStyle(Color.northStarCinnabar.opacity(0.85))
+                        .foregroundStyle(mark.layer.accentColor.opacity(0.9))
+                        .accessibilityIdentifier("ziwei.sihuaMark.\(mark.layer.rawValue).\(star.nameZh)")
                 }
             }
         }
@@ -239,27 +355,48 @@ struct ZiWeiPalaceGridView: View {
         .accessibilityLabel("\(star.nameZh)\(level.map { "，\($0)" } ?? "")")
     }
 
+    private func overlayMarks(for star: PalaceStar) -> [SiHuaOverlayMark] {
+        SiHuaOverlayEngine.marks(
+            forStar: star.nameZh,
+            enabled: overlaySelection.enabled,
+            bundle: resolvedBundle
+        )
+    }
+
     private func starNameColor(_ star: PalaceStar) -> Color {
         if star.isMalefic { return Color.northStarParchment.opacity(0.7) }
         if star.isAuxiliary { return Color.northStarGold.opacity(0.9) }
         return Color.northStarParchment
     }
 
-    // MARK: - 四化 footnote
+    // MARK: - 四化 footnote (active layers)
 
-    private func sihuaSection(_ transforms: [SiHuaTransformPayload]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("生年四化")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-                .tracking(3)
-            ForEach(Array(transforms.enumerated()), id: \.offset) { _, t in
-                Text("\(t.kindZh ?? "")  ·  \(t.starNameZh ?? "")")
-                    .font(NorthStarType.body(14))
-                    .foregroundStyle(Color.northStarParchment)
+    private var activeSihuaFootnote: some View {
+        let active = SiHuaOverlayLayer.allCases.compactMap { layer -> SiHuaOverlayEngine.LayerPayload? in
+            guard overlaySelection.isOn(layer) else { return nil }
+            return resolvedBundle.payload(for: layer)
+        }
+        return Group {
+            if !active.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(active, id: \.layer) { payload in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(payload.layer.titleZh)四化 · \(payload.label)")
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(payload.layer.accentColor)
+                                .tracking(2)
+                            ForEach(payload.transforms) { mark in
+                                Text("\(mark.kindZh)  ·  \(mark.starNameZh)")
+                                    .font(NorthStarType.body(14))
+                                    .foregroundStyle(Color.northStarParchment)
+                            }
+                        }
+                    }
+                }
+                .padding(.top, 4)
+                .accessibilityIdentifier("ziwei.sihuaFootnote")
             }
         }
-        .padding(.top, 4)
     }
 }
 
@@ -352,6 +489,8 @@ struct PalaceAnalysisSheet: View {
     let palace: PalacePayload
     let allPalaces: [PalacePayload]
     let wuxingJu: String?
+    /// 「三易合一」 line when 流年 overlay is active (NS-30).
+    var sanYiHeYi: String? = nil
 
     private var opposite: PalacePayload? {
         let opp = ZiWeiGridLayout.oppositeBranchIndex(palace.resolvedBranchIndex)
@@ -378,6 +517,16 @@ struct PalaceAnalysisSheet: View {
                             Text(palace.branch)
                                 .font(NorthStarType.display(22, weight: .medium))
                                 .foregroundStyle(Color.northStarGold)
+                        }
+                        if let sanYiHeYi {
+                            Text("三易合一")
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(SiHuaOverlayLayer.liunian.accentColor)
+                                .tracking(2)
+                            Text(sanYiHeYi)
+                                .font(NorthStarType.body(14))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.85))
+                                .accessibilityIdentifier("ziwei.palaceSheet.sanYiHeYi")
                         }
                         HStack(spacing: 8) {
                             if palace.isLife {
