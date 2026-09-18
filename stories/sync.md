@@ -1,3 +1,16 @@
+## 2026-09-18T16:10Z — Daily sync (NS-30 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-30](https://app.notion.com/p/3ab7161f126181419eabfd2ff7774d7d) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-30 AC vs backlog:** identical — no AC updates required
+  - Toggles: 本命(紅) / 大限(綠) / 流年(藍) / 流月(橘)
+  - Can combine overlays
+  - Free tier may limit to 本命 only (align with monetization)
+  - 「三易合一」palace names when viewing 流年
+- **New stories in Notion not in backlog:** none detected this run
+- **Files list for NS-30:** filled (was empty) with SiHua overlay engine/view + ChartHome wire + tests
+- **Current story:** NS-30 (depends_on [] ✅)
+
 ## 2026-09-16T16:10Z — Daily sync (NS-24 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-24](https://app.notion.com/p/3ab7161f126181dc9267c0b4d1afc7ea) + Stories DB

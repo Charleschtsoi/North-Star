@@ -193,8 +193,25 @@ struct ChartHomeView: View {
     }
 
     private func ziweiSection(_ ziwei: ZiWeiChartPayload) -> some View {
-        // NS-29 interactive 紫微 12-palace traditional grid.
-        ZiWeiPalaceGridView(ziwei: ziwei)
+        // NS-29 grid + NS-30 四化 overlay toggles / 三易合一.
+        let yearStem = environment.chart?.bazi.labels.year.first.map(String.init)
+            ?? profile.flatMap { NatalBaZiCaster.resolve(for: $0, cachedChart: environment.chart)?.yearStem }
+            ?? "甲"
+        let gender = profile?.gender ?? "male"
+        let birthYear = profile?.birthYear ?? 1990
+        let bundle = SiHuaOverlayEngine.buildBundle(
+            ziwei: ziwei,
+            yearStemZh: yearStem,
+            gender: gender,
+            birthYear: birthYear
+        )
+        return ZiWeiPalaceGridView(
+            ziwei: ziwei,
+            overlayBundle: bundle,
+            yearStemZh: yearStem,
+            gender: gender,
+            birthYear: birthYear
+        )
     }
 
     @MainActor

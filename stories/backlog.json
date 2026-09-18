@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-16T16:10:00Z",
+  "synced_at": "2026-09-18T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB.",
   "stories": [
@@ -1277,7 +1277,14 @@
         "「三易合一」palace names when viewing 流年"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Engine/ZiWei/SiHuaOverlayLayer.swift",
+        "ios/NorthStar/Engine/ZiWei/SiHuaOverlayEngine.swift",
+        "ios/NorthStar/Views/ZiWeiPalaceGridView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStarTests/SiHuaOverlayTests.swift",
+        "backend/tests/test_sihua_overlay_ns30.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P1",
