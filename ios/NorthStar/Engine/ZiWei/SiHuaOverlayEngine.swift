@@ -135,13 +135,17 @@ enum SiHuaOverlayEngine {
 
     // MARK: - Build current overlay bundle
 
-    /// Build natal + current 大限 / 流年 / 流月 layers from chart + birth context.
+    /// Build natal + 大限 / 流年 / 流月 layers from chart + birth context.
+    ///
+    /// - Parameter selectedDaxianIndex: When set (NS-31 timeline tap), builds the
+    ///   大限 overlay for that decade instead of only the age-current one.
     static func buildBundle(
         ziwei: ZiWeiChartPayload,
         yearStemZh: String,
         gender: String,
         birthYear: Int,
-        reference: Date = Date()
+        reference: Date = Date(),
+        selectedDaxianIndex: Int? = nil
     ) -> Bundle {
         guard let ming = ziwei.palaces.first(where: \.isLife) else {
             let natalOnly = LayerPayload(
@@ -177,21 +181,23 @@ enum SiHuaOverlayEngine {
             ),
         ]
 
-        if let decade = currentDaxian(
-            gender: gender,
-            yearStemIndex: yearStemIndex,
-            mingGongBranch: mingBranch,
+        let daxianTimeline = DaxianEngine.timeline(
+            mingGongBranchIndex: mingBranch,
             bureauNumber: bureauNumber,
+            bureauNameZh: ziwei.wuxingJu?.nameZh,
+            yearStemIndex: yearStemIndex,
+            gender: gender,
             birthYear: birthYear,
-            age: age
-        ) {
-            layers[.daxian] = LayerPayload(
-                layer: .daxian,
-                stemZh: GanZhi.stemsZh[decade.stemIndex],
-                transforms: transforms(stemZh: GanZhi.stemsZh[decade.stemIndex], layer: .daxian),
-                palaceNameByBranch: rotatePalaces(lifeBranchIndex: decade.lifeBranchIndex),
-                label: "\(GanZhi.stemsZh[decade.stemIndex])\(GanZhi.branchesZh[decade.lifeBranchIndex])"
-            )
+            referenceAge: age
+        )
+        let selectedDecade: DaxianEngine.Decade? = {
+            if let idx = selectedDaxianIndex {
+                return daxianTimeline.decade(at: idx)
+            }
+            return daxianTimeline.currentDecade
+        }()
+        if let decade = selectedDecade {
+            layers[.daxian] = DaxianEngine.overlayPayload(for: decade)
         }
 
         let yearPillar = GanZhi.fromSexagenaryIndex((refYear - 4) % 60)

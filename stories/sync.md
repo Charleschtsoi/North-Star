@@ -1,3 +1,15 @@
+## 2026-09-19T16:20Z — Daily sync (NS-31 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-31](https://app.notion.com/p/3ab7161f1261817da4f5c8f0017d68fe) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-31 AC vs backlog:** identical — no AC updates required
+  - Horizontal scroll; current period highlighted
+  - Tap period → chart updates to that 大限
+  - AI interpretation hook for premium (Phase 2 OK to stub)
+- **New stories in Notion not in backlog:** none detected this run (query NS-14x/15x empty beyond existing NS-144/145)
+- **Files list for NS-31:** filled (was empty) with DaxianEngine + grid timeline wire + tests
+- **Current story:** NS-31 (depends_on [] ✅)
+
 ## 2026-09-18T16:10Z — Daily sync (NS-30 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-30](https://app.notion.com/p/3ab7161f126181419eabfd2ff7774d7d) + Stories DB
