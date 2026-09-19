@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-31",
+  "current_story": "NS-50",
   "status": "not_started",
   "completed_stories": [
     {
@@ -231,11 +231,16 @@
       "id": "NS-30",
       "completed_at": "2026-09-18T16:09:30Z",
       "branch": "feat/NS-30"
+    },
+    {
+      "id": "NS-31",
+      "completed_at": "2026-09-19T16:18:04Z",
+      "branch": "feat/NS-31"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-18T16:09:30Z",
-  "last_completed": "NS-30",
-  "note": "NS-30 completed; next NS-31 命盤 — 紫微 大限 timeline UI",
-  "updated_at": "2026-09-18T16:09:30Z"
+  "last_sync_at": "2026-09-19T16:18:04Z",
+  "last_completed": "NS-31",
+  "note": "NS-31 completed; next NS-50 Analytics — core funnel + retention events",
+  "updated_at": "2026-09-19T16:18:04Z"
 }

@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-31: 命盤 — 紫微 大限 timeline UI
+- Completed: 2026-09-19
+- Branch: feat/NS-31 → merged to main (PR #51)
+- Files: `ios/NorthStar/Engine/ZiWei/DaxianEngine.swift`, `SiHuaOverlayEngine.swift`, `ZiWeiPalaceGridView.swift`, `DaxianTimelineTests.swift`, `backend/tests/test_daxian_timeline_ns31.py`
+- Notes: Horizontal 大限 scroller (八字 大運 UX); tap updates palace rotation + 四化; current period highlighted; AI Phase-2 stub + `full_timelines` soft paywall. 6 Linux smoke + XCTest; full backend/tests **304** green. Notion NS-31 Status=Done; ACs checked.
+
+
 ## NS-30: 命盤 — 四化 overlay toggles + 三易合一
 - Completed: 2026-09-18
 - Branch: feat/NS-30 → merged to main (PR #50)
