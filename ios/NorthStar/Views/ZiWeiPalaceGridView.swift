@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// Interactive 紫微 十二宮 traditional grid (NS-29 + NS-30 四化 overlays).
+/// Interactive 紫微 十二宮 traditional grid (NS-29 + NS-30 四化 + NS-31 大限).
 ///
 /// Traditional square ring (4×3 outer palaces) + center info panel;
 /// 14 majors + MVP 輔/煞 with brightness badges; color-coded 四化 toggles
-/// (本命紅 / 大限綠 / 流年藍 / 流月橘) with 「三易合一」 when 流年 is on.
+/// (本命紅 / 大限綠 / 流年藍 / 流月橘) with 「三易合一」 when 流年 is on;
+/// horizontal 大限 timeline (same UX as 八字 大運) updates the chart on tap.
 struct ZiWeiPalaceGridView: View {
     let ziwei: ZiWeiChartPayload
     /// Overlay bundle (natal + current transit layers). When nil, natal-only from chart.
@@ -20,10 +21,13 @@ struct ZiWeiPalaceGridView: View {
     @State private var shimmer = false
     @State private var overlaySelection = SiHuaOverlaySelection.freeDefault
     @State private var showPaywall = false
+    @State private var paywallHighlight: PremiumFeature = .sihuaOverlays
+    /// Selected 大限 decade index (NS-31); nil until timeline bootstraps.
+    @State private var selectedDaxianIndex: Int?
+    @State private var showDaxianAIStub = false
 
-    private var resolvedBundle: SiHuaOverlayEngine.Bundle {
-        if let overlayBundle { return overlayBundle }
-        return SiHuaOverlayEngine.buildBundle(
+    private var daxianTimeline: DaxianEngine.Timeline {
+        DaxianEngine.timeline(
             ziwei: ziwei,
             yearStemZh: yearStemZh,
             gender: gender,
@@ -31,8 +35,28 @@ struct ZiWeiPalaceGridView: View {
         )
     }
 
+    private var selectedDecade: DaxianEngine.Decade? {
+        guard let idx = selectedDaxianIndex else { return daxianTimeline.currentDecade }
+        return daxianTimeline.decade(at: idx)
+    }
+
+    private var resolvedBundle: SiHuaOverlayEngine.Bundle {
+        // Always rebuild with selected 大限 so timeline taps update the chart (AC).
+        SiHuaOverlayEngine.buildBundle(
+            ziwei: ziwei,
+            yearStemZh: yearStemZh,
+            gender: gender,
+            birthYear: birthYear,
+            selectedDaxianIndex: selectedDaxianIndex ?? daxianTimeline.currentDecade?.index
+        )
+    }
+
     private var isPremiumOverlays: Bool {
         entitlements.allows(.sihuaOverlays)
+    }
+
+    private var isPremiumTimelines: Bool {
+        entitlements.allows(.fullTimelines)
     }
 
     private var byBranch: [Int: PalacePayload] {
@@ -78,6 +102,7 @@ struct ZiWeiPalaceGridView: View {
             .aspectRatio(1, contentMode: .fit)
             .accessibilityIdentifier("ziwei.palaceGrid")
 
+            daxianTimelineSection
             activeSihuaFootnote
         }
         .onAppear {
@@ -88,6 +113,7 @@ struct ZiWeiPalaceGridView: View {
             if !isPremiumOverlays {
                 overlaySelection = .freeDefault
             }
+            bootstrapDaxianSelection()
         }
         .onChange(of: isPremiumOverlays) { _, premium in
             if !premium {
@@ -110,7 +136,12 @@ struct ZiWeiPalaceGridView: View {
             .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showPaywall) {
-            SoftPaywallView(highlight: .sihuaOverlays)
+            SoftPaywallView(highlight: paywallHighlight)
+        }
+        .sheet(isPresented: $showDaxianAIStub) {
+            DaxianAIStubSheet(decade: selectedDecade)
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
         }
     }
 
@@ -159,6 +190,7 @@ struct ZiWeiPalaceGridView: View {
             withAnimation(.easeInOut(duration: 0.2)) {
                 let result = overlaySelection.toggle(layer, isPremium: isPremiumOverlays)
                 if result == .paywall {
+                    paywallHighlight = .sihuaOverlays
                     showPaywall = true
                 }
             }
@@ -213,6 +245,12 @@ struct ZiWeiPalaceGridView: View {
                     .font(NorthStarType.caption(11))
                     .foregroundStyle(Color.northStarParchment.opacity(0.65))
             }
+            if let decade = selectedDecade {
+                Text("大限 · \(decade.labelZh)")
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(SiHuaOverlayLayer.daxian.accentColor.opacity(0.95))
+                    .accessibilityIdentifier("ziwei.centerPanel.daxian")
+            }
             let majors = ziwei.mingGongStars.prefix(3).joined(separator: " ")
             if !majors.isEmpty {
                 Text(majors)
@@ -236,15 +274,30 @@ struct ZiWeiPalaceGridView: View {
 
     private func palaceCell(_ palace: PalacePayload, cellSize: CGFloat) -> some View {
         let sanYi = sanYiLabel(for: palace)
+        let displayName = DaxianEngine.displayPalaceName(
+            natalName: palace.name,
+            branchIndex: palace.resolvedBranchIndex,
+            selectedDecade: selectedDecade
+        )
+        let isDaxianLife = DaxianEngine.isDaxianLifePalace(
+            branchIndex: palace.resolvedBranchIndex,
+            selectedDecade: selectedDecade
+        )
         return Button {
             selectedPalace = palace
         } label: {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 4) {
-                    Text(palace.name)
+                    Text(displayName)
                         .font(NorthStarType.caption(cellSize < 88 ? 9 : 11))
-                        .foregroundStyle(palace.isLife ? Color.northStarCinnabar : Color.northStarGold)
+                        .foregroundStyle(
+                            isDaxianLife
+                                ? SiHuaOverlayLayer.daxian.accentColor
+                                : (palace.isLife ? Color.northStarCinnabar : Color.northStarGold)
+                        )
                         .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .accessibilityIdentifier("ziwei.palace.daxianName.\(palace.resolvedBranchIndex)")
                     Spacer(minLength: 0)
                     Text(palace.branch)
                         .font(NorthStarType.caption(9))
@@ -277,8 +330,10 @@ struct ZiWeiPalaceGridView: View {
             .background(Color.northStarInk.opacity(0.35))
             .overlay(
                 Rectangle().stroke(
-                    palace.isLife ? Color.northStarCinnabar.opacity(0.75) : Color.northStarGold.opacity(0.2),
-                    lineWidth: palace.isLife ? 1.2 : 0.8
+                    isDaxianLife
+                        ? SiHuaOverlayLayer.daxian.accentColor.opacity(0.85)
+                        : (palace.isLife ? Color.northStarCinnabar.opacity(0.75) : Color.northStarGold.opacity(0.2)),
+                    lineWidth: (isDaxianLife || palace.isLife) ? 1.2 : 0.8
                 )
             )
         }
@@ -367,6 +422,156 @@ struct ZiWeiPalaceGridView: View {
         if star.isMalefic { return Color.northStarParchment.opacity(0.7) }
         if star.isAuxiliary { return Color.northStarGold.opacity(0.9) }
         return Color.northStarParchment
+    }
+
+    // MARK: - 大限 timeline (NS-31)
+
+    private var daxianTimelineSection: some View {
+        let decades = daxianTimeline.decades
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("大限")
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
+                    .tracking(3)
+                Spacer()
+                Text("\(daxianTimeline.directionZh) · 起限\(daxianTimeline.startAge)歲")
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.45))
+            }
+
+            if isPremiumTimelines {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(decades) { decade in
+                            daxianChip(
+                                decade,
+                                selected: decade.index == (selectedDaxianIndex ?? daxianTimeline.currentDecade?.index)
+                            )
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .accessibilityIdentifier("ziwei.daxianTimeline")
+
+                if let decade = selectedDecade {
+                    daxianDetail(for: decade)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("完整大限時間軸屬於星命方案。點選可預覽當前大限命宮。")
+                        .font(NorthStarType.body(14))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.75))
+                    // Free: still show current period highlighted (read-only peek).
+                    if let current = daxianTimeline.currentDecade {
+                        daxianChip(current, selected: true, tappable: false)
+                            .accessibilityIdentifier("ziwei.daxian.currentPeek")
+                    }
+                    Button {
+                        paywallHighlight = .fullTimelines
+                        showPaywall = true
+                    } label: {
+                        Text("查看方案 · \(EntitlementDTO.lockedMonthlyPriceDisplay)")
+                            .font(NorthStarType.body(14, weight: .medium))
+                            .foregroundStyle(Color.northStarGold)
+                    }
+                    .accessibilityIdentifier("ziwei.daxianPaywall")
+                }
+                .padding(.vertical, 8)
+            }
+        }
+    }
+
+    private func daxianChip(
+        _ decade: DaxianEngine.Decade,
+        selected: Bool,
+        tappable: Bool = true
+    ) -> some View {
+        let content = VStack(spacing: 6) {
+            Text(decade.labelZh)
+                .font(NorthStarType.display(18, weight: .medium))
+                .foregroundStyle(selected ? Color.northStarParchment : Color.northStarParchment.opacity(0.75))
+            Text(decade.ageRangeZh)
+                .font(NorthStarType.caption(10))
+                .foregroundStyle(
+                    decade.isCurrent
+                        ? SiHuaOverlayLayer.daxian.accentColor.opacity(selected ? 1 : 0.7)
+                        : Color.northStarGold.opacity(selected ? 0.95 : 0.55)
+                )
+            if decade.isCurrent {
+                Text("當前")
+                    .font(NorthStarType.caption(9))
+                    .foregroundStyle(SiHuaOverlayLayer.daxian.accentColor)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .overlay(
+            Rectangle().stroke(
+                selected
+                    ? SiHuaOverlayLayer.daxian.accentColor.opacity(0.9)
+                    : Color.northStarGold.opacity(0.22),
+                lineWidth: selected ? 1.4 : 1
+            )
+        )
+
+        return Group {
+            if tappable {
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        selectedDaxianIndex = decade.index
+                        // Ensure 大限 overlay layer is visible when exploring decades.
+                        if isPremiumOverlays && !overlaySelection.isOn(.daxian) {
+                            _ = overlaySelection.toggle(.daxian, isPremium: true)
+                        }
+                    }
+                } label: {
+                    content
+                }
+                .buttonStyle(.plain)
+            } else {
+                content
+            }
+        }
+        .accessibilityIdentifier("ziwei.daxian.\(decade.index)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel("大限\(decade.labelZh)，\(decade.ageRangeZh)\(decade.isCurrent ? "，當前" : "")")
+    }
+
+    private func daxianDetail(for decade: DaxianEngine.Decade) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("大限命宮 · \(decade.lifeBranchZh) · \(decade.labelZh)")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(SiHuaOverlayLayer.daxian.accentColor)
+                .tracking(2)
+                .accessibilityIdentifier("ziwei.daxian.detail")
+
+            Button {
+                if DaxianEngine.AIInterpretationHook.canInvoke(isPremium: isPremiumTimelines) {
+                    showDaxianAIStub = true
+                } else {
+                    paywallHighlight = .fullTimelines
+                    showPaywall = true
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text("AI 解讀此大限")
+                        .font(NorthStarType.body(14, weight: .medium))
+                    Text("Phase 2")
+                        .font(NorthStarType.caption(10))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                }
+                .foregroundStyle(Color.northStarGold)
+            }
+            .accessibilityIdentifier(DaxianEngine.AIInterpretationHook.accessibilityIdentifier)
+        }
+    }
+
+    private func bootstrapDaxianSelection() {
+        if selectedDaxianIndex == nil {
+            selectedDaxianIndex = daxianTimeline.currentDecade?.index
+                ?? daxianTimeline.decadeIndex(containingAge: daxianTimeline.referenceAge ?? daxianTimeline.startAge)
+        }
     }
 
     // MARK: - 四化 footnote (active layers)
@@ -609,5 +814,45 @@ struct PalaceAnalysisSheet: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .overlay(Rectangle().stroke(Color.northStarGold.opacity(0.35), lineWidth: 1))
+    }
+}
+
+// MARK: - 大限 AI stub sheet (NS-31 Phase 2 hook)
+
+/// Premium Phase-2 stub — shows the interpretation prompt placeholder until
+/// the dual-system LLM endpoint wires 大限 context (see NS-38 / NS-40).
+struct DaxianAIStubSheet: View {
+    let decade: DaxianEngine.Decade?
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                InkWashBackground()
+                VStack(alignment: .leading, spacing: 16) {
+                    if let decade {
+                        Text(decade.labelZh)
+                            .font(NorthStarType.display(28))
+                            .foregroundStyle(Color.northStarParchment)
+                        Text(decade.ageRangeZh)
+                            .font(NorthStarType.body(15))
+                            .foregroundStyle(SiHuaOverlayLayer.daxian.accentColor)
+                        Text(DaxianEngine.AIInterpretationHook.promptStub(for: decade))
+                            .font(NorthStarType.body(15))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                            .lineSpacing(5)
+                            .accessibilityIdentifier("ziwei.daxian.aiStub.prompt")
+                    }
+                    Text("AI 大限解讀將於 Phase 2 上線。此處已預留 premium hook。")
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.5))
+                    Spacer()
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .navigationTitle("大限解讀")
+            .navigationBarTitleDisplayMode(.inline)
+            .accessibilityIdentifier("ziwei.daxian.aiStubSheet")
+        }
     }
 }

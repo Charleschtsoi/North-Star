@@ -1304,7 +1304,13 @@
         "AI interpretation hook for premium (Phase 2 OK to stub)"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Engine/ZiWei/DaxianEngine.swift",
+        "ios/NorthStar/Engine/ZiWei/SiHuaOverlayEngine.swift",
+        "ios/NorthStar/Views/ZiWeiPalaceGridView.swift",
+        "ios/NorthStarTests/DaxianTimelineTests.swift",
+        "backend/tests/test_daxian_timeline_ns31.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P1",
