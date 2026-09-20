@@ -96,6 +96,11 @@ final class AppEnvironment: ObservableObject {
             )
             let session = try await apiClient.signInWithApple(body)
             authSessionStore.apply(session)
+            // NS-50 — signup funnel (new + returning).
+            AnalyticsService.shared.trackSignup(
+                userId: session.user.id,
+                isNew: session.user.isNew
+            )
             await entitlementStore.refresh()
             healthStatus = .healthy(service: Brand.appName, env: stage.rawValue)
             return true

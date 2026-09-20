@@ -2,3 +2,5 @@
 
 API_ENVIRONMENT = dev
 API_BASE_URL = http:/$()/127.0.0.1:8000
+// Empty token → console/no-op locally; set in Local.xcconfig or CI secrets for live Mixpanel.
+MIXPANEL_TOKEN =

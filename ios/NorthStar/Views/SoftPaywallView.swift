@@ -45,6 +45,10 @@ struct SoftPaywallView: View {
             }
         }
         .accessibilityIdentifier("paywall.soft")
+        .onAppear {
+            // NS-50 — paywall_view (freemium conversion funnel).
+            AnalyticsService.shared.trackPaywallView(feature: highlight?.rawValue)
+        }
     }
 
     private var header: some View {

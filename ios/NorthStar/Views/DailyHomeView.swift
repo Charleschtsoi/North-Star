@@ -47,6 +47,8 @@ struct DailyHomeView: View {
             .onAppear {
                 checkedIn = DailyCheckInStore.hasCheckedIn()
                 streak = DailyCheckInStore.streak
+                // NS-50 — daily habit open (D7 / DAU retention signal).
+                AnalyticsService.shared.trackDailyOpen(source: "tab")
                 if let profile, profile.cachedNatalJSON == nil,
                    let natal = NatalBaZiCaster.cast(from: profile) {
                     NatalBaZiCaster.persist(natal, onto: profile)

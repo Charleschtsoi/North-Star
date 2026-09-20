@@ -368,6 +368,9 @@ struct MatchHomeView: View {
                 qrPayload: qr?.isEmpty == false ? qr : nil
             )
             _ = try await environment.apiClient.addFriend(body, accessToken: token)
+            // NS-50 — friend_add funnel (合盤 social layer).
+            let method = (username?.isEmpty == false) ? "username" : "qr"
+            AnalyticsService.shared.trackFriendAdd(method: method)
             addUsername = ""
             addQR = ""
             await refresh()

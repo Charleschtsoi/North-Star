@@ -44,6 +44,9 @@
 	<string>$(API_ENVIRONMENT)</string>
 	<key>API_BASE_URL</key>
 	<string>$(API_BASE_URL)</string>
+	<!-- NS-50: Mixpanel project token (empty disables remote; console still logs in DEBUG). -->
+	<key>MIXPANEL_TOKEN</key>
+	<string>$(MIXPANEL_TOKEN)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

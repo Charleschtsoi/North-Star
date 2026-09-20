@@ -1,0 +1,49 @@
+import Foundation
+
+/// Core product funnel + retention events (NS-50 / Product Spec §9).
+///
+/// Names are snake_case so Mixpanel / Amplitude dashboards stay stable across clients.
+enum AnalyticsEvent: String, CaseIterable, Sendable {
+    /// Sign in with Apple succeeded (new or returning).
+    case signup
+    /// Birth data submitted during onboarding (定盤 / reveal begin).
+    case birthSubmit = "birth_submit"
+    /// User viewed 八字 chart surface (命盤 toggle or land).
+    case chartViewBazi = "chart_view_bazi"
+    /// User viewed 紫微 chart surface (命盤 toggle or land).
+    case chartViewZiwei = "chart_view_ziwei"
+    /// Daily fortune tab opened / appeared.
+    case dailyOpen = "daily_open"
+    /// User opted into morning push (APNs / local reminder path).
+    case pushOptIn = "push_opt_in"
+    /// Friend invite / add succeeded on 合盤.
+    case friendAdd = "friend_add"
+    /// Soft paywall sheet presented.
+    case paywallView = "paywall_view"
+
+    /// Stable ordered list matching the NS-50 acceptance criterion.
+    static let coreFunnel: [AnalyticsEvent] = [
+        .signup,
+        .birthSubmit,
+        .chartViewBazi,
+        .chartViewZiwei,
+        .dailyOpen,
+        .pushOptIn,
+        .friendAdd,
+        .paywallView,
+    ]
+
+    /// Human-readable Traditional Chinese label for debug / QA.
+    var titleZh: String {
+        switch self {
+        case .signup: return "註冊／登入"
+        case .birthSubmit: return "送出出生資料"
+        case .chartViewBazi: return "查看八字盤"
+        case .chartViewZiwei: return "查看紫微盤"
+        case .dailyOpen: return "開啟每日"
+        case .pushOptIn: return "開啟推播"
+        case .friendAdd: return "新增好友"
+        case .paywallView: return "看到付費牆"
+        }
+    }
+}

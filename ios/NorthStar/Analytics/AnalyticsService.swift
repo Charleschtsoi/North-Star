@@ -1,0 +1,114 @@
+import Foundation
+
+/// App-wide analytics facade (NS-50).
+///
+/// Call sites use `AnalyticsService.shared.track(...)` so providers can be swapped
+/// in tests via `AnalyticsService.install(_:)`.
+@MainActor
+final class AnalyticsService {
+    static let shared = AnalyticsService()
+
+    private(set) var client: AnalyticsClient
+    private var sessionProperties: [String: String] = [:]
+
+    private init(client: AnalyticsClient = NoOpAnalyticsClient()) {
+        self.client = client
+    }
+
+    /// Replace the active client (tests / app bootstrap).
+    static func install(_ client: AnalyticsClient) {
+        shared.client = client
+    }
+
+    /// Bootstrap Mixpanel (or console fallback) from Info.plist / environment.
+    static func bootstrap(bundle: Bundle = .main, stage: String) {
+        let token = bundle.mixpanelToken
+        var clients: [AnalyticsClient] = []
+        if !token.isEmpty {
+            clients.append(MixpanelHTTPClient(token: token))
+        }
+#if DEBUG
+        clients.append(ConsoleAnalyticsClient())
+#endif
+        if clients.isEmpty {
+            clients.append(NoOpAnalyticsClient())
+        }
+        let composite = CompositeAnalyticsClient(clients: clients)
+        install(composite)
+        shared.sessionProperties = [
+            "app": "北辰",
+            "stage": stage,
+            "platform": "ios",
+        ]
+    }
+
+    var providerName: String { client.providerName }
+    var isRemoteWired: Bool { client.isRemoteWired }
+
+    func track(_ event: AnalyticsEvent, _ properties: [String: String] = [:]) {
+        var merged = sessionProperties
+        for (key, value) in properties {
+            merged[key] = value
+        }
+        client.track(event: event, properties: merged)
+    }
+
+    func identify(userId: String, traits: [String: String] = [:]) {
+        client.identify(userId: userId, traits: traits)
+    }
+
+    func reset() {
+        client.reset()
+    }
+
+    // MARK: - Typed funnel helpers (call sites stay one-liners)
+
+    func trackSignup(userId: String, isNew: Bool) {
+        identify(userId: userId, traits: ["locale": "zh-Hant"])
+        track(.signup, ["user_id": userId, "is_new": isNew ? "true" : "false"])
+    }
+
+    func trackBirthSubmit(calendarKind: String, precision: String) {
+        track(.birthSubmit, [
+            "calendar_kind": calendarKind,
+            "birth_time_precision": precision,
+        ])
+    }
+
+    func trackChartView(system: ChartSystem) {
+        switch system {
+        case .bazi:
+            track(.chartViewBazi, ["system": "bazi"])
+        case .ziwei:
+            track(.chartViewZiwei, ["system": "ziwei"])
+        }
+    }
+
+    func trackDailyOpen(source: String = "tab") {
+        track(.dailyOpen, ["source": source])
+    }
+
+    func trackPushOptIn(granted: Bool) {
+        track(.pushOptIn, ["granted": granted ? "true" : "false"])
+    }
+
+    func trackFriendAdd(method: String) {
+        track(.friendAdd, ["method": method])
+    }
+
+    func trackPaywallView(feature: String?) {
+        var props: [String: String] = [:]
+        if let feature {
+            props["feature"] = feature
+        }
+        track(.paywallView, props)
+    }
+}
+
+extension Bundle {
+    /// Mixpanel project token — empty disables remote delivery.
+    var mixpanelToken: String {
+        (object(forInfoDictionaryKey: "MIXPANEL_TOKEN") as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+}
