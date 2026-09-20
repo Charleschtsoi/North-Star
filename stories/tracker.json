@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-50",
+  "current_story": "NS-51",
   "status": "not_started",
   "completed_stories": [
     {
@@ -236,11 +236,16 @@
       "id": "NS-31",
       "completed_at": "2026-09-19T16:18:04Z",
       "branch": "feat/NS-31"
+    },
+    {
+      "id": "NS-50",
+      "completed_at": "2026-09-20T16:07:13Z",
+      "branch": "feat/NS-50"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-19T16:18:04Z",
-  "last_completed": "NS-31",
-  "note": "NS-31 completed; next NS-50 Analytics — core funnel + retention events",
-  "updated_at": "2026-09-19T16:18:04Z"
+  "last_sync_at": "2026-09-20T16:07:13Z",
+  "last_completed": "NS-50",
+  "note": "NS-50 completed; next NS-51 Store listing and compliance (wellness framing)",
+  "updated_at": "2026-09-20T16:07:13Z"
 }

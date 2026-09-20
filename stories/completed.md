@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-50: Analytics — core funnel + retention events
+- Completed: 2026-09-20
+- Branch: feat/NS-50 → merged to main (PR #52)
+- Files: `ios/NorthStar/Analytics/*`, call-site wiring (signup/birth/chart/daily/push/friend/paywall), `docs/analytics/core_funnel_dashboard.json`, `AnalyticsTests.swift`, `backend/tests/test_analytics_ns50.py`
+- Notes: Mixpanel HTTP Track/Engage client via `MIXPANEL_TOKEN`; 8 core funnel events; growth dashboard for D7, DAU/MAU, dual-toggle. 8 Linux smoke + XCTest; full backend/tests **312** green. Notion NS-50 Status=Done; ACs checked.
+
 ## NS-31: 命盤 — 紫微 大限 timeline UI
 - Completed: 2026-09-19
 - Branch: feat/NS-31 → merged to main (PR #51)
