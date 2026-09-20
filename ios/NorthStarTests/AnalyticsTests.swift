@@ -1,0 +1,175 @@
+import XCTest
+@testable import NorthStar
+
+/// NS-50 — Analytics core funnel + Mixpanel wiring + growth dashboard.
+@MainActor
+final class AnalyticsTests: XCTestCase {
+
+    private var memory: MemoryAnalyticsClient!
+
+    override func setUp() async throws {
+        memory = MemoryAnalyticsClient()
+        AnalyticsService.install(memory)
+    }
+
+    override func tearDown() async throws {
+        AnalyticsService.install(NoOpAnalyticsClient())
+        memory = nil
+    }
+
+    // MARK: - AC: core events
+
+    func testCoreFunnelEventNamesMatchAcceptance() {
+        let names = AnalyticsEvent.coreFunnel.map(\.rawValue)
+        XCTAssertEqual(
+            names,
+            [
+                "signup",
+                "birth_submit",
+                "chart_view_bazi",
+                "chart_view_ziwei",
+                "daily_open",
+                "push_opt_in",
+                "friend_add",
+                "paywall_view",
+            ]
+        )
+        XCTAssertEqual(Set(AnalyticsEvent.allCases.map(\.rawValue)), Set(names))
+    }
+
+    func testTrackSignupIdentifiesUser() {
+        AnalyticsService.shared.trackSignup(userId: "user-42", isNew: true)
+        XCTAssertEqual(memory.identifiedUserId, "user-42")
+        XCTAssertEqual(memory.count(of: .signup), 1)
+        XCTAssertEqual(memory.events.first?.properties["is_new"], "true")
+    }
+
+    func testTrackBirthSubmit() {
+        AnalyticsService.shared.trackBirthSubmit(calendarKind: "solar", precision: "exact")
+        XCTAssertEqual(memory.count(of: .birthSubmit), 1)
+        XCTAssertEqual(memory.events.first?.properties["calendar_kind"], "solar")
+    }
+
+    func testChartToggleEmitsBaziAndZiwei() {
+        let store = ChartSystemStore(selected: .bazi)
+        store.select(.ziwei)
+        store.select(.bazi)
+        XCTAssertEqual(memory.count(of: .chartViewZiwei), 1)
+        XCTAssertEqual(memory.count(of: .chartViewBazi), 1)
+        // No-op when same system re-selected.
+        store.select(.bazi)
+        XCTAssertEqual(memory.count(of: .chartViewBazi), 1)
+    }
+
+    func testTrackCurrentChartViewOnLand() {
+        let store = ChartSystemStore(selected: .ziwei)
+        store.trackCurrentChartView()
+        XCTAssertEqual(memory.count(of: .chartViewZiwei), 1)
+    }
+
+    func testDailyOpenPushFriendPaywallHelpers() {
+        AnalyticsService.shared.trackDailyOpen(source: "tab")
+        AnalyticsService.shared.trackPushOptIn(granted: true)
+        AnalyticsService.shared.trackFriendAdd(method: "username")
+        AnalyticsService.shared.trackPaywallView(feature: "full_timelines")
+        XCTAssertEqual(memory.count(of: .dailyOpen), 1)
+        XCTAssertEqual(memory.count(of: .pushOptIn), 1)
+        XCTAssertEqual(memory.count(of: .friendAdd), 1)
+        XCTAssertEqual(memory.count(of: .paywallView), 1)
+        XCTAssertEqual(memory.events.last?.properties["feature"], "full_timelines")
+    }
+
+    // MARK: - AC: Mixpanel wired
+
+    func testMixpanelClientRemoteWiredWhenTokenPresent() {
+        let client = MixpanelHTTPClient(token: "mp_test_token")
+        XCTAssertEqual(client.providerName, "mixpanel")
+        XCTAssertTrue(client.isRemoteWired)
+        XCTAssertEqual(MixpanelHTTPClient.trackURL.host, "api.mixpanel.com")
+    }
+
+    func testMixpanelClientNotWiredWhenTokenEmpty() {
+        let client = MixpanelHTTPClient(token: "  ")
+        XCTAssertFalse(client.isRemoteWired)
+        // Must not crash / network when empty.
+        client.track(event: .signup, properties: [:])
+    }
+
+    func testCompositeIncludesMixpanelProviderName() {
+        let composite = CompositeAnalyticsClient(clients: [
+            MixpanelHTTPClient(token: "tok"),
+            memory,
+        ])
+        XCTAssertTrue(composite.providerName.contains("mixpanel"))
+        XCTAssertTrue(composite.isRemoteWired)
+        composite.track(event: .dailyOpen, properties: [:])
+        XCTAssertEqual(memory.count(of: .dailyOpen), 1)
+    }
+
+    func testInfoPlistDeclaresMixpanelTokenKey() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let plist = root
+            .appendingPathComponent("NorthStar/Info.plist")
+        let data = try Data(contentsOf: plist)
+        let text = String(data: data, encoding: .utf8) ?? ""
+        XCTAssertTrue(text.contains("MIXPANEL_TOKEN"))
+    }
+
+    // MARK: - AC: Dashboard D7 / DAU-MAU / dual-toggle
+
+    func testCoreGrowthDashboardHasRequiredMetrics() {
+        let dash = AnalyticsDashboard.coreGrowth
+        let ids = dash.metrics.map(\.id)
+        XCTAssertEqual(Set(ids), Set(AnalyticsDashboard.requiredMetricIds))
+        XCTAssertTrue(ids.contains("d7_retention"))
+        XCTAssertTrue(ids.contains("dau_mau"))
+        XCTAssertTrue(ids.contains("dual_toggle_usage"))
+
+        let dual = dash.metrics.first { $0.id == "dual_toggle_usage" }!
+        XCTAssertTrue(dual.primaryEvents.contains("chart_view_bazi"))
+        XCTAssertTrue(dual.primaryEvents.contains("chart_view_ziwei"))
+    }
+
+    func testDashboardJSONOnDiskMatchesSwiftSpec() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let jsonURL = root
+            .appendingPathComponent("docs/analytics/core_funnel_dashboard.json")
+        let data = try Data(contentsOf: jsonURL)
+        let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        XCTAssertEqual(obj?["id"] as? String, AnalyticsDashboard.coreGrowth.id)
+        XCTAssertEqual(obj?["provider"] as? String, "mixpanel")
+        let metrics = obj?["metrics"] as? [[String: Any]] ?? []
+        let ids = Set(metrics.compactMap { $0["id"] as? String })
+        XCTAssertEqual(ids, Set(AnalyticsDashboard.requiredMetricIds))
+        let events = obj?["core_events"] as? [String] ?? []
+        XCTAssertEqual(Set(events), Set(AnalyticsEvent.coreFunnel.map(\.rawValue)))
+    }
+
+    func testCallSitesReferenceAnalyticsHelpers() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let pairs: [(String, String)] = [
+            ("NorthStar/App/AppEnvironment.swift", "trackSignup"),
+            ("NorthStar/Views/OnboardingView.swift", "trackBirthSubmit"),
+            ("NorthStar/Navigation/ChartSystemStore.swift", "trackChartView"),
+            ("NorthStar/Views/DailyHomeView.swift", "trackDailyOpen"),
+            ("NorthStar/Services/PushNotificationService.swift", "trackPushOptIn"),
+            ("NorthStar/Views/MatchHomeView.swift", "trackFriendAdd"),
+            ("NorthStar/Views/SoftPaywallView.swift", "trackPaywallView"),
+            ("NorthStar/NorthStarApp.swift", "AnalyticsService.bootstrap"),
+        ]
+        for (rel, needle) in pairs {
+            let text = try String(
+                contentsOf: root.appendingPathComponent(rel),
+                encoding: .utf8
+            )
+            XCTAssertTrue(text.contains(needle), "\(rel) should call \(needle)")
+        }
+    }
+}

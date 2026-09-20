@@ -63,6 +63,10 @@ struct NorthStarApp: App {
                 .environmentObject(preferences)
                 .environmentObject(activeProfileStore)
                 .preferredColorScheme(preferences.appearance.colorScheme)
+                .onAppear {
+                    // NS-50 — Mixpanel (token) + console in DEBUG.
+                    AnalyticsService.bootstrap(stage: appEnvironment.stage.rawValue)
+                }
                 .onOpenURL { url in
                     _ = navigation.open(url: url)
                 }

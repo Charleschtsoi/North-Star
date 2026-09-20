@@ -47,6 +47,8 @@ enum PushNotificationService {
         timezone: String = TimeZone.current.identifier
     ) async {
         registerForRemoteNotifications()
+        // NS-50 — push opt-in (Product Spec §9 opt-in rate).
+        AnalyticsService.shared.trackPushOptIn(granted: true)
         await syncDeviceRegistration(
             apiClient: apiClient,
             accessToken: accessToken,

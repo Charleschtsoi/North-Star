@@ -19,7 +19,17 @@ final class ChartSystemStore: ObservableObject {
 
     /// Select a system (call site may wrap in `withAnimation`).
     func select(_ system: ChartSystem) {
+        let changed = selected != system
         selected = system
+        // NS-50 — dual-toggle funnel (八字 / 紫微).
+        if changed {
+            AnalyticsService.shared.trackChartView(system: system)
+        }
+    }
+
+    /// Emit a chart_view_* for the current selection (命盤 tab land).
+    func trackCurrentChartView() {
+        AnalyticsService.shared.trackChartView(system: selected)
     }
 
     /// Whether the current selection matches the given system.

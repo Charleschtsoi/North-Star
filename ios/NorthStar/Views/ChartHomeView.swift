@@ -60,6 +60,8 @@ struct ChartHomeView: View {
             .task {
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 lastBirthFingerprint = birthFingerprint
+                // NS-50 — land on 命盤 counts as chart_view for the active system.
+                chartSystems.trackCurrentChartView()
                 if let profile {
                     await environment.syncChartIfPossible(for: profile)
                 }

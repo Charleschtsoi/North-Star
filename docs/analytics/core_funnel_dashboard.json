@@ -1,0 +1,77 @@
+{
+  "id": "northstar_core_growth",
+  "title": "NorthStar Core Growth",
+  "title_zh": "北辰核心成長儀表板",
+  "provider": "mixpanel",
+  "spec_refs": [
+    "Product Spec §9 Success Metrics",
+    "Tech Spec §4.5 Analytics (Mixpanel + Amplitude)",
+    "NS-50"
+  ],
+  "core_events": [
+    "signup",
+    "birth_submit",
+    "chart_view_bazi",
+    "chart_view_ziwei",
+    "daily_open",
+    "push_opt_in",
+    "friend_add",
+    "paywall_view"
+  ],
+  "metrics": [
+    {
+      "id": "d7_retention",
+      "title": "D7 Retention",
+      "title_zh": "七日留存",
+      "target": "≥ 40%",
+      "formula": "users with daily_open on day 7 / users with signup (cohort)",
+      "primary_events": ["signup", "daily_open"],
+      "mixpanel": {
+        "insight_type": "retention",
+        "born_event": "signup",
+        "return_event": "daily_open",
+        "interval": "day",
+        "brackets": [1, 7]
+      }
+    },
+    {
+      "id": "dau_mau",
+      "title": "DAU / MAU",
+      "title_zh": "日活／月活比",
+      "target": "≥ 30%",
+      "formula": "unique distinct_id with any event today / unique distinct_id in last 28 days",
+      "primary_events": [
+        "signup",
+        "birth_submit",
+        "chart_view_bazi",
+        "chart_view_ziwei",
+        "daily_open",
+        "push_opt_in",
+        "friend_add",
+        "paywall_view"
+      ],
+      "mixpanel": {
+        "insight_type": "formula",
+        "formula": "DAU / MAU"
+      }
+    },
+    {
+      "id": "dual_toggle_usage",
+      "title": "Dual-toggle usage (八字 + 紫微)",
+      "title_zh": "雙盤切換使用率",
+      "target": "≥ 60% users view both charts within first week",
+      "formula": "users who fired both chart_view_bazi and chart_view_ziwei within 7d / active users",
+      "primary_events": ["chart_view_bazi", "chart_view_ziwei"],
+      "mixpanel": {
+        "insight_type": "funnel",
+        "steps": ["chart_view_bazi", "chart_view_ziwei"],
+        "conversion_window_days": 7
+      }
+    }
+  ],
+  "setup_notes": [
+    "Set MIXPANEL_TOKEN in xcconfig / CI secrets for staging + prod.",
+    "Amplitude can mirror the same event names if dual-provider is desired later.",
+    "Do not invent dark-pattern anxiety events; stick to agency / wellness framing."
+  ]
+}

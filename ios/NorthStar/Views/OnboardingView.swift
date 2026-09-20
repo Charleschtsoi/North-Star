@@ -580,6 +580,14 @@ struct OnboardingView: View {
         }
         try? modelContext.save()
 
+        // NS-50 — birth data submitted before dual-chart reveal.
+        AnalyticsService.shared.trackBirthSubmit(
+            calendarKind: calendarKind.rawValue,
+            precision: useExactTime
+                ? BirthTimePrecisionKind.exact.rawValue
+                : BirthTimePrecisionKind.shichen.rawValue
+        )
+
         withAnimation(.easeInOut(duration: 0.28)) { step = revealStep }
         await runRevealGeneration(forceRetry: false)
     }

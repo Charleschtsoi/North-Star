@@ -1,3 +1,15 @@
+## 2026-09-20T16:05Z — Daily sync (NS-50 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-50](https://app.notion.com/p/3ab7161f1261817098a8c8778d8941ce) + Tech Spec §4.5
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-50 AC vs backlog:** identical — no AC updates required
+  - Events: signup, birth_submit, chart_view_bazi, chart_view_ziwei, daily_open, push_opt_in, friend_add, paywall_view
+  - Mixpanel or Amplitude wired
+  - Dashboard for D7, DAU/MAU, dual-toggle usage
+- **New stories in Notion not in backlog:** none detected this run
+- **Files list for NS-50:** filled (was empty) with Analytics module + call-site wiring + dashboard JSON + tests
+- **Current story:** NS-50 (depends_on [] ✅)
+
 ## 2026-09-19T16:20Z — Daily sync (NS-31 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-31](https://app.notion.com/p/3ab7161f1261817da4f5c8f0017d68fe) + Stories DB
