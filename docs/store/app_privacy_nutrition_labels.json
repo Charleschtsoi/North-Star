@@ -1,0 +1,52 @@
+{
+  "story_id": "NS-51",
+  "apple_privacy_nutrition_labels": {
+    "tracking": false,
+    "tracking_domains": [],
+    "data_used_to_track_you": false,
+    "data_linked_to_you": [
+      {
+        "category": "Contact Info",
+        "types": ["Email Address"],
+        "purposes": ["App Functionality"],
+        "notes": "Only if Sign in with Apple returns an email; optional hide-my-email supported."
+      },
+      {
+        "category": "Identifiers",
+        "types": ["User ID"],
+        "purposes": ["App Functionality"],
+        "notes": "Apple subject identifier for session; not used for ads."
+      }
+    ],
+    "data_not_linked_to_you": [
+      {
+        "category": "Other Data",
+        "types": ["Other User Content"],
+        "label_display_name": "Birth Date",
+        "purposes": ["App Functionality"],
+        "notes": "Birth date/time/place used only to compute 八字/紫微 charts and guidance. Never sold. Not shared with advertisers."
+      },
+      {
+        "category": "Product Interaction",
+        "types": ["Product Interaction"],
+        "purposes": ["Analytics", "App Functionality"],
+        "notes": "Funnel events (NS-50); no birth payload in analytics."
+      },
+      {
+        "category": "Diagnostics",
+        "types": ["Crash Data"],
+        "purposes": ["App Functionality"],
+        "notes": "Optional crash reporting when enabled."
+      }
+    ],
+    "required_assertions": {
+      "birth_date_purpose": "App Functionality",
+      "tracking": "No",
+      "birth_data_never_sold": true,
+      "birth_data_not_shared_with_advertisers": true,
+      "birth_data_only_for_bazi_ziwei_guidance": true
+    }
+  },
+  "privacy_manifest_path": "ios/NorthStar/PrivacyInfo.xcprivacy",
+  "privacy_policy_url": "https://northstar.app/privacy"
+}

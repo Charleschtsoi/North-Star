@@ -226,6 +226,11 @@ struct ProfileView: View {
                             .lineSpacing(3)
                             .padding(.top, 8)
 
+                        Link(Brand.privacyPolicyLinkZh, destination: Brand.privacyPolicyURL)
+                            .font(NorthStarType.caption(12))
+                            .foregroundStyle(Color.northStarGold.opacity(0.85))
+                            .accessibilityIdentifier("profile_privacy_policy_link")
+
                         Text(Brand.wellnessFooterZh)
                             .font(NorthStarType.caption(11))
                             .foregroundStyle(Color.northStarParchment.opacity(0.35))

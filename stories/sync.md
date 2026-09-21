@@ -1,3 +1,18 @@
+## 2026-09-21T16:10Z — Daily sync (NS-51 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-51](https://app.notion.com/p/3ab7161f1261812d9c82d763dfb8924f) + Tech Spec §9 + Privacy × API brief
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-51 AC vs backlog:** **updated** — Notion had 2 extra ACs not in local backlog; synced:
+  - Listing copy avoids 算命/占卜; personality/insights framing
+  - Privacy policy + birth data use documented
+  - Policy: birth data only for 八字/紫微; never sold; not shared with advertisers
+  - App Privacy Nutrition Labels: Birth Date = App Functionality; Tracking = No
+  - Screenshots match dark premium UI
+  - TestFlight / internal beta checklist
+- **New stories in Notion not in backlog:** **NS-146 … NS-153** appended
+- **Files list for NS-51:** filled (was empty) with `docs/store/*`, PrivacyInfo.xcprivacy, Brand/Profile wiring, tests
+- **Current story:** NS-51 (depends_on [] ✅)
+
 ## 2026-09-20T16:05Z — Daily sync (NS-50 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-50](https://app.notion.com/p/3ab7161f1261817098a8c8778d8941ce) + Tech Spec §4.5

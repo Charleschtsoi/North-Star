@@ -1,0 +1,37 @@
+{
+  "story_id": "NS-51",
+  "purpose": "App Store Connect / Google Play listing copy — wellness & self-discovery framing (Tech Spec §9).",
+  "banned_terms": ["算命", "占卜", "fortune-telling", "fortune telling", "predict death", "大凶"],
+  "app_name": {
+    "zh_Hant": "北辰",
+    "en": "NorthStar"
+  },
+  "subtitle": {
+    "zh_Hant": "每日生活節奏與性格洞察",
+    "en": "Daily rhythm & personality insights"
+  },
+  "promotional_text": {
+    "zh_Hant": "用八字與紫微看清楚今天的節奏——不是宿命判詞，而是可帶著走的生活觀察。",
+    "en": "Eight Characters and Purple Star charts for today’s rhythm — reflection, not fate verdicts."
+  },
+  "description": {
+    "zh_Hant": "北辰是一款自我探索與身心節奏提醒 App。輸入出生資料後，我們以傳統八字與紫微斗數的結構化排盤，幫你看見性格傾向、關係節奏與每日宜留意的面向。\n\n【你會得到】\n• 雙盤命盤：八字四柱與紫微十二宮，可隨時切換對照\n• 每日一句：結合當日流日節奏的生活指引（非吉凶審判）\n• 合盤：與朋友比較相處節奏，開啟對話而非貼標籤\n• 隱私承諾：出生資料只用於排盤與個人化建議\n\n北辰強調「說得出口的生活指引」——清楚傾向與代價，留給你選擇。我們不做迷信市場、不販售恐懼。",
+    "en": "NorthStar is a self-discovery and wellness-rhythm app. After you enter birth details, we cast structured Eight Characters (BaZi) and Zi Wei Dou Shu charts so you can notice personality patterns, relationship weather, and what today’s transit may ask of you.\n\nYou’ll get:\n• Dual natal charts you can toggle and explore\n• A daily line grounded in transit rhythm — guidance, not doom\n• Friend compatibility as conversation fuel, not labels\n• A clear privacy promise: birth data only powers your charts and insights\n\nWe speak plainly about tendencies and trade-offs. No superstition marketplace. No fear upsells."
+  },
+  "keywords": {
+    "zh_Hant": "自我探索,性格,生活節奏,八字,紫微,命盤,身心平衡,洞察",
+    "en": "self-discovery,personality,wellness,insight,bazi,ziwei,chart,rhythm"
+  },
+  "whats_new": {
+    "zh_Hant": "準備上架素材：健康／自我探索表述、隱私政策與 TestFlight 內部測試清單。",
+    "en": "Store compliance pack: wellness framing, privacy policy, and internal TestFlight checklist."
+  },
+  "category": {
+    "primary": "Lifestyle",
+    "secondary": "Health & Fitness"
+  },
+  "age_rating_notes": "No gambling; no medical claims; content is reflective lifestyle guidance.",
+  "support_url": "https://northstar.app/support",
+  "marketing_url": "https://northstar.app",
+  "privacy_policy_url": "https://northstar.app/privacy"
+}
