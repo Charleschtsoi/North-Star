@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-20T16:05:00Z",
+  "synced_at": "2026-09-21T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1371,11 +1371,26 @@
       "acceptance": [
         "Listing copy avoids 算命/占卜; uses personality/insights framing",
         "Privacy policy + data use for birth data documented",
+        "Policy states: birth data only for 八字/紫微 guidance; never sold; not shared with advertisers / unrelated third parties",
+        "App Privacy Nutrition Labels: Birth Date = App Functionality; Tracking = No",
         "Screenshots match dark premium UI",
         "TestFlight / internal beta checklist"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "docs/store/listing_copy.json",
+        "docs/store/privacy_policy.md",
+        "docs/store/app_privacy_nutrition_labels.json",
+        "docs/store/screenshot_checklist.md",
+        "docs/store/testflight_beta_checklist.md",
+        "docs/store/screenshots/.gitkeep",
+        "ios/NorthStar/PrivacyInfo.xcprivacy",
+        "ios/NorthStar/Design/Brand.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/TESTFLIGHT.md",
+        "ios/NorthStarTests/StoreComplianceTests.swift",
+        "backend/tests/test_store_compliance_ns51.py"
+      ],
       "epic": "0-Foundation",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1384,7 +1399,7 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261812d9c82d763dfb8924f",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-43",
@@ -4336,6 +4351,228 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3dc7161f1261816f982be0b06838f2f2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-146",
+      "title": "合盤 — 「解除合盤」 soft revoke / unfriend (agency exit, no guilt)",
+      "description": "As someone who shared 合盤 with a friend, I want a calm 解除合盤 path that ends mutual visibility immediately — without guilt or drama copy.",
+      "acceptance": [
+        "Friend detail / 合盤 settings exposes 解除合盤 with plain-language effect list",
+        "Confirm sheet equal-weight Cancel/Confirm; no dark pre-checked 也封鎖",
+        "On confirm: friendship ended; mutual visibility revoked same session",
+        "Birth details never shown in exit UI or leftover caches",
+        "No push/badge/FOMO win-back after revoke; free tier always available",
+        "Analytics: hepan_revoke_opened, hepan_revoke_confirmed — no PII"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-90"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3dd7161f126181d09da2e7bb688722c5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-147",
+      "title": "合盤 — 「難處天氣」 friction composition (useful friction, never doom / fate %)",
+      "description": "As someone opening 合盤 when 相處節奏 leans challenging, I want 難處天氣 — one honest friction frame + one agency move — not a doomed-relationship verdict.",
+      "acceptance": [
+        "Define HepanFrictionSignal from existing 合盤 payload; document thresholds",
+        "Friction layout: calm weather + lead sentence + 可選 care move; ban 不合/注定分手/soulmate %",
+        "Relationship lens respected; optional 何以如此 + starter never weaponize fear",
+        "Birth details remain hidden; free 1-friend path fully readable",
+        "QA fixtures ≥5 friction + ≥5 ease; analytics hepan_friction_shown / optional_move_tapped"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-36",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3dd7161f1261812bbd5ddcd0ede704a2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-148",
+      "title": "Explore — 「同一件事 · 兩種說法」 dual-system life-theme bridge",
+      "description": "As a curious dual-chart user, I want Explore micro-lessons that map one life theme into both 八字 and 紫微 plain language.",
+      "acceptance": [
+        "Finite life-theme bridge cards (MVP: 事業、財運、感情、身心 — 4 max free)",
+        "Each card: plain 繁中 question + 八字怎麼說 · 紫微怎麼說 panels (≤60 words each)",
+        "Optional 想學再說 expands natal-tied 術語 via NS-134 pattern",
+        "Primary CTA 在你的盤上看看 deep-links 命盤; no ranking which system is more accurate",
+        "Finite session; telemetry bridge open → complete → chart toggle; ban fear FOMO"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-134",
+        "NS-69",
+        "NS-68"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3df7161f12618153804bfa94a0117ec2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-149",
+      "title": "Explore — 「這一頁夠了」 finite micro-lesson close",
+      "description": "As someone who opened Explore from curiosity, I want a calm primary close 這一頁夠了 that ends the lesson without infinite syllabus guilt.",
+      "acceptance": [
+        "All Explore micro-explain surfaces show primary 這一頁夠了",
+        "Primary close returns to entry context; never auto-opens next lesson",
+        "Optional secondary 下一個好奇 after close available — visually secondary",
+        "Mid-path close updates resume bookmark; no XP/streak/FOMO on close",
+        "Copy tone agency/calm; telemetry close rate vs nudge accept"
+      ],
+      "depends_on": [
+        "NS-95",
+        "NS-47",
+        "NS-134"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3df7161f12618101ba85ff32aee5dd4d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-150",
+      "title": "Onboarding — 「排盤中」 dual-engine anticipation wait (水墨 staged compute)",
+      "description": "As a new user who just submitted birth data, I want the dual-chart compute wait to feel like calm anticipation — not a dead spinner.",
+      "acceptance": [
+        "Dedicated OnboardingChartBuildingView between birth confirm and NS-24 reveal",
+        "Staged copy max 4 beats; modern/philosophical; no 大凶/FOMO",
+        "Exit driven by engine/API ready signal — never fixed timer before charts exist",
+        "Slow path ambient loop + soft retry on failure only; no OS permission/paywall on wait",
+        "Reduce Motion + VoiceOver; analytics onboarding_chart_building_* events"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-20"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3e07161f12618161b165e8b5ad9497c2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-151",
+      "title": "Onboarding — 西曆/農曆 「為何要選曆法」 why-first + 閏月 honesty",
+      "description": "As a new user entering my birthday, I want a clear why-first choice between 西曆 and 農曆 (including 閏月) so the 命盤 matches my real record.",
+      "acceptance": [
+        "Date step shows 西曆|農曆 control before/with picker",
+        "Why-first microcopy; 農曆 marks 閏月; leap flag in birth payload",
+        "Soft 立春 vs 生肖年 note; engine converts lunar(+leap) before pillars",
+        "Switching systems re-maps date honestly; no GPS/notification/account gate",
+        "Analytics calendar_system_selected / leap_month_used; QA leap + 立春 fixtures"
+      ],
+      "depends_on": [
+        "NS-22"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Engine"
+      ],
+      "notion_url": "https://app.notion.com/p/3e07161f1261818a95c8c332c1facf9b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-152",
+      "title": "Retention — 「節氣新氣」 solar-term soft re-invite (calendar milestone, quiet users)",
+      "description": "As someone who drifted away, I want a gentle 節氣 milestone invite back to today’s guidance — seasonal weather, not guilt.",
+      "acceptance": [
+        "Detect newSolarTermSinceLastOpen via NS-06 + last daily_open",
+        "Eligibility: quiet ≥7 days and 節氣 crossed; Pause users excluded",
+        "Cap ≤1 outbound invite per 節氣; Passive push and/or once-per-term banner → Daily",
+        "Copy bans missed-day counts / fear 忌 / paywall-first",
+        "Analytics jieqi_reinvite_* events"
+      ],
+      "depends_on": [
+        "NS-06",
+        "NS-32"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e17161f1261814fbe6cfbbdb3a33260",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-153",
+      "title": "Retention — 「先安靜一陣子」 re-activation quiet exit (after ignored kind outbound)",
+      "description": "As someone who ignored kind re-activation touches, I want 北辰 to go quiet without escalating copy until I open on my own.",
+      "acceptance": [
+        "Define reactivation_touch types distinct from morning Daily nudges",
+        "After M=2 consecutive ignored reactivation touches → reactivation_quiet_active",
+        "While quiet: no further 節氣/dormant outbound; no urgency escalation",
+        "Exit quiet on meaningful open; reset counter; no backlog blast",
+        "Analytics reactivation_ignore_count / quiet_entered / quiet_exited"
+      ],
+      "depends_on": [
+        "NS-152",
+        "NS-114",
+        "NS-61",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3e17161f12618140967bc5b51759e10f",
       "status": "not_started"
     }
   ]

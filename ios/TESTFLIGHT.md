@@ -94,14 +94,18 @@ Or push a tag: `git tag ios-beta-0.1.0 && git push origin ios-beta-0.1.0`.
 
 ## Internal beta checklist (NS-51)
 
+Full acceptance checklist: [`docs/store/testflight_beta_checklist.md`](../docs/store/testflight_beta_checklist.md).
+
 - [ ] App record exists in App Store Connect (`app.beichen.ios`)
 - [ ] GitHub secrets above are set
 - [ ] First archive succeeds (icon + encryption export compliance included)
 - [ ] Build appears under TestFlight → iOS builds
 - [ ] Add yourself (and testers) to an **Internal Testing** group
 - [ ] Install via TestFlight app; confirm environment (`Release` → `api.northstar.app`, `Staging` → staging)
-- [ ] Privacy policy URL ready before **external** testing / App Review (NS-51 listing copy)
-- [ ] Store listing avoids 算命/占卜; use self-discovery / wellness framing
+- [ ] Privacy policy URL live: `https://northstar.app/privacy` ([`docs/store/privacy_policy.md`](../docs/store/privacy_policy.md))
+- [ ] Store listing uses [`docs/store/listing_copy.json`](../docs/store/listing_copy.json) — avoids 算命/占卜; self-discovery / wellness framing
+- [ ] App Privacy labels: Birth Date = App Functionality; Tracking = No ([`docs/store/app_privacy_nutrition_labels.json`](../docs/store/app_privacy_nutrition_labels.json))
+- [ ] Screenshots follow dark premium UI ([`docs/store/screenshot_checklist.md`](../docs/store/screenshot_checklist.md))
 
 ## Current product note
 
@@ -126,7 +130,7 @@ Optional API (full dual chart):
 2. Confirm `API_BASE_URL` in `ios/Config/Release.xcconfig` → `https://northstar-api.fly.dev`
 3. Re-run `./scripts/push_testflight_0_5_1.sh`
 
-App Store **public production** still needs NS-51 (listing copy, privacy policy, screenshots) and App Review.
+App Store **public production** still needs owner-captured screenshots (see `docs/store/screenshot_checklist.md`), ASC listing paste from `docs/store/listing_copy.json`, Privacy Policy host at `https://northstar.app/privacy`, and App Review.
 
 ## Troubleshooting upload
 
