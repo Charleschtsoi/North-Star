@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-51: Store listing and compliance (wellness framing)
+- Completed: 2026-09-21
+- Branch: feat/NS-51 → merged to main (PR #53)
+- Files: `docs/store/listing_copy.json`, `privacy_policy.md`, `app_privacy_nutrition_labels.json`, `screenshot_checklist.md`, `testflight_beta_checklist.md`, `ios/NorthStar/PrivacyInfo.xcprivacy`, `Brand.swift`, `ProfileView.swift`, `TESTFLIGHT.md`, `StoreComplianceTests.swift`, `backend/tests/test_store_compliance_ns51.py`
+- Notes: Wellness listing (no 算命/占卜); privacy policy never-sold / not-shared; Birth Date = App Functionality, Tracking = No; dark screenshot + TF checklists; Profile Privacy Policy link. 10 Linux smoke; backend/tests **322** green. Synced NS-146–153 into backlog. Notion NS-51 Status=Done.
+
+
 ## NS-50: Analytics — core funnel + retention events
 - Completed: 2026-09-20
 - Branch: feat/NS-50 → merged to main (PR #52)

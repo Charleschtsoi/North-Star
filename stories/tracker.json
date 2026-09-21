@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-51",
+  "current_story": "NS-43",
   "status": "not_started",
   "completed_stories": [
     {
@@ -241,11 +241,16 @@
       "id": "NS-50",
       "completed_at": "2026-09-20T16:07:13Z",
       "branch": "feat/NS-50"
+    },
+    {
+      "id": "NS-51",
+      "completed_at": "2026-09-21T16:08:53Z",
+      "branch": "feat/NS-51"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-20T16:07:13Z",
-  "last_completed": "NS-50",
-  "note": "NS-50 completed; next NS-51 Store listing and compliance (wellness framing)",
-  "updated_at": "2026-09-20T16:07:13Z"
+  "last_sync_at": "2026-09-21T16:08:53Z",
+  "last_completed": "NS-51",
+  "note": "NS-51 completed; next NS-43 Premium \u2014 StoreKit 2 subscription $7.99/mo (Phase 2)",
+  "updated_at": "2026-09-21T16:08:53Z"
 }
