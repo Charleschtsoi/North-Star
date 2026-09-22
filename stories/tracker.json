@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-43",
+  "current_story": "NS-44",
   "status": "not_started",
   "completed_stories": [
     {
@@ -246,11 +246,16 @@
       "id": "NS-51",
       "completed_at": "2026-09-21T16:08:53Z",
       "branch": "feat/NS-51"
+    },
+    {
+      "id": "NS-43",
+      "completed_at": "2026-09-22T16:12:44Z",
+      "branch": "feat/NS-43"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-21T16:08:53Z",
-  "last_completed": "NS-51",
-  "note": "NS-51 completed; next NS-43 Premium \u2014 StoreKit 2 subscription $7.99/mo (Phase 2)",
-  "updated_at": "2026-09-21T16:08:53Z"
+  "last_sync_at": "2026-09-22T16:12:44Z",
+  "last_completed": "NS-43",
+  "note": "NS-43 completed; next NS-44 Explore \u2014 AI conversational Q&A (Phase 2)",
+  "updated_at": "2026-09-22T16:12:44Z"
 }

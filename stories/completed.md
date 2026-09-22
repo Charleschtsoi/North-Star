@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-43: Premium — StoreKit 2 subscription $7.99/mo (Phase 2)
+- Completed: 2026-09-22
+- Branch: feat/NS-43 → merged to main (PR #54)
+- Files: `backend/app/services/storekit.py`, `backend/app/api/entitlements.py`, `backend/app/schemas/entitlements.py`, `backend/app/services/entitlements.py`, `backend/tests/test_storekit_ns43.py`, `ios/NorthStar/Models/SubscriptionCatalog.swift`, `StoreKitSubscriptionManager.swift`, `EntitlementStore.swift`, `SoftPaywallView.swift`, `EntitlementDTOs.swift`, `APIClient.swift`, `Config/NorthStar.storekit`, `StoreKitSubscriptionTests.swift`, `ios/project.yml`
+- Notes: Monthly/yearly StoreKit 2 SKUs ($7.99 / $59.99); `POST /entitlements/verify` updates `premium_until`; restore via AppStore.sync; TW/HK/SG localized pricing; 水墨 paywall with plan picker + 恢復購買. 17 NS-43 tests; full backend/tests **339** green. Synced NS-154/155 into backlog. Notion NS-43 → Done.
+
+
 ## NS-51: Store listing and compliance (wellness framing)
 - Completed: 2026-09-21
 - Branch: feat/NS-51 → merged to main (PR #53)
