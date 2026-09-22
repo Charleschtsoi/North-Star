@@ -1,0 +1,104 @@
+{
+  "identifier" : "NorthStar",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "0000000000",
+    "_developerTeamID" : "XXXXXXXXXX"
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21400001",
+      "localizations" : [
+
+      ],
+      "name" : "北辰星命",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "7.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21400002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlock full timelines, unlimited 合盤, and deep AI.",
+              "displayName" : "星命 Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "解鎖完整時間軸、無限合盤與深度解讀。",
+              "displayName" : "星命月訂",
+              "locale" : "zh_TW"
+            },
+            {
+              "description" : "解鎖完整時間軸、無限合盤與深度解讀。",
+              "displayName" : "星命月訂",
+              "locale" : "zh_HK"
+            }
+          ],
+          "productID" : "app.beichen.premium.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Premium Monthly",
+          "subscriptionGroupID" : "21400001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "59.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21400003",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Yearly 星命版 — best value.",
+              "displayName" : "星命 Yearly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "年度星命版 — 更划算。",
+              "displayName" : "星命年訂",
+              "locale" : "zh_TW"
+            },
+            {
+              "description" : "年度星命版 — 更划算。",
+              "displayName" : "星命年訂",
+              "locale" : "zh_HK"
+            }
+          ],
+          "productID" : "app.beichen.premium.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Premium Yearly",
+          "subscriptionGroupID" : "21400001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -1,19 +1,28 @@
 import SwiftUI
 
-/// Soft paywall — shows **$7.99/mo** without hard-blocking natal charts (NS-42).
+/// Soft paywall — StoreKit 2 monthly / yearly 星命版 (NS-43).
 ///
-/// StoreKit billing arrives in NS-43; the CTA currently stubs a local + backend
-/// `premium_until` grant so entitlement sync can be verified end-to-end.
+/// Locked list prices: **$7.99/mo** · **$59.99/yr** (Product Spec §6).
+/// 水墨 design: ink wash canvas, gold/cinnabar accents, no casino pills.
+/// Purchases go through StoreKit 2 → server ``/entitlements/verify``.
 struct SoftPaywallView: View {
     @EnvironmentObject private var entitlements: EntitlementStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var highlight: PremiumFeature?
     var onUnlocked: (() -> Void)?
 
-    private var price: String {
-        let display = entitlements.monthlyPriceDisplay
-        return display.isEmpty ? EntitlementDTO.lockedMonthlyPriceDisplay : display
+    @State private var selectedPlan: SubscriptionCatalog.Plan = .monthly
+
+    private var storefront: String {
+        let region = locale.region?.identifier.uppercased() ?? "US"
+        if ["TW", "HK", "SG"].contains(region) { return region }
+        return "US"
+    }
+
+    private var priceLabel: String {
+        entitlements.storeKit.displayPrice(for: selectedPlan, storefront: storefront)
     }
 
     var body: some View {
@@ -23,6 +32,7 @@ struct SoftPaywallView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         header
+                        planPicker
                         freeTierCard
                         premiumTierCard
                         cta
@@ -43,6 +53,9 @@ struct SoftPaywallView: View {
                         .foregroundStyle(Color.northStarGold)
                 }
             }
+            .task {
+                await entitlements.storeKit.loadProducts()
+            }
         }
         .accessibilityIdentifier("paywall.soft")
         .onAppear {
@@ -56,15 +69,51 @@ struct SoftPaywallView: View {
             Text("溫柔升級")
                 .font(NorthStarType.display(30))
                 .foregroundStyle(Color.northStarParchment)
-            Text("以 \(price) 展開完整時間軸與深度對讀。收費之後再接，先把界線說清楚。")
+            Text("以 \(priceLabel) 展開完整時間軸與深度對讀。收費之後再接，先把界線說清楚。")
                 .font(NorthStarType.body(15))
                 .foregroundStyle(Color.northStarParchment.opacity(0.75))
                 .lineSpacing(4)
-            Text(price)
+            Text(priceLabel)
                 .font(NorthStarType.display(28))
                 .foregroundStyle(Color.northStarGold)
                 .accessibilityIdentifier("paywall.price")
         }
+    }
+
+    private var planPicker: some View {
+        HStack(spacing: 12) {
+            planChip(.monthly)
+            planChip(.yearly)
+        }
+        .accessibilityIdentifier("paywall.plan_picker")
+    }
+
+    private func planChip(_ plan: SubscriptionCatalog.Plan) -> some View {
+        let selected = selectedPlan == plan
+        let label = entitlements.storeKit.displayPrice(for: plan, storefront: storefront)
+        return Button {
+            selectedPlan = plan
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(plan.titleZh)
+                    .font(NorthStarType.caption(12))
+                    .tracking(2)
+                Text(label)
+                    .font(NorthStarType.body(15, weight: .medium))
+            }
+            .foregroundStyle(selected ? Color.northStarInk : Color.northStarParchment)
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(selected ? Color.northStarGold : Color.clear)
+            .overlay(
+                Rectangle().stroke(
+                    selected ? Color.northStarGold : Color.northStarGold.opacity(0.35),
+                    lineWidth: 1
+                )
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("paywall.plan.\(plan.rawValue)")
     }
 
     private var freeTierCard: some View {
@@ -102,17 +151,36 @@ struct SoftPaywallView: View {
         VStack(spacing: 12) {
             Button {
                 Task {
-                    await entitlements.activateSoftPremiumStub()
-                    onUnlocked?()
-                    dismiss()
+                    await entitlements.purchase(selectedPlan)
+                    if entitlements.isPremium {
+                        onUnlocked?()
+                        dismiss()
+                    }
                 }
             } label: {
-                Text(entitlements.isSyncing ? "處理中…" : "以 \(price) 解鎖")
+                Text(entitlements.isSyncing ? "處理中…" : "以 \(priceLabel) 解鎖")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
             .disabled(entitlements.isSyncing)
             .accessibilityIdentifier("paywall.cta")
+
+            Button {
+                Task {
+                    await entitlements.restorePurchases()
+                    if entitlements.isPremium {
+                        onUnlocked?()
+                        dismiss()
+                    }
+                }
+            } label: {
+                Text("恢復購買")
+                    .frame(maxWidth: .infinity)
+            }
+            .font(NorthStarType.body(15))
+            .foregroundStyle(Color.northStarGold)
+            .disabled(entitlements.isSyncing)
+            .accessibilityIdentifier("paywall.restore")
 
             Button("維持免費") { dismiss() }
                 .font(NorthStarType.body(15))

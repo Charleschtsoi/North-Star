@@ -8,6 +8,8 @@ final class EntitlementTests: XCTestCase {
         XCTAssertEqual(EntitlementDTO.lockedMonthlyPriceUsd, "7.99")
         XCTAssertTrue(EntitlementDTO.lockedMonthlyPriceDisplay.contains("7.99"))
         XCTAssertEqual(EntitlementDTO.freeFallback.monthlyPriceDisplay, "$7.99/mo")
+        XCTAssertEqual(EntitlementDTO.lockedYearlyPriceUsd, "59.99")
+        XCTAssertEqual(EntitlementDTO.freeFallback.yearlyPriceDisplay, "$59.99/yr")
     }
 
     func testFreeFallbackKeepsDualNatalAndOneFriend() {

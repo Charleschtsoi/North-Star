@@ -412,6 +412,26 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// StoreKit 2 transaction verification → updates `premium_until` (NS-43).
+    func verifyStoreKit(
+        _ body: StoreKitVerifyRequestDTO,
+        accessToken: String
+    ) async throws -> StoreKitVerifyResponseDTO {
+        let url = baseURL.appending(path: "entitlements/verify")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(StoreKitVerifyResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     func updateProfileSettings(
         accessToken: String,
         locale: String,

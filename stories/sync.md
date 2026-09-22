@@ -1,3 +1,17 @@
+## 2026-09-22T16:10Z — Daily sync (NS-43 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-43](https://app.notion.com/p/3ab7161f126181ac845ae91355268b74) + Product Spec §6
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-43 AC vs backlog:** identical — no AC updates required
+  - StoreKit 2 monthly + yearly SKUs at locked prices ($7.99/mo · $59.99/yr)
+  - Server-side receipt / Transaction validation; update `premium_until`
+  - Restore purchases
+  - Localized pricing for TW/HK/SG storefronts
+  - Paywall UI matches 水墨 design system
+- **New stories in Notion not in backlog:** **NS-154**, **NS-155** appended
+- **Files list for NS-43:** filled (was empty) with StoreKit manager + verify API + paywall + tests
+- **Current story:** NS-43 (depends_on [] ✅)
+
 ## 2026-09-21T16:10Z — Daily sync (NS-51 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-51](https://app.notion.com/p/3ab7161f1261812d9c82d763dfb8924f) + Tech Spec §9 + Privacy × API brief

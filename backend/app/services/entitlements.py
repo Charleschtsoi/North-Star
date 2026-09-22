@@ -1,8 +1,8 @@
 """Freemium entitlements — free vs premium feature gates (NS-42).
 
 Maps product Spec §6 / NS-42 acceptance criteria onto a single
-``premium_until`` timestamp (synced from the client; StoreKit billing
-lands in NS-43). Dual 本命盤 (八字 + 紫微) stays free at launch.
+``premium_until`` timestamp. StoreKit 2 billing (NS-43) writes this
+field via ``POST /entitlements/verify``. Dual 本命盤 (八字 + 紫微) stays free.
 """
 
 from __future__ import annotations
@@ -15,10 +15,14 @@ from uuid import UUID
 
 # timedelta used by grant_premium_days
 
-# Locked product price (Product Spec §6 / NS-42). Billing UI only until NS-43.
+# Locked product prices (Product Spec §6 / NS-42 + NS-43 StoreKit SKUs).
 MONTHLY_PRICE_USD = "7.99"
 MONTHLY_PRICE_DISPLAY = f"${MONTHLY_PRICE_USD}/mo"
+YEARLY_PRICE_USD = "59.99"
+YEARLY_PRICE_DISPLAY = f"${YEARLY_PRICE_USD}/yr"
 CURRENCY = "USD"
+PRODUCT_MONTHLY = "app.beichen.premium.monthly"
+PRODUCT_YEARLY = "app.beichen.premium.yearly"
 
 # Free tier — always available (launch must-have dual natal).
 FREE_FEATURES: tuple[str, ...] = (
@@ -50,10 +54,14 @@ class EntitlementSnapshot:
     plan: str  # "free" | "premium"
     monthly_price_usd: str
     monthly_price_display: str
+    yearly_price_usd: str
+    yearly_price_display: str
     free_features: tuple[str, ...]
     premium_features: tuple[str, ...]
     unlocked_features: tuple[str, ...]
     free_friend_limit: int
+    product_monthly: str = PRODUCT_MONTHLY
+    product_yearly: str = PRODUCT_YEARLY
 
 
 def _utcnow() -> datetime:
@@ -100,10 +108,14 @@ def build_snapshot(
         plan="premium" if premium else "free",
         monthly_price_usd=MONTHLY_PRICE_USD,
         monthly_price_display=MONTHLY_PRICE_DISPLAY,
+        yearly_price_usd=YEARLY_PRICE_USD,
+        yearly_price_display=YEARLY_PRICE_DISPLAY,
         free_features=FREE_FEATURES,
         premium_features=PREMIUM_FEATURES,
         unlocked_features=unlocked_features_for(premium),
         free_friend_limit=FREE_FRIEND_LIMIT,
+        product_monthly=PRODUCT_MONTHLY,
+        product_yearly=PRODUCT_YEARLY,
     )
 
 
@@ -194,6 +206,10 @@ __all__ = [
     "MONTHLY_PRICE_DISPLAY",
     "MONTHLY_PRICE_USD",
     "PREMIUM_FEATURES",
+    "PRODUCT_MONTHLY",
+    "PRODUCT_YEARLY",
+    "YEARLY_PRICE_DISPLAY",
+    "YEARLY_PRICE_USD",
     "EntitlementSnapshot",
     "MemoryEntitlementRepository",
     "assert_features_cover_acceptance",
