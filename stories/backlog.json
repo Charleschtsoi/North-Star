@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-21T16:10:00Z",
+  "synced_at": "2026-09-22T16:07:01Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1413,7 +1413,22 @@
         "Paywall UI matches 水墨 design system"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/services/storekit.py",
+        "backend/app/schemas/entitlements.py",
+        "backend/app/api/entitlements.py",
+        "backend/app/services/entitlements.py",
+        "backend/tests/test_storekit_ns43.py",
+        "ios/NorthStar/Models/SubscriptionCatalog.swift",
+        "ios/NorthStar/Services/StoreKitSubscriptionManager.swift",
+        "ios/NorthStar/Services/EntitlementStore.swift",
+        "ios/NorthStar/Views/SoftPaywallView.swift",
+        "ios/NorthStar/Models/EntitlementDTOs.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Config/NorthStar.storekit",
+        "ios/NorthStarTests/StoreKitSubscriptionTests.swift",
+        "ios/project.yml"
+      ],
       "epic": "11-Premium",
       "phase": "Phase 2",
       "priority": "P1",
@@ -1422,7 +1437,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181ac845ae91355268b74",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-44",
@@ -4573,6 +4588,69 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3e17161f12618140967bc5b51759e10f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-154",
+      "title": "Morning — 「今天先到這」 Stage-A-sufficient early close (low-capacity mornings)",
+      "description": "As someone who often opens 北辰 half-awake or mid-chaos, I want 「今天先到這」 after identity + 「今日一句」 so one calm skim counts as a complete morning ritual — without being pulled into scores, 宜忌, or more cards when capacity is low.",
+      "acceptance": [
+        "On NS-141 Stage A (unread + morning window): show 「今天先到這」 as a calm primary control; 「展開今日」 remains secondary/optional",
+        "Tap 「今天先到這」 → sets same morning_ritual_complete day-key as NS-78; presents NS-78 done chrome",
+        "Stage B modules are not required for complete; no progress bar, no “2 of 5 cards”, no streak",
+        "If user later expands Stage B same day after early close, content is available but complete state stays; no undo-done guilt sheet",
+        "When staging OFF (full layout), explicit 「今日已讀」 still satisfies NS-78; early-close may collapse into that single done control",
+        "Copy agency tone — never 「你還沒看完」「斷了連續」「運勢未解鎖」; no medical/financial claims",
+        "Analytics: morning_early_close, morning_early_close_then_expand (NS-50); duration_sec still logged",
+        "Offline-safe with existing Daily day-key (NS-113 / offline Daily path)"
+      ],
+      "depends_on": [
+        "NS-78",
+        "NS-141",
+        "NS-99",
+        "NS-63"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e27161f1261819fa5eddebcb8b7e81f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-155",
+      "title": "Morning — 「接著剛才」 same-morning mid-ritual resume (life interrupt)",
+      "description": "As a user whose morning gets interrupted mid-Daily, I want the next same-day open to quietly resume where I left off with a soft 「接著剛才」 cue — so I can finish calmly without restarting Stage A or feeling I failed the ritual.",
+      "acceptance": [
+        "Persist per day-key: ritual_phase ∈ {stage_a, stage_b, complete}, optional scroll_y, updated_at",
+        "On Daily appear same local day: if stage_b and not complete → restore Stage B (+ scroll if available); show one soft 「接著剛才」 chip (auto-fade ≤4s or tap dismiss)",
+        "Never replay NS-141 Stage A settle animation on mid-ritual resume",
+        "If only Stage A was seen (no expand/scroll-to-B), resume stays Stage A — no false abandoned-depth copy",
+        "After NS-78 / NS-154 complete → NS-98 glance path; resume chip never shows on completed days",
+        "Day rollover (NS-113) clears resume state with freshness",
+        "Copy never guilt — ban 「你中斷了」「未完成運勢」「回來補課」; no streak freeze monetization",
+        "Analytics: morning_mid_resume, morning_mid_resume_dismiss (NS-50); no content payloads",
+        "Reduce Motion: skip chip animation; still restore position"
+      ],
+      "depends_on": [
+        "NS-141",
+        "NS-78",
+        "NS-98",
+        "NS-113"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e27161f126181b6b082daf31475aab6",
       "status": "not_started"
     }
   ]
