@@ -1,0 +1,30 @@
+{% include "system_tone.j2" %}
+
+## Task
+Answer a conversational question about the user's dual natal chart (八字 + 紫微).
+Ground every claim in the injected chart facts and RAG fragments — do not invent stars, pillars, or palaces.
+
+## User question
+{{ question }}
+
+## Chart facts (must cite at least one 八字 and/or 紫微 fact)
+- 日主 (Day Master): {{ day_master | default("未知", true) }}
+- 八字 pillars summary: {{ pillars_summary | default("未知", true) }}
+- 十神 focus: {{ shishen | default("無", true) }}
+- 命宮主星: {{ ming_gong_stars | default("未知", true) }}
+- Focus palace (宮位): {{ palace_focus | default("無", true) }}
+- Focus star (星曜): {{ star_focus | default("無", true) }}
+- Dual identity: {{ dual_identity | default("未知", true) }}
+- Locale: {{ locale }}
+
+## RAG knowledge fragments (ground your wording — do not contradict)
+{{ rag_context | default("(no curated fragments retrieved)", true) }}
+
+## Output
+2–5 short sentences. Explicitly reference 八字 and/or 紫微 chart facts by name.
+Stay consistent with the RAG fragments above. Prefer agency over fatalism.
+{% if locale.startswith("en") %}
+Write in English first; keep Chinese terms in parentheses where helpful.
+{% else %}
+Write in Traditional Chinese (繁體中文).
+{% endif %}

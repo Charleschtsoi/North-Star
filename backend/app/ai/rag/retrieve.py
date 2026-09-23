@@ -89,6 +89,72 @@ def retrieve_for_daily(
     return results[:top_k]
 
 
+def retrieve_for_qa(
+    *,
+    question: str,
+    day_master: str | None = None,
+    shishen: str | None = None,
+    ming_gong_stars: str | None = None,
+    palace_focus: str | None = None,
+    star_focus: str | None = None,
+    top_k: int = 4,
+    store: VectorStore | None = None,
+) -> list[ScoredChunk]:
+    """Retrieve dual-system chunks to ground Explore conversational Q&A (NS-44)."""
+    store = store or get_vector_store()
+    results: list[ScoredChunk] = []
+    seen: set[str] = set()
+
+    def _add(hits: list[ScoredChunk]) -> None:
+        for hit in hits:
+            if hit.chunk.id not in seen:
+                results.append(hit)
+                seen.add(hit.chunk.id)
+
+    # 紫微 path — palace / star focus first.
+    ziwei_parts = [
+        p
+        for p in (
+            star_focus or "",
+            palace_focus or "",
+            ming_gong_stars or "",
+            question,
+            "ziwei",
+        )
+        if p
+    ]
+    if any((star_focus, palace_focus, ming_gong_stars)):
+        _add(
+            store.search(
+                " ".join(ziwei_parts),
+                top_k=max(2, top_k // 2),
+                system="ziwei",
+                only_approved=True,
+            )
+        )
+
+    # 八字 path — 日主 / 十神.
+    bazi_parts = [
+        p for p in (day_master or "", shishen or "", question, "bazi") if p
+    ]
+    if any((day_master, shishen)):
+        _add(
+            store.search(
+                " ".join(bazi_parts),
+                top_k=max(2, top_k // 2),
+                system="bazi",
+                only_approved=True,
+            )
+        )
+
+    # Fallback: question-only search across both systems.
+    if not results and question.strip():
+        _add(store.search(question, top_k=top_k, only_approved=True))
+
+    results.sort(key=lambda s: s.score, reverse=True)
+    return results[:top_k]
+
+
 def format_rag_context(
     hits: list[ScoredChunk],
     *,

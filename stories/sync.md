@@ -1,3 +1,16 @@
+## 2026-09-23T16:05Z — Daily sync (NS-44 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-44](https://app.notion.com/p/3ab7161f1261814c9b63cda56c0f3863) + Product Spec §3.3 Explore / §6 Premium AI Q&A
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-44 AC vs backlog:** identical — no AC updates required
+  - Chat UI in Explore tab
+  - Answers cite 八字 and/or 紫微 chart facts
+  - Rate limits: free limited / premium unlimited
+  - Safety + RAG grounding
+- **New stories in Notion not in backlog:** none (queried Stories DB; no NS-156+)
+- **Files list for NS-44:** filled (was empty) with QA service/API + Explore chat UI + tests
+- **Current story:** NS-44 (depends_on [] ✅)
+
 ## 2026-09-22T16:10Z — Daily sync (NS-43 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-43](https://app.notion.com/p/3ab7161f126181ac845ae91355268b74) + Product Spec §6

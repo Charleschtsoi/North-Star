@@ -109,6 +109,35 @@ def render_daily_prompt(
     )
 
 
+def render_qa_prompt(
+    *,
+    question: str,
+    day_master: str | None = None,
+    pillars_summary: str | None = None,
+    shishen: str | None = None,
+    ming_gong_stars: str | None = None,
+    palace_focus: str | None = None,
+    star_focus: str | None = None,
+    dual_identity: str | None = None,
+    locale: str = "zh-TW",
+    rag_context: str = "",
+) -> str:
+    """Render the Explore conversational Q&A prompt (NS-44)."""
+    template = _env.get_template("qa_chat.j2")
+    return template.render(
+        question=question,
+        day_master=day_master or "",
+        pillars_summary=pillars_summary or "",
+        shishen=shishen or "",
+        ming_gong_stars=ming_gong_stars or "",
+        palace_focus=palace_focus or "",
+        star_focus=star_focus or "",
+        dual_identity=dual_identity or "",
+        locale=locale,
+        rag_context=rag_context,
+    )
+
+
 def prompt_injects_context(prompt: str, **required: Any) -> bool:
     """Return True when every non-empty required value appears in the prompt."""
     for value in required.values():

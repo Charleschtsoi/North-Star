@@ -1,0 +1,156 @@
+import SwiftUI
+import SwiftData
+
+/// Explore tab — conversational 「問問你的盤」 entry (NS-44).
+///
+/// Phase 2: chat Q&A is the primary Explore job. Glossary (NS-47) stays later
+/// so the first viewport is one composition, not a dashboard.
+struct ExploreHomeView: View {
+    @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
+    @EnvironmentObject private var entitlements: EntitlementStore
+    @Query private var profiles: [LocalUserProfile]
+
+    @StateObject private var qaStore = ExploreQAStore(
+        client: APIClient(baseURL: URL(string: "http://127.0.0.1:8000")!)
+    )
+    @State private var showChat = false
+    @State private var appear = false
+
+    private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                InkWashBackground(accent: .northStarGold)
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 28) {
+                        header
+                        identityLine
+                        askCard
+                        quietNote
+                    }
+                    .padding(.horizontal, 22)
+                    .padding(.top, 12)
+                    .padding(.bottom, 48)
+                }
+            }
+            .navigationBarHidden(true)
+            .navigationDestination(isPresented: $showChat) {
+                ExploreQAChatView(store: qaStore)
+                    .environmentObject(environment)
+                    .environmentObject(activeProfileStore)
+                    .environmentObject(entitlements)
+            }
+            .onAppear {
+                qaStore.configure(
+                    client: environment.apiClient,
+                    accessTokenProvider: { environment.authSessionStore.bearerToken }
+                )
+                withAnimation(.easeOut(duration: 0.7)) { appear = true }
+                Task { await qaStore.refreshQuota() }
+            }
+        }
+        .accessibilityIdentifier("explore.home")
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(Brand.appName)
+                .font(NorthStarType.display(34))
+                .foregroundStyle(Color.northStarParchment)
+            Text("探索")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold.opacity(0.9))
+                .tracking(2)
+            Text("問問你的盤")
+                .font(NorthStarType.display(32))
+                .foregroundStyle(Color.northStarParchment)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 10)
+        }
+    }
+
+    private var identityLine: some View {
+        Group {
+            if let identity = resolvedIdentity {
+                Text(identity.summary)
+                    .font(NorthStarType.body(16))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                    .opacity(appear ? 1 : 0)
+            } else {
+                Text("先完成命盤，再來問自己的座標。")
+                    .font(NorthStarType.body(15))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.55))
+            }
+        }
+    }
+
+    private var askCard: some View {
+        Button {
+            showChat = true
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("開始對話")
+                    .font(NorthStarType.display(22))
+                    .foregroundStyle(Color.northStarParchment)
+                Text("用白話問八字與紫微。答案會引用你盤上的事實，不是空話。")
+                    .font(NorthStarType.body(15))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.72))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    Text(quotaLabel)
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold)
+                    Spacer()
+                    Image(systemName: "arrow.right")
+                        .foregroundStyle(Color.northStarCinnabar)
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(Color.northStarGold.opacity(0.35), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("explore.ask.cta")
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 12)
+    }
+
+    private var quietNote: some View {
+        Text("命理學堂詞彙稍後補上。現在先把問題落在你自己的盤上。")
+            .font(NorthStarType.caption(12))
+            .foregroundStyle(Color.northStarParchment.opacity(0.45))
+            .lineSpacing(3)
+    }
+
+    private var quotaLabel: String {
+        if entitlements.isPremium || qaStore.quota?.isPremium == true {
+            return "星命版 · 無限提問"
+        }
+        if let remaining = qaStore.quota?.remaining, let limit = qaStore.quota?.limit {
+            return "今日剩餘 \(remaining)/\(limit)"
+        }
+        return "免費每日有限提問"
+    }
+
+    private var resolvedIdentity: DualIdentitySummary? {
+        let natal: NatalBaZi? = {
+            guard let profile else { return nil }
+            if let data = profile.cachedNatalJSON,
+               let decoded = try? JSONDecoder().decode(NatalBaZi.self, from: data) {
+                return decoded
+            }
+            return NatalBaZiCaster.cast(from: profile)
+        }()
+        return DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: natal,
+            profile: profile
+        )
+    }
+}
