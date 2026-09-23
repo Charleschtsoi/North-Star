@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-44: Explore — AI conversational Q&A (Phase 2)
+- Completed: 2026-09-23
+- Branch: feat/NS-44 → merged to main (PR #55)
+- Files: `backend/app/ai/qa.py`, `templates/qa_chat.j2`, `prompts.py`, `rag/retrieve.py`, `schemas/qa.py`, `services/qa_rate_limit.py`, `api/qa.py`, `tests/test_qa_ns44.py`, `ios ExploreHomeView/ExploreQAChatView/ExploreQAStore/ExploreQADTO`, `MainTabView`, `APIClient`, `ExploreQATests.swift`
+- Notes: Explore chat cites 八字/紫微 facts; free 3/day vs premium unlimited; RAG + safety moderation; 402 → soft paywall (`deep_ai`). 17 NS-44 tests; full backend/tests **356** green. Notion NS-44 → Done.
+
 ## NS-43: Premium — StoreKit 2 subscription $7.99/mo (Phase 2)
 - Completed: 2026-09-22
 - Branch: feat/NS-43 → merged to main (PR #54)
