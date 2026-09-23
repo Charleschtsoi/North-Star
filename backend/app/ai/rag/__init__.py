@@ -12,6 +12,7 @@ from app.ai.rag.retrieve import (
     format_rag_context,
     retrieve_for_daily,
     retrieve_for_palace,
+    retrieve_for_qa,
     retrieve_for_star,
     reset_rag_index,
 )
@@ -36,6 +37,7 @@ __all__ = [
     "reset_vector_store",
     "retrieve_for_daily",
     "retrieve_for_palace",
+    "retrieve_for_qa",
     "retrieve_for_star",
     "submit_chunk_for_review",
 ]

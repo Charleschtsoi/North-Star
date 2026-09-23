@@ -10,6 +10,7 @@ from app.api import (
     interpretation,
     profile,
     push,
+    qa,
     rag,
 )
 
@@ -21,6 +22,7 @@ api_router.include_router(daily.router)
 api_router.include_router(push.router)
 api_router.include_router(profile.router)
 api_router.include_router(interpretation.router)
+api_router.include_router(qa.router)
 api_router.include_router(rag.router)
 api_router.include_router(friendships.router)
 api_router.include_router(entitlements.router)

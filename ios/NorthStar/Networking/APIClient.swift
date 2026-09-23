@@ -210,6 +210,42 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - Explore conversational Q&A (NS-44)
+
+    func askExploreQA(
+        _ body: ExploreQARequestBody,
+        accessToken: String
+    ) async throws -> ExploreQAResponseDTO {
+        let url = baseURL.appending(path: "ai/qa")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 45
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ExploreQAResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchQAQuota(accessToken: String) async throws -> ExploreQAQuotaDTO {
+        let url = baseURL.appending(path: "ai/qa/quota")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ExploreQAQuotaDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - 合盤 friendships (NS-35)
 
     func claimFriendUsername(

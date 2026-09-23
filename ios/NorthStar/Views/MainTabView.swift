@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Product Spec §3.2 five-tab shell — 命盤 / 每日 / 合盤 / 探索 / 我的.
 ///
-/// - Explore remains a placeholder in MVP (NS-25).
+/// - Explore hosts AI Q&A chat (NS-44); glossary remains Phase 2 follow-up.
 /// - Selected tab persists across relaunch via `AppNavigationStore`.
 /// - Deep links (`northstar://tab/…`) update selection through the same store.
 struct MainTabView: View {
@@ -23,16 +23,9 @@ struct MainTabView: View {
                 .tabItem { Label(AppTab.match.titleZh, systemImage: AppTab.match.systemImage) }
                 .tag(AppTab.match)
 
-            PlaceholderTabView(
-                title: AppTab.explore.titleZh,
-                eyebrow: "PHASE 2",
-                bodyText: """
-                命理學堂即將開放。神煞只是小標籤，十神跟日主才是骨架。\
-                \(Brand.appName) 會把傾向與常見代價說清楚，但不會拿喪門、血刃這類名字嚇你。
-                """
-            )
-            .tabItem { Label(AppTab.explore.titleZh, systemImage: AppTab.explore.systemImage) }
-            .tag(AppTab.explore)
+            ExploreHomeView()
+                .tabItem { Label(AppTab.explore.titleZh, systemImage: AppTab.explore.systemImage) }
+                .tag(AppTab.explore)
 
             ProfileView()
                 .tabItem { Label(AppTab.profile.titleZh, systemImage: AppTab.profile.systemImage) }
