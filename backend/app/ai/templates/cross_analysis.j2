@@ -1,0 +1,35 @@
+{% include "system_tone.j2" %}
+
+## Task
+Produce a 雙盤 cross-analysis report merging 八字 and 紫微 for four life themes:
+財運 / 事業 / 感情 / 健康.
+Highlight shared themes. When the two systems diverge, surface both perspectives
+without forcing a single verdict.
+
+## Chart context
+- Dual identity: {{ dual_identity | default("未知", true) }}
+- 日主 (Day Master): {{ day_master | default("未知", true) }}
+- 八字 pillars: {{ pillars_summary | default("未知", true) }}
+- 十神 summary: {{ shishen_summary | default("無", true) }}
+- 日主強弱: {{ day_master_strength | default("未知", true) }}
+- 五行: {{ wuxing_balance | default("未知", true) }}
+- 命宮主星: {{ ming_gong_stars | default("未知", true) }}
+- 財帛宮: {{ cai_bo | default("未知", true) }}
+- 官祿宮: {{ guan_lu | default("未知", true) }}
+- 夫妻宮: {{ fu_qi | default("未知", true) }}
+- 疾厄宮: {{ ji_e | default("未知", true) }}
+- Locale: {{ locale }}
+
+## Theme signals (client / engine derived)
+{% for t in themes %}
+### {{ t.theme }}
+- 八字 signal: {{ t.bazi_signal }} ({{ t.bazi_polarity }})
+- 紫微 signal: {{ t.ziwei_signal }} ({{ t.ziwei_polarity }})
+{% endfor %}
+
+## RAG knowledge fragments
+{{ rag_context | default("(no curated fragments retrieved)", true) }}
+
+## Output
+For each theme: one unified paragraph + optional dual perspectives when diverged.
+Prefer agency over fatalism. Traditional Chinese (繁體中文) unless locale starts with en.

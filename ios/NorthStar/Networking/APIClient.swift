@@ -246,6 +246,28 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - 雙盤 cross-analysis (NS-45)
+
+    func fetchCrossAnalysis(
+        _ body: CrossAnalysisRequestBody,
+        accessToken: String
+    ) async throws -> CrossAnalysisResponseDTO {
+        let url = baseURL.appending(path: "ai/cross-analysis")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 45
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(CrossAnalysisResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - 合盤 friendships (NS-35)
 
     func claimFriendUsername(
