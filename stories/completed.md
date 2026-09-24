@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-45: 雙盤 cross-analysis AI reports (Phase 2)
+- Completed: 2026-09-24
+- Branch: feat/NS-45 → merged to main (PR #56)
+- Files: `backend/app/ai/cross_analysis.py`, `templates/cross_analysis.j2`, `prompts.py`, `schemas/cross_analysis.py`, `api/cross_analysis.py`, `tests/test_cross_analysis_ns45.py`, `ios CrossAnalysisView/Store/DTO`, `ChartHomeView`, `APIClient`, `CrossAnalysisTests.swift`
+- Notes: Premium `POST /ai/cross-analysis` merges 財運/事業/感情/健康; shared highlights + dual perspectives on divergence; 命盤「雙盤對讀」UI + soft paywall (`cross_analysis`). 17 NS-45 tests; full backend/tests **373** green. Notion NS-45 → Done.
+
 ## NS-44: Explore — AI conversational Q&A (Phase 2)
 - Completed: 2026-09-23
 - Branch: feat/NS-44 → merged to main (PR #55)
