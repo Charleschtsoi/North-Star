@@ -9,9 +9,13 @@ struct ChartHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var chartSystems: ChartSystemStore
+    @EnvironmentObject private var entitlements: EntitlementStore
     @Query private var profiles: [LocalUserProfile]
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
+    @StateObject private var crossAnalysisStore = CrossAnalysisStore(
+        client: APIClient(baseURL: URL(string: "http://127.0.0.1:8000")!)
+    )
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -34,6 +38,7 @@ struct ChartHomeView: View {
                         // Spec §3.3 — 雙盤 Summary Card always visible at top.
                         if let dualIdentity {
                             DualIdentityCard(identity: dualIdentity, appear: appear)
+                            crossAnalysisEntry(identity: dualIdentity)
                         }
                         if let chart = environment.chart {
                             ChartSystemSegmentedControl(store: chartSystems)
@@ -80,6 +85,33 @@ struct ChartHomeView: View {
                 Task { await environment.applyBirthDataChange(on: profile) }
             }
         }
+    }
+
+    /// NS-45 — entry to premium 雙盤對讀 under the identity card.
+    private func crossAnalysisEntry(identity: DualIdentitySummary) -> some View {
+        NavigationLink {
+            CrossAnalysisView(store: crossAnalysisStore, identity: identity)
+                .environmentObject(environment)
+                .environmentObject(entitlements)
+                .environmentObject(activeProfileStore)
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("雙盤對讀")
+                        .font(NorthStarType.body(16))
+                        .foregroundStyle(Color.northStarParchment)
+                    Text("財運 · 事業 · 感情 · 健康")
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.85))
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(Color.northStarCinnabar.opacity(0.8))
+            }
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("chart.crossAnalysis.entry")
     }
 
     @ViewBuilder

@@ -138,6 +138,43 @@ def render_qa_prompt(
     )
 
 
+def render_cross_analysis_prompt(
+    *,
+    day_master: str | None = None,
+    pillars_summary: str | None = None,
+    shishen_summary: str | None = None,
+    day_master_strength: str | None = None,
+    wuxing_balance: str | None = None,
+    ming_gong_stars: str | None = None,
+    cai_bo: str | None = None,
+    guan_lu: str | None = None,
+    fu_qi: str | None = None,
+    ji_e: str | None = None,
+    dual_identity: str | None = None,
+    themes: list[dict[str, Any]] | None = None,
+    locale: str = "zh-TW",
+    rag_context: str = "",
+) -> str:
+    """Render the 雙盤 cross-analysis prompt (NS-45 / Spec §2.3)."""
+    template = _env.get_template("cross_analysis.j2")
+    return template.render(
+        day_master=day_master or "",
+        pillars_summary=pillars_summary or "",
+        shishen_summary=shishen_summary or "",
+        day_master_strength=day_master_strength or "",
+        wuxing_balance=wuxing_balance or "",
+        ming_gong_stars=ming_gong_stars or "",
+        cai_bo=cai_bo or "",
+        guan_lu=guan_lu or "",
+        fu_qi=fu_qi or "",
+        ji_e=ji_e or "",
+        dual_identity=dual_identity or "",
+        themes=themes or [],
+        locale=locale,
+        rag_context=rag_context,
+    )
+
+
 def prompt_injects_context(prompt: str, **required: Any) -> bool:
     """Return True when every non-empty required value appears in the prompt."""
     for value in required.values():
