@@ -1,3 +1,17 @@
+## 2026-09-25T16:10Z — Daily sync (NS-46 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-46](https://app.notion.com/p/3ab7161f126181efa835efe5a2f17d1b) + Product Spec §3.3 Tab 2 shareable daily card / Phase 2
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-46 AC vs backlog:** identical — no AC updates required
+  - Generate dark share card image (S3)
+  - Native share sheet
+  - Stories-friendly aspect ratio
+  - No PII beyond chosen display name
+- **New stories in Notion not in backlog:** **NS-156**, **NS-157**, **NS-158**, **NS-159** appended
+- **Files list for NS-46:** filled (was empty) with share_card/storage API + Daily share UI + tests
+- **Current story:** NS-46 (depends_on [] ✅)
+- **Notion status:** NS-46 → In progress
+
 ## 2026-09-24T16:05Z — Daily sync (NS-45 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-45](https://app.notion.com/p/3ab7161f126181d4baf4fa5fb914acb6) + Product Spec §2.3 八字×紫微 Cross-Analysis

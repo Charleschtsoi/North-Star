@@ -13,6 +13,7 @@ from app.api import (
     push,
     qa,
     rag,
+    share,
 )
 
 api_router = APIRouter()
@@ -28,3 +29,4 @@ api_router.include_router(cross_analysis.router)
 api_router.include_router(rag.router)
 api_router.include_router(friendships.router)
 api_router.include_router(entitlements.router)
+api_router.include_router(share.router)
