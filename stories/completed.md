@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-46: Shareable IG Stories cards (Phase 2)
+- Completed: 2026-09-25
+- Branch: feat/NS-46 → merged to main (PR #57)
+- Files: `backend/app/services/share_card.py`, `share_storage.py`, `schemas/share.py`, `api/share.py`, `tests/test_share_cards_ns46.py`, `ios ShareCardDTO/ShareCardService/ActivityShareSheet`, `DailyHomeView`, `APIClient`, `ShareCardTests.swift`
+- Notes: Dark 9:16 (1080×1920) share cards via Pillow → S3 share-assets (local/memory fallback); Daily 「分享到限時動態」 opens native UIActivityViewController; PII limited to chosen display name. 19 NS-46 tests; full backend/tests **392** green. Synced NS-156–159 into backlog. Notion NS-46 → Done.
+
 ## NS-45: 雙盤 cross-analysis AI reports (Phase 2)
 - Completed: 2026-09-24
 - Branch: feat/NS-45 → merged to main (PR #56)
