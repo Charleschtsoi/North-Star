@@ -11,6 +11,7 @@ struct DailyHomeView: View {
     @State private var streak = DailyCheckInStore.streak
     @State private var selectedCategory = 0
     @State private var appear = false
+    @StateObject private var shareServiceHolder = ShareServiceHolder()
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -34,6 +35,8 @@ struct DailyHomeView: View {
                                 .padding(.top, 36)
                             yiJi(guidance)
                                 .padding(.top, 32)
+                            shareSection(profile, guidance: guidance)
+                                .padding(.top, 28)
                             checkIn(guidance)
                                 .padding(.top, 36)
                                 .padding(.bottom, 48)
@@ -45,6 +48,7 @@ struct DailyHomeView: View {
             }
             .navigationBarHidden(true)
             .onAppear {
+                shareServiceHolder.bind(apiClient: environment.apiClient)
                 checkedIn = DailyCheckInStore.hasCheckedIn()
                 streak = DailyCheckInStore.streak
                 // NS-50 — daily habit open (D7 / DAU retention signal).
@@ -218,6 +222,36 @@ struct DailyHomeView: View {
         }
     }
 
+    /// NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).
+    private func shareSection(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
+        let identity: String = {
+            if let chart = environment.chart {
+                return chart.identity.summary
+            }
+            return guidance.dayMasterLabelZh ?? ""
+        }()
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("分享今日")
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold.opacity(0.8))
+                .tracking(2)
+            if let service = shareServiceHolder.service {
+                ShareCardPreviewButton(
+                    service: service,
+                    displayName: profile.displayName,
+                    headline: guidance.headline,
+                    bodyText: guidance.body,
+                    identityLine: identity,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
+            }
+            Text("只帶一句 · 不含出生資料")
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
+        }
+        .opacity(appear ? 1 : 0)
+    }
+
     private func checkIn(_ guidance: DailyGuidance) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Button(action: performCheckIn) {
@@ -265,6 +299,18 @@ struct DailyHomeView: View {
         streak = DailyCheckInStore.checkIn()
         withAnimation(.easeInOut(duration: 0.28)) {
             checkedIn = true
+        }
+    }
+}
+
+/// Holds ``ShareCardService`` so Daily can bind the live ``APIClient`` on appear.
+@MainActor
+private final class ShareServiceHolder: ObservableObject {
+    @Published var service: ShareCardService?
+
+    func bind(apiClient: APIClient) {
+        if service == nil {
+            service = ShareCardService(apiClient: apiClient)
         }
     }
 }

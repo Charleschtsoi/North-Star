@@ -58,6 +58,12 @@ class Settings(BaseSettings):
     apns_key_path: str = ""
     apns_use_sandbox: bool = True
 
+    # Share cards → S3 / CloudFront (NS-46). Empty bucket → local share-assets dir.
+    share_s3_bucket: str = ""
+    share_s3_region: str = "ap-southeast-1"
+    share_cdn_base_url: str = ""
+    share_local_dir: str = ""
+
     model_config = SettingsConfigDict(
         env_file_encoding="utf-8",
         case_sensitive=False,

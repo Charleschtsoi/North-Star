@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-24T16:05:00Z",
+  "synced_at": "2026-09-25T16:10:53Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1525,7 +1525,23 @@
         "No PII beyond chosen display name"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/services/share_card.py",
+        "backend/app/services/share_storage.py",
+        "backend/app/schemas/share.py",
+        "backend/app/api/share.py",
+        "backend/app/api/router.py",
+        "backend/app/config.py",
+        "backend/requirements.txt",
+        "backend/tests/test_share_cards_ns46.py",
+        "config/env.dev.example",
+        "ios/NorthStar/Models/ShareCardDTO.swift",
+        "ios/NorthStar/Services/ShareCardService.swift",
+        "ios/NorthStar/Views/ActivityShareSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/ShareCardTests.swift"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -1535,7 +1551,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181efa835efe5a2f17d1b",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-47",
@@ -4682,6 +4698,139 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e27161f126181b6b082daf31475aab6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-156",
+      "title": "Push — post-Allow 「就這樣提醒你」 expectation confirm + first send waits for ritual",
+      "description": "As someone who just tapped Allow on the OS prompt, I want 北辰 to calmly confirm what I’ll get, when, and how to change it — and wait until my next ritual window for the first real nudge — so I keep permission instead of feeling baited by an instant blast.",
+      "acceptance": [
+        "On transition to authorized (from notDetermined via soft-ask path, or provisional→full), show ≤1 confirmation surface once per install (idempotent flag)",
+        "Copy 繁中 primary / EN secondary: names benefit (晨間今日指引), states send window (user ritual time or default quiet-safe morning), never fear/FOMO/upsell",
+        "CTA group: primary 「知道了」; secondary 「調整提醒」 → in-app notification prefs (NS-115); optional 「先不要」 → sets guidance category off without guilt (still keeps OS permission)",
+        "Scheduler: after Allow, do not enqueue an immediate welcome/test/marketing push; next send is next ritual day-key under NS-61 + NS-128 (+ NS-100 if already done that day)",
+        "If user grants at 07:05 and ritual is 07:00, first send is tomorrow’s window (never catch-up blast same morning)",
+        "Analytics (NS-50): push_post_allow_confirm_shown / _dismissed / _open_prefs / _disable_guidance; funnel Allow → first_send_at ≥ ritual_gap",
+        "Regression: NS-86 soft-ask still gates OS prompt; denied path still NS-86 Settings recovery — this sheet never appears on denied"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-61",
+        "NS-86",
+        "NS-87",
+        "NS-100",
+        "NS-115",
+        "NS-128",
+        "NS-129",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e37161f126181be80b5f7e4c216461d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-157",
+      "title": "Push — 「語氣守門」 lock-screen tone lint (agency, never cruelty / judgment)",
+      "description": "As someone who reads 北辰 on a public lock screen, I want the morning line to sound like calm life guidance — never a personal insult, doom verdict, or “you’re failing” judgment — so opening the app feels like agency, not anxiety.",
+      "acceptance": [
+        "Shared PushToneLint (or extend NS-101 builder) with explicit ban classes: second-person insults; shame/guilt; relationship sabotage; medical/financial guarantees; 大凶/注定 doom; casino urgency",
+        "Allowlist patterns aligned to §4.2: observational weather, agency choice, dual-system calm metaphor — prefer rewrite over drop",
+        "On lint fail: (1) attempt one safe rewrite via AI with grounded chart facts only, (2) else use dated fallback from NS-61 sample library — never send failing string",
+        "Applies to remote APNs (NS-34) and local (NS-75) composers; unit fixtures include Co-Star-style toxic paraphrases that must fail",
+        "Hard-day days still allowed via NS-144 in-app composition; lock-screen must stay gentler prefix of 「今日一句」",
+        "Design/content review checklist for 繁中 primary samples (≥15 pass, ≥10 fail fixtures)",
+        "Analytics: push_tone_lint_fail rate; alert if fail→fallback > threshold; correlate with disable rate (NS-50)",
+        "Regression: NS-101 banned marketing phrases still enforced; Passive interruption (NS-142) unchanged"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-40",
+        "NS-61",
+        "NS-75",
+        "NS-101",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "AI",
+        "Design",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3e37161f126181b5b80aef8f41d4f1dc",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-158",
+      "title": "Daily — 「今日落實」 pick one 可選 as soft day carry (insight→practice)",
+      "description": "As someone who just read 每日 宜忌, I want to optionally pick one 「可選」 as 「今日落實」 — a soft day-carry — so the guidance becomes something I might try, not only something I skimmed.",
+      "acceptance": [
+        "On Daily 宜忌 section (NS-89), each 「可選」 row offers optional 「落實」; selecting one sets daily_carry_id for ritual_local_date and clears any prior same-day pick",
+        "Cap = 1 carry per ritual day; 「緩一緩」 items are never selectable as carry",
+        "Carry UI copy is invitation-only (e.g. 「今天可以試試」) — ban 「記得完成」「錯過宜事」「打卡」",
+        "Same-day reopen (after NS-78 or mid-day) may show a one-line 「今日落實」 glance; midnight / day-key rollover clears carry (align NS-113 / NS-128 day-key)",
+        "User can clear carry anytime with 「先不帶」; no confirmation guilt sheet",
+        "Free tier: carry fully available (NS-116); no paywall on apply",
+        "Analytics (NS-50): daily_carry_set, daily_carry_cleared, daily_carry_glance_shown — no completion-rate streak metric",
+        "QA: cannot select 2 carries; hard-day path (NS-144) still allows one gentle 可選 carry"
+      ],
+      "depends_on": [
+        "NS-89",
+        "NS-32",
+        "NS-74"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e47161f12618151901ed5ec107b80ee",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-159",
+      "title": "Daily — 「相合天氣」 dual-lens concordance when 八字×紫微 soft-agree",
+      "description": "As someone using 北辰’s dual core, when 八字 and 紫微 soft-agree on today’s weather, I want a calm 「相合天氣」 beat so I feel the two systems as one trustworthy sky — not a silent merge and not a jackpot celebration.",
+      "acceptance": [
+        "Define SoftAgreeSignal symmetric to NS-117’s soft-diverge (document threshold; reuse same payload fields where possible)",
+        "When agree: show 「相合天氣」 chrome + ≤2-line concordance copy naming both systems; when diverge: NS-117; when neither: default Daily (no forced label)",
+        "Concordance copy bans luck-flex / fate % / medical-financial guarantees; share surfaces stay meter-off (NS-131)",
+        "Dual toggle or dual peek still available in week-1 onboarding+Daily path (supports §9 metric)",
+        "Hard-day (NS-144) can still soft-agree — concordance ≠ easy day; useful friction rules still apply",
+        "Free tier: concordance path never paywalled (NS-116)",
+        "Analytics (NS-50): daily_soft_agree_shown, daily_dual_toggle_from_agree",
+        "QA fixtures: agree / diverge / neutral golden screens; snapshot no celebration effects"
+      ],
+      "depends_on": [
+        "NS-117",
+        "NS-40",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3e47161f126181d7baa5d0b515c2b30e",
       "status": "not_started"
     }
   ]
