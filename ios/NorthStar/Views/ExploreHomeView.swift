@@ -1,10 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// Explore tab — conversational 「問問你的盤」 entry (NS-44).
+/// Explore tab — 「問問你的盤」 + 命理學堂 glossary (NS-44 / NS-47).
 ///
-/// Phase 2: chat Q&A is the primary Explore job. Glossary (NS-47) stays later
-/// so the first viewport is one composition, not a dashboard.
+/// First viewport stays one composition: brand, ask CTA, then academy entry —
+/// not a dashboard of competing modules.
 struct ExploreHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
@@ -28,7 +28,7 @@ struct ExploreHomeView: View {
                         header
                         identityLine
                         askCard
-                        quietNote
+                        academyCard
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 12)
@@ -121,11 +121,35 @@ struct ExploreHomeView: View {
         .offset(y: appear ? 0 : 12)
     }
 
-    private var quietNote: some View {
-        Text("命理學堂詞彙稍後補上。現在先把問題落在你自己的盤上。")
-            .font(NorthStarType.caption(12))
-            .foregroundStyle(Color.northStarParchment.opacity(0.45))
-            .lineSpacing(3)
+    private var academyCard: some View {
+        NavigationLink {
+            GlossaryAcademyView(client: environment.apiClient)
+                .environmentObject(environment)
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("命理學堂")
+                    .font(NorthStarType.display(22))
+                    .foregroundStyle(Color.northStarParchment)
+                Text("干支、十神、十四主星與四化——點開就能讀。詞條在後端更新，不必等發版。")
+                    .font(NorthStarType.body(15))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.7))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("進入詞彙")
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(Color.northStarParchment.opacity(0.2), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("explore.glossary.cta")
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 14)
     }
 
     private var quotaLabel: String {

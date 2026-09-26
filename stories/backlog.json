@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-25T16:11:58Z",
+  "synced_at": "2026-09-26T16:09:12Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1564,7 +1564,26 @@
         "Content editable without app release (CMS or MD in backend)"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/app/content/glossary/manifest.json",
+        "backend/app/content/glossary/entries/",
+        "backend/app/services/glossary.py",
+        "backend/app/schemas/glossary.py",
+        "backend/app/api/glossary.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_glossary_ns47.py",
+        "ios/NorthStar/Networking/GlossaryDTO.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Services/GlossaryService.swift",
+        "ios/NorthStar/Views/GlossaryAcademyView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Views/InterpretationCardLoader.swift",
+        "ios/NorthStar/Views/ShenShaSection.swift",
+        "ios/NorthStar/Views/MainTabView.swift",
+        "ios/NorthStarTests/GlossaryAcademyTests.swift",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 2",
       "priority": "P2",
@@ -1574,7 +1593,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f1261812a90c1eed0955e9565",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-48",
@@ -4831,6 +4850,125 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3e47161f126181d7baa5d0b515c2b30e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-160",
+      "title": "合盤 — 「先不要」 soft decline (agency refuse, silent by default)",
+      "description": "As someone who receives a 北辰 合盤 invite, I want a calm 「先不要」 that ends the invite without guilt or a public rejection notice — so saying no feels as safe as saying yes, and I still trust the friendship product.",
+      "acceptance": [
+        "Invitee land (NS-132) exposes three equal-agency actions: 接受 / 稍後再說 (defer) / 先不要 (soft decline)",
+        "「先不要」 transitions invite to declined (or equivalent); no 八字/紫微 score computed for that token",
+        "Silent by default to inviter: no push, no lock-screen rejection, no guilt sheet — pending quietly becomes closed/expired-style calm copy",
+        "Optional one-tap inviter in-app glance only if they open 合盤 pending list — never proactive FOMO",
+        "Re-invite cooldown ≥7 days for same inviter→invitee pair after decline",
+        "Decline does not delete invitee account/chart; does not trigger contacts or notification OS prompts",
+        "Analytics: hepan_invite_declined, hepan_invite_defer, hepan_invite_reinvite_blocked",
+        "QA: Accept after decline on same token fails; defer then decline works; revoke path remains for accepted friendships only"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-132"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3e57161f126181b6ade8d624f355a518",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-161",
+      "title": "合盤 — 「合盤初見」 first mutual reveal after accept (finite wow ritual)",
+      "description": "As two people who just accepted 合盤, I want a calm, finite 「合盤初見」 reveal the first time we open the pair — so the friendship unlock feels like a shared life-guidance moment, not a raw score dump I abandon.",
+      "acceptance": [
+        "On first open of an accepted friendship (per user, once), show 「合盤初見」 staged reveal (繁中 primary)",
+        "Stage order: pair identity → 相處節奏 weather (no fate %) → exactly one conversation starter",
+        "Primary CTA 「已收下」 marks hepan_first_reveal_done; subsequent opens skip ritual",
+        "Free 1-friend MVP gets full first reveal (not paywalled); no mid-reveal OS permission or Soft paywall",
+        "Motion is 水墨 dissolve — ban confetti, jackpot meters, soulmate claims",
+        "No push that spoils the reveal; no shared streak",
+        "Analytics: hepan_first_reveal_start, hepan_first_reveal_complete, hepan_first_reveal_prompt_view",
+        "QA: second friend gets its own first-reveal flag; revoke clears pair without resurrecting reveal guilt"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-36",
+        "NS-90",
+        "NS-105",
+        "NS-67",
+        "NS-91"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3e57161f126181d5aa1cde75ab7eeaff",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-162",
+      "title": "Explore — 「用你的話說」 optional post-lesson own-words recall",
+      "description": "As someone who just finished an Explore micro-explain, I want an optional one-breath 「用你的話說」 prompt to restate the idea in my own words — so the lesson becomes mine, not a skim I forget by tomorrow.",
+      "acceptance": [
+        "After primary Explore micro-explain content is readable, show optional block 「用你的話說」 before or beside NS-149 close — never blocking close",
+        "Input: single-line / short TextField (≤80 繁中 chars); placeholder e.g. 「這對我來說是…」; Skip 「先不用」 always visible",
+        "Saving stores private own_words + term_id + timestamp locally (SwiftData); never publishes, shares, or grades",
+        "No AI wrong-answer scolding in MVP — optional soft saved confirm only",
+        "Completing or skipping advances to same NS-149 close path; never auto-opens NS-121 next lesson",
+        "Max one recall prompt per micro-explain session; suppress if user chose 「先不用」 for that term recently (≥7d)",
+        "Tone: agency / curiosity — never 測驗/得分/你忘了",
+        "Telemetry: prompt_shown → skip|save → close; distinct from NS-107 locate events"
+      ],
+      "depends_on": [
+        "NS-149"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e67161f1261815fbec3fd5c5d5e38b1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-163",
+      "title": "Explore — 「還記得嗎」 kind spaced revisit of a finished concept",
+      "description": "As someone who finished an Explore concept days ago (and it has not shown up in today’s Daily), I want a calm optional 「還記得嗎」 card on Explore — so literacy gently returns before it fades, without a quiz or guilt homework.",
+      "acceptance": [
+        "Scheduler picks at most one previously completed term_id whose completed_at is ≥3 and ≤14 days ago, not shown as 溫故 today, and not revisited in last 7 days",
+        "Surface only on Explore landing as a single ink card 「還記得嗎 · {term}」 — never on Daily first viewport; never as push",
+        "Tap opens finite sheet: 白話 refresh (≤60 words) + optional chart example + NS-149 「這一頁夠了」",
+        "Dismiss / 「先不用」 suppresses that term’s spaced revisit ≥30 days; no guilt copy",
+        "No scoring, flashcards, XP, red unread badges, or overdue review language",
+        "If no eligible term, show nothing (do not invent filler)",
+        "Telemetry: spaced_card_show → open → close/dismiss; distinct from NS-135 / NS-121 / NS-64"
+      ],
+      "depends_on": [
+        "NS-47"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e67161f1261811bbffce1dee617b1a1",
       "status": "not_started"
     }
   ]

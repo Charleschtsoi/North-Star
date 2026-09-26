@@ -1,3 +1,16 @@
+## 2026-09-26T16:05Z — Daily sync (NS-47 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-47](https://app.notion.com/p/3ab7161f1261812a90c1eed0955e9565) + Product Spec §3.3 Tab 4 命理學堂
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-47 AC vs backlog:** identical — no AC updates required
+  - Glossaries: 干支/十神/五行/神煞 + 十四主星/十二宮/四化/輔煞
+  - 八字 vs 紫微 comparison guide
+  - Linked from chart tap explanations
+  - Content editable without app release (CMS or MD in backend)
+- **New stories in Notion not in backlog:** **NS-160**, **NS-161**, **NS-162**, **NS-163** appended
+- **Files list for NS-47:** filled (was empty) with glossary MD CMS + API + Explore academy UI + chart-tap links + tests
+- **Current story:** NS-47 (depends_on [] ✅)
+- **Notion status:** NS-47 → In progress
 ## 2026-09-25T16:10Z — Daily sync (NS-46 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-46](https://app.notion.com/p/3ab7161f126181efa835efe5a2f17d1b) + Product Spec §3.3 Tab 2 shareable daily card / Phase 2
