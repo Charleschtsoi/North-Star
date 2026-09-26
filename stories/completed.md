@@ -288,3 +288,10 @@
 - Branch: feat/NS-24 → merged to main (PR #49)
 - Files: ios/NorthStar/Onboarding/DualChartRevealModel.swift, ios/NorthStar/Views/DualChartRevealView.swift, ios/NorthStar/Views/OnboardingView.swift, ios/NorthStarTests/DualChartRevealTests.swift, backend/tests/test_dual_chart_reveal_ns24.py, backend/tests/test_onboarding_ns22.py
 - Notes: After 定盤, staged reveal — 八字四柱 card-flip → 紫微十二宮 radial build → 五行+命宮主星 summary; loading/error + reduce-motion. 10 Linux AC smoke tests; backend/tests 286 green. Synced NS-144/145 into backlog.
+
+
+## NS-47: Explore — 命理學堂 glossary (Phase 2)
+- Completed: 2026-09-26
+- Branch: feat/NS-47 → merged to main (PR #58)
+- Files: backend/app/content/glossary/**, backend/app/services/glossary.py, backend/app/schemas/glossary.py, backend/app/api/glossary.py, backend/app/api/router.py, backend/tests/test_glossary_ns47.py, ios GlossaryDTO/Service/AcademyView, ExploreHomeView, InterpretationCardLoader, ShenShaSection, GlossaryAcademyTests.swift
+- Notes: Markdown CMS (8 categories + comparison + 14 stars + 12 palaces); GET /glossary + resolve; Explore 命理學堂 UI; chart-tap 「學多一點」. 19 new tests; backend/tests **411** green. Synced NS-160–163.

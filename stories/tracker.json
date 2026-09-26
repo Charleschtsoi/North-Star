@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-47",
+  "current_story": "NS-48",
   "status": "not_started",
   "completed_stories": [
     {
@@ -266,11 +266,16 @@
       "id": "NS-46",
       "completed_at": "2026-09-25T16:11:58Z",
       "branch": "feat/NS-46"
+    },
+    {
+      "id": "NS-47",
+      "completed_at": "2026-09-26T16:10:37Z",
+      "branch": "feat/NS-47"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-09-25T16:11:58Z",
-  "last_completed": "NS-46",
-  "note": "NS-46 completed; next NS-47 Explore — 命理學堂 glossary (Phase 2)",
-  "updated_at": "2026-09-25T16:11:58Z"
+  "last_sync_at": "2026-09-26T16:10:37Z",
+  "last_completed": "NS-47",
+  "note": "NS-47 completed; next NS-48",
+  "updated_at": "2026-09-26T16:10:37Z"
 }
