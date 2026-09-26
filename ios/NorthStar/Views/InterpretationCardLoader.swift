@@ -41,11 +41,25 @@ struct InterpretationCardLoader: View {
                     .lineSpacing(5)
                     .accessibilityIdentifier("ziwei.interpretation.text")
             }
+            // NS-47: chart tap → 命理學堂 glossary entry
+            GlossaryLearnMoreLink(
+                term: glossaryTerm,
+                systemHint: "ziwei",
+                label: "命理學堂 · 學多一點"
+            )
         }
         .padding(.top, 6)
         .task(id: cacheKey) {
             await load()
         }
+    }
+
+    /// Prefer the tapped star; fall back to palace for palace-target sheets.
+    private var glossaryTerm: String {
+        if target == "star", let starNameZh, !starNameZh.isEmpty {
+            return starNameZh
+        }
+        return palaceNameZh
     }
 
     private var cacheKey: String {

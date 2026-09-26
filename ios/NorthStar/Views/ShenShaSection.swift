@@ -3,6 +3,7 @@ import SwiftUI
 /// Sparse allowlisted 神煞 chips — tap for reframe glossary (NS-12a).
 struct ShenShaSection: View {
     let hits: [ShenShaHit]
+    @EnvironmentObject private var environment: AppEnvironment
     @State private var selected: ShenShaHit?
 
     var body: some View {
@@ -25,9 +26,12 @@ struct ShenShaSection: View {
             }
         }
         .sheet(item: $selected) { hit in
-            ShenShaDetailSheet(hit: hit)
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
+            NavigationStack {
+                ShenShaDetailSheet(hit: hit)
+                    .environmentObject(environment)
+            }
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
     }
 
@@ -105,6 +109,13 @@ private struct ShenShaDetailSheet: View {
                         .font(NorthStarType.caption(11))
                         .foregroundStyle(Color.northStarParchment.opacity(0.4))
                         .lineSpacing(3)
+
+                    // NS-47: link 神煞 chip sheet into 命理學堂 glossary
+                    GlossaryLearnMoreLink(
+                        term: hit.kind.rawValue,
+                        systemHint: "bazi",
+                        label: "命理學堂 · 學多一點"
+                    )
                 }
                 .padding(24)
             }

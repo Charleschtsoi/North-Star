@@ -192,6 +192,63 @@ final class APIClient: @unchecked Sendable {
     }
 
 
+    // MARK: - 命理學堂 glossary (NS-47)
+
+    func fetchGlossaryCatalog() async throws -> GlossaryCatalogDTO {
+        let url = baseURL.appending(path: "glossary")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(GlossaryCatalogDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchGlossaryEntry(key: String) async throws -> GlossaryEntryDTO {
+        // One path segment (dots preserved); Unicode star/palace names percent-encoded.
+        var allowed = CharacterSet.urlPathAllowed
+        allowed.insert(charactersIn: ".")
+        let encoded = key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key
+        let root = baseURL.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard let entryURL = URL(string: "\(root)/glossary/entries/\(encoded)") else {
+            throw APIClientError.invalidURL
+        }
+        var request = URLRequest(url: entryURL)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(GlossaryEntryDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func resolveGlossaryTerm(term: String, system: String?) async throws -> GlossaryResolveDTO {
+        var components = URLComponents(
+            url: baseURL.appending(path: "glossary/resolve"),
+            resolvingAgainstBaseURL: false
+        )
+        var items = [URLQueryItem(name: "term", value: term)]
+        if let system, !system.isEmpty {
+            items.append(URLQueryItem(name: "system", value: system))
+        }
+        components?.queryItems = items
+        guard let url = components?.url else { throw APIClientError.invalidURL }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(GlossaryResolveDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - AI interpretation cards (NS-38)
 
     func fetchInterpretation(_ body: InterpretationRequestBody) async throws -> InterpretationResponseDTO {

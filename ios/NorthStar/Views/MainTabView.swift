@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Product Spec §3.2 five-tab shell — 命盤 / 每日 / 合盤 / 探索 / 我的.
 ///
-/// - Explore hosts AI Q&A chat (NS-44); glossary remains Phase 2 follow-up.
+/// - Explore hosts AI Q&A chat (NS-44) + 命理學堂 glossary (NS-47).
 /// - Selected tab persists across relaunch via `AppNavigationStore`.
 /// - Deep links (`northstar://tab/…`) update selection through the same store.
 struct MainTabView: View {

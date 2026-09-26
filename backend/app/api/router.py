@@ -7,6 +7,7 @@ from app.api import (
     daily,
     entitlements,
     friendships,
+    glossary,
     health,
     interpretation,
     profile,
@@ -30,3 +31,4 @@ api_router.include_router(rag.router)
 api_router.include_router(friendships.router)
 api_router.include_router(entitlements.router)
 api_router.include_router(share.router)
+api_router.include_router(glossary.router)
