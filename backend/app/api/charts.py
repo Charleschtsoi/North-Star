@@ -62,16 +62,26 @@ def generate_chart(body: ChartGenerateRequest, response: Response) -> dict:
     """Ephemeral dual-chart cast — Redis-cached; no DB required for TestFlight v0."""
     try:
         birth = _birth_from_body(body)
-        cached = get_cached_chart(birth, sihua_school=body.sihua_school)
+        custom = body.sihua_custom_table
+        cached = get_cached_chart(
+            birth,
+            sihua_school=body.sihua_school,
+            sihua_custom_table=custom,
+        )
         if cached is not None:
             response.headers["X-Cache"] = "HIT"
             return cached
 
         payload = generate_dual_chart(
-            birth, sihua_school=body.sihua_school
+            birth,
+            sihua_school=body.sihua_school,
+            sihua_custom_table=custom,
         )
         set_cached_chart(
-            birth, sihua_school=body.sihua_school, payload=payload
+            birth,
+            sihua_school=body.sihua_school,
+            payload=payload,
+            sihua_custom_table=custom,
         )
         response.headers["X-Cache"] = "MISS"
     except (BaziChartError, DualChartError, ValueError) as exc:

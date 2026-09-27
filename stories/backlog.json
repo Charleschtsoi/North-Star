@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-26T16:09:12Z",
+  "synced_at": "2026-09-27T16:12:41Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB.",
   "stories": [
@@ -1606,7 +1606,31 @@
         "Default remains 中州派"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/sihua.py",
+        "backend/engine/ziwei/chart.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/dual.py",
+        "backend/engine/data/ziwei_sihua_reference.json",
+        "backend/engine/tests/test_ziwei_sihua.py",
+        "backend/engine/tests/test_sihua_schools_ns48.py",
+        "backend/app/schemas/charts.py",
+        "backend/app/schemas/profile.py",
+        "backend/app/services/profile_settings.py",
+        "backend/app/api/profile.py",
+        "backend/app/api/charts.py",
+        "backend/app/chart_cache.py",
+        "backend/tests/test_sihua_school_ns48.py",
+        "ios/NorthStar/App/AppPreferencesStore.swift",
+        "ios/NorthStar/Models/LocalUserProfile.swift",
+        "ios/NorthStar/Models/DualChart.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/SiHuaSchoolSettingsView.swift",
+        "ios/NorthStar/Networking/ProfileSettingsDTO.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Engine/ZiWei/SiHuaOverlayEngine.swift",
+        "ios/NorthStarTests/SiHuaSchoolSettingsTests.swift"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 2",
       "priority": "P2",
@@ -1615,7 +1639,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f126181a4abb3c24b4a6a59dc",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-49",

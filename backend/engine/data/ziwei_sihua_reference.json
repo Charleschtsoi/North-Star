@@ -1,13 +1,14 @@
 {
-  "version": 1,
-  "story": "NS-17",
+  "version": 2,
+  "story": "NS-17/NS-48",
   "school": "zhongzhou",
   "school_zh": "中州派",
-  "algorithm": "本命四化: 生年天干查中州派祿權科忌表 (NS-17)",
+  "algorithm": "本命四化: 生年天干查派別祿權科忌表 (NS-17/NS-48)",
   "notes": [
-    "Canonical 中州派 birth-year 四化 table used as MVP default.",
+    "Canonical 中州派 birth-year 四化 table used as Product Spec §5.5 default.",
     "Product Spec §2.2 example: 甲年 廉貞化祿、破軍化權、武曲化科、太陽化忌.",
-    "三合派 / 自訂 tables deferred to NS-48; school key still stored."
+    "三合派 (NS-48) differs for 戊/庚/壬 化科 only: 太陽 / 天府 / 天府.",
+    "自訂 (NS-48) accepts a full stem→祿權科忌 map from Profile settings."
   ],
   "sihua_kinds": [
     {"kind": "lu", "kind_zh": "化祿"},
@@ -27,6 +28,19 @@
     "壬": {"lu": "天梁", "quan": "紫微", "ke": "左輔", "ji": "武曲"},
     "癸": {"lu": "破軍", "quan": "巨門", "ke": "太陰", "ji": "貪狼"}
   },
+  "sanhe_by_stem": {
+    "甲": {"lu": "廉貞", "quan": "破軍", "ke": "武曲", "ji": "太陽"},
+    "乙": {"lu": "天機", "quan": "天梁", "ke": "紫微", "ji": "太陰"},
+    "丙": {"lu": "天同", "quan": "天機", "ke": "文昌", "ji": "廉貞"},
+    "丁": {"lu": "太陰", "quan": "天同", "ke": "天機", "ji": "巨門"},
+    "戊": {"lu": "貪狼", "quan": "太陰", "ke": "太陽", "ji": "天機"},
+    "己": {"lu": "武曲", "quan": "貪狼", "ke": "天梁", "ji": "文曲"},
+    "庚": {"lu": "太陽", "quan": "武曲", "ke": "天府", "ji": "天同"},
+    "辛": {"lu": "巨門", "quan": "太陽", "ke": "文曲", "ji": "文昌"},
+    "壬": {"lu": "天梁", "quan": "紫微", "ke": "天府", "ji": "武曲"},
+    "癸": {"lu": "破軍", "quan": "巨門", "ke": "太陰", "ji": "貪狼"}
+  },
+  "sanhe_divergent_stems": ["戊", "庚", "壬"],
   "star_ids": {
     "廉貞": "lian_zhen",
     "破軍": "po_jun",
@@ -42,6 +56,7 @@
     "貪狼": "tan_lang",
     "右弼": "you_bi",
     "文曲": "wen_qu",
-    "左輔": "zuo_fu"
+    "左輔": "zuo_fu",
+    "天府": "tian_fu"
   }
 }

@@ -102,8 +102,32 @@ final class LocalUserProfile {
         timezoneName = city.timezoneName
     }
 
-    func makeGenerateRequest() -> ChartGenerateRequest {
-        ChartGenerateRequest(
+    /// Build chart generate payload using the user's 四化派別 preference (NS-48).
+    ///
+    /// When ``sihuaSchool`` is omitted, reads `UserDefaults` key
+    /// `northstar.prefs.sihuaSchool` (same store as ``AppPreferencesStore``).
+    func makeGenerateRequest(
+        sihuaSchool: String? = nil,
+        sihuaCustomTable: [String: [String: String]]? = nil
+    ) -> ChartGenerateRequest {
+        let school = sihuaSchool
+            ?? UserDefaults.standard.string(forKey: "northstar.prefs.sihuaSchool")
+            ?? "zhongzhou"
+        var custom = sihuaCustomTable
+        if custom == nil, school == "custom" {
+            if let data = UserDefaults.standard.data(forKey: "northstar.prefs.sihuaCustomTable"),
+               let decoded = try? JSONDecoder().decode(
+                   [String: [String: String]].self, from: data
+               ) {
+                custom = decoded
+            } else {
+                custom = AppPreferencesStore.defaultCustomTable()
+            }
+        }
+        if school != "custom" {
+            custom = nil
+        }
+        return ChartGenerateRequest(
             calendar: calendarKind,
             year: birthYear,
             month: birthMonth,
@@ -115,7 +139,8 @@ final class LocalUserProfile {
             longitude: longitude,
             timezoneName: timezoneName,
             isLeap: isLeapMonth,
-            sihuaSchool: "zhongzhou",
+            sihuaSchool: school,
+            sihuaCustomTable: custom,
             displayName: displayName.isEmpty ? nil : displayName
         )
     }
