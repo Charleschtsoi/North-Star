@@ -155,6 +155,28 @@ struct ProfileView: View {
                                 }
                             }
 
+                            section("四化派別") {
+                                NavigationLink {
+                                    SiHuaSchoolSettingsView()
+                                } label: {
+                                    HStack {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(preferences.sihuaSchool.labelZh)
+                                                .font(NorthStarType.body(16, weight: .medium))
+                                                .foregroundStyle(Color.northStarParchment)
+                                            Text(preferences.sihuaSchool.detailZh)
+                                                .font(NorthStarType.caption(12))
+                                                .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                        }
+                                        Spacer()
+                                        Image(systemName: "chevron.right")
+                                            .foregroundStyle(Color.northStarGold.opacity(0.7))
+                                    }
+                                    .padding(.vertical, 6)
+                                }
+                                .accessibilityLabel("設定四化派別")
+                            }
+
                             section("訂閱") {
                                 row(
                                     "方案",

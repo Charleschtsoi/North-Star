@@ -277,6 +277,8 @@ struct ChartGenerateRequest: Encodable, Sendable {
     let timezoneName: String
     let isLeap: Bool
     let sihuaSchool: String
+    /// Stem (甲…癸) → {lu,quan,ke,ji} when ``sihuaSchool == "custom"`` (NS-48).
+    let sihuaCustomTable: [String: [String: String]]?
     let displayName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -284,6 +286,39 @@ struct ChartGenerateRequest: Encodable, Sendable {
         case timezoneName = "timezone_name"
         case isLeap = "is_leap"
         case sihuaSchool = "sihua_school"
+        case sihuaCustomTable = "sihua_custom_table"
         case displayName = "display_name"
+    }
+
+    init(
+        calendar: String,
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        gender: String,
+        latitude: Double,
+        longitude: Double,
+        timezoneName: String,
+        isLeap: Bool,
+        sihuaSchool: String = "zhongzhou",
+        sihuaCustomTable: [String: [String: String]]? = nil,
+        displayName: String? = nil
+    ) {
+        self.calendar = calendar
+        self.year = year
+        self.month = month
+        self.day = day
+        self.hour = hour
+        self.minute = minute
+        self.gender = gender
+        self.latitude = latitude
+        self.longitude = longitude
+        self.timezoneName = timezoneName
+        self.isLeap = isLeap
+        self.sihuaSchool = sihuaSchool
+        self.sihuaCustomTable = sihuaCustomTable
+        self.displayName = displayName
     }
 }

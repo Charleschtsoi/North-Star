@@ -153,7 +153,7 @@ class TestChartJsonTagging:
 
 
 class TestSchoolSetting:
-    """AC: School setting stored (三合派/custom = Phase 2)."""
+    """AC: School setting stored — NS-48 implements 三合派/custom."""
 
     def test_default_school_is_zhongzhou(self) -> None:
         assert DEFAULT_SCHOOL == "zhongzhou"
@@ -161,23 +161,28 @@ class TestSchoolSetting:
         assert chart.school == "zhongzhou"
         assert serialize_sihua(chart)["school"] == "zhongzhou"
 
-    def test_school_catalog_documents_phase2(self) -> None:
+    def test_school_catalog_documents_all_schools(self) -> None:
         catalog = school_catalog()
         assert catalog["default"] == "zhongzhou"
         ids = {row["id"]: row for row in catalog["schools"]}
         assert ids["zhongzhou"]["implemented"] is True
-        assert ids["sanhe"]["implemented"] is False
+        assert ids["sanhe"]["implemented"] is True
         assert ids["sanhe"]["phase"] == 2
-        assert ids["custom"]["implemented"] is False
+        assert ids["custom"]["implemented"] is True
         assert ids["custom"]["name_zh"] == "自訂"
 
-    def test_phase2_schools_rejected_but_key_known(self) -> None:
-        with pytest.raises(ZiWeiSiHuaError, match="Phase 2"):
-            compute_sihua("甲", school="sanhe")
-        with pytest.raises(ZiWeiSiHuaError, match="Phase 2"):
-            compute_sihua("甲", school="三合派")
-        with pytest.raises(ZiWeiSiHuaError, match="Phase 2"):
-            compute_sihua("甲", school="custom")
+    def test_sanhe_and_custom_keys_compute(self) -> None:
+        # NS-48: Phase 2 schools are now implemented (no longer raise).
+        sanhe = compute_sihua("甲", school="sanhe")
+        assert sanhe.school == "sanhe"
+        alias = compute_sihua("甲", school="三合派")
+        assert alias.school == "sanhe"
+        from engine.ziwei.sihua import default_custom_table
+
+        custom = compute_sihua(
+            "甲", school="custom", custom_table=default_custom_table()
+        )
+        assert custom.school == "custom"
 
     def test_chinese_alias_for_zhongzhou(self) -> None:
         chart = compute_sihua("丙", school="中州派")

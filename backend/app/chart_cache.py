@@ -121,13 +121,26 @@ def set_chart_cache_for_tests(backend: ChartCacheBackend | None) -> None:
             _memory_fallback.clear()
 
 
+def _custom_table_fingerprint(
+    sihua_custom_table: dict[str, Any] | None,
+) -> str | None:
+    """Stable fingerprint for custom 四化 maps in the cache key (NS-48)."""
+    if not sihua_custom_table:
+        return None
+    canonical = json.dumps(
+        sihua_custom_table, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
 def normalize_birth_cache_parts(
     birth: BirthInput,
     *,
     sihua_school: str,
+    sihua_custom_table: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Stable, rounded fields that uniquely identify a dual-chart cast."""
-    return {
+    parts: dict[str, Any] = {
         "calendar": birth.calendar.value
         if hasattr(birth.calendar, "value")
         else str(birth.calendar),
@@ -146,19 +159,41 @@ def normalize_birth_cache_parts(
         "zi_policy": birth.zi_policy,
         "sihua_school": sihua_school,
     }
+    fingerprint = _custom_table_fingerprint(sihua_custom_table)
+    if fingerprint is not None:
+        parts["sihua_custom_fp"] = fingerprint
+    return parts
 
 
-def chart_cache_key(birth: BirthInput, *, sihua_school: str) -> str:
+def chart_cache_key(
+    birth: BirthInput,
+    *,
+    sihua_school: str,
+    sihua_custom_table: dict[str, Any] | None = None,
+) -> str:
     """SHA-256 key from normalized birth inputs + 四化 school settings."""
-    payload = normalize_birth_cache_parts(birth, sihua_school=sihua_school)
+    payload = normalize_birth_cache_parts(
+        birth,
+        sihua_school=sihua_school,
+        sihua_custom_table=sihua_custom_table,
+    )
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     return f"{CACHE_KEY_PREFIX}{digest}"
 
 
-def get_cached_chart(birth: BirthInput, *, sihua_school: str) -> dict[str, Any] | None:
+def get_cached_chart(
+    birth: BirthInput,
+    *,
+    sihua_school: str,
+    sihua_custom_table: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
     """Return a previously cached dual-chart payload, or ``None``."""
-    key = chart_cache_key(birth, sihua_school=sihua_school)
+    key = chart_cache_key(
+        birth,
+        sihua_school=sihua_school,
+        sihua_custom_table=sihua_custom_table,
+    )
     raw = get_chart_cache().get(key)
     if not raw:
         return None
@@ -178,7 +213,12 @@ def set_cached_chart(
     sihua_school: str,
     payload: dict[str, Any],
     ttl_seconds: int = DEFAULT_TTL_SECONDS,
+    sihua_custom_table: dict[str, Any] | None = None,
 ) -> None:
     """Store a dual-chart payload under the normalized cache key."""
-    key = chart_cache_key(birth, sihua_school=sihua_school)
+    key = chart_cache_key(
+        birth,
+        sihua_school=sihua_school,
+        sihua_custom_table=sihua_custom_table,
+    )
     get_chart_cache().set(key, json.dumps(payload, ensure_ascii=False), ttl_seconds)

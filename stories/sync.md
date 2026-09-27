@@ -1,3 +1,17 @@
+## 2026-09-27T16:05Z — Daily sync (NS-48 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-48](https://app.notion.com/p/3ab7161f126181a4abb3c24b4a6a59dc) + Product Spec §5.5 四化派別
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-48 AC vs backlog:** identical — no AC updates required
+  - Setting in Profile
+  - Regenerates chart with selected table
+  - Custom mapping UI for advanced users
+  - Default remains 中州派
+- **New stories in Notion not in backlog:** none (queried Stories DB ≥ NS-160; empty beyond NS-163)
+- **Files list for NS-48:** filled (was empty) with engine 三合/custom tables + profile settings API + Profile/自訂 UI + tests
+- **Current story:** NS-48 (depends_on [] ✅)
+- **Notion status:** NS-48 → In progress
+
 ## 2026-09-26T16:05Z — Daily sync (NS-47 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-47](https://app.notion.com/p/3ab7161f1261812a90c1eed0955e9565) + Product Spec §3.3 Tab 4 命理學堂

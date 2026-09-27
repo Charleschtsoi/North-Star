@@ -25,6 +25,20 @@ enum SiHuaOverlayEngine {
         "癸": ["化祿": "破軍", "化權": "巨門", "化科": "太陰", "化忌": "貪狼"],
     ]
 
+    /// 三合派 — alternate 化科 for 戊/庚/壬 (NS-48).
+    static let sanheByStem: [String: [String: String]] = [
+        "甲": ["化祿": "廉貞", "化權": "破軍", "化科": "武曲", "化忌": "太陽"],
+        "乙": ["化祿": "天機", "化權": "天梁", "化科": "紫微", "化忌": "太陰"],
+        "丙": ["化祿": "天同", "化權": "天機", "化科": "文昌", "化忌": "廉貞"],
+        "丁": ["化祿": "太陰", "化權": "天同", "化科": "天機", "化忌": "巨門"],
+        "戊": ["化祿": "貪狼", "化權": "太陰", "化科": "太陽", "化忌": "天機"],
+        "己": ["化祿": "武曲", "化權": "貪狼", "化科": "天梁", "化忌": "文曲"],
+        "庚": ["化祿": "太陽", "化權": "武曲", "化科": "天府", "化忌": "天同"],
+        "辛": ["化祿": "巨門", "化權": "太陽", "化科": "文曲", "化忌": "文昌"],
+        "壬": ["化祿": "天梁", "化權": "紫微", "化科": "天府", "化忌": "武曲"],
+        "癸": ["化祿": "破軍", "化權": "巨門", "化科": "太陰", "化忌": "貪狼"],
+    ]
+
     static let kindOrderZh = ["化祿", "化權", "化科", "化忌"]
 
     // MARK: - Layer payload
@@ -54,9 +68,35 @@ enum SiHuaOverlayEngine {
 
     // MARK: - Transforms
 
-    /// Lookup 中州派 四化 for a heavenly stem.
-    static func transforms(stemZh: String, layer: SiHuaOverlayLayer) -> [SiHuaOverlayMark] {
-        guard let table = zhongzhouByStem[stemZh] else { return [] }
+    /// Lookup 四化 for a heavenly stem (default 中州派; NS-48 school-aware).
+    static func transforms(
+        stemZh: String,
+        layer: SiHuaOverlayLayer,
+        school: String = "zhongzhou",
+        customTable: [String: [String: String]]? = nil
+    ) -> [SiHuaOverlayMark] {
+        let table: [String: String]?
+        switch school {
+        case "sanhe":
+            table = sanheByStem[stemZh]
+        case "custom":
+            if let custom = customTable?[stemZh] {
+                // Custom tables use lu/quan/ke/ji keys — map to 化祿…
+                var zh: [String: String] = [:]
+                let map = [("lu", "化祿"), ("quan", "化權"), ("ke", "化科"), ("ji", "化忌")]
+                for (en, label) in map {
+                    if let star = custom[en] ?? custom[label] {
+                        zh[label] = star
+                    }
+                }
+                table = zh
+            } else {
+                table = zhongzhouByStem[stemZh]
+            }
+        default:
+            table = zhongzhouByStem[stemZh]
+        }
+        guard let table else { return [] }
         return kindOrderZh.compactMap { kind in
             guard let star = table[kind] else { return nil }
             return SiHuaOverlayMark(layer: layer, kindZh: kind, starNameZh: star)

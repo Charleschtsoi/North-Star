@@ -1,4 +1,4 @@
-"""Pydantic request/response models for chart generation (NS-20)."""
+"""Pydantic request/response models for chart generation (NS-20 / NS-48)."""
 
 from __future__ import annotations
 
@@ -23,6 +23,13 @@ class ChartGenerateRequest(BaseModel):
     is_leap: bool = False
     zi_policy: Literal["unified", "early_zi", "late_zi"] = "unified"
     sihua_school: Literal["zhongzhou", "sanhe", "custom"] = "zhongzhou"
+    sihua_custom_table: dict[str, dict[str, str]] | None = Field(
+        default=None,
+        description=(
+            "Required when sihua_school=custom — stem (甲…癸) → "
+            "{lu,quan,ke,ji} star names in Traditional Chinese (NS-48)."
+        ),
+    )
     display_name: str | None = Field(default=None, max_length=80)
 
 

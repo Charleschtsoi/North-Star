@@ -572,7 +572,9 @@ final class APIClient: @unchecked Sendable {
     func updateProfileSettings(
         accessToken: String,
         locale: String,
-        appearance: String
+        appearance: String,
+        sihuaSchool: String? = nil,
+        sihuaCustomTable: [String: [String: String]]? = nil
     ) async throws -> ProfileSettingsResponse {
         let url = baseURL.appending(path: "profile/settings")
         var request = URLRequest(url: url)
@@ -581,7 +583,12 @@ final class APIClient: @unchecked Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
         request.httpBody = try encoder.encode(
-            ProfileSettingsRequest(locale: locale, appearance: appearance)
+            ProfileSettingsRequest(
+                locale: locale,
+                appearance: appearance,
+                sihuaSchool: sihuaSchool,
+                sihuaCustomTable: sihuaCustomTable
+            )
         )
         let data = try await perform(request)
         do {

@@ -7,7 +7,7 @@ shared calendar / 真太陽時 / 四柱 path used by 八字 (NS-09).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Mapping
 
 from engine.bazi.chart import BaziChart, BirthInput, cast_bazi_chart
 from engine.calendar.stem_branch import hour_branch_index
@@ -60,8 +60,12 @@ def cast_ziwei_chart(
     *,
     school: str = DEFAULT_SCHOOL,
     bazi: BaziChart | None = None,
+    custom_table: Mapping[str, Mapping[str, str]] | None = None,
 ) -> ZiWeiChart:
-    """Cast a 紫微命盤 from the same birth payload as 八字."""
+    """Cast a 紫微命盤 from the same birth payload as 八字.
+
+    ``custom_table`` is required when ``school="custom"`` (NS-48).
+    """
     chart_bazi = bazi or cast_bazi_chart(birth)
     lunar = chart_bazi.lunar_date
     tst = chart_bazi.true_solar.true_solar_datetime
@@ -78,7 +82,11 @@ def cast_ziwei_chart(
             lunar_month=lunar.month,
             hour_branch=hour_br,
         )
-        sihua = compute_sihua(year.stem_index, school=school)
+        sihua = compute_sihua(
+            year.stem_index,
+            school=school,
+            custom_table=custom_table,
+        )
     except Exception as exc:  # module-specific ValueErrors
         raise ZiWeiChartError(str(exc)) from exc
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping
 
 from engine.bazi.chart import BirthInput, cast_bazi_chart, serialize_bazi_chart
 from engine.ziwei.chart import (
@@ -23,11 +23,17 @@ def generate_dual_chart(
     birth: BirthInput,
     *,
     sihua_school: str = DEFAULT_SCHOOL,
+    sihua_custom_table: Mapping[str, Mapping[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Cast and serialize both systems into one API payload."""
     try:
         bazi = cast_bazi_chart(birth)
-        ziwei = cast_ziwei_chart(birth, school=sihua_school, bazi=bazi)
+        ziwei = cast_ziwei_chart(
+            birth,
+            school=sihua_school,
+            bazi=bazi,
+            custom_table=sihua_custom_table,
+        )
     except (ZiWeiChartError, ValueError) as exc:
         raise DualChartError(str(exc)) from exc
 
