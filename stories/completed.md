@@ -295,3 +295,9 @@
 - Branch: feat/NS-47 → merged to main (PR #58)
 - Files: backend/app/content/glossary/**, backend/app/services/glossary.py, backend/app/schemas/glossary.py, backend/app/api/glossary.py, backend/app/api/router.py, backend/tests/test_glossary_ns47.py, ios GlossaryDTO/Service/AcademyView, ExploreHomeView, InterpretationCardLoader, ShenShaSection, GlossaryAcademyTests.swift
 - Notes: Markdown CMS (8 categories + comparison + 14 stars + 12 palaces); GET /glossary + resolve; Explore 命理學堂 UI; chart-tap 「學多一點」. 19 new tests; backend/tests **411** green. Synced NS-160–163.
+
+## NS-48: Settings — 四化派別 configuration (Phase 2)
+- Completed: 2026-09-27
+- Branch: feat/NS-48 → merged to main (PR #59)
+- Files: backend/engine/ziwei/sihua.py, chart.py, dual.py, ziwei_sihua_reference.json, profile settings API/schemas, chart_cache, iOS AppPreferencesStore/SiHuaSchoolSettingsView/ProfileView/LocalUserProfile/DualChart/SiHuaOverlayEngine, tests
+- Notes: 中州派 default; 三合派 alternate 化科 for 戊/庚/壬; custom stem→祿權科忌 UI + API; chart regenerate on apply. Engine 640 + backend/tests 424 green (26 new NS-48).
