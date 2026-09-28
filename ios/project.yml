@@ -25,6 +25,10 @@ targets:
     platform: iOS
     sources:
       - path: NorthStar
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Staging: Config/Staging.xcconfig
+      Release: Config/Release.xcconfig
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios
       PRODUCT_NAME: NorthStar

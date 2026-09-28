@@ -102,7 +102,8 @@ final class ShareCardService: ObservableObject {
     }
 
     /// Local dark 9:16 card when S3 is unreachable (still Stories-friendly).
-    nonisolated func renderLocalFallback(request: ShareCardRequestBody) -> UIImage {
+    /// Main-actor: UIKit drawing is isolated on the iOS 26 SDK.
+    func renderLocalFallback(request: ShareCardRequestBody) -> UIImage {
         let size = CGSize(
             width: ShareCardLayout.pixelWidth,
             height: ShareCardLayout.pixelHeight

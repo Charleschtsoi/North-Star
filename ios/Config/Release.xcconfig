@@ -2,5 +2,5 @@
 
 API_ENVIRONMENT = prod
 // Prefer custom domain when certs are ready; Fly hostname works for TestFlight now.
-API_BASE_URL = https:/$()/northstar-api.fly.dev
+API_BASE_URL = https:$(SLASH)$(SLASH)northstar-api.fly.dev
 // MIXPANEL_TOKEN comes from Shared.xcconfig (unset) or Local.xcconfig.

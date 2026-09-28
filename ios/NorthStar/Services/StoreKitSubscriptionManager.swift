@@ -16,7 +16,9 @@ final class StoreKitSubscriptionManager: ObservableObject {
 
     private let apiClient: APIClient
     private let authSessionStore: AuthSessionStore
-    private var updatesTask: Task<Void, Never>?
+    /// Cancels the transaction listener when this manager is released.
+    /// A nested type avoids touching main-actor state from `deinit` (Swift 6 / iOS 26).
+    private let updatesListener = TransactionUpdatesListener()
 
     init(
         apiClient: APIClient,
@@ -24,13 +26,9 @@ final class StoreKitSubscriptionManager: ObservableObject {
     ) {
         self.apiClient = apiClient
         self.authSessionStore = authSessionStore
-        updatesTask = Task { [weak self] in
+        updatesListener.start { [weak self] in
             await self?.listenForTransactions()
         }
-    }
-
-    deinit {
-        updatesTask?.cancel()
     }
 
     var monthlyProduct: Product? {
@@ -207,6 +205,21 @@ final class StoreKitSubscriptionManager: ObservableObject {
             ?? Calendar.current.date(byAdding: .day, value: 30, to: Date())
         local.unlockedFeatures = local.freeFeatures + local.premiumFeatures
         return local
+    }
+}
+
+/// Cancels the StoreKit `Transaction.updates` task without a MainActor `deinit`.
+private final class TransactionUpdatesListener {
+    private var task: Task<Void, Never>?
+
+    func start(_ body: @escaping @MainActor () async -> Void) {
+        task = Task { @MainActor in
+            await body()
+        }
+    }
+
+    deinit {
+        task?.cancel()
     }
 }
 

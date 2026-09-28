@@ -3,6 +3,8 @@
 // "unset" is a defined placeholder so Info.plist expansion does not see an empty
 // build setting (that fails ProcessInfoPlistFile). The app treats it as no token.
 MIXPANEL_TOKEN = unset
+// xcconfig treats // as a comment, so URLs are built from this slash.
+SLASH = /
 #include? "Local.xcconfig"
 
 SWIFT_VERSION = 5.9

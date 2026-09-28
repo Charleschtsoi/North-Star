@@ -3,6 +3,7 @@ import SwiftData
 import UIKit
 
 /// Forwards APNs device-token callbacks into `PushNotificationService` (NS-34).
+@MainActor
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,

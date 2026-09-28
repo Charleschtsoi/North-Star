@@ -1,5 +1,5 @@
 #include "Shared.xcconfig"
 
 API_ENVIRONMENT = dev
-API_BASE_URL = http:/$()/127.0.0.1:8000
+API_BASE_URL = http:$(SLASH)$(SLASH)127.0.0.1:8000
 // MIXPANEL_TOKEN comes from Shared.xcconfig (unset) or Local.xcconfig.
