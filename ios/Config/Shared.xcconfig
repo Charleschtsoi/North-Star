@@ -1,5 +1,8 @@
-// Shared build settings for 北辰 iOS (all configurations).
-// Local.xcconfig (gitignored) can override BEICHEN_DEVELOPMENT_TEAM.
+// Shared build settings for NorthStar iOS (all configurations).
+// Local.xcconfig (gitignored) can override BEICHEN_DEVELOPMENT_TEAM and MIXPANEL_TOKEN.
+// "unset" is a defined placeholder so Info.plist expansion does not see an empty
+// build setting (that fails ProcessInfoPlistFile). The app treats it as no token.
+MIXPANEL_TOKEN = unset
 #include? "Local.xcconfig"
 
 SWIFT_VERSION = 5.9

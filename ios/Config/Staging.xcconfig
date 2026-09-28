@@ -2,5 +2,4 @@
 
 API_ENVIRONMENT = staging
 API_BASE_URL = https:/$()/northstar-api.fly.dev
-// Inject via CI / Local.xcconfig — never commit a real project token.
-MIXPANEL_TOKEN =
+// MIXPANEL_TOKEN comes from Shared.xcconfig (unset) or Local.xcconfig.

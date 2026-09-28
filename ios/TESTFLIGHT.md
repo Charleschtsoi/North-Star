@@ -138,7 +138,9 @@ App Store **public production** still needs owner-captured screenshots (see `doc
 
 ## Troubleshooting archive
 
-`build_app` failed and the lane context still shows the last uploaded build (**0.5.1 / 6**). That build predates push notifications. `NorthStar.entitlements` asks for `aps-environment = development`, which does not match an App Store distribution profile. Release and Staging archives use `NorthStarRelease.entitlements` (`production`).
+`ProcessInfoPlistFile` fails if `Info.plist` expands an empty build setting. `MIXPANEL_TOKEN` stays defined as `unset` in `Config/Shared.xcconfig` (the app treats that as no analytics token). The plist has no XML comments.
+
+Release and Staging archives use `NorthStarRelease.entitlements` (`aps-environment = production`). Debug keeps `development`. If signing then says Push is missing, enable **Push Notifications** on App ID `app.beichen.ios`.
 
 If the next archive still stops on signing, the App ID `app.beichen.ios` needs the **Push Notifications** capability (Certificates, Identifiers & Profiles). The upload script passes your App Store Connect API key to `xcodebuild -allowProvisioningUpdates` so Xcode can refresh that profile.
 

@@ -1,5 +1,5 @@
 // Copy to Local.xcconfig (gitignored) if needed.
 // Team ID for Charles / NorthStar Apple Developer account.
 BEICHEN_DEVELOPMENT_TEAM = BKJ456P59V
-// Optional Mixpanel project token for local device testing (NS-50).
+// Optional Mixpanel project token. Overrides Shared.xcconfig "unset".
 // MIXPANEL_TOKEN = your_token_here

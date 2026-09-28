@@ -6,7 +6,6 @@
 	<array>
 		<string>Default</string>
 	</array>
-	<!-- App Store / TestFlight archives must be production. Debug keeps development. -->
 	<key>aps-environment</key>
 	<string>production</string>
 </dict>
