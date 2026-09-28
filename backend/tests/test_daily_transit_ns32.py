@@ -18,7 +18,6 @@ import pytest
 from engine.bazi.chart import BirthInput, CalendarKind, Gender
 from engine.daily.transit import (
     CATEGORY_IDS,
-    DailyTransitError,
     DailyTransitResult,
     compute_daily_transit,
     serialize_daily_transit,

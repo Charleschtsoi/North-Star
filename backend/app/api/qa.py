@@ -7,7 +7,6 @@ GET  /ai/qa/quota — inspect remaining free daily allowance.
 from __future__ import annotations
 
 from typing import Annotated
-from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 

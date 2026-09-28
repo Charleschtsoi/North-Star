@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from uuid import UUID
 
 # Free tier daily cap (Product Spec §6 — limited Q&A before 星命版).

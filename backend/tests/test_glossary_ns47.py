@@ -15,7 +15,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
-from app.services import glossary as glossary_service
 from app.services.glossary import (
     CONTENT_DIR,
     ENTRIES_DIR,

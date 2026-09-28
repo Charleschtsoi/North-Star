@@ -28,7 +28,6 @@ from app.main import create_app
 from app.services.entitlements import get_entitlement_repo, reset_entitlement_repo
 from app.services.qa_rate_limit import (
     FREE_QA_DAILY_LIMIT,
-    get_qa_rate_limiter,
     reset_qa_rate_limiter,
 )
 

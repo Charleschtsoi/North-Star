@@ -67,11 +67,11 @@ jobs:
           grep -q 'app.beichen.ios' ios/project.yml
           grep -q 'NorthStar.entitlements' ios/project.yml
           grep -q 'AuthenticationServices' ios/project.yml
-          grep -q 'MARKETING_VERSION: 0.5.1' ios/project.yml
+          grep -q 'MARKETING_VERSION: 0.6.0' ios/project.yml
           test -f ios/NorthStar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
           test -f ios/fastlane/Fastfile
           test -f ios/TESTFLIGHT.md
-          test -f ios/scripts/push_testflight_0_5_1.sh
+          test -f ios/scripts/push_testflight_0_6_0.sh
           test -f ios/NorthStar/Views/OnboardingView.swift
           grep -q 'welcomeStep' ios/NorthStar/Views/OnboardingView.swift
           grep -q 'BirthCalendarKind' ios/NorthStar/Views/OnboardingView.swift

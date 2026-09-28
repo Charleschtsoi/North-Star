@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload NorthStar 0.5.0 (legacy). Prefer ./scripts/push_testflight_0_5_1.sh on main.
+# Upload NorthStar 0.5.0 (legacy). Prefer ./scripts/push_testflight_0_6_0.sh on main.
 # Run on a Mac with Xcode + Apple credentials (see ios/TESTFLIGHT.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."

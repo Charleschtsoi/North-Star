@@ -74,9 +74,9 @@ export APP_STORE_CONNECT_API_KEY_CONTENT="$(cat ~/Downloads/AuthKey_KR4MQ2XVQW.p
 
 brew install xcodegen
 bundle install
-chmod +x scripts/push_testflight_0_5_1.sh scripts/beta_testflight.sh
+chmod +x scripts/push_testflight_0_6_0.sh scripts/beta_testflight.sh
 ./scripts/generate_project.sh
-./scripts/push_testflight_0_5_1.sh
+./scripts/push_testflight_0_6_0.sh
 # Staging build:
 # bundle exec fastlane beta configuration:Staging scheme:NorthStar-Staging
 ```
@@ -109,17 +109,21 @@ Full acceptance checklist: [`docs/store/testflight_beta_checklist.md`](../docs/s
 
 ## Current product note
 
-Marketing version **0.5.1** (build **6**) — what to verify in TestFlight:
+Marketing version **0.6.0** (build **7**, or the next App Store Connect build number if a higher one already exists) — what to verify in TestFlight. Fastlane’s `beta` lane sets `CFBundleVersion` to latest TestFlight build + 1 at upload time.
 
-- Splash → Welcome → birth data onboarding (西曆/農曆, 十二時辰, city search) — NS-22
+- Five tabs: **命盤 / 每日 / 合盤 / 探索 / 我的**
+- Splash → Welcome → birth data onboarding (西曆/農曆, 十二時辰, city search)
 - Home-screen icon is **北辰 Polaris** (gold four-point star + cinnabar ring on ink void)
-- Sign in with Apple + logout from Profile (NS-04)
+- **命盤**: 八字 / 紫微 toggle, interactive 四柱, 12-palace grid, 四化 overlay, 大限 timeline
+- **每日**: offline 流日 after onboarding; no fear-based 災煞 chips (喪門／血刃 etc.)
+- **合盤**: add one friend + dual compatibility (needs API)
+- **探索**: conversational Q&A (chart-grounded) + 命理學堂 glossary
+- Share: IG Stories card from a chosen line (no birth date / city on the card)
+- **我的**: Sign in with Apple, logout, 四化派別 (中州派 / 三合派 / 自訂), 星命版 StoreKit ($7.99/mo)
 - Splash / home label / push title show **NorthStar** / 北辰
-- Offline **每日** 流日 after onboarding (NS-72–76)
-- **命盤**: natal life brief (子平 日主×月令) + 格局／喜用 + sparse 神煞小注 (NS-12, NS-83–85)
-- No fear-based 災煞 chips (喪門／血刃 etc.)
 - Optional dual-chart sync when API reachable (`northstar-api.fly.dev`)
 
+Previous **0.5.1** (build 6) — onboarding + 北辰 icon + natal life brief.  
 Previous **0.5.0** — natal life brief + dual sync polish.  
 Previous **0.4.0** — offline 八字 daily only.  
 Previous **0.3.0** — Co-Star × 水墨 shell (tabs + offline ritual).
@@ -128,7 +132,7 @@ Optional API (full dual chart):
 
 1. `cd backend && ./scripts/fly_deploy.sh` (or `./scripts/run_api.sh` locally)
 2. Confirm `API_BASE_URL` in `ios/Config/Release.xcconfig` → `https://northstar-api.fly.dev`
-3. Re-run `./scripts/push_testflight_0_5_1.sh`
+3. Re-run `./scripts/push_testflight_0_6_0.sh`
 
 App Store **public production** still needs owner-captured screenshots (see `docs/store/screenshot_checklist.md`), ASC listing paste from `docs/store/listing_copy.json`, Privacy Policy host at `https://northstar.app/privacy`, and App Review.
 
@@ -148,7 +152,7 @@ cd ios
 If the IPA was cleaned up, re-run the full push (auto-retries upload up to 4×):
 
 ```bash
-./scripts/push_testflight_0_5_1.sh
+./scripts/push_testflight_0_6_0.sh
 ```
 
 Tips: stable Wi‑Fi (avoid flaky VPN), close other large uploads, wait ~1 minute between retries. Fastlane “update available” notices are unrelated noise.
