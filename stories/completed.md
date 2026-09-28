@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-49: 紫微 — 宮干四化 advanced overlay (Phase 2)
+- Completed: 2026-09-28
+- Branch: feat/NS-49 → merged to main (PR #63)
+- Files: `backend/engine/ziwei/palace_sihua.py`, `chart.py`, `__init__.py`, `engine/tests/test_palace_sihua_ns49.py`, `app/services/entitlements.py`, `tests/test_palace_sihua_ns49.py`, `ios GongGanSiHuaEngine`, `ZiWeiPalaceGridView`, `DualChart`, `EntitlementDTOs`, `GongGanSiHuaTests.swift`
+- Notes: 五虎遁 palace stems → 祿權科忌 for all 12; 自化 vs 對宮飛入; chart 「宮干」 toggle; premium `gonggan_sihua`. engine **649** + backend/tests **433** green (18 NS-49). Synced NS-164–167. Notion NS-49 → Done.
+
 ## NS-46: Shareable IG Stories cards (Phase 2)
 - Completed: 2026-09-25
 - Branch: feat/NS-46 → merged to main (PR #57)
