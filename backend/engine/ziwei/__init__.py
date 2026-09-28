@@ -7,6 +7,7 @@ Submodules
 - ``major_stars`` — 十四主星 placement from 五行局 + lunar day (NS-15)
 - ``auxiliary_stars`` — 輔星 / 煞星 placement (NS-16)
 - ``sihua`` — 四化飛星 (中州派 birth-year 祿權科忌) (NS-17)
+- ``palace_sihua`` — 宮干四化 self + inward overlay (NS-49)
 - ``brightness`` — 星曜亮度 lookup (廟旺得利平不陷) (NS-18)
 - ``transits`` — 大限 / 流年 / 流月 / 流日 overlays (NS-19)
 - ``chart`` — full 紫微 chart cast for dual-chart API
@@ -74,6 +75,12 @@ from engine.ziwei.palaces import (
     layout_palaces,
     serialize_palace_layout,
 )
+from engine.ziwei.palace_sihua import (
+    PalaceSiHuaChart,
+    compute_palace_sihua,
+    opposite_branch_index,
+    serialize_palace_sihua,
+)
 from engine.ziwei.sihua import (
     DEFAULT_SCHOOL,
     SiHuaChart,
@@ -122,6 +129,7 @@ __all__ = [
     "DingpanVariant",
     "MajorStarChart",
     "PalaceLayout",
+    "PalaceSiHuaChart",
     "PalaceSlot",
     "SiHuaChart",
     "SiHuaTransform",
@@ -141,6 +149,7 @@ __all__ = [
     "build_transits_from_chart",
     "cast_ziwei_chart",
     "compare_adjacent_shichen",
+    "compute_palace_sihua",
     "compute_sihua",
     "daxian_direction",
     "determine_bureau",
@@ -155,6 +164,7 @@ __all__ = [
     "locate_ziwei",
     "layout_palaces",
     "lookup_brightness",
+    "opposite_branch_index",
     "overlay_for_daxian",
     "overlay_for_period",
     "place_auxiliary_stars",
@@ -171,6 +181,7 @@ __all__ = [
     "serialize_dingpan",
     "serialize_major_stars",
     "serialize_palace_layout",
+    "serialize_palace_sihua",
     "serialize_sihua",
     "serialize_timeline",
     "serialize_ziwei_chart",

@@ -91,6 +91,7 @@ class TestEntitlementMatrix:
             "deep_ai",
             "sihua_overlays",
             "cross_analysis",
+            "gonggan_sihua",
         ):
             assert feat in PREMIUM_FEATURES
             assert not feature_allowed(feat, is_premium=False)

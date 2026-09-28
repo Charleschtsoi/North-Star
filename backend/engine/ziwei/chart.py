@@ -23,6 +23,11 @@ from engine.ziwei.brightness import (
 from engine.ziwei.bureau import determine_bureau, serialize_bureau
 from engine.ziwei.major_stars import place_major_stars, serialize_major_stars
 from engine.ziwei.palaces import layout_palaces, serialize_palace_layout
+from engine.ziwei.palace_sihua import (
+    compute_palace_sihua,
+    serialize_palace_sihua,
+    tag_stars_with_palace_sihua,
+)
 from engine.ziwei.sihua import (
     DEFAULT_SCHOOL,
     compute_sihua,
@@ -34,7 +39,8 @@ ZIWEI_CHART_SCHEMA_VERSION = 1
 
 ALGORITHM_SOURCE = (
     "紫微排盤 = 八字真太陽時/農曆 + NS-13 十二宮 + NS-14 五行局 + "
-    "NS-15 十四主星 + NS-16 輔煞 + NS-17 四化 + NS-18 亮度 (NS-20/NS-29)"
+    "NS-15 十四主星 + NS-16 輔煞 + NS-17 四化 + NS-18 亮度 + "
+    "NS-49 宮干四化 (NS-20/NS-29)"
 )
 
 
@@ -53,6 +59,7 @@ class ZiWeiChart:
     auxiliaries: Any
     sihua: Any
     school: str
+    custom_table: Mapping[str, Mapping[str, str]] | None = None
 
 
 def cast_ziwei_chart(
@@ -98,6 +105,7 @@ def cast_ziwei_chart(
         auxiliaries=auxiliaries,
         sihua=sihua,
         school=sihua.school,
+        custom_table=custom_table,
     )
 
 
@@ -120,6 +128,19 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
     )
     aux_tagged = tag_stars_with_brightness(aux_tagged)
 
+    # NS-49 宮干四化 — self + inward from opposite palace stem.
+    all_placed = majors_tagged + aux_tagged
+    palace_sihua = compute_palace_sihua(
+        chart.bazi.pillars.year.ganzhi.stem_index,
+        all_placed,
+        palaces=palaces_payload["palaces"],
+        school=chart.school,
+        custom_table=chart.custom_table,
+    )
+    palace_sihua_payload = serialize_palace_sihua(palace_sihua)
+    majors_tagged = tag_stars_with_palace_sihua(majors_tagged, palace_sihua)
+    aux_tagged = tag_stars_with_palace_sihua(aux_tagged, palace_sihua)
+
     # Stars sitting in 命宮 (by earthly-branch cell).
     ming_branch = chart.palaces.ming_gong_position
     ming_majors = [
@@ -140,6 +161,7 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
                 "class": star.get("class") or star.get("star_class"),
                 "sihua": star.get("sihua"),
                 "brightness": star.get("brightness"),
+                "palace_sihua": star.get("palace_sihua"),
             }
         )
 
@@ -163,6 +185,7 @@ def serialize_ziwei_chart(chart: ZiWeiChart) -> dict[str, Any]:
         "major_stars": majors_tagged,
         "auxiliary_stars": aux_tagged,
         "sihua": sihua_payload,
+        "palace_sihua": palace_sihua_payload,
         "brightness": brightness_payload,
         "layout": {
             "lunar_month": palaces_payload["lunar_month"],

@@ -54,6 +54,7 @@ struct EntitlementDTO: Codable, Equatable, Sendable {
         ],
         premiumFeatures: [
             "full_timelines", "unlimited_friends", "deep_ai", "sihua_overlays", "cross_analysis",
+            "gonggan_sihua",
         ],
         unlockedFeatures: [
             "natal_bazi", "natal_ziwei", "daily_card", "friend_compare_1", "summaries",
@@ -218,6 +219,7 @@ enum PremiumFeature: String, CaseIterable {
     case deepAI = "deep_ai"
     case sihuaOverlays = "sihua_overlays"
     case crossAnalysis = "cross_analysis"
+    case gongganSiHua = "gonggan_sihua"
 
     var titleZh: String {
         switch self {
@@ -226,6 +228,7 @@ enum PremiumFeature: String, CaseIterable {
         case .deepAI: return "深度 AI 解讀"
         case .sihuaOverlays: return "四化流限疊加"
         case .crossAnalysis: return "八字 × 紫微對讀"
+        case .gongganSiHua: return "宮干四化"
         }
     }
 }

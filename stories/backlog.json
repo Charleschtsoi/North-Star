@@ -1652,7 +1652,20 @@
         "Premium-gated"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "backend/engine/ziwei/palace_sihua.py",
+        "backend/engine/ziwei/chart.py",
+        "backend/engine/ziwei/__init__.py",
+        "backend/engine/tests/test_palace_sihua_ns49.py",
+        "backend/app/services/entitlements.py",
+        "backend/tests/test_palace_sihua_ns49.py",
+        "backend/tests/test_entitlements_ns42.py",
+        "ios/NorthStar/Engine/ZiWei/GongGanSiHuaEngine.swift",
+        "ios/NorthStar/Views/ZiWeiPalaceGridView.swift",
+        "ios/NorthStar/Models/DualChart.swift",
+        "ios/NorthStar/Models/EntitlementDTOs.swift",
+        "ios/NorthStarTests/GongGanSiHuaTests.swift"
+      ],
       "epic": "3-ZiWei Engine",
       "phase": "Phase 2",
       "priority": "P2",
@@ -4993,6 +5006,124 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e67161f1261811bbffce1dee617b1a1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-164",
+      "title": "Onboarding — 「排盤還有幾步」 ritual progress map (finite steps, always back)",
+      "description": "As a new user entering birth data across several calm screens, I want to see how many steps remain and what this step is for — so the capture feels like a short ritual toward my 命盤, not an endless form I might abandon.",
+      "acceptance": [
+        "Birth-capture sequence (post-Welcome, pre-NS-150) shows a finite progress cue: e.g. 2 / 5 soft ticks or named beats — not an infinite spinner",
+        "Each step has one-line why microcopy (繁中 primary / EN secondary) — no fear / destiny-threat language",
+        "Back / edit prior step works on every capture screen; draft state persists with NS-122",
+        "Progress excludes Welcome splash, NS-150 wait, NS-24 reveal, friends, and OS permission",
+        "No streak, score, confetti, or guilt copy",
+        "VoiceOver announces step index + step title; Dynamic Type doesn’t clip the cue",
+        "Analytics (NS-50): onboarding_step_view, onboarding_step_back, onboarding_capture_completed",
+        "QA: force-quit mid-flow resumes with correct progress index (pairs NS-122)"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-122"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e77161f126181589c14cf0235d228b0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-165",
+      "title": "Onboarding — 「定盤可以稍後」 soft defer 定盤輔助 until after first wow",
+      "description": "As a new user who just entered birth data, I want to reach my dual-chart wow and first 今日指引 without being forced through 定盤輔助 first — so verification stays available, but never blocks the first useful guidance moment.",
+      "acceptance": [
+        "Onboarding no longer requires completing 定盤 before NS-150 / NS-24",
+        "Optional 定盤 offer appears at most once in onboarding; primary path is skip/defer",
+        "Copy (繁中 primary): agency + calm — never “不定盤會算錯命運”",
+        "Deferred users still get a valid chart from entered time (or NS-108 unknown-time policy)",
+        "Profile 「定盤輔助」 still works per NS-23",
+        "No push / badge / guilt re-ask on Day 0–1 after defer",
+        "Analytics: dingpan_offer_shown, dingpan_deferred, dingpan_started_from_onboarding, dingpan_started_from_profile",
+        "QA: defer → wow → Daily; defer → Profile 定盤 → confirm neighbor; unknown-time + defer"
+      ],
+      "depends_on": [
+        "NS-23",
+        "NS-22",
+        "NS-108"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e77161f1261819a95b2c9a686654b5c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-166",
+      "title": "Retention — 「資料已歇」 widget OS-starved refresh calm face",
+      "description": "As someone who keeps 北辰 on the Home Screen for a calm daily glance, I want the widget to admit when it couldn’t refresh — with a soft 「資料已歇」 face and one tap to wake today’s guidance — so I never mistake yesterday’s line for today’s weather.",
+      "acceptance": [
+        "Detect stale/starved state: lastSuccessfulTimelineDayKey ≠ current ritual day-key or timelineAge > max with no reload success",
+        "Stale face copy: 「資料已歇 · 點一下更新今日指引」 — calm, agency, no error codes",
+        "Tap deep-links into Daily (NS-110) and triggers timeline reload; on success restore glance face",
+        "Never render prior-day 「今日一句」 / scores / 宜忌 as current-day while stale",
+        "Lock Screen / Home / StandBy sizes share the same stale contract",
+        "Interactive 「今日已收」 (NS-138) disabled or hidden while stale",
+        "Analytics: widget_stale_shown, widget_stale_tapped, widget_stale_recovered",
+        "Copy bans: guilt, FOMO, fear 忌, paywall on the widget face"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-110",
+        "NS-113"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e87161f126181789e8bf48979a0f203",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-167",
+      "title": "Retention — 「今晚才見」 evening-first cold open (no morning-miss guilt)",
+      "description": "As someone whose life-guidance habit is evening reflection (or whose first open today simply lands after sunset), I want 北辰 to greet me with tonight’s calm path — never a guilt cue that I “missed morning”.",
+      "acceptance": [
+        "Define eveningFirstOpen = first daily_open for ritual day-key occurs at/after evening threshold",
+        "Cold-open router: eveningFirstOpen → evening wind-down entry or Daily with evening framing",
+        "Copy bans: missed-morning, streak repair, FOMO, fear 忌, paywall-first",
+        "If 今日已讀 already true earlier → evening path shows 已收到-class calm, not incomplete ritual",
+        "Later same-evening open resumes unfinished evening card without resetting complete state",
+        "Does not change morning cold-open when first open is before evening threshold (NS-77)",
+        "Analytics: evening_first_open, evening_first_open_completed, evening_first_open_soft_enable_shown"
+      ],
+      "depends_on": [
+        "NS-66",
+        "NS-77",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e87161f1261812fb21ed07e0cb76a8e",
       "status": "not_started"
     }
   ]

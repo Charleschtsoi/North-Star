@@ -22,6 +22,8 @@ struct ZiWeiPalaceGridView: View {
     @State private var overlaySelection = SiHuaOverlaySelection.freeDefault
     @State private var showPaywall = false
     @State private var paywallHighlight: PremiumFeature = .sihuaOverlays
+    /// 宮干四化 overlay toggle (NS-49) — premium-gated.
+    @State private var gongGanEnabled = false
     /// Selected 大限 decade index (NS-31); nil until timeline bootstraps.
     @State private var selectedDaxianIndex: Int?
     @State private var showDaxianAIStub = false
@@ -55,8 +57,16 @@ struct ZiWeiPalaceGridView: View {
         entitlements.allows(.sihuaOverlays)
     }
 
+    private var isPremiumGongGan: Bool {
+        entitlements.allows(.gongganSiHua)
+    }
+
     private var isPremiumTimelines: Bool {
         entitlements.allows(.fullTimelines)
+    }
+
+    private var gongGanOverlay: GongGanSiHuaEngine.Overlay {
+        GongGanSiHuaEngine.build(ziwei: ziwei, yearStemZh: yearStemZh)
     }
 
     private var byBranch: [Int: PalacePayload] {
@@ -113,11 +123,19 @@ struct ZiWeiPalaceGridView: View {
             if !isPremiumOverlays {
                 overlaySelection = .freeDefault
             }
+            if !isPremiumGongGan {
+                gongGanEnabled = false
+            }
             bootstrapDaxianSelection()
         }
         .onChange(of: isPremiumOverlays) { _, premium in
             if !premium {
                 overlaySelection = .freeDefault
+            }
+        }
+        .onChange(of: isPremiumGongGan) { _, premium in
+            if !premium {
+                gongGanEnabled = false
             }
         }
         .sheet(item: $selectedStar) { selection in
@@ -173,14 +191,55 @@ struct ZiWeiPalaceGridView: View {
                 ForEach(SiHuaOverlayLayer.allCases) { layer in
                     overlayChip(layer)
                 }
+                gongGanChip
             }
             .accessibilityIdentifier("ziwei.sihuaOverlayToggles")
-            if !isPremiumOverlays {
-                Text("免費版可看本命四化；大限／流年／流月疊加屬星命方案。")
+            if !isPremiumOverlays || !isPremiumGongGan {
+                Text("免費版可看本命四化；流限疊加與宮干四化屬星命方案。")
                     .font(NorthStarType.caption(11))
                     .foregroundStyle(Color.northStarParchment.opacity(0.5))
             }
         }
+    }
+
+    private var gongGanChip: some View {
+        let on = gongGanEnabled
+        let locked = !isPremiumGongGan
+        return Button {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                if !isPremiumGongGan {
+                    paywallHighlight = .gongganSiHua
+                    showPaywall = true
+                } else {
+                    gongGanEnabled.toggle()
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Circle()
+                    .fill(Color.northStarGold.opacity(on ? 1 : 0.35))
+                    .frame(width: 7, height: 7)
+                Text("宮干")
+                    .font(NorthStarType.caption(12))
+                if locked {
+                    Text("鎖")
+                        .font(NorthStarType.caption(9))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                }
+            }
+            .foregroundStyle(on ? Color.northStarGold : Color.northStarParchment.opacity(0.55))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .overlay(
+                Rectangle().stroke(
+                    on ? Color.northStarGold.opacity(0.75) : Color.northStarGold.opacity(0.25),
+                    lineWidth: on ? 1.2 : 0.8
+                )
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("ziwei.gongGanToggle")
+        .accessibilityLabel("宮干四化")
     }
 
     private func overlayChip(_ layer: SiHuaOverlayLayer) -> some View {
@@ -403,6 +462,12 @@ struct ZiWeiPalaceGridView: View {
                         .foregroundStyle(mark.layer.accentColor.opacity(0.9))
                         .accessibilityIdentifier("ziwei.sihuaMark.\(mark.layer.rawValue).\(star.nameZh)")
                 }
+                ForEach(gongGanMarks(for: star)) { hit in
+                    Text(hit.compactLabel)
+                        .font(NorthStarType.caption(7))
+                        .foregroundStyle(hit.type.accentColor.opacity(0.95))
+                        .accessibilityIdentifier("ziwei.gongGanMark.\(hit.type.rawValue).\(star.nameZh)")
+                }
             }
         }
         .buttonStyle(.plain)
@@ -415,6 +480,14 @@ struct ZiWeiPalaceGridView: View {
             forStar: star.nameZh,
             enabled: overlaySelection.enabled,
             bundle: resolvedBundle
+        )
+    }
+
+    private func gongGanMarks(for star: PalaceStar) -> [GongGanSiHuaEngine.Hit] {
+        GongGanSiHuaEngine.marks(
+            forStar: star.nameZh,
+            overlay: gongGanOverlay,
+            enabled: gongGanEnabled && isPremiumGongGan
         )
     }
 

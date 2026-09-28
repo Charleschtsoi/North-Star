@@ -1,3 +1,17 @@
+## 2026-09-28T16:10Z — Daily sync (NS-49 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-49](https://app.notion.com/p/3ab7161f1261816a8131edbd989ce903) + Product Spec §5.3 step 12 宮干四化
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-49 AC vs backlog:** identical — no AC updates required
+  - Compute palace-stem 四化 for all 12 palaces
+  - Distinguish self-transformation vs inward from opposite palace
+  - Overlay toggle in chart UI
+  - Premium-gated
+- **New stories in Notion not in backlog:** **NS-164**, **NS-165**, **NS-166**, **NS-167** appended
+- **Files list for NS-49:** filled (was empty) with palace_sihua engine + chart serialize + 宮干 toggle UI + premium `gonggan_sihua` + tests
+- **Current story:** NS-49 (depends_on [] ✅)
+- **Notion status:** NS-49 → In progress
+
 ## 2026-09-27T16:05Z — Daily sync (NS-48 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-48](https://app.notion.com/p/3ab7161f126181a4abb3c24b4a6a59dc) + Product Spec §5.5 四化派別
