@@ -40,6 +40,7 @@ PREMIUM_FEATURES: tuple[str, ...] = (
     "deep_ai",  # deep AI Q&A / long-form
     "sihua_overlays",  # 大限/流年 四化 overlays (生年四化 stays free)
     "cross_analysis",  # 八字 × 紫微 cross-analysis
+    "gonggan_sihua",  # 宮干四化 advanced overlay (NS-49)
 )
 
 FREE_FRIEND_LIMIT = 1
@@ -197,6 +198,7 @@ def assert_features_cover_acceptance(features: Iterable[str] | None = None) -> N
     assert "deep_ai" in PREMIUM_FEATURES
     assert "sihua_overlays" in PREMIUM_FEATURES
     assert "cross_analysis" in PREMIUM_FEATURES
+    assert "gonggan_sihua" in PREMIUM_FEATURES
 
 
 __all__ = [

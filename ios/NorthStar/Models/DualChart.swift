@@ -127,6 +127,8 @@ struct ZiWeiChartPayload: Codable, Equatable, Sendable {
     let wuxingJu: WuXingJuPayload?
     let sihua: SiHuaPayload?
     let brightness: BrightnessPayload?
+    /// 宮干四化 overlay (NS-49) — optional for older payloads.
+    let palaceSihua: PalaceSiHuaPayload?
 
     enum CodingKeys: String, CodingKey {
         case mingGongStars = "ming_gong_stars"
@@ -134,6 +136,82 @@ struct ZiWeiChartPayload: Codable, Equatable, Sendable {
         case wuxingJu = "wuxing_ju"
         case sihua
         case brightness
+        case palaceSihua = "palace_sihua"
+    }
+
+    init(
+        mingGongStars: [String],
+        palaces: [PalacePayload],
+        wuxingJu: WuXingJuPayload? = nil,
+        sihua: SiHuaPayload? = nil,
+        brightness: BrightnessPayload? = nil,
+        palaceSihua: PalaceSiHuaPayload? = nil
+    ) {
+        self.mingGongStars = mingGongStars
+        self.palaces = palaces
+        self.wuxingJu = wuxingJu
+        self.sihua = sihua
+        self.brightness = brightness
+        self.palaceSihua = palaceSihua
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        mingGongStars = try c.decodeIfPresent([String].self, forKey: .mingGongStars) ?? []
+        palaces = try c.decodeIfPresent([PalacePayload].self, forKey: .palaces) ?? []
+        wuxingJu = try c.decodeIfPresent(WuXingJuPayload.self, forKey: .wuxingJu)
+        sihua = try c.decodeIfPresent(SiHuaPayload.self, forKey: .sihua)
+        brightness = try c.decodeIfPresent(BrightnessPayload.self, forKey: .brightness)
+        palaceSihua = try c.decodeIfPresent(PalaceSiHuaPayload.self, forKey: .palaceSihua)
+    }
+}
+
+/// API ``palace_sihua`` payload (NS-49).
+struct PalaceSiHuaPayload: Codable, Equatable, Sendable {
+    let school: String?
+    let yearStem: String?
+    let palaces: [PalaceSiHuaSlotPayload]
+
+    enum CodingKeys: String, CodingKey {
+        case school
+        case yearStem = "year_stem"
+        case palaces
+    }
+}
+
+struct PalaceSiHuaSlotPayload: Codable, Equatable, Sendable {
+    let branchIndex: Int
+    let stemZh: String
+    let oppositeBranchIndex: Int
+    let oppositeStemZh: String
+    let selfHits: [PalaceSiHuaHitPayload]?
+    let inwardHits: [PalaceSiHuaHitPayload]?
+
+    enum CodingKeys: String, CodingKey {
+        case branchIndex = "branch_index"
+        case stemZh = "stem_zh"
+        case oppositeBranchIndex = "opposite_branch_index"
+        case oppositeStemZh = "opposite_stem_zh"
+        case selfHits = "self"
+        case inwardHits = "inward"
+    }
+}
+
+struct PalaceSiHuaHitPayload: Codable, Equatable, Sendable {
+    let kindZh: String?
+    let starNameZh: String?
+    let type: String?
+    let typeZh: String?
+    let sourceStemZh: String?
+    let sourceBranchIndex: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case kindZh = "kind_zh"
+        case starNameZh = "star_name_zh"
+        case type
+        case typeZh = "type_zh"
+        case sourceStemZh = "source_stem_zh"
+        case sourceBranchIndex = "source_branch_index"
     }
 }
 
