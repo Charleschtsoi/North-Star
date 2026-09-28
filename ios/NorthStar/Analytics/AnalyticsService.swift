@@ -108,7 +108,12 @@ final class AnalyticsService {
 extension Bundle {
     /// Mixpanel project token — empty disables remote delivery.
     var mixpanelToken: String {
-        (object(forInfoDictionaryKey: "MIXPANEL_TOKEN") as? String)?
+        let raw = (object(forInfoDictionaryKey: "MIXPANEL_TOKEN") as? String)?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        // Shared.xcconfig uses "unset" so the build setting is never empty.
+        if raw.isEmpty || raw == "unset" || raw.hasPrefix("$(") {
+            return ""
+        }
+        return raw
     }
 }

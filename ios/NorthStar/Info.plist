@@ -44,7 +44,6 @@
 	<string>$(API_ENVIRONMENT)</string>
 	<key>API_BASE_URL</key>
 	<string>$(API_BASE_URL)</string>
-	<!-- NS-50: Mixpanel project token (empty disables remote; console still logs in DEBUG). -->
 	<key>MIXPANEL_TOKEN</key>
 	<string>$(MIXPANEL_TOKEN)</string>
 	<key>NSAppTransportSecurity</key>
@@ -52,14 +51,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<!-- Uses only HTTPS / standard Apple crypto; no custom encryption. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 	</array>
-	<!-- NS-25: deep link into tab shell (northstar://tab/charts …). -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

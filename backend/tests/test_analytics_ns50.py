@@ -71,10 +71,16 @@ def test_mixpanel_http_client_wired():
 
 def test_info_plist_and_xcconfig_expose_mixpanel_token():
     plist = _read("ios/NorthStar/Info.plist")
-    assert "MIXPANEL_TOKEN" in plist
+    assert "<key>MIXPANEL_TOKEN</key>" in plist
+    assert "$(MIXPANEL_TOKEN)" in plist
+    assert "<!--" not in plist
+    shared = _read("ios/Config/Shared.xcconfig")
+    assert "MIXPANEL_TOKEN = unset" in shared
+    service = _read("ios/NorthStar/Analytics/AnalyticsService.swift")
+    assert 'raw == "unset"' in service
     for cfg in ("Debug", "Staging", "Release"):
         text = _read(f"ios/Config/{cfg}.xcconfig")
-        assert "MIXPANEL_TOKEN" in text
+        assert "MIXPANEL_TOKEN =" not in text
 
 
 def test_app_bootstraps_analytics():
