@@ -137,6 +137,19 @@ def append_asc_auth_xcargs(xcargs, api_key)
   "#{xcargs} #{extra}"
 end
 
+def print_xcodebuild_errors!
+  log = File.expand_path("~/Library/Logs/gym/NorthStar-NorthStar.log")
+  return unless File.exist?(log)
+
+  interesting = File.readlines(log).select do |line|
+    line.match?(/error:|fatal error:|warning:.*error|does not conform|\(\d+ failures\)|undefined symbol|Provisioning profile/)
+  end
+  return if interesting.empty?
+
+  UI.error("---- xcodebuild lines that explain the failure ----")
+  interesting.last(40).each { |line| UI.error(line.strip) }
+end
+
 def export_options(signing_style:, team_id:)
   options = {
     method: "app-store",
@@ -237,17 +250,22 @@ platform :ios do
       xcargs = append_asc_auth_xcargs(xcargs, api_key)
     end
 
-    build_app(
-      project: PROJECT,
-      scheme: scheme,
-      configuration: configuration,
-      clean: true,
-      export_method: "app-store",
-      output_directory: BUILD_DIR,
-      output_name: "NorthStar",
-      xcargs: xcargs,
-      export_options: export_options(signing_style: signing_style, team_id: team_id)
-    )
+    begin
+      build_app(
+        project: PROJECT,
+        scheme: scheme,
+        configuration: configuration,
+        clean: true,
+        export_method: "app-store",
+        output_directory: BUILD_DIR,
+        output_name: "NorthStar",
+        xcargs: xcargs,
+        export_options: export_options(signing_style: signing_style, team_id: team_id)
+      )
+    rescue StandardError
+      print_xcodebuild_errors!
+      raise
+    end
 
     changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "NorthStar internal TestFlight build #{build_number}"
     upload_ipa_with_retries!(

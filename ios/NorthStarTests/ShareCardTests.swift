@@ -49,6 +49,7 @@ final class ShareCardTests: XCTestCase {
         }
     }
 
+    @MainActor
     func testLocalFallbackRendersDarkStoriesCanvas() {
         let service = ShareCardService(
             apiClient: APIClient(baseURL: URL(string: "http://127.0.0.1:9")!)

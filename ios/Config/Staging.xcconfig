@@ -1,5 +1,5 @@
 #include "Shared.xcconfig"
 
 API_ENVIRONMENT = staging
-API_BASE_URL = https:/$()/northstar-api.fly.dev
+API_BASE_URL = https:$(SLASH)$(SLASH)northstar-api.fly.dev
 // MIXPANEL_TOKEN comes from Shared.xcconfig (unset) or Local.xcconfig.
