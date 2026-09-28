@@ -251,7 +251,7 @@ platform :ios do
       ipa = alt if File.exist?(alt)
     end
     UI.user_error!(
-      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_5_1.sh"
+      "IPA not found at #{ipa}. Re-run: ./scripts/push_testflight_0_6_0.sh"
     ) unless File.exist?(ipa)
 
     changelog = options[:changelog] || ENV["BETA_CHANGELOG"] || "NorthStar TestFlight upload retry"

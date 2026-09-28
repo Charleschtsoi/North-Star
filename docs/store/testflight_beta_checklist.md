@@ -18,10 +18,12 @@ Canonical ops steps remain in [`ios/TESTFLIGHT.md`](../../ios/TESTFLIGHT.md). Th
 - [ ] Internal Testing group includes owner + testers
 - [ ] Install via TestFlight; confirm env (`Release` → prod API, `Staging` → staging)
 
-## Smoke on device (marketing 0.5.1 / build 6+)
+## Smoke on device (marketing 0.6.0 / build 7+)
 
-- [ ] Splash → onboarding → dual chart path
-- [ ] Profile shows privacy promise + Privacy Policy link
+- [ ] Splash → onboarding → five tabs (命盤 / 每日 / 合盤 / 探索 / 我的)
+- [ ] 命盤: 八字 / 紫微 toggle, palace grid, 四化 overlay
+- [ ] 探索: Q&A answer cites chart facts; 命理學堂 opens a glossary entry
+- [ ] Profile shows privacy promise, Privacy Policy link, 四化派別, 星命版
 - [ ] Dark UI default; no fear-based copy on Daily
 - [ ] Optional dual-chart sync when API reachable
 

@@ -22,7 +22,7 @@ from app.ai.prompts import (
     render_palace_prompt,
     render_star_prompt,
 )
-from app.ai.rag.corpus import chunk_keys, load_approved_chunks, load_curated_corpus, reset_corpus_cache
+from app.ai.rag.corpus import chunk_keys, load_approved_chunks, reset_corpus_cache
 from app.ai.rag.embeddings import EMBEDDING_DIM, cosine_similarity, embed_text
 from app.ai.rag.retrieve import (
     format_rag_context,
@@ -37,7 +37,7 @@ from app.ai.rag.review import (
     reject_chunk,
     submit_chunk_for_review,
 )
-from app.ai.rag.store import InMemoryVectorStore, PgVectorStore, get_vector_store, reset_vector_store
+from app.ai.rag.store import InMemoryVectorStore, PgVectorStore, get_vector_store
 from app.ai.service import interpret_star
 from app.main import create_app
 from app.services.daily_batch import ground_daily_reading_text

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Annotated
-from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import FileResponse, Response
@@ -22,7 +21,6 @@ from app.services.share_card import (
     build_payload,
     generate_and_store_share_card,
 )
-from app.services.share_storage import get_share_storage
 
 router = APIRouter(prefix="/share", tags=["share"])
 

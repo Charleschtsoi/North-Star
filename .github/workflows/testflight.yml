@@ -14,7 +14,7 @@ on:
       changelog:
         description: "What to Test notes for this build"
         required: false
-        default: "NorthStar internal TestFlight build"
+        default: "NorthStar 0.6.0 — 命盤 八字/紫微, 每日, 合盤, Explore Q&A + 命理學堂, IG share, 四化派別, 星命版"
   push:
     tags:
       - "ios-beta-*"
@@ -45,7 +45,7 @@ jobs:
       BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
       BUILD_PROVISION_PROFILE_NAME: ${{ secrets.BUILD_PROVISION_PROFILE_NAME }}
       BETA_CONFIGURATION: ${{ github.event.inputs.configuration || 'Release' }}
-      BETA_CHANGELOG: ${{ github.event.inputs.changelog || 'NorthStar internal TestFlight build' }}
+      BETA_CHANGELOG: ${{ github.event.inputs.changelog || 'NorthStar 0.6.0 — 命盤 八字/紫微, 每日, 合盤, Explore Q&A + 命理學堂, IG share, 四化派別, 星命版' }}
       FASTLANE_SKIP_UPDATE_CHECK: "1"
     steps:
       - name: Checkout

@@ -18,7 +18,6 @@ from zoneinfo import ZoneInfo
 from app.celery_app import celery_app
 from app.services.daily_batch import (
     BATCH_LOCAL_HOUR,
-    DEFAULT_READING_CATEGORY,
     DEFAULT_USER_TIMEZONE,
     DailyBatchUser,
     MemoryDailyReadingRepository,
