@@ -270,11 +270,21 @@ class TestPushCeleryAndIOS:
         assert enqueued and enqueued[0][0] == "Asia/Taipei"
 
     def test_ios_apns_entitlement_present(self):
-        """AC1: iOS entitlements request APNs."""
-        entitlements = (
+        """AC1: iOS entitlements request APNs.
+
+        Debug stays sandbox (development). Release/Staging archives use
+        production so App Store signing matches the distribution profile.
+        """
+        debug_entitlements = (
             REPO_ROOT / "ios" / "NorthStar" / "NorthStar.entitlements"
         ).read_text(encoding="utf-8")
-        assert "aps-environment" in entitlements
+        release_entitlements = (
+            REPO_ROOT / "ios" / "NorthStar" / "NorthStarRelease.entitlements"
+        ).read_text(encoding="utf-8")
+        assert "<string>development</string>" in debug_entitlements
+        assert "<string>production</string>" in release_entitlements
+        project = (REPO_ROOT / "ios" / "project.yml").read_text(encoding="utf-8")
+        assert "NorthStarRelease.entitlements" in project
 
     def test_ios_push_service_source_contract(self):
         """AC1+AC4+AC5: Swift push registrar + onboarding/profile hooks exist."""

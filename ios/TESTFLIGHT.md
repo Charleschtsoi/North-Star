@@ -136,6 +136,18 @@ Optional API (full dual chart):
 
 App Store **public production** still needs owner-captured screenshots (see `docs/store/screenshot_checklist.md`), ASC listing paste from `docs/store/listing_copy.json`, Privacy Policy host at `https://northstar.app/privacy`, and App Review.
 
+## Troubleshooting archive
+
+`build_app` failed and the lane context still shows the last uploaded build (**0.5.1 / 6**). That build predates push notifications. `NorthStar.entitlements` asks for `aps-environment = development`, which does not match an App Store distribution profile. Release and Staging archives use `NorthStarRelease.entitlements` (`production`).
+
+If the next archive still stops on signing, the App ID `app.beichen.ios` needs the **Push Notifications** capability (Certificates, Identifiers & Profiles). The upload script passes your App Store Connect API key to `xcodebuild -allowProvisioningUpdates` so Xcode can refresh that profile.
+
+To see the real `xcodebuild` line (the fastlane summary hides it):
+
+```bash
+grep -E "error:|Provisioning profile|aps-environment" ~/Library/Logs/gym/NorthStar-NorthStar.log | tail -40
+```
+
 ## Troubleshooting upload
 
 ### `NSURLErrorDomain Code=-1005` / “The network connection was lost”

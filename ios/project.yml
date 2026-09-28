@@ -37,6 +37,11 @@ targets:
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       CODE_SIGN_STYLE: Automatic
       SWIFT_STRICT_CONCURRENCY: complete
+      configs:
+        Release:
+          CODE_SIGN_ENTITLEMENTS: NorthStar/NorthStarRelease.entitlements
+        Staging:
+          CODE_SIGN_ENTITLEMENTS: NorthStar/NorthStarRelease.entitlements
     dependencies:
       - sdk: AuthenticationServices.framework
       - sdk: StoreKit.framework

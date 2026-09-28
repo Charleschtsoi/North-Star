@@ -120,6 +120,23 @@ def write_temp_binary(filename, base64_content)
   path
 end
 
+# Lets xcodebuild create/update the App Store profile (including Push)
+# with the same ASC API key used for upload, not only a local Xcode login.
+def append_asc_auth_xcargs(xcargs, api_key)
+  require "shellwords"
+  key_path = api_key[:key_filepath].to_s
+  key_id = api_key[:key_id].to_s
+  issuer_id = api_key[:issuer_id].to_s
+  return xcargs if key_path.empty? || key_id.empty? || issuer_id.empty?
+
+  extra = [
+    "-authenticationKeyPath #{key_path.shellescape}",
+    "-authenticationKeyID #{key_id.shellescape}",
+    "-authenticationKeyIssuerID #{issuer_id.shellescape}"
+  ].join(" ")
+  "#{xcargs} #{extra}"
+end
+
 def export_options(signing_style:, team_id:)
   options = {
     method: "app-store",
@@ -215,7 +232,10 @@ platform :ios do
     ensure_xcodegen!
 
     xcargs = "DEVELOPMENT_TEAM=#{team_id} CURRENT_PROJECT_VERSION=#{build_number}"
-    xcargs += " -allowProvisioningUpdates" if signing_style == "automatic"
+    if signing_style == "automatic"
+      xcargs += " -allowProvisioningUpdates"
+      xcargs = append_asc_auth_xcargs(xcargs, api_key)
+    end
 
     build_app(
       project: PROJECT,
