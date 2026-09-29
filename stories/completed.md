@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-52: Phase 3 stub — 易經占卜 module
+- Completed: 2026-09-29
+- Branch: feat/NS-52 → merged to main (PR #64)
+- Files: docs/phase3/yijing-outline.md, ios/NorthStar/Views/YiJingStubView.swift, ios/NorthStar/Views/ExploreHomeView.swift, ios/NorthStarTests/YiJingStubTests.swift, backend/tests/test_yijing_stub_ns52.py
+- Notes: Explore secondary Phase 3 placeholder (no live draw); hexagram draw + interpretation outline documented; MVP non-critical. backend/tests **438** green (5 NS-52). Synced NS-168–171. Notion NS-52 → Done.
+
+
 ## NS-49: 紫微 — 宮干四化 advanced overlay (Phase 2)
 - Completed: 2026-09-28
 - Branch: feat/NS-49 → merged to main (PR #63)
