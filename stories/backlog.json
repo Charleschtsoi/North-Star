@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-27T16:13:17Z",
+  "synced_at": "2026-09-29T16:20:07Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB.",
   "stories": [
@@ -1686,7 +1686,13 @@
         "Not in MVP critical path"
       ],
       "depends_on": [],
-      "files": [],
+      "files": [
+        "docs/phase3/yijing-outline.md",
+        "ios/NorthStar/Views/YiJingStubView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStarTests/YiJingStubTests.swift",
+        "backend/tests/test_yijing_stub_ns52.py"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 3",
       "priority": "P3",
@@ -1694,7 +1700,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ab7161f12618156a51df5ddb4bd9365",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-53",
@@ -5124,6 +5130,145 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e87161f1261812fb21ed07e0cb76a8e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-168",
+      "title": "Morning — 「今日指引還在」 cross-tab soft return (unread, dismissible)",
+      "description": "As someone who cold-opens into 每日 but wanders to 命盤 / 探索 / 合盤 before finishing today’s guidance, I want a calm, dismissible 「今日指引還在」 return so I can finish the morning ritual in one tap — without a second push or guilt that I “left” the day.",
+      "acceptance": [
+        "Show 「今日指引還在」 only when all true: local morning window (same bound as NS-77/141), morning_ritual_complete false for today, selected tab ≠ Daily, no blocking modal (paywall / soft-ask / Pause sheet)",
+        "Tap → select Daily tab; if NS-155 mid-ritual state exists, resume it; else unread Stage A / NS-99 skim",
+        "Dismiss (× or swipe) → suppress ribbon for remainder of local calendar day; never re-nag same day",
+        "Hidden after NS-78 / NS-154 complete; never show on NS-98 glance days",
+        "Copy agency only — ban 「你還沒看」「錯過運勢」「斷了連續」; no medical/financial claims; no paywall CTA on the ribbon",
+        "One composition: thin ink rule + short label (+ optional 日主·命宮), not a card stack or badge cluster",
+        "Reduce Motion: no bounce; static bar OK",
+        "Analytics: morning_cross_tab_return_show, _tap, _dismiss (NS-50); no content payloads",
+        "Offline-safe (uses local complete flag + day-key from NS-113)"
+      ],
+      "depends_on": [
+        "NS-25",
+        "NS-77",
+        "NS-78",
+        "NS-99",
+        "NS-113",
+        "NS-141",
+        "NS-154"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e97161f12618199a3b8c4bf1a7fdfea",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-169",
+      "title": "Morning — 「週末慢晨」 late/weekend morning window kindness (no missed-day guilt)",
+      "description": "As someone whose Saturday/Sunday (or shift-life) “morning” starts later than the weekday window, I want 北辰 to still treat my first unread open as a valid morning ritual — with the same calm Stage A / early-close path — never 「你遲到了」 or a hard cut that dumps me into evening/missed framing.",
+      "acceptance": [
+        "Define morningWindowEnd with weekday default (existing NS-77/141) and weekend extension (configurable constant; document default e.g. +3h)",
+        "Extended bound never overlaps NS-167 evening-first threshold; if conflict, evening router wins after its start",
+        "First unread open inside extended weekend morning → same Stage A / NS-154 / NS-99 path as weekday morning",
+        "Optional one-line chrome 「慢晨也好」 (or quieter: no extra copy) — ban 「你遲到了」「週末才看」「補課」",
+        "Weekday hours unchanged by default; optional Profile toggle 「彈性晨間」 may apply extension to all days (off by default)",
+        "Coordinates with NS-87 ritual clock for push separately — this story is in-app daypart only",
+        "Analytics: morning_window_extended_open, morning_weekend_open (NS-50)",
+        "Timezone/day-key still NS-128 / NS-113; no second calendar"
+      ],
+      "depends_on": [
+        "NS-77",
+        "NS-113",
+        "NS-141",
+        "NS-154",
+        "NS-167"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3e97161f126181ad86acfab2d732e9cd",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-170",
+      "title": "Push — 「不紅點催」 badge = 0 or 1 · clear on ritual · never FOMO stack",
+      "description": "As someone who keeps 北辰 on the Home Screen, I want the red badge to mean at most「今日指引還沒看」— and to clear the moment I complete the morning ritual — so the icon never piles anxiety or stale homework on me.",
+      "acceptance": [
+        "Single computeGuidanceBadge() from app state only: 1 iff (guidance category on) AND (local calendar day has eligible Daily) AND (Daily not complete / 「今日已讀」 false) AND (not in NS-70 Pause / NS-61 mute / NS-114 cooldown); else 0",
+        "Never encode missed-day backlog into badge (no 2, 3, 7 for “catch up”); yesterday incomplete → still 0 or 1 for today only",
+        "APNs / local payload: omit badge field OR always send badge matching compute function — never increment via payload alone; document one writer",
+        "Sync badge on: foreground active, Daily complete, Pause/mute/cooldown enter/exit, day-key rollover (NS-113), notification received while foreground",
+        "Completing Stage-A-sufficient early close (NS-154) or full ritual clears badge same as 「今日已讀」",
+        "Profile / notification prefs: optional 「顯示紅點」 default ON; OFF keeps alerts without badge (agency)",
+        "Analytics (NS-50): badge_set, badge_cleared_on_ritual, badge_prefs_off; correlate with push_opt_out",
+        "QA: timezone midnight; travel day-key (NS-128); already-done suppress (NS-100) never leaves badge 1; VoiceOver icon state not relied on for meaning"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-50",
+        "NS-61",
+        "NS-70",
+        "NS-75",
+        "NS-100",
+        "NS-113",
+        "NS-114",
+        "NS-128"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ea7161f12618145872ae9dbd363e657",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-171",
+      "title": "Push — 「今日一句不雷同」 consecutive-day variety gate (same contract, fresh breath)",
+      "description": "As someone who opens the lock-screen line most mornings, I want each day’s 「今日一句」 to feel like a fresh breath of guidance — not the same paraphrase recycled — so I keep Allow on and keep trusting the ritual.",
+      "acceptance": [
+        "Before finalize 「今日一句」 for day D, compare against last N=7 delivered lines (local day-keys): reject near-duplicates (normalized text similarity / embedding threshold / shared template-id — document one method)",
+        "On reject: (1) one constrained rewrite (agency §4.2, chart-grounded, must pass NS-157 + NS-101 bans), (2) else pick unused fallback from NS-61 library that also passes variety vs window",
+        "Variety gate runs before push schedule and before NS-99 first-viewport bind so lock screen and in-app stay identical (NS-101)",
+        "Hard days (NS-144) still allowed as useful friction but must not reuse yesterday’s hard-day skeleton verbatim",
+        "Analytics: jin_yi_ju_variety_reject, variety_rewrite_ok, variety_fallback_used; watch open rate vs clone rate",
+        "Design: ≥20 distinct template skeletons in library; CI fixture where day D-1 and candidate clone must fail",
+        "Regression: NS-101 bans and NS-157 tone still enforced; Passive (NS-142) unchanged; no “edgier for novelty” path"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-50",
+        "NS-61",
+        "NS-75",
+        "NS-99",
+        "NS-101",
+        "NS-157"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "Backend",
+        "AI",
+        "Design",
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ea7161f126181c9b835dd399b7dacf0",
       "status": "not_started"
     }
   ]
