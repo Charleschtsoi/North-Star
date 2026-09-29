@@ -1,3 +1,17 @@
+## 2026-09-29T16:20Z — Daily sync (NS-52 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-52](https://app.notion.com/p/3ab7161f12618156a51df5ddb4bd9365) + Product Spec §2.4 / §3.3 Explore 易經占卜 · §7 Phase 3
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-52 AC vs backlog:** identical — no AC updates required
+  - Placeholder only until Phase 3
+  - Hexagram draw + interpretation outline documented
+  - Not in MVP critical path
+- **New stories in Notion not in backlog:** **NS-168**, **NS-169**, **NS-170**, **NS-171** appended
+- **Files list for NS-52:** filled (was empty) with Explore stub UI + Phase 3 outline doc + Linux/XCTest contracts
+- **Current story:** NS-52 (depends_on [] ✅)
+- **Notion status:** NS-52 → In progress
+
+
 ## 2026-09-28T16:10Z — Daily sync (NS-49 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-49](https://app.notion.com/p/3ab7161f1261816a8131edbd989ce903) + Product Spec §5.3 step 12 宮干四化

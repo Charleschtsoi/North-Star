@@ -4,7 +4,8 @@ import SwiftData
 /// Explore tab — 「問問你的盤」 + 命理學堂 glossary (NS-44 / NS-47).
 ///
 /// First viewport stays one composition: brand, ask CTA, then academy entry —
-/// not a dashboard of competing modules.
+/// not a dashboard of competing modules. Phase 3 易經 stub (NS-52) sits below
+/// as a quiet secondary entry and is never MVP-critical.
 struct ExploreHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
@@ -29,6 +30,8 @@ struct ExploreHomeView: View {
                         identityLine
                         askCard
                         academyCard
+                        // Secondary Phase 3 stub — below first-viewport composition.
+                        yiJingStubCard
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 12)
@@ -150,6 +153,36 @@ struct ExploreHomeView: View {
         .accessibilityIdentifier("explore.glossary.cta")
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 14)
+    }
+
+    /// NS-52 — Phase 3 易經占卜 placeholder (no draw, not MVP-critical).
+    private var yiJingStubCard: some View {
+        NavigationLink {
+            YiJingStubView()
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(YiJingModule.titleZh)
+                        .font(NorthStarType.body(17))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.85))
+                    Spacer()
+                    Text("Phase 3")
+                        .font(NorthStarType.caption(11))
+                        .foregroundStyle(Color.northStarGold.opacity(0.75))
+                }
+                Text("\(YiJingModule.moduleNameZh) · 起卦與解卦大綱已記錄，正式功能稍後開放。")
+                    .font(NorthStarType.caption(13))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.5))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 14)
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(YiJingModule.exploreCTAAccessibilityId)
+        .opacity(appear ? 1 : 0)
     }
 
     private var quotaLabel: String {
