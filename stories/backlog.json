@@ -1718,9 +1718,12 @@
       ],
       "files": [
         "backend/engine/calendar/true_solar.py",
-        "backend/app/routers/time.py",
+        "backend/app/api/time.py",
+        "backend/app/schemas/time.py",
+        "backend/app/api/router.py",
         "backend/engine/tests/test_true_solar_api.py",
-        "backend/app/tests/test_solar_convert.py"
+        "backend/tests/test_solar_convert.py",
+        "stories/sync.md"
       ],
       "epic": "1-Calendar Engine",
       "phase": "Phase 0",
@@ -1730,7 +1733,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ad7161f1261810a9d69df1db4868b92",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-54",
