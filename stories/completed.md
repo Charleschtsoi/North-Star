@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-53: Build True Solar Time (TST) Converter + /solar-convert API
+- Completed: 2026-09-30
+- Branch: feat/NS-53 → merged to main (PR #65)
+- Files: backend/engine/calendar/true_solar.py, backend/app/api/time.py, backend/app/schemas/time.py, backend/app/api/router.py, backend/engine/tests/test_true_solar_api.py, backend/tests/test_solar_convert.py
+- Notes: In-process POST /api/v1/time/solar-convert over NS-07 core; longitude + EoT; TST ISO + offset minutes + 時辰 changed; HK/SG/TW goldens (Alex −23m). engine **664** + backend/tests **450** green (27 NS-53). Notion NS-53 → Done.
+
+
 ## NS-52: Phase 3 stub — 易經占卜 module
 - Completed: 2026-09-29
 - Branch: feat/NS-52 → merged to main (PR #64)
