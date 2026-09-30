@@ -15,6 +15,7 @@ from app.api import (
     qa,
     rag,
     share,
+    time,
 )
 
 api_router = APIRouter()
@@ -32,3 +33,4 @@ api_router.include_router(friendships.router)
 api_router.include_router(entitlements.router)
 api_router.include_router(share.router)
 api_router.include_router(glossary.router)
+api_router.include_router(time.router)

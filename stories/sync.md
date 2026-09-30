@@ -1,3 +1,18 @@
+## 2026-09-30T16:20Z — Daily sync (NS-53 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-53](https://app.notion.com/p/3ad7161f1261810a9d69df1db4868b92) + Product Spec §3.1 / §5.3–5.4 真太陽時
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-53 AC vs backlog:** identical — no AC updates required
+  - API accepts civil datetime + IANA timezone + lat/lng
+  - Calculation applies longitude offset + Equation of Time
+  - Response returns exact TST ISO datetime + offset minutes + whether 時辰 changed
+  - Golden tests for HK / SG / TW cities (Alex-class −23m cases)
+  - OpenAPI schema published; no separate deployable service
+- **New stories in Notion not in backlog:** none (queried Stories DB NS-17x/NS-18x; empty beyond NS-171)
+- **Files list for NS-53:** adapted to repo layout (`app/api/` not `routers/`; `backend/tests/` for API) + schemas + router wire
+- **Current story:** NS-53 (depends_on NS-07 ✅)
+- **Notion status:** NS-53 → In progress
+
 ## 2026-09-29T16:20Z — Daily sync (NS-52 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-52](https://app.notion.com/p/3ab7161f12618156a51df5ddb4bd9365) + Product Spec §2.4 / §3.3 Explore 易經占卜 · §7 Phase 3
