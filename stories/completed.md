@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-54: Develop Bazi Elemental Matrix Engine (typed JSON)
+- Completed: 2026-10-01
+- Branch: feat/NS-54 → merged to main (PR #66)
+- Files: backend/engine/bazi/matrix.py, backend/app/models/schemas/bazi.py, backend/app/models/schemas/__init__.py, backend/engine/tests/test_bazi_matrix.py
+- Notes: TST→節氣→四柱→五行 matrix; product mock `day_master`/`five_elements`/`imbalance` (Heavy/Needs); `to_chart_json_bazi` for charts.chart_json.bazi; 35 NS-54 tests; engine suite **699** green. Synced NS-172–175. Notion NS-54 → Done.
+
 ## NS-53: Build True Solar Time (TST) Converter + /solar-convert API
 - Completed: 2026-09-30
 - Branch: feat/NS-53 → merged to main (PR #65)
