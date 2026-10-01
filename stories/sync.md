@@ -1,3 +1,18 @@
+## 2026-10-01T16:20Z — Daily sync (NS-54 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-54](https://app.notion.com/p/3ad7161f126181098153ca7bf1ea6923) + Product Spec §2.1 / §5.4 八字 elemental load
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-54 AC vs backlog:** identical — no AC updates required
+  - TST maps to Heavenly Stems / Earthly Branches via 節氣-accurate month pillars
+  - Emits strictly typed JSON: Day Master, four pillars, elemental weights, imbalance flags
+  - Schema matches product-doc mock (`day_master`, `five_elements`, `imbalance`)
+  - Persists under `charts.chart_json.bazi` (NS-03 shape)
+  - Unit + golden chart tests (≥20 cases)
+- **New stories in Notion not in backlog:** **NS-172**, **NS-173**, **NS-174**, **NS-175** appended
+- **Files list for NS-54:** as backlog (`matrix.py`, `models/schemas/bazi.py`, `test_bazi_matrix.py`) + schemas package `__init__.py`
+- **Current story:** NS-54 (depends_on NS-06/08/09/10 ✅)
+- **Notion status:** NS-54 → In progress
+
 ## 2026-09-30T16:20Z — Daily sync (NS-53 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-53](https://app.notion.com/p/3ad7161f1261810a9d69df1db4868b92) + Product Spec §3.1 / §5.3–5.4 真太陽時

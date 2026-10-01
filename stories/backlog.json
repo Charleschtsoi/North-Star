@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-09-29T16:20:07Z",
+  "synced_at": "2026-10-01T16:20:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5272,6 +5272,134 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3ea7161f126181c9b835dd399b7dacf0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-172",
+      "title": "Daily — 「今日至此」 finite card terminus (no infinite Daily feed)",
+      "description": "As someone scrolling 每日 after 「今日一句」, I want a clear 「今日至此」 end to today’s card — so I know the guidance is finite and I can leave calmly, without hunting for more feed or feeling the day is unfinished.",
+      "acceptance": [
+        "When Daily lead + shipped below-fold sections render, show a single 「今日至此」 terminus block after the last in-scope section (default order: scores/NS-88 → 宜忌/NS-89 → optional 何以如此/NS-102 if expanded; dual-lens NS-117/159 if shown)",
+        "Terminus copy is calm agency (e.g. 「今天的指引到這裡」) — ban 「還有更多運勢」「解鎖完整今日」「繼續刷」",
+        "No infinite or paginated Daily feed below terminus; no auto-loading related days or trending 命理",
+        "Optional secondary: one quiet chip to 命盤 or Explore (≤1 hop) — not a content carousel",
+        "Terminus does not auto-fire 「今日已讀」; NS-78 remains explicit user agency",
+        "Same-day reopen after complete may keep terminus + soft glance (NS-98/158) without inventing new sections",
+        "Free tier: terminus always visible (NS-116); never a paywall wall pretending to be “more Daily”",
+        "Analytics (NS-50): daily_terminus_shown, daily_terminus_secondary_tap — no scroll-depth addiction metric",
+        "QA snapshots: hard-day (NS-144), soft-agree (NS-159), sparse 宜忌 — terminus still appears once"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-88",
+        "NS-89",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3eb7161f126181c686b1d6982c8c3d2d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-173",
+      "title": "Daily — 「可選分享」 soft share one 可選 (agency, never 忌 fearbait)",
+      "description": "As someone who found one 「可選」 useful on 每日, I want a one-tap soft share of that single agency line — so I can send a calm “today I might try…” to a friend — without dumping a fear-忌 screenshot or waiting for Phase-2 Stories cards.",
+      "acceptance": [
+        "On NS-89 「可選」 rows, affordance 「分享」/share icon (繁中 label) opens system share sheet and/or copy — same payload contract",
+        "Payload: optional identity (日主·命宮 crumb) + one 可選 verb phrase + optional ≤1 supporting why-line; exclude 緩一緩/忌 column, full meter grid, provenance dump, paywall URLs",
+        "「緩一緩」 rows have no share affordance (or disabled with calm reason) — never 忌-screenshot virality",
+        "Never auto-prompt share on open, on 「今日已讀」, or on setting 「今日落實」(NS-158)",
+        "Ban list in shared text: 大凶/fear FOMO, medical/financial guarantees, “你再不…”, superstition marketplace links",
+        "Free tier: share available without paywall (NS-116)",
+        "Analytics (NS-50): daily_option_share_tap, daily_option_share_copy, daily_option_share_complete — distinct from NS-103",
+        "Explicit handoff: IG Stories layout remains NS-46/NS-131 — this story must not grow Stories templates",
+        "QA: hard-day 可選 still shareable; attempt to share 緩一緩 blocked"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-89"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3eb7161f1261818891e8eca11c4f8aca",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-174",
+      "title": "合盤 — 「今天這句」 day-bound talk starter (finite · shareable · ≠ natal NS-67)",
+      "description": "As someone with an accepted 合盤 friendship, I want one calm 「今天這句」 I can actually say or send today — so I reopen 合盤 for a useful talk reason with someone I care about, not only a static natal dump or a weather glance.",
+      "acceptance": [
+        "Accepted 合盤 detail shows one day-bound 「今天這句」 block (繁中 primary; English secondary optional): ≤2 short sentences, agency language",
+        "Content keyed to local calendar_day + friendship id; refreshes after day rollover; same-day revisit shows calm 「已收下」 not unread restart",
+        "Grounding: soft blend of active NS-91 lens + today’s mutual rhythm (may reuse NS-118 factors lightly) — not a reshuffle of natal-only NS-67 bank copy",
+        "One-tap 帶走這句: copy to clipboard and/or system share sheet with the prompt text only (no charts, no scores, no 忌/doom)",
+        "Composition order on detail: identity pair → NS-105 weather → NS-118 「今日相處」 → 「今天這句」 → NS-67 natal prompts (distinct labels)",
+        "No push that narrates the prompt to the other person; no “they haven’t seen today’s line” FOMO; no shared streak",
+        "Free 1-friend MVP gets full 「今天這句」 (not paywall teaser)",
+        "Analytics (NS-50): hepan_today_line_view, hepan_today_line_share, hepan_today_line_copy"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-67",
+        "NS-91",
+        "NS-105",
+        "NS-118"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "AI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ec7161f1261810994f1ce8ad1eb8ae1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-175",
+      "title": "合盤 — 「邀請預覽」 exact invite copy preview before send (agency note · no FOMO)",
+      "description": "As someone inviting a trusted person to 合盤, I want to see and optionally soften the exact invite message before it leaves my phone — so sharing feels respectful, I know what they will read, and I am more willing to send the first invite.",
+      "acceptance": [
+        "Invite flow shows 「邀請預覽」 before UIActivityViewController / system share (and before QR full-screen share actions that leave the app)",
+        "Preview displays the exact outbound copy the invitee will see in Messages/etc., including deep link / token URL representation",
+        "Default copy is calm agency 繁中 — banned: fate incomplete, countdown guilt, “他們在等你”, ranking teasers, medical/financial claims",
+        "Optional personal note field (≤40 字); concatenated into share text; never required",
+        "Explicit privacy line on preview: birth date/time/place/chart are not in the invite payload (align NS-90)",
+        "「送出分享」 only then presents system share / QR export with the composed string; Cancel / back = no send",
+        "If token is minted at preview confirm, cancelling share within session should not leave orphan “waiting” FOMO UI without a calm cancel",
+        "Analytics: hepan_invite_preview_view, hepan_invite_preview_send, hepan_invite_preview_cancel, hepan_invite_note_added"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-104"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ec7161f1261818f830ad99cabedaad5",
       "status": "not_started"
     }
   ]
