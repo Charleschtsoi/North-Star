@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-55: Implement Bazi LLM Interpretation Agent (Load Balancer)
+- Completed: 2026-10-02
+- Branch: feat/NS-55 → merged to main (PR #67)
+- Files: backend/app/ai/bazi_load_balancer.py, backend/app/tests/test_bazi_interpret.py, stories/sync.md
+- Notes: Elemental load-balancer agent translates `chart_json.bazi` Heavy/Needs flags into SwiftUI `title`/`levers[]`/`disclaimers`; system prompt forbids 干支/五行 recalculation; Alex Fire/Water fixture; NS-40 safety moderation. 13 NS-55 tests green. Notion NS-55 → Done.
+
 ## NS-54: Develop Bazi Elemental Matrix Engine (typed JSON)
 - Completed: 2026-10-01
 - Branch: feat/NS-54 → merged to main (PR #66)

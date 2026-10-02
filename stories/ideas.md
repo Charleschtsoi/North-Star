@@ -2,6 +2,10 @@
 
 Improvements noticed during implementation that are out of story scope.
 
+## NS-55 follow-ups (2026-10-02)
+- Wire `POST /api/v1/ai/bazi/interpret` (Notion technical task) — backlog `files` for NS-55 only allowed the agent module + tests; HTTP schema/router/iOS client still needed.
+- Optional: live LLM path behind the same prompt (composer is deterministic for CI today).
+
 ## Chores noticed 2026-08-28 (NS-20 run)
 - `tests/test_onboarding_ns22.py` still asserts `totalSteps = 6` but OnboardingView is `7` after NS-23 定盤 step — one-line test update.
 
