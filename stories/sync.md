@@ -1,3 +1,19 @@
+## 2026-10-03T16:02Z — Daily sync (NS-56 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-56](https://app.notion.com/p/3ad7161f126181e98890f52de2657338) + [Jordan Matrix of Domains](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-56 page last edited:** 2026-07-30T09:16:46.303Z (unchanged)
+- **NS-56 AC vs backlog:** identical — no AC updates required
+  - Accurately converts TST → Lunar date (閏月-safe)
+  - Anchors Destiny Palace (命宮) index 0–11
+  - Populates remaining 11 life domains in correct sequence (兄弟…父母)
+  - Writes `ming_gong_position` on charts
+  - Golden tests vs reference 排盤 apps
+- **Technical tasks:** `palaces.py` + Palace enum/domain labels + expose via chart generate path (within files list)
+- **New stories in Notion not in backlog:** **NS-176**, **NS-177** appended
+- **Current story:** NS-56 (depends_on NS-05 ✅ NS-13 ✅ NS-53 ✅)
+- **Notion status:** NS-56 → In progress
+
 ## 2026-10-02T16:05Z — Daily sync (NS-55 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-55](https://app.notion.com/p/3ad7161f126181bdac36f62f65f87309) + [Alex Bazi load-balancing brief](https://app.notion.com/p/3ad7161f12618179aa46da795917aa96) + Story board dual-engine slice

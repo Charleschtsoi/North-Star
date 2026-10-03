@@ -1,9 +1,18 @@
-"""紫微 — 命宮 / 身宮定位 + 十二宮 layout (NS-13).
+"""紫微 — 命宮 / 身宮定位 + 十二宮 layout (NS-13) + lunar matrix (NS-56).
 
 Product Spec §5.3 steps 2–3 / Tech Spec §4.3 ``palace_calculator``:
 locate the Life Palace (命宮) and Body Palace (身宮) from lunar birth
 month + 時辰, then arrange the remaining eleven domains in classical
 逆行 sequence around the chart ring.
+
+NS-56 vertical slice (Jordan — Matrix of Domains)
+-------------------------------------------------
+ZWDS placement is **lunar domain forecasting**, not BaZi elemental load:
+
+    真太陽時 (TST) → solar_to_lunar() (閏月-safe)
+      → 命宮 / 身宮 from lunar month + 時辰
+      → ring of 12 life domains
+      → ``charts.ming_gong_position`` + ``chart_json.ziwei`` palace fragment
 
 Algorithm (三合 / 中州 classical)
 ---------------------------------
@@ -24,14 +33,29 @@ not shift the month step used for 安命身.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date, datetime
+from enum import Enum
 from typing import Any, Mapping, Sequence
 
+from engine.calendar.lunar import (
+    LunarConversionError,
+    LunarDate,
+    solar_to_lunar,
+)
 from engine.calendar.stem_branch import BRANCHES_ZH, hour_branch_index
 
 ALGORITHM_SOURCE = (
     "寅上起正月順數至生月；月上起子時逆數生時=命宮、順數生時=身宮；"
     "自命宮逆布十二宮 (NS-13)"
 )
+
+LUNAR_MATRIX_ALGORITHM = (
+    "NS-56 ZWDS Lunar Matrix = TST→solar_to_lunar(閏月-safe)→"
+    "命宮/身宮+十二宮逆布; charts.ming_gong_position = 地支 index 子=0…亥=11"
+)
+
+LUNAR_MATRIX_SCHEMA = "ziwei_lunar_matrix"
+LUNAR_MATRIX_VERSION = 1
 
 # Canonical Traditional Chinese palace labels (Product Spec §2.2 / NS-13 AC).
 PALACE_NAMES_ZH: tuple[str, ...] = (
@@ -84,8 +108,59 @@ PALACE_NAMES_EN: tuple[str, ...] = (
 _YIN_BRANCH_INDEX = 2
 
 
+class Palace(Enum):
+    """十二宮 enum with Traditional Chinese labels + product domain keys.
+
+    Domain keys match the Jordan Matrix brief (NS-56) for UI / LLM copy.
+    ``index`` is the domain sequence position (命宮=0 … 父母=11), distinct
+    from ``ming_gong_position`` which stores the earthly-branch cell.
+    """
+
+    MING = (0, "命宮", "Life", "self_destiny")
+    XIONGDI = (1, "兄弟", "Siblings", "peers_siblings")
+    FUQI = (2, "夫妻", "Spouse", "partnership")
+    ZINU = (3, "子女", "Children", "creativity_lineage")
+    CAIBO = (4, "財帛", "Wealth", "wealth_assets")
+    JIE = (5, "疾厄", "Health", "body_stress")
+    QIANYI = (6, "遷移", "Travel", "movement_external")
+    JIAOYOU = (7, "交友", "Friends", "network_social")
+    SHIYE = (8, "事業", "Career", "career_public_work")
+    TIANZHAI = (9, "田宅", "Property", "home_property")
+    FUDE = (10, "福德", "Fortune", "inner_bandwidth")
+    FUMU = (11, "父母", "Parents", "mentors_authority")
+
+    def __init__(
+        self,
+        index: int,
+        name_zh: str,
+        name_en: str,
+        domain: str,
+    ) -> None:
+        self.index = index
+        self.name_zh = name_zh
+        self.name_en = name_en
+        self.domain = domain
+
+    @classmethod
+    def ordered(cls) -> tuple[Palace, ...]:
+        """Return palaces in canonical 命→父母 domain order."""
+        return tuple(sorted(cls, key=lambda p: p.index))
+
+    @classmethod
+    def from_index(cls, index: int) -> Palace:
+        """Look up a palace by domain index ``0–11``."""
+        for palace in cls:
+            if palace.index == index:
+                return palace
+        raise ZiWeiPalaceError(f"Palace index must be 0–11, got {index}")
+
+
 class ZiWeiPalaceError(ValueError):
     """Invalid lunar month / 時辰 input for palace location."""
+
+
+class LunarMatrixError(ZiWeiPalaceError):
+    """Invalid TST / lunar conversion for the ZWDS lunar matrix (NS-56)."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -347,3 +422,174 @@ def branch_to_palace_name(
 def validate_palace_sequence(names: Sequence[str]) -> bool:
     """Return True if ``names`` exactly match the canonical 十二宮 order."""
     return tuple(names) == PALACE_NAMES_ZH
+
+
+# ---------------------------------------------------------------------------
+# NS-56 — Lunar matrix: TST → 農曆 → Destiny Palace anchors
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class LunarMatrix:
+    """ZWDS lunar placement substrate + anchored 十二宮 ring (NS-56).
+
+    Attributes
+    ----------
+    true_solar_datetime:
+        Corrected 真太陽時 instant used for the solar calendar date + 時辰.
+    lunar:
+        農曆 date from :func:`solar_to_lunar` (``is_leap`` preserved).
+    hour_branch_index:
+        時辰 branch index derived from TST clock time.
+    layout:
+        Full :class:`PalaceLayout` (命宮 + 11 domains).
+    """
+
+    true_solar_datetime: datetime
+    lunar: LunarDate
+    hour_branch_index: int
+    layout: PalaceLayout
+
+    @property
+    def ming_gong_position(self) -> int:
+        """命宮 earthly-branch index for ``charts.ming_gong_position``."""
+        return self.layout.ming_gong_position
+
+    @property
+    def shen_gong_position(self) -> int:
+        """身宮 earthly-branch index."""
+        return self.layout.shen_gong_position
+
+    @property
+    def shichen(self) -> str:
+        """時辰 地支 character (e.g. ``巳``)."""
+        return BRANCHES_ZH[self.hour_branch_index]
+
+
+def tst_to_lunar(true_solar: datetime | date) -> LunarDate:
+    """Convert a True Solar Time calendar date to 農曆 (閏月-safe).
+
+    Only the **date** portion of TST is used for lunar conversion; the
+    clock hour feeds 時辰 separately via :func:`hour_branch_index`.
+    """
+    if isinstance(true_solar, datetime):
+        y, m, d = true_solar.year, true_solar.month, true_solar.day
+    else:
+        y, m, d = true_solar.year, true_solar.month, true_solar.day
+    try:
+        return solar_to_lunar(y, m, d)
+    except LunarConversionError as exc:
+        raise LunarMatrixError(str(exc)) from exc
+
+
+def build_lunar_matrix_from_tst(
+    true_solar: datetime,
+    *,
+    hour_branch: int | str | None = None,
+) -> LunarMatrix:
+    """Anchor Destiny Palace from True Solar Time (NS-56).
+
+    Pipeline: TST date → :func:`solar_to_lunar` → lunar month + 時辰 →
+    :func:`layout_palaces`. 閏月 keeps numeric month ``1–12`` for 安命.
+
+    Parameters
+    ----------
+    true_solar:
+        真太陽時 datetime (timezone-aware or naive; date+clock used).
+    hour_branch:
+        Optional override for 時辰 (index or 地支). When omitted, derived
+        from ``true_solar.hour`` / ``minute``.
+    """
+    if not isinstance(true_solar, datetime):
+        raise LunarMatrixError(
+            f"true_solar must be datetime, got {type(true_solar).__name__}"
+        )
+    lunar = tst_to_lunar(true_solar)
+    if hour_branch is None:
+        hour_br = hour_branch_index(true_solar.hour, true_solar.minute)
+    else:
+        hour_br = _coerce_hour_branch_index(hour_branch=hour_branch)
+    # 閏月-safe: layout uses numeric lunar.month (1–12), not leap flag.
+    layout = layout_palaces(lunar.month, hour_branch=hour_br)
+    return LunarMatrix(
+        true_solar_datetime=true_solar,
+        lunar=lunar,
+        hour_branch_index=hour_br,
+        layout=layout,
+    )
+
+
+def serialize_lunar_matrix(matrix: LunarMatrix) -> dict[str, Any]:
+    """Serialize the lunar matrix for API / ``chart_json.ziwei`` consumers."""
+    layout_payload = serialize_palace_layout(matrix.layout)
+    return {
+        "version": LUNAR_MATRIX_VERSION,
+        "schema": LUNAR_MATRIX_SCHEMA,
+        "algorithm": LUNAR_MATRIX_ALGORITHM,
+        "calendar": "lunar_shichen",
+        "true_solar_datetime": matrix.true_solar_datetime.isoformat(),
+        "lunar": {
+            "year": matrix.lunar.year,
+            "month": matrix.lunar.month,
+            "day": matrix.lunar.day,
+            "is_leap": matrix.lunar.is_leap,
+            "label": matrix.lunar.traditional_label(),
+            "source": "backend/engine/calendar/lunar.py",
+        },
+        "shichen": matrix.shichen,
+        "hour_branch_index": matrix.hour_branch_index,
+        "ming_gong_position": matrix.ming_gong_position,
+        "ming_gong_branch": matrix.layout.ming_gong_branch,
+        "shen_gong_position": matrix.shen_gong_position,
+        "shen_gong_branch": matrix.layout.shen_gong_branch,
+        "life_body_same_palace": matrix.layout.life_body_same_palace,
+        "palaces": layout_payload["palaces"],
+        "palace_enum": [
+            {
+                "index": p.index,
+                "name": p.name_zh,
+                "name_en": p.name_en,
+                "domain": p.domain,
+                "key": p.name,
+            }
+            for p in Palace.ordered()
+        ],
+    }
+
+
+def charts_fields_from_matrix(matrix: LunarMatrix) -> dict[str, Any]:
+    """Column values for the ``charts`` table from a lunar matrix.
+
+    Writes ``ming_gong_position`` (命宮 地支 index 0–11) as required by
+    NS-03 / NS-56 acceptance.
+    """
+    return {
+        "ming_gong_position": matrix.ming_gong_position,
+    }
+
+
+def to_chart_json_ziwei_palaces(matrix: LunarMatrix) -> dict[str, Any]:
+    """Build the palace fragment for ``charts.chart_json.ziwei``.
+
+    Full star placement is NS-57+; this story anchors the domain grid and
+    Destiny Palace so persistence / UI / LLM can address life sectors.
+    """
+    payload = serialize_lunar_matrix(matrix)
+    return {
+        "version": LUNAR_MATRIX_VERSION,
+        "schema": "ziwei_palaces",
+        "calendar": "lunar_shichen",
+        "algorithm": LUNAR_MATRIX_ALGORITHM,
+        "ming_gong_position": payload["ming_gong_position"],
+        "shen_gong_position": payload["shen_gong_position"],
+        "lunar": payload["lunar"],
+        "shichen": payload["shichen"],
+        "palaces": payload["palaces"],
+        "layout": {
+            "lunar_month": matrix.lunar.month,
+            "lunar_is_leap": matrix.lunar.is_leap,
+            "hour_branch": matrix.shichen,
+            "ming_gong_branch": matrix.layout.ming_gong_branch,
+            "shen_gong_branch": matrix.layout.shen_gong_branch,
+        },
+    }
