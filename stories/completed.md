@@ -1,5 +1,11 @@
 # Completed stories
 
+## NS-56: Build ZWDS Lunar Matrix & Anchor Palaces
+- Completed: 2026-10-03
+- Branch: feat/NS-56 → merged to main (PR #68)
+- Files: backend/engine/ziwei/palaces.py, backend/engine/tests/test_ziwei_palaces.py, stories/sync.md, stories/backlog.json
+- Notes: TST→solar_to_lunar(閏月-safe)→命宮/十二宮; Palace enum + Jordan domain keys; charts.ming_gong_position helpers; Jordan 巳命 golden. engine **716** green. Synced NS-176–177. Notion NS-56 → Done.
+
 ## NS-55: Implement Bazi LLM Interpretation Agent (Load Balancer)
 - Completed: 2026-10-02
 - Branch: feat/NS-55 → merged to main (PR #67)
