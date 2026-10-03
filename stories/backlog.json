@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-01T16:20:00Z",
+  "synced_at": "2026-10-03T16:02:50Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5400,6 +5400,66 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ec7161f1261818f830ad99cabedaad5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-176",
+      "title": "Explore — 「忌不是壞」 challenging-term wellness framing (化忌·煞星·陷)",
+      "description": "As a curious beginner opening Explore after seeing 化忌 / 煞星 / 陷 in my chart or Daily, I want those terms explained as resistance, focus, or change — not doom, so I keep learning with calm curiosity instead of fear.",
+      "acceptance": [
+        "Shared copy contract for challenging-term classes: at least 化忌, major 煞星 names used in lessons, 陷 (and soft equivalents for 八字 沖/刑/害 when taught in Explore)",
+        "Default gloss pattern (繁中 primary): plain meaning → what it invites you to notice → one agency option; never prediction of catastrophe",
+        "Applies wherever Explore surfaces these terms: glossary sheets (NS-47), progressive jargon (NS-134), Daily term chips → Explore (NS-95), in-lesson locate (NS-107)",
+        "Lint / review checklist for AI lesson stubs: ban fear FOMO, guilt, medical/financial guarantees, superstition marketplace upsells",
+        "Optional one-line dual-lens note only when both systems speak to the same theme (ties to NS-148); never “double doom”",
+        "Analytics (if NS-50 available): explore_hard_term_open / explore_hard_term_complete — no shame metrics"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-134",
+        "NS-95",
+        "NS-68",
+        "NS-149"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3ed7161f1261819c9a46f925172e2fe0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-177",
+      "title": "Explore — 「今天學一件就好」 daily curiosity budget (hub soft enough)",
+      "description": "As someone who already did (or will do) my morning Daily ritual, I want Explore to suggest at most one micro-lesson per local day and gently say 「今天的好奇到這兒就好」 after I finish it — so learning feels like calm curiosity, not homework that competes with life guidance.",
+      "acceptance": [
+        "Day-key = user local calendar date; budget resets at local midnight (same freshness spirit as Daily)",
+        "Default budget = 1 suggested micro-lesson / day from NS-68 path (or NS-64-linked Explore bite); owner-configurable later OK but ship with 1",
+        "After today’s lesson reaches NS-149 close (or user skips suggestion), hub shows calm enough-state copy; suppress NS-121 adjacent nudge and further primary lesson CTAs until next day",
+        "Does not block: glossary open, NS-95 chip explain sheets, NS-69 see-on-chart, NS-120 single finite Q&A turn, NS-163 kind revisit (revisit may be the one daily lesson if chosen)",
+        "Never shows “you’re behind,” streak loss, XP debt, or “3 lessons waiting”",
+        "Analytics: explore_daily_budget_complete / explore_daily_budget_soft_enough (opt-in quality, not shame)"
+      ],
+      "depends_on": [
+        "NS-68",
+        "NS-94",
+        "NS-149",
+        "NS-121"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ed7161f126181b0a8a3c335267b8464",
       "status": "not_started"
     }
   ]
