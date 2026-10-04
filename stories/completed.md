@@ -339,3 +339,9 @@
 - Branch: feat/NS-48 → merged to main (PR #59)
 - Files: backend/engine/ziwei/sihua.py, chart.py, dual.py, ziwei_sihua_reference.json, profile settings API/schemas, chart_cache, iOS AppPreferencesStore/SiHuaSchoolSettingsView/ProfileView/LocalUserProfile/DualChart/SiHuaOverlayEngine, tests
 - Notes: 中州派 default; 三合派 alternate 化科 for 戊/庚/壬; custom stem→祿權科忌 UI + API; chart regenerate on apply. Engine 640 + backend/tests 424 green (26 new NS-48).
+
+## NS-57: Implement ZWDS Star Distribution Engine
+- Completed: 2026-10-04
+- Branch: feat/NS-57 → merged to main (PR #69)
+- Files: backend/engine/ziwei/stars.py, backend/engine/tests/test_ziwei_stars.py, stories/backlog.json, stories/sync.md
+- Notes: Compose NS-14→18 into distribute_stars; majors + MVP 輔煞 (地劫/地空 alert tags) + Phase-2 雜曜 (26) → chart_json.ziwei.palaces[] with id/class/brightness/tags; malefics_by_domain for NS-58. 44 new tests; engine suite **760** green. Synced NS-178/179.
