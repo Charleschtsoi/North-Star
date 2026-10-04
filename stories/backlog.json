@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-03T16:02:50Z",
+  "synced_at": "2026-10-04T16:03:10Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1858,7 +1858,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ad7161f126181a48471e1aad1682460",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-58",
@@ -5460,6 +5460,70 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ed7161f126181b0a8a3c335267b8464",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-178",
+      "title": "Onboarding — 「確認這份出生紀錄」 pre-generate review (finite confirm before 排盤中)",
+      "description": "As a new user who just finished entering birth fields, I want one calm screen that shows my 曆法 · 生日 · 時辰 · 出生地 · 性別 together before 排盤開始 — so I can catch typos and trust the dual chart I’m about to receive.",
+      "acceptance": [
+        "Insert one review step after birth-capture complete and before NS-150 「排盤中」",
+        "Shows: calendar system (西曆/農曆 + 閏月 if any), date, time or 時辰 (or NS-108 「時辰不確定」 chip), city/place (or skipped state), gender — 繁中 primary / EN secondary labels",
+        "Primary CTA 「開始排盤」 / \"Cast my chart\" → NS-150; secondary 「返回修改」 returns to capture with draft intact (NS-122)",
+        "Tapping a summary row may deep-link to that field’s step for edit",
+        "Copy is calm agency — e.g. 「排盤會依這份紀錄。有誤可先改。」 — never “打錯會毀一生/命運全錯”",
+        "Counts as one finite beat in NS-164 progress (named 「確認」) or sits immediately after progress ends — document choice; never infinite checklist homework",
+        "Analytics (NS-50): onboarding_review_shown, onboarding_review_confirmed, onboarding_review_edit_tap (optional field_id)",
+        "QA: unknown-time path; lunar leap month; skipped city; Reduce Motion + VoiceOver reads full summary"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-122",
+        "NS-164",
+        "NS-150"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ee7161f126181feb2f2c70fed829ac5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-179",
+      "title": "Onboarding — 「資料有誤」 calm post-wow birth edit (no shame, no restart from zero)",
+      "description": "As a new user who just saw my first 日主·命宮 wow and something feels off, I want a calm 「資料有誤」 path to fix birth data and rebuild the chart — so I don’t abandon 北辰 or hide a wrong identity forever.",
+      "acceptance": [
+        "Secondary 「資料有誤？」 (or equivalent) visible once on post-reveal climax stack (NS-136 and/or NS-92) — never the primary CTA",
+        "Tap opens birth-field editor (reuse NS-22 steps / shared form) with current values prefilled; cancel returns to wow without data loss",
+        "Confirm edit → regenerate chart (offline path OK) → short NS-150-style wait or soft dissolve → updated identity line; then continue to Daily handoff",
+        "Copy (繁中 primary): calm agency — 「可以改出生紀錄，我們會重新排盤。」 — ban guilt (“早該說”), fear (“錯盤害你”), or rectification marketplace upsells",
+        "Does not force Sign in with Apple, friends, or OS notification (NS-109/93/86 remain owners)",
+        "Distinct from 定盤 neighbor-時辰 compare (NS-23/165) — this edits raw birth inputs (date/calendar/place/gender/time precision)",
+        "Analytics (NS-50): onboarding_wrong_data_shown, onboarding_wrong_data_started, onboarding_wrong_data_confirmed, onboarding_wrong_data_cancelled",
+        "QA: edit date changes 日主; unknown→known time; cancel path; VoiceOver; no double-submit regenerate loop"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-136",
+        "NS-92",
+        "NS-37",
+        "NS-150"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ee7161f12618195b08fd8891994a550",
       "status": "not_started"
     }
   ]

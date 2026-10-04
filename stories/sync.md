@@ -1,3 +1,19 @@
+## 2026-10-04T16:03Z — Daily sync (NS-57 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-57](https://app.notion.com/p/3ad7161f126181a48471e1aad1682460) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-57 page last edited:** 2026-07-30T09:16:46.303Z (unchanged)
+- **NS-57 AC vs backlog:** identical — no AC updates required
+  - Major + minor stars distributed from lunar parameters
+  - JSON details all 12 palaces and occupying stars (id, class, brightness, tags)
+  - Includes malefics used in alerts (地劫, 地空, etc.)
+  - Deterministic: same inputs → identical JSON
+  - ≥24 full-chart snapshot tests
+- **Technical tasks:** `stars.py` distribution pipeline + snapshot tests (Pydantic schema deferred — dataclass JSON contract in module; fixtures reuse `ziwei_full_chart_snapshots.json`)
+- **New stories in Notion not in backlog:** **NS-178**, **NS-179** appended
+- **Current story:** NS-57 (depends_on NS-14 ✅ NS-15 ✅ NS-16 ✅ NS-17 ✅ NS-18 ✅ NS-56 ✅)
+- **Notion status:** NS-57 → In progress
+
 ## 2026-10-03T16:02Z — Daily sync (NS-56 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-56](https://app.notion.com/p/3ad7161f126181e98890f52de2657338) + [Jordan Matrix of Domains](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0)
