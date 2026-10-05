@@ -1,5 +1,12 @@
 # Completed stories
 
+## NS-58: Implement ZWDS LLM Domain Strategy Agent
+- Completed: 2026-10-05
+- Branch: feat/NS-58 → merged to main (PR #70)
+- Files: backend/app/ai/ziwei_domain_strategist.py, backend/app/tests/test_ziwei_strategy.py, stories/backlog.json, stories/sync.md, stories/ideas.md
+- Notes: `defensive_domain_strategist` translates chart_json.ziwei alerts (Jordan Career/地劫) into SwiftUI palace/severity/actions[]; prompt forbids star recompute; NS-40 safety. 18 NS-58 tests green. Synced NS-180–181. Notion NS-58 → Done. API route deferred to ideas.md.
+
+
 ## NS-56: Build ZWDS Lunar Matrix & Anchor Palaces
 - Completed: 2026-10-03
 - Branch: feat/NS-56 → merged to main (PR #68)
