@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-04T16:03:10Z",
+  "synced_at": "2026-10-05T16:01:56Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB.",
   "stories": [
@@ -5524,6 +5524,68 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ee7161f12618195b08fd8891994a550",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-180",
+      "title": "Retention — 「安靜也沒事」 short-gap today-first (NS-65 catch-up opt-in)",
+      "description": "As someone who quietly stepped away for a few days (about 2–6 local ritual days), I want 北辰 to welcome me with today’s guidance first — and only offer a short “since you left” glance if I ask — so returning feels allowed, not like homework.",
+      "acceptance": [
+        "Short-gap band uses same silence detection as NS-65 (default daysSilent ∈ [2, 6]); thresholds configurable without code fork",
+        "Primary surface: identity + 「安靜也沒事」-class 繁中 line (EN secondary) + CTA → today’s Daily — no auto catch-up list",
+        "Secondary optional: expand ≤3 NS-65 highlight bullets; collapsing/dismiss still lands on today",
+        "Never show “你已離開 N 天,” red missed chrome, or streak freeze upsell",
+        "If Pause just ended, NS-124 wins for that open",
+        "≥7 / ≥14 bands still route to NS-139 / NS-71 (no catch-up there)",
+        "Analytics: short_gap_today_first_shown, short_gap_catchup_opened, short_gap_continue (extend NS-50 / NS-65 events)",
+        "Finite: at most once per return episode"
+      ],
+      "depends_on": [
+        "NS-65",
+        "NS-139",
+        "NS-71",
+        "NS-124",
+        "NS-63",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ef7161f1261813d9138d83541c2c62d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-181",
+      "title": "Retention — widget 「先看一眼」 Stage-A doorway (finite land, not Daily dump)",
+      "description": "As someone who taps the 北辰 Home / Lock widget for a quick life-guidance glance, I want the app to open on a finite Stage-A / 「今日一句」 doorway — not a long Daily scroll — so the widget stays a calm portal I keep, not a dump that feels like a chore.",
+      "acceptance": [
+        "northstar://daily?day=YYYY-MM-DD&from=widget (or equivalent) includes a source=widget (or Stage-A) hint handled by the Daily router",
+        "On widget open when Daily for that day exists and unread: first viewport = Stage-A / 「今日一句」 composition — no auto-scroll past it into scores/宜忌/share",
+        "On widget open when already complete: land on post-complete calm glance (NS-98 spirit) — no “unread again” chrome",
+        "Deep-link still day-bound (NS-110); never yesterday-as-today; never bare root/Home on success",
+        "Distinct from NS-138: this path does open the app; interactive complete-without-open remains NS-138",
+        "Distinct from NS-154: Stage-A early close is a Morning in-session choice; this is entry framing from widget",
+        "Analytics: widget_doorway_stage_a, widget_doorway_deepen, widget_doorway_complete_glance (NS-50)",
+        "繁中 primary / EN secondary; 水墨; no FOMO badge stack on entry"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-110"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ef7161f1261810abdf3cab28c03ac7b",
       "status": "not_started"
     }
   ]
