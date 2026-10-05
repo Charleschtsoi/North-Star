@@ -1,3 +1,19 @@
+## 2026-10-05T16:00Z — Daily sync (NS-58 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-58](https://app.notion.com/p/3ad7161f126181ffbd4fcc1c24acd551) + [Jordan Matrix of Domains](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-58 page last edited:** 2026-07-30T09:16:46.303Z (unchanged)
+- **NS-58 AC vs backlog:** identical — no AC updates required
+  - LLM parses ZWDS JSON (palaces, stars, alerts, time_layers) successfully
+  - Translates vulnerabilities (e.g. Di Jie in Career) into concrete defensive/offensive maneuvers
+  - Response formatted for SwiftUI cards (palace, severity, actions[])
+  - Eval fixture: Jordan Career/地劫 case
+  - Prompt forbids recomputing star placements
+- **Technical tasks:** Domain-strategist prompt + response schema (API route deferred — backlog `files` limited to agent + tests; park HTTP in ideas.md)
+- **New stories in Notion not in backlog:** **NS-180**, **NS-181** appended
+- **Current story:** NS-58 (depends_on NS-19 ✅ NS-38 ✅ NS-57 ✅)
+- **Notion status:** NS-58 → In progress
+
 ## 2026-10-04T16:03Z — Daily sync (NS-57 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-57](https://app.notion.com/p/3ad7161f126181a48471e1aad1682460) + Stories DB

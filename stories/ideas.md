@@ -2,6 +2,10 @@
 
 Improvements noticed during implementation that are out of story scope.
 
+## NS-58 follow-ups (2026-10-05)
+- Wire `POST /api/v1/ai/ziwei/strategy` (Notion technical task) — backlog `files` for NS-58 only allowed the agent module + tests; HTTP schema/router/iOS client still needed.
+- Optional: live LLM path behind the same prompt (composer is deterministic for CI today).
+
 ## NS-57 follow-ups (2026-10-04)
 - Pydantic ZWDS chart schema (Notion technical task) — backlog `files` only allowed `stars.py` + tests; dataclass JSON contract ships in-module. Add `app/models/schemas/ziwei.py` when an API wire story expands the files list.
 - Optionally wire `serialize_ziwei_chart` / chart generate path to call `distribute_stars` so misc 雜曜 appear in live API payloads (today chart.py remains MVP majors+輔煞).
