@@ -352,3 +352,9 @@
 - Branch: feat/NS-57 → merged to main (PR #69)
 - Files: backend/engine/ziwei/stars.py, backend/engine/tests/test_ziwei_stars.py, stories/backlog.json, stories/sync.md
 - Notes: Compose NS-14→18 into distribute_stars; majors + MVP 輔煞 (地劫/地空 alert tags) + Phase-2 雜曜 (26) → chart_json.ziwei.palaces[] with id/class/brightness/tags; malefics_by_domain for NS-58. 44 new tests; engine suite **760** green. Synced NS-178/179.
+
+## NS-59: Implement Agent skills
+- Completed: 2026-10-06
+- Branch: feat/NS-59 → merged to main (PR #71)
+- Files: AGENTS.md, .cursor/rules/project.mdc, backend/tests/test_agents_skills_ns59.py, stories/backlog.json, stories/sync.md
+- Notes: Captured AGENTS.md architecture principles for 北辰 automation (simplest E2E, remove obsolete paths, prefer existing deps, layered modular growth). Always-on Cursor project rule mirrors skills. Synced NS-182–185. 6 acceptance tests green.
