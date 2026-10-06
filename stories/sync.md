@@ -1,3 +1,18 @@
+## 2026-10-06T16:20Z — Daily sync (NS-59 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-59](https://app.notion.com/p/3b57161f126180dabe33ec86f3c14713) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-59 page last edited:** 2026-08-07T01:52:24.809Z (unchanged)
+- **NS-59 AC vs backlog:** identical — no AC text updates required
+  - Capture AGENTS.md architecture principles for 北辰 automation context
+  - Prefer simplest end-to-end implementation; no speculative abstractions
+  - Remove obsolete paths instead of compatibility layers when replacing behavior
+  - Prefer established project dependencies before new packages
+- **Files inferred (backlog `files` was empty):** `AGENTS.md`, `.cursor/rules/project.mdc`, `backend/tests/test_agents_skills_ns59.py`
+- **New stories in Notion not in backlog:** **NS-182**, **NS-183**, **NS-184**, **NS-185** appended
+- **Current story:** NS-59 (depends_on: none)
+- **Notion status:** NS-59 → In progress
+
 ## 2026-10-05T16:00Z — Daily sync (NS-58 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-58](https://app.notion.com/p/3ad7161f126181ffbd4fcc1c24acd551) + [Jordan Matrix of Domains](https://app.notion.com/p/3ad7161f126181339e53cdc017d806e0) + Stories DB

@@ -1,0 +1,29 @@
+---
+description: 北辰 (North Star) project-wide conventions for coding agents
+alwaysApply: true
+---
+
+# Project rules — 北辰
+
+Read [`AGENTS.md`](../../AGENTS.md) before implementing a story. Architecture skills there are mandatory.
+
+## Stack (locked)
+
+- Client: **SwiftUI** iOS (`ios/`), not React Native
+- Backend: FastAPI + Pydantic v2 (`backend/app/`)
+- Engines: deterministic Python (`backend/engine/`) — 八字 + 紫微
+- Copy: Traditional Chinese (繁體中文) primary
+
+## Implementation defaults
+
+- Prefer the **simplest** end-to-end change that meets acceptance criteria
+- **Delete** obsolete paths; do not add compatibility shims
+- Prefer **existing** dependencies before new packages
+- Keep engines pure/deterministic; AI layers only interpret structured JSON
+- One story per automation run; no scope creep (park ideas in `stories/ideas.md`)
+
+## Tests
+
+- Every acceptance criterion needs a passing test
+- Use `python3 -m pytest` under `backend/`
+- Never delete or weaken existing green tests
