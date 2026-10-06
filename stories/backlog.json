@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-05T16:04:01Z",
+  "synced_at": "2026-10-06T16:23:36Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB.",
   "stories": [
@@ -1901,13 +1901,19 @@
         "Prefer established project dependencies before new packages"
       ],
       "depends_on": [],
-      "files": [],
-      "epic": null,
-      "phase": null,
-      "priority": null,
-      "layers": [],
+      "files": [
+        "AGENTS.md",
+        ".cursor/rules/project.mdc",
+        "backend/tests/test_agents_skills_ns59.py"
+      ],
+      "epic": "0-Foundation",
+      "phase": "Phase 0",
+      "priority": "P1",
+      "layers": [
+        "Infra"
+      ],
       "notion_url": "https://app.notion.com/p/3b57161f126180dabe33ec86f3c14713",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-60",
@@ -5586,6 +5592,146 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ef7161f1261810abdf3cab28c03ac7b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-182",
+      "title": "Morning — Home 「今日已收」 post-complete calm face (state-aware hero)",
+      "description": "As someone who finishes 北辰’s morning guidance and later lands on Home, I want the hero to calmly show 「今日已收」 — identity + a soft 「再看一眼」 — instead of the unread 「今日指引」 CTA, so completing the ritual actually feels finished.",
+      "acceptance": [
+        "Home hero is state-aware on MorningRitualStore.isComplete(dayKey) (same flag as NS-78)",
+        "Unread → NS-60 CTA copy/behavior unchanged (primary 「今日指引」)",
+        "Complete → hero shows 「今日已收」 (or quieter equivalent); primary unread CTA hidden; optional secondary 「再看一眼」 deep-links to Daily glance (NS-98), not unread Stage-A pressure",
+        "Identity chip (日主·命宮) remains; optional 「今日一句」 line is skim-only, never a FOMO teaser or paywall",
+        "Ban copy: 「你還沒看完」「斷了連續」「運勢未解鎖」「再讀一次才算」",
+        "Day-key rollover restores unread hero; TZ travel uses NS-128 / NS-113",
+        "One composition — no card stack, badge counts, or streak meters on Home",
+        "Analytics: home_hero_complete_shown, home_hero_glance_tap (NS-50); no content payloads",
+        "Offline-safe via local complete flag"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-78",
+        "NS-98",
+        "NS-113",
+        "NS-63"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f07161f1261816ca96cf199716cb81a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-183",
+      "title": "Morning — 「今日氣力」 optional capacity gate (default tiny path)",
+      "description": "As someone opening 北辰 on a low-energy or rushed morning, I want an optional one-tap 「今日氣力」 check (輕 / 剛好 / 有餘) before the Daily stack expands — so the app defaults me into the tiny Stage-A path without making me fight a full ritual I can’t finish.",
+      "acceptance": [
+        "Optional capacity gate appears at most once per local day on first unread morning Daily open; Skip / 略過 is first-class (equal weight, not buried)",
+        "Three choices max: 輕 / 剛好 / 有餘 (繁中 primary; EN secondary labels OK)",
+        "輕 → force Stage-A layout (NS-141 Stage A); 「今天先到這」 (NS-154) is primary; Stage B collapsed until 「展開今日」",
+        "剛好 / 有餘 / Skip → existing NS-141/99 path (no new depth forced by 「有餘」)",
+        "Gate is not a multi-step questionnaire; one tap or skip; no blank-page journaling; no HealthKit required",
+        "Ban: streak protect language, “you’re failing,” medical diagnosis, energy→fortune prediction, paywall behind capacity",
+        "Same-day re-open after complete uses NS-98 — gate does not reappear",
+        "Analytics: morning_capacity_shown, _light, _ok, _plenty, _skip (NS-50); no free-text mood payloads",
+        "Reduce Motion: static choices; no bounce gamification"
+      ],
+      "depends_on": [
+        "NS-141",
+        "NS-154",
+        "NS-99",
+        "NS-77",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f07161f126181f9b816ec1a08655876",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-184",
+      "title": "Push — 「今日已夠」 lock-screen complete action (finite ritual, no open required)",
+      "description": "As someone who already absorbed today’s 「今日一句」 on the lock screen (or simply has enough for today), I want a one-tap 「今日已夠」 that completes the morning ritual without opening the app — so the nudge respects a finite session.",
+      "acceptance": [
+        "Register one UNNotificationCategory for morning guidance that includes: default tap → open Daily; 「稍後再看」 (NS-143); 「今日已夠」 with options: [] (background, no app launch)",
+        "「今日已夠」 writes the same local-day complete flag used by NS-78/NS-100; subsequent sends for that ritual day-key are suppressed",
+        "Clears app icon badge to 0 (NS-170 single writer); dismisses the delivered notification",
+        "If a snooze is pending for that day, cancel it — no second ding after “enough”",
+        "Copy 繁中 primary / EN secondary: calm agency (“今日已夠” / “That’s enough for today”) — never “skip” guilt, streak freeze, or “you’ll miss…”",
+        "Action hidden/no-op if ritual day already complete; never marks other days done",
+        "Analytics (NS-50): push_enough_tapped, ritual_complete_source=lock_screen_action; correlate with disable rate vs open-from-push",
+        "VoiceOver labels; Reduce Motion OK; Focus interruption unchanged (NS-142)"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-61",
+        "NS-75",
+        "NS-78",
+        "NS-100",
+        "NS-101",
+        "NS-143",
+        "NS-142",
+        "NS-170",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f17161f126181cf9959cfec0b85a4d8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-185",
+      "title": "Push — collapsed-first 「一句完整」 (truncation-safe title/body, no cliffhanger)",
+      "description": "As a user glancing at the Lock Screen with large Dynamic Type, I want the collapsed notification to still read as one complete, calm 「今日一句」 — never a cut-off cliffhanger that pressures me to tap “to see the rest.”",
+      "acceptance": [
+        "PushPayloadBuilder outputs title + body with documented roles: title = identity/brand only; body = canonical 「今日一句」 (same string as NS-99) or grapheme-safe shorten that ends on a complete clause",
+        "Collapsed-first QA rule: reading only title OR only first ~100 body chars still communicates a useful, non-cliffhanger thought — fail if meaning depends on unseen tail",
+        "Hard ban patterns in lint (beyond NS-101): trailing ellipsis bait (… / ... / 開啓查看 / 點進來才知道); titles that are incomplete clauses needing body",
+        "Snapshot / UI test matrix: default + Larger Text + Bold Text on ≥1 compact and ≥1 large iPhone width; body never looks like a cut mid-thought in the default collapsed style",
+        "Remote APNs and local NS-75 both use the builder; rich media (if any) must not steal the first-clause budget for meaning",
+        "Analytics: track push_tapped vs dismiss; watch disable rate after shipping — no A/B of fear truncations",
+        "繁中 primary; EN secondary strings follow the same first-clause rule (localize by meaning, not literal length)"
+      ],
+      "depends_on": [
+        "NS-101",
+        "NS-99",
+        "NS-75",
+        "NS-34",
+        "NS-157",
+        "NS-171",
+        "NS-40",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "AI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f17161f1261815d9ef3e5bdbe2ba79c",
       "status": "not_started"
     }
   ]
