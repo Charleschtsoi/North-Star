@@ -358,3 +358,9 @@
 - Branch: feat/NS-59 → merged to main (PR #71)
 - Files: AGENTS.md, .cursor/rules/project.mdc, backend/tests/test_agents_skills_ns59.py, stories/backlog.json, stories/sync.md
 - Notes: Captured AGENTS.md architecture principles for 北辰 automation (simplest E2E, remove obsolete paths, prefer existing deps, layered modular growth). Always-on Cursor project rule mirrors skills. Synced NS-182–185. 6 acceptance tests green.
+
+## NS-60: Home — one-tap morning life-guidance ritual
+- Completed: 2026-10-07
+- Branch: feat/NS-60 → merged to main (PR #72)
+- Files: ios/NorthStar/Models/MorningRitualState.swift, ios/NorthStar/Views/MorningRitualCTA.swift, ios/NorthStar/Views/ChartHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/MorningRitualTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_morning_ritual_ns60.py, stories/backlog.json, stories/sync.md
+- Notes: 命盤 Home hero CTA 「今日指引」 with 日主·命宮主星 chip; calm loading/empty/error bilingual copy; deep-link to Daily (NS-32); `morning_ritual_tap` analytics. 14 Linux AC smoke tests green.
