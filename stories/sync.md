@@ -1,3 +1,19 @@
+## 2026-10-07T16:05Z — Daily sync (NS-60 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-60](https://app.notion.com/p/3b57161f1261810eaf84f8ccac11c539) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-60 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-60 AC vs backlog:** identical — no AC text updates required
+  - Home (or first surface after launch) shows a primary CTA: today's guidance / 今日指引
+  - CTA deep-links to NS-32 daily fortune content when available
+  - Shows 日主 · 命宮主星 identity chip near the CTA
+  - Loading / empty / error states are calm and bilingual-ready
+  - Analytics: `morning_ritual_tap` event (ties to NS-50)
+- **Files inferred (backlog `files` was empty):** `MorningRitualState.swift`, `MorningRitualCTA.swift`, `ChartHomeView.swift`, analytics event/service, XCTest + Linux smoke tests
+- **New stories in Notion not in backlog:** none (highest Name still NS-185)
+- **Current story:** NS-60 (depends_on NS-25 ✅ NS-32 ✅ NS-50 ✅)
+- **Notion status:** NS-60 → In progress
+
 ## 2026-10-06T16:20Z — Daily sync (NS-59 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-59](https://app.notion.com/p/3b57161f126180dabe33ec86f3c14713) + Stories DB

@@ -10,6 +10,7 @@ struct ChartHomeView: View {
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var chartSystems: ChartSystemStore
     @EnvironmentObject private var entitlements: EntitlementStore
+    @EnvironmentObject private var navigation: AppNavigationStore
     @Query private var profiles: [LocalUserProfile]
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
@@ -28,6 +29,17 @@ struct ChartHomeView: View {
         )
     }
 
+    /// NS-60 — one-tap morning ritual on first post-onboarding surface (命盤 Home).
+    private var morningRitual: MorningRitualModel {
+        MorningRitualModel.resolve(
+            hasProfile: profile != nil,
+            isGeneratingChart: environment.isGeneratingChart,
+            chartError: environment.chartError,
+            identity: dualIdentity,
+            hasBirthData: profile.map { $0.birthYear > 0 } ?? false
+        )
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -35,6 +47,9 @@ struct ChartHomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 28) {
                         header
+                        // NS-60 — primary 「今日指引」 CTA (deep-links to NS-32 Daily).
+                        MorningRitualCTA(model: morningRitual, onOpenDaily: openMorningRitual)
+                            .opacity(appear ? 1 : 0)
                         // Spec §3.3 — 雙盤 Summary Card always visible at top.
                         if let dualIdentity {
                             DualIdentityCard(identity: dualIdentity, appear: appear)
@@ -252,5 +267,15 @@ struct ChartHomeView: View {
     private func regenerate() async {
         guard let profile else { return }
         _ = await environment.generateChart(for: profile)
+    }
+
+    /// NS-60 — track `morning_ritual_tap` and deep-link to Daily (NS-32).
+    private func openMorningRitual() {
+        let model = morningRitual
+        AnalyticsService.shared.trackMorningRitualTap(
+            phase: model.phase.rawValue,
+            hasIdentity: model.identityChip != nil
+        )
+        _ = navigation.open(url: MorningRitualModel.dailyDeepLink)
     }
 }

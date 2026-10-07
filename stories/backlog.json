@@ -1931,7 +1931,16 @@
         "NS-32",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningRitualState.swift",
+        "ios/NorthStar/Views/MorningRitualCTA.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningRitualTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_ritual_ns60.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -1940,7 +1949,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f1261810eaf84f8ccac11c539",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-61",
