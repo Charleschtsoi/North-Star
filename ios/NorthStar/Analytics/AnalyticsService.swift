@@ -103,6 +103,15 @@ final class AnalyticsService {
         }
         track(.paywallView, props)
     }
+
+    /// NS-60 — Home 「今日指引」 one-tap morning ritual.
+    func trackMorningRitualTap(phase: String, hasIdentity: Bool) {
+        track(.morningRitualTap, [
+            "phase": phase,
+            "has_identity": hasIdentity ? "true" : "false",
+            "destination": "daily",
+        ])
+    }
 }
 
 extension Bundle {

@@ -34,7 +34,17 @@ final class AnalyticsTests: XCTestCase {
                 "paywall_view",
             ]
         )
-        XCTAssertEqual(Set(AnalyticsEvent.allCases.map(\.rawValue)), Set(names))
+        // Core funnel is a stable subset; retention companions (NS-60+) may extend allCases.
+        let all = Set(AnalyticsEvent.allCases.map(\.rawValue))
+        XCTAssertTrue(Set(names).isSubset(of: all))
+        XCTAssertTrue(all.contains("morning_ritual_tap"))
+    }
+
+    func testMorningRitualTapHelper() {
+        AnalyticsService.shared.trackMorningRitualTap(phase: "ready", hasIdentity: true)
+        XCTAssertEqual(memory.count(of: .morningRitualTap), 1)
+        XCTAssertEqual(memory.events.first?.properties["destination"], "daily")
+        XCTAssertEqual(memory.events.first?.properties["phase"], "ready")
     }
 
     func testTrackSignupIdentifiesUser() {

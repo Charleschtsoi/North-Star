@@ -20,8 +20,13 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case friendAdd = "friend_add"
     /// Soft paywall sheet presented.
     case paywallView = "paywall_view"
+    /// Home morning ritual CTA tapped (NS-60; retention signal tied to NS-50).
+    case morningRitualTap = "morning_ritual_tap"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
+    ///
+    /// Retention companions (e.g. `morning_ritual_tap`) live on `AnalyticsEvent`
+    /// but stay outside this core funnel list.
     static let coreFunnel: [AnalyticsEvent] = [
         .signup,
         .birthSubmit,
@@ -44,6 +49,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushOptIn: return "開啟推播"
         case .friendAdd: return "新增好友"
         case .paywallView: return "看到付費牆"
+        case .morningRitualTap: return "點擊晨間指引"
         }
     }
 }
