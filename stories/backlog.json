@@ -5742,6 +5742,67 @@
       ],
       "notion_url": "https://app.notion.com/p/3f17161f1261815d9ef3e5bdbe2ba79c",
       "status": "not_started"
+    },
+    {
+      "id": "NS-186",
+      "title": "Daily — 「分享前先看」 exact share preview before system sheet (agency, no FOMO)",
+      "description": "As someone about to share today’s guidance, I want to see the exact text (and later image) I am about to send — then confirm — so sharing feels intentional and private-safe, not an accidental dump of meters / 忌 / birth data into a chat.",
+      "acceptance": [
+        "All Daily share entry points (NS-103 text, NS-173 可選; Phase-2 NS-131/46 image) open preview first — never jump straight to UIActivityViewController / ShareLink without review",
+        "Preview body = exact outbound string/image; labels 繁中 primary (「分享前先看」 / 「取消」 / 「送出分享」); English secondary OK",
+        "Ban list visible in QA fixtures: no % meters, no 忌/緩一緩 lists, no medical/financial guarantees, no FOMO scarcity, no superstition marketplace CTAs, no full birth PII",
+        "Cancel leaves Daily undisturbed; no “you didn’t share” guilt chrome; no share-to-unlock",
+        "Optional identity crumb toggle defaults match NS-103/173 owner decisions; preview reflects toggle live",
+        "Analytics (NS-50): daily_share_preview_open, daily_share_preview_cancel, daily_share_preview_confirm",
+        "Snapshot / UI test: confirm path only after preview; cancel path never emits share complete"
+      ],
+      "depends_on": [
+        "NS-103",
+        "NS-173",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f27161f12618106947bc143f8368271",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-187",
+      "title": "Daily — 「氣象相續」 soft day-to-day theme bridge (no score delta · no streak)",
+      "description": "As someone who opened 每日 yesterday and again today, I want an optional one-line soft bridge when today’s theme gently continues yesterday’s — so the card feels like a living weather story for my life, not a random new fortune each morning.",
+      "acceptance": [
+        "Continuity line appears only when a deterministic soft-match fires (same focus domain as yesterday’s viewed focus and shared theme tag / 十神·宮位 family — document rule); else absent",
+        "Copy: ≤1 sentence, agency 繁中, modern-philosophical §4.2; English secondary OK",
+        "Ban list: no numeric score deltas, no 大吉/大凶 vs yesterday, no “連簽 X 天”, no FOMO “錯過昨天會…”, no medical/financial guarantees",
+        "Missed yesterday → no shame line; simply no bridge (pair mentally with NS-127’s kindness, do not duplicate its UI)",
+        "Placement: secondary to 「今日一句」 / focus weather (NS-99/NS-88); never steals first-viewport hero",
+        "Free tier: bridge allowed on free Daily ritual (no paywall tease)",
+        "Analytics (NS-50): daily_continuity_shown, daily_continuity_suppressed — no “streak” events",
+        "Unit tests for match/no-match/missed-day; copy lint for ban phrases"
+      ],
+      "depends_on": [
+        "NS-88",
+        "NS-99",
+        "NS-130",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "AI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f27161f1261819f9cabf1a7f7cbe967",
+      "status": "not_started"
     }
   ]
 }

@@ -112,6 +112,28 @@ final class AnalyticsService {
             "destination": "daily",
         ])
     }
+
+    /// NS-61 — mute 24h from notification action (7d uses same event family via duration).
+    func trackPushMute24h(source: String = "notification_action") {
+        track(.pushMute24h, ["source": source, "duration": "24h"])
+    }
+
+    func trackPushMute(duration: String, source: String = "notification_action") {
+        if duration == "24h" {
+            trackPushMute24h(source: source)
+        } else {
+            track(.pushMute24h, ["source": source, "duration": duration])
+        }
+    }
+
+    /// NS-61 — permanent opt-out with optional reason.
+    func trackPushOptOut(reason: String?) {
+        var props: [String: String] = ["granted": "false"]
+        if let reason, !reason.isEmpty {
+            props["reason"] = reason
+        }
+        track(.pushOptOut, props)
+    }
 }
 
 extension Bundle {

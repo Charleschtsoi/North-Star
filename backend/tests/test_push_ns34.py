@@ -260,14 +260,15 @@ class TestPushCeleryAndIOS:
         enqueued: list[tuple[str, str]] = []
 
         class _Eager:
-            def delay(self, tz: str, now_iso: str):
-                enqueued.append((tz, now_iso))
+            def delay(self, tz: str, now_iso: str | None = None, slot: str = "morning"):
+                enqueued.append((tz, now_iso, slot))
 
         monkeypatch.setattr(push_tasks, "send_timezone_morning_pushes", _Eager())
         when = datetime(2026, 9, 5, 0, 0, tzinfo=ZoneInfo("UTC"))
         result = push_tasks.dispatch_due_timezone_pushes(now_iso=when.isoformat())
         assert "Asia/Taipei" in result["due_timezones"]
         assert enqueued and enqueued[0][0] == "Asia/Taipei"
+        assert enqueued[0][2] == "morning"
 
     def test_ios_apns_entitlement_present(self):
         """AC1: iOS entitlements request APNs.

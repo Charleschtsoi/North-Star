@@ -22,6 +22,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case paywallView = "paywall_view"
     /// Home morning ritual CTA tapped (NS-60; retention signal tied to NS-50).
     case morningRitualTap = "morning_ritual_tap"
+    /// One-tap mute 24h from notification action (NS-61).
+    case pushMute24h = "push_mute_24h"
+    /// User disabled daily push; optional reason property (NS-61).
+    case pushOptOut = "push_opt_out"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -50,6 +54,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .friendAdd: return "新增好友"
         case .paywallView: return "看到付費牆"
         case .morningRitualTap: return "點擊晨間指引"
+        case .pushMute24h: return "靜音推播二十四小時"
+        case .pushOptOut: return "關閉推播"
         }
     }
 }

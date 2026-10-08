@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import UserNotifications
 
-/// APNs registration + backend sync for personalized morning push (NS-34).
+/// APNs registration + ethical cadence sync (NS-34 / NS-61).
 ///
-/// Local `DailyReminderScheduler` still schedules an 08:00 local notification;
-/// this service registers the device token with `PUT /push/device` so the
-/// backend can also dispatch after the daily reading batch.
+/// Local `DailyReminderScheduler` schedules 08:00 (+ optional evening);
+/// this service registers the device token and notification actions
+/// (mute 24h / mute 7d) with the backend.
 @MainActor
 enum PushNotificationService {
     private static let tokenDefaultsKey = "northstar.push.apnsTokenHex"
@@ -16,6 +16,27 @@ enum PushNotificationService {
     static var apnsTokenHex: String? {
         get { UserDefaults.standard.string(forKey: tokenDefaultsKey) }
         set { UserDefaults.standard.set(newValue, forKey: tokenDefaultsKey) }
+    }
+
+    /// Register UNNotificationCategory for mute actions (call at launch).
+    static func registerEthicalCategories() {
+        let mute24 = UNNotificationAction(
+            identifier: PushCadenceSettings.mute24hActionId,
+            title: "靜音 24 小時",
+            options: []
+        )
+        let mute7 = UNNotificationAction(
+            identifier: PushCadenceSettings.mute7dActionId,
+            title: "靜音 7 天",
+            options: []
+        )
+        let category = UNNotificationCategory(
+            identifier: PushCadenceSettings.categoryId,
+            actions: [mute24, mute7],
+            intentIdentifiers: [],
+            options: []
+        )
+        UNUserNotificationCenter.current().setNotificationCategories([category])
     }
 
     /// Ask iOS for a remote notification token (`registerForRemoteNotifications`).
@@ -46,6 +67,7 @@ enum PushNotificationService {
         accessToken: String?,
         timezone: String = TimeZone.current.identifier
     ) async {
+        registerEthicalCategories()
         registerForRemoteNotifications()
         // NS-50 — push opt-in (Product Spec §9 opt-in rate).
         AnalyticsService.shared.trackPushOptIn(granted: true)
@@ -55,21 +77,27 @@ enum PushNotificationService {
             dailyPushEnabled: true,
             timezone: timezone
         )
+        await syncCadencePreferences(apiClient: apiClient, accessToken: accessToken)
     }
 
     /// Profile toggle off — keep token, mark preference disabled on backend.
     static func disableRemotePush(
         apiClient: APIClient,
-        accessToken: String?
+        accessToken: String?,
+        reason: String? = nil
     ) async {
+        AnalyticsService.shared.trackPushOptOut(reason: reason)
         guard let accessToken, let token = apnsTokenHex, !token.isEmpty else { return }
         do {
             _ = try await apiClient.updatePushPreferences(
                 accessToken: accessToken,
-                dailyPushEnabled: false
+                dailyPushEnabled: false,
+                eveningWindDownEnabled: nil,
+                quietHoursStart: nil,
+                quietHoursEnd: nil,
+                optOutReason: reason
             )
         } catch {
-            // Best-effort: local disable already happened.
             NSLog("Push preference sync failed: \(error.localizedDescription)")
         }
         _ = token
@@ -100,9 +128,68 @@ enum PushNotificationService {
             NSLog("PUT /push/device failed: \(error.localizedDescription)")
         }
     }
+
+    /// Sync quiet hours + evening wind-down to `PATCH /push/preferences`.
+    static func syncCadencePreferences(
+        apiClient: APIClient,
+        accessToken: String?
+    ) async {
+        guard let accessToken else { return }
+        let start = String(format: "%02d:00", PushCadenceSettings.quietHoursStartHour)
+        let end = String(format: "%02d:00", PushCadenceSettings.quietHoursEndHour)
+        do {
+            _ = try await apiClient.updatePushPreferences(
+                accessToken: accessToken,
+                dailyPushEnabled: nil,
+                eveningWindDownEnabled: PushCadenceSettings.eveningWindDownEnabled,
+                quietHoursStart: start,
+                quietHoursEnd: end,
+                optOutReason: nil
+            )
+        } catch {
+            NSLog("Push cadence sync failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// Handle mute notification actions (NS-61).
+    static func handleNotificationAction(
+        identifier: String,
+        apiClient: APIClient,
+        accessToken: String?
+    ) async {
+        switch identifier {
+        case PushCadenceSettings.mute24hActionId:
+            PushCadenceSettings.applyMute24h()
+            AnalyticsService.shared.trackPushMute24h()
+            await postMute(duration: "24h", apiClient: apiClient, accessToken: accessToken)
+        case PushCadenceSettings.mute7dActionId:
+            PushCadenceSettings.applyMute7d()
+            AnalyticsService.shared.trackPushMute(duration: "7d")
+            await postMute(duration: "7d", apiClient: apiClient, accessToken: accessToken)
+        default:
+            break
+        }
+    }
+
+    private static func postMute(
+        duration: String,
+        apiClient: APIClient,
+        accessToken: String?
+    ) async {
+        guard let accessToken else { return }
+        do {
+            _ = try await apiClient.mutePush(
+                accessToken: accessToken,
+                duration: duration,
+                reason: "notification_action"
+            )
+        } catch {
+            NSLog("POST /push/mute failed: \(error.localizedDescription)")
+        }
+    }
 }
 
-// MARK: - API payloads (NS-34)
+// MARK: - API payloads (NS-34 / NS-61)
 
 struct DeviceRegistrationRequest: Encodable, Sendable {
     let apnsToken: String
@@ -131,10 +218,27 @@ struct DeviceRegistrationResponse: Decodable, Equatable, Sendable {
 }
 
 struct PushPreferencesRequest: Encodable, Sendable {
-    let dailyPushEnabled: Bool
+    var dailyPushEnabled: Bool?
+    var eveningWindDownEnabled: Bool?
+    var quietHoursStart: String?
+    var quietHoursEnd: String?
+    var optOutReason: String?
 
     enum CodingKeys: String, CodingKey {
         case dailyPushEnabled = "daily_push_enabled"
+        case eveningWindDownEnabled = "evening_wind_down_enabled"
+        case quietHoursStart = "quiet_hours_start"
+        case quietHoursEnd = "quiet_hours_end"
+        case optOutReason = "opt_out_reason"
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(dailyPushEnabled, forKey: .dailyPushEnabled)
+        try container.encodeIfPresent(eveningWindDownEnabled, forKey: .eveningWindDownEnabled)
+        try container.encodeIfPresent(quietHoursStart, forKey: .quietHoursStart)
+        try container.encodeIfPresent(quietHoursEnd, forKey: .quietHoursEnd)
+        try container.encodeIfPresent(optOutReason, forKey: .optOutReason)
     }
 }
 
@@ -142,10 +246,54 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
     let dailyPushEnabled: Bool
     let timezone: String?
     let hasDeviceToken: Bool
+    let eveningWindDownEnabled: Bool?
+    let quietHoursStart: String?
+    let quietHoursEnd: String?
+    let muteUntil: String?
+    let optOutReason: String?
 
     enum CodingKeys: String, CodingKey {
         case dailyPushEnabled = "daily_push_enabled"
         case timezone
         case hasDeviceToken = "has_device_token"
+        case eveningWindDownEnabled = "evening_wind_down_enabled"
+        case quietHoursStart = "quiet_hours_start"
+        case quietHoursEnd = "quiet_hours_end"
+        case muteUntil = "mute_until"
+        case optOutReason = "opt_out_reason"
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        dailyPushEnabled = try c.decode(Bool.self, forKey: .dailyPushEnabled)
+        timezone = try c.decodeIfPresent(String.self, forKey: .timezone)
+        hasDeviceToken = try c.decodeIfPresent(Bool.self, forKey: .hasDeviceToken) ?? false
+        eveningWindDownEnabled = try c.decodeIfPresent(Bool.self, forKey: .eveningWindDownEnabled)
+        quietHoursStart = try c.decodeIfPresent(String.self, forKey: .quietHoursStart)
+        quietHoursEnd = try c.decodeIfPresent(String.self, forKey: .quietHoursEnd)
+        muteUntil = try c.decodeIfPresent(String.self, forKey: .muteUntil)
+        optOutReason = try c.decodeIfPresent(String.self, forKey: .optOutReason)
+    }
+}
+
+struct MutePushRequest: Encodable, Sendable {
+    let duration: String
+    let reason: String?
+
+    enum CodingKeys: String, CodingKey {
+        case duration
+        case reason
+    }
+}
+
+struct MutePushResponse: Decodable, Equatable, Sendable {
+    let muteUntil: String
+    let duration: String
+    let dailyPushEnabled: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case muteUntil = "mute_until"
+        case duration
+        case dailyPushEnabled = "daily_push_enabled"
     }
 }

@@ -174,7 +174,11 @@ final class APIClient: @unchecked Sendable {
 
     func updatePushPreferences(
         accessToken: String,
-        dailyPushEnabled: Bool
+        dailyPushEnabled: Bool? = nil,
+        eveningWindDownEnabled: Bool? = nil,
+        quietHoursStart: String? = nil,
+        quietHoursEnd: String? = nil,
+        optOutReason: String? = nil
     ) async throws -> PushPreferencesResponse {
         let url = baseURL.appending(path: "push/preferences")
         var request = URLRequest(url: url)
@@ -182,10 +186,38 @@ final class APIClient: @unchecked Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
-        request.httpBody = try encoder.encode(PushPreferencesRequest(dailyPushEnabled: dailyPushEnabled))
+        let body = PushPreferencesRequest(
+            dailyPushEnabled: dailyPushEnabled,
+            eveningWindDownEnabled: eveningWindDownEnabled,
+            quietHoursStart: quietHoursStart,
+            quietHoursEnd: quietHoursEnd,
+            optOutReason: optOutReason
+        )
+        request.httpBody = try encoder.encode(body)
         let data = try await perform(request)
         do {
             return try decoder.decode(PushPreferencesResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    /// NS-61 — one-tap mute from notification actions.
+    func mutePush(
+        accessToken: String,
+        duration: String,
+        reason: String? = nil
+    ) async throws -> MutePushResponse {
+        let url = baseURL.appending(path: "push/mute")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(MutePushRequest(duration: duration, reason: reason))
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(MutePushResponse.self, from: data)
         } catch {
             throw APIClientError.decoding
         }

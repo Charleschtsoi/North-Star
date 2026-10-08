@@ -1,3 +1,20 @@
+## 2026-10-08T16:05Z — Daily sync (NS-61 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-61](https://app.notion.com/p/3b57161f1261815f9a9bcc48ce395138) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-61 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-61 AC vs backlog:** identical — no AC text updates required
+  - Default: 1 morning push/day; hard cap ≤2/day unless user opts into evening wind-down
+  - Quiet hours setting (default e.g. 22:00–07:00 local)
+  - Copy rules: agency language; ban fatalism / medical claims / miss-and-suffer FOMO
+  - One-tap mute for 24h and mute for 7 days from notification actions
+  - QA sample library of 20 approved lines (extends NS-40)
+  - Analytics: `push_mute_24h`, `push_opt_out` reasons if available
+- **Files inferred (backlog `files` was empty):** `push_cadence.py`, `push_dispatch.py`, `push_copy.py`, `safety.py`, `approved_daily_lines.json`, push API/schemas/tasks, `PushCadenceSettings.swift`, PushNotificationService / DailyReminderScheduler / ProfileView / analytics, XCTest + Linux smoke tests
+- **New stories in Notion not in backlog:** **NS-186**, **NS-187** appended
+- **Current story:** NS-61 (depends_on NS-34 ✅ NS-40 ✅ NS-37 ✅ NS-51 ✅)
+- **Notion status:** NS-61 → In progress
+
 ## 2026-10-07T16:05Z — Daily sync (NS-60 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-60](https://app.notion.com/p/3b57161f1261810eaf84f8ccac11c539) + Stories DB

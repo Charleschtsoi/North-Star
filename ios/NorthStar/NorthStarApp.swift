@@ -1,14 +1,17 @@
 import SwiftUI
 import SwiftData
 import UIKit
+import UserNotifications
 
-/// Forwards APNs device-token callbacks into `PushNotificationService` (NS-34).
+/// Forwards APNs device-token callbacks + mute actions (NS-34 / NS-61).
 @MainActor
-final class AppDelegate: NSObject, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        PushNotificationService.registerEthicalCategories()
         return true
     }
 
@@ -27,6 +30,24 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     ) {
         Task { @MainActor in
             PushNotificationService.didFailToRegister(error: error)
+        }
+    }
+
+    /// NS-61 — mute 24h / 7d from notification actions.
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let action = response.actionIdentifier
+        Task { @MainActor in
+            let env = AppEnvironment.bootstrap()
+            await PushNotificationService.handleNotificationAction(
+                identifier: action,
+                apiClient: env.apiClient,
+                accessToken: env.authSessionStore.bearerToken
+            )
+            completionHandler()
         }
     }
 }
