@@ -1,3 +1,9 @@
+## NS-61: Push — ethical cadence & quiet hours (positive habit)
+- Completed: 2026-10-08T16:15:00Z
+- Branch: feat/NS-61 → merged to main (PR #73)
+- Files: `push_cadence.py`, `push_dispatch.py`, `push_copy.py`, `safety.py`, `approved_daily_lines.json`, push API/schemas/tasks, `PushCadenceSettings.swift`, PushNotificationService / DailyReminderScheduler / ProfileView / analytics, XCTest + Linux smoke tests
+- Notes: Default 1 morning push/day; evening wind-down opt-in (cap 2); quiet hours 22:00–07:00; mute 24h/7d actions; FOMO/fatalism copy bans; 20 approved QA lines; analytics `push_mute_24h` / `push_opt_out`. Synced NS-186–187. Notion NS-61 → Done. **19** NS-61 tests green (`tests/test_push_cadence_ns61.py`).
+
 # Completed stories
 
 ## NS-58: Implement ZWDS LLM Domain Strategy Agent
