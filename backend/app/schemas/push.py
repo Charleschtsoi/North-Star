@@ -1,6 +1,8 @@
-"""Push notification API schemas (NS-34)."""
+"""Push notification API schemas (NS-34 / NS-61)."""
 
 from __future__ import annotations
+
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -13,7 +15,7 @@ class DeviceRegistrationRequest(BaseModel):
         default="Asia/Taipei",
         min_length=1,
         max_length=64,
-        description="IANA timezone for ~08:00 local morning delivery.",
+        description="IANA timezone for local morning / evening delivery.",
     )
     environment: str = Field(
         default="sandbox",
@@ -30,13 +32,44 @@ class DeviceRegistrationResponse(BaseModel):
 
 
 class PushPreferencesRequest(BaseModel):
-    """Update daily morning push opt-in."""
+    """Update daily push opt-in + ethical cadence prefs (NS-61)."""
 
-    daily_push_enabled: bool
+    daily_push_enabled: bool | None = None
+    evening_wind_down_enabled: bool | None = None
+    quiet_hours_start: str | None = Field(
+        default=None,
+        description="Local quiet-hours start, e.g. '22:00' (default).",
+    )
+    quiet_hours_end: str | None = Field(
+        default=None,
+        description="Local quiet-hours end, e.g. '07:00' (default).",
+    )
+    opt_out_reason: str | None = Field(
+        default=None,
+        max_length=128,
+        description="Optional reason when disabling pushes (analytics).",
+    )
 
 
 class PushPreferencesResponse(BaseModel):
     daily_push_enabled: bool
     timezone: str | None = None
     has_device_token: bool = False
+    evening_wind_down_enabled: bool = False
+    quiet_hours_start: str = "22:00"
+    quiet_hours_end: str = "07:00"
+    mute_until: str | None = None
+    opt_out_reason: str | None = None
 
+
+class MutePushRequest(BaseModel):
+    """One-tap mute from notification actions (NS-61)."""
+
+    duration: Literal["24h", "7d"]
+    reason: str | None = Field(default=None, max_length=128)
+
+
+class MutePushResponse(BaseModel):
+    mute_until: str
+    duration: Literal["24h", "7d"]
+    daily_push_enabled: bool = True

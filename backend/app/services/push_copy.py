@@ -6,7 +6,8 @@ import re
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-# Fear / fatalism lexicon — Traditional Chinese + common variants.
+# Fear / fatalism / FOMO / medical lexicon — Traditional Chinese + common variants.
+# NS-61 extends NS-34 with agency-guardrail bans (miss-and-suffer FOMO, fatalism).
 FEAR_TERMS: tuple[str, ...] = (
     "大凶",
     "血光",
@@ -30,6 +31,23 @@ FEAR_TERMS: tuple[str, ...] = (
     "克死",
     "doomed",
     "you will die",
+    # NS-61 — fatalism
+    "命運已定",
+    "注定倒霉",
+    "躲不掉",
+    "無法改變今天",
+    # NS-61 — miss-and-suffer FOMO
+    "錯過會",
+    "再不看會",
+    "不看會倒霉",
+    "錯過今天就",
+    "再不打開",
+    "miss this and",
+    "you'll regret missing",
+    # NS-61 — medical claims in push copy
+    "保證治好",
+    "必定患病",
+    "今天會生病",
 )
 
 _FEAR_RE = re.compile("|".join(re.escape(t) for t in FEAR_TERMS if t.strip()), re.IGNORECASE)

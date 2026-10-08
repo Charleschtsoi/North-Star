@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "QA sample library of approved push/daily lines (NS-40). Tone: modern, philosophical, agency-first; Traditional Chinese primary.",
+  "version": 2,
+  "description": "QA sample library of approved push/daily lines (NS-40 + NS-61). Tone: modern, philosophical, agency-first; Traditional Chinese primary. Target ≥20 approved lines.",
   "lines": [
     {
       "id": "spec-bazi-01",
@@ -73,6 +73,114 @@
       "text": "Today’s dual transit is a tempo cue, not a verdict—choose one focus and keep your boundaries.",
       "approved": true,
       "source": "NS-40 EN stub QA"
+    },
+    {
+      "id": "ns61-push-01",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "早安。今天先選一件值得你力氣的事，其他的可以晚一點。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-02",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi"],
+      "text": "流日給你節奏，不是命令。你可以慢半拍，仍走在自己的路上。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-03",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["ziwei"],
+      "text": "紫微流日像天氣簡報——先看清楚風向，再決定要不要出門用力。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-04",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "若今天想安靜，也可以。推播只是提醒，不是催促。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-05",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "傍晚一息：把白天沒說出口的話，留給明天的自己整理。",
+      "approved": true,
+      "source": "NS-61 QA evening"
+    },
+    {
+      "id": "ns61-daily-01",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "雙盤同聲：今天適合把力氣放在界線上，而不是說服每一個人。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-daily-02",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi"],
+      "text": "日主與流日的互動像氣象——你可以帶傘，也可以改路線。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-daily-03",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["ziwei"],
+      "text": "流日宮位提示場域，不裁定成敗。先問自己：哪裡值得出現？",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-daily-04",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "選擇比預測重要：今天選一個小小的行動，就夠了。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-daily-05",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "安靜也是一種節奏。若你需要停一下，北辰會在明天再輕輕提醒。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-06",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "一句就好：今天不必證明什麼，把呼吸留給真正在乎的人。",
+      "approved": true,
+      "source": "NS-61 QA"
+    },
+    {
+      "id": "ns61-push-07",
+      "kind": "push",
+      "locale": "zh-TW",
+      "systems": ["bazi", "ziwei"],
+      "text": "風向已寫在盤上，方向仍由你選。慢慢來，也算到達。",
+      "approved": true,
+      "source": "NS-61 QA"
     }
   ]
 }

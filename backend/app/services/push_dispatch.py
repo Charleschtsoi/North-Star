@@ -1,20 +1,31 @@
-"""Daily morning push dispatch — ~08:00 local after NS-33 readings (NS-34)."""
+"""Daily push dispatch — morning + optional evening wind-down (NS-34 / NS-61)."""
 
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from typing import Any, Protocol
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from app.services.apns import APNsMessage, get_apns_client
+from app.services.push_cadence import (
+    DEFAULT_QUIET_END_HOUR,
+    DEFAULT_QUIET_START_HOUR,
+    EVENING_HOUR,
+    MORNING_HOUR,
+    PUSH_CATEGORY_ID,
+    PushSlot,
+    may_send_slot,
+    slot_hour,
+)
 from app.services.push_copy import build_morning_push_copy
 
 logger = logging.getLogger(__name__)
 
-PUSH_LOCAL_HOUR = 8
+# Back-compat aliases for NS-34 callers / tests.
+PUSH_LOCAL_HOUR = MORNING_HOUR
 DEFAULT_PUSH_TIMEZONE = "Asia/Taipei"
 
 
@@ -51,7 +62,7 @@ def timezones_due_for_push(
     *,
     hour: int = PUSH_LOCAL_HOUR,
 ) -> list[str]:
-    """Return unique IANA zones whose local clock is in the morning push hour."""
+    """Return unique IANA zones whose local clock matches ``hour``."""
     due: list[str] = []
     seen: set[str] = set()
     for raw in timezones:
@@ -64,9 +75,18 @@ def timezones_due_for_push(
     return due
 
 
+def timezones_due_for_slot(
+    timezones: list[str],
+    when: datetime,
+    *,
+    slot: PushSlot,
+) -> list[str]:
+    return timezones_due_for_push(timezones, when, hour=slot_hour(slot))
+
+
 @dataclass(frozen=True, slots=True)
 class PushTarget:
-    """One opted-in device ready for a morning push."""
+    """One opted-in device ready for ethical cadence pushes (NS-34 / NS-61)."""
 
     device_id: UUID
     user_id: UUID
@@ -75,6 +95,13 @@ class PushTarget:
     environment: str = "sandbox"
     daily_push_enabled: bool = True
     last_sent_on: str | None = None
+    evening_wind_down_enabled: bool = False
+    quiet_hours_start: int = DEFAULT_QUIET_START_HOUR
+    quiet_hours_end: int = DEFAULT_QUIET_END_HOUR
+    mute_until: str | None = None
+    morning_sent_on: str | None = None
+    evening_sent_on: str | None = None
+    opt_out_reason: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,6 +112,7 @@ class PushDispatchResult:
     sent: int
     skipped: int
     failed: int
+    slot: PushSlot = "morning"
     errors: list[str] = field(default_factory=list)
 
 
@@ -97,13 +125,22 @@ class PushDeviceRepository(Protocol):
         timezone: str,
         environment: str,
         daily_push_enabled: bool,
+        evening_wind_down_enabled: bool = False,
+        quiet_hours_start: int = DEFAULT_QUIET_START_HOUR,
+        quiet_hours_end: int = DEFAULT_QUIET_END_HOUR,
     ) -> PushTarget: ...
 
     def set_preferences(
         self,
         *,
         user_id: UUID,
-        daily_push_enabled: bool,
+        daily_push_enabled: bool | None = None,
+        evening_wind_down_enabled: bool | None = None,
+        quiet_hours_start: int | None = None,
+        quiet_hours_end: int | None = None,
+        mute_until: str | None = None,
+        clear_mute: bool = False,
+        opt_out_reason: str | None = None,
     ) -> PushTarget | None: ...
 
     def get_preferences(self, user_id: UUID) -> PushTarget | None: ...
@@ -112,7 +149,9 @@ class PushDeviceRepository(Protocol):
 
     def list_timezones(self) -> list[str]: ...
 
-    def mark_sent(self, device_id: UUID, local_day: str) -> None: ...
+    def mark_sent(
+        self, device_id: UUID, local_day: str, *, slot: PushSlot = "morning"
+    ) -> None: ...
 
 
 class MemoryPushDeviceRepository:
@@ -134,10 +173,13 @@ class MemoryPushDeviceRepository:
         timezone: str,
         environment: str,
         daily_push_enabled: bool,
+        evening_wind_down_enabled: bool = False,
+        quiet_hours_start: int = DEFAULT_QUIET_START_HOUR,
+        quiet_hours_end: int = DEFAULT_QUIET_END_HOUR,
     ) -> PushTarget:
         existing = self._by_token.get(apns_token)
         device_id = existing.device_id if existing else uuid4()
-        last = existing.last_sent_on if existing else None
+        # Re-registration keeps cadence prefs; only daily_push_enabled / token refresh.
         target = PushTarget(
             device_id=device_id,
             user_id=user_id,
@@ -145,7 +187,20 @@ class MemoryPushDeviceRepository:
             timezone=normalize_timezone(timezone),
             environment=environment,
             daily_push_enabled=daily_push_enabled,
-            last_sent_on=last,
+            last_sent_on=existing.last_sent_on if existing else None,
+            evening_wind_down_enabled=(
+                existing.evening_wind_down_enabled
+                if existing
+                else evening_wind_down_enabled
+            ),
+            quiet_hours_start=(
+                existing.quiet_hours_start if existing else quiet_hours_start
+            ),
+            quiet_hours_end=existing.quiet_hours_end if existing else quiet_hours_end,
+            mute_until=existing.mute_until if existing else None,
+            morning_sent_on=existing.morning_sent_on if existing else None,
+            evening_sent_on=existing.evening_sent_on if existing else None,
+            opt_out_reason=existing.opt_out_reason if existing else None,
         )
         old_token = self._by_user.get(user_id)
         if old_token and old_token != apns_token:
@@ -158,20 +213,48 @@ class MemoryPushDeviceRepository:
         self,
         *,
         user_id: UUID,
-        daily_push_enabled: bool,
+        daily_push_enabled: bool | None = None,
+        evening_wind_down_enabled: bool | None = None,
+        quiet_hours_start: int | None = None,
+        quiet_hours_end: int | None = None,
+        mute_until: str | None = None,
+        clear_mute: bool = False,
+        opt_out_reason: str | None = None,
     ) -> PushTarget | None:
         token = self._by_user.get(user_id)
         if not token:
             return None
         current = self._by_token[token]
-        updated = PushTarget(
-            device_id=current.device_id,
-            user_id=current.user_id,
-            apns_token=current.apns_token,
-            timezone=current.timezone,
-            environment=current.environment,
-            daily_push_enabled=daily_push_enabled,
-            last_sent_on=current.last_sent_on,
+        updated = replace(
+            current,
+            daily_push_enabled=(
+                current.daily_push_enabled
+                if daily_push_enabled is None
+                else daily_push_enabled
+            ),
+            evening_wind_down_enabled=(
+                current.evening_wind_down_enabled
+                if evening_wind_down_enabled is None
+                else evening_wind_down_enabled
+            ),
+            quiet_hours_start=(
+                current.quiet_hours_start
+                if quiet_hours_start is None
+                else quiet_hours_start
+            ),
+            quiet_hours_end=(
+                current.quiet_hours_end if quiet_hours_end is None else quiet_hours_end
+            ),
+            mute_until=None if clear_mute else (mute_until if mute_until is not None else current.mute_until),
+            opt_out_reason=(
+                opt_out_reason
+                if opt_out_reason is not None
+                else (
+                    None
+                    if daily_push_enabled is True
+                    else current.opt_out_reason
+                )
+            ),
         )
         self._by_token[token] = updated
         return updated
@@ -193,18 +276,17 @@ class MemoryPushDeviceRepository:
     def list_timezones(self) -> list[str]:
         return sorted({normalize_timezone(t.timezone) for t in self._by_token.values()})
 
-    def mark_sent(self, device_id: UUID, local_day: str) -> None:
+    def mark_sent(
+        self, device_id: UUID, local_day: str, *, slot: PushSlot = "morning"
+    ) -> None:
         for token, target in list(self._by_token.items()):
             if target.device_id == device_id:
-                self._by_token[token] = PushTarget(
-                    device_id=target.device_id,
-                    user_id=target.user_id,
-                    apns_token=target.apns_token,
-                    timezone=target.timezone,
-                    environment=target.environment,
-                    daily_push_enabled=target.daily_push_enabled,
-                    last_sent_on=local_day,
-                )
+                kwargs: dict[str, Any] = {"last_sent_on": local_day}
+                if slot == "morning":
+                    kwargs["morning_sent_on"] = local_day
+                else:
+                    kwargs["evening_sent_on"] = local_day
+                self._by_token[token] = replace(target, **kwargs)
                 return
 
 
@@ -242,17 +324,19 @@ def dispatch_timezone_pushes(
     when: datetime,
     devices: PushDeviceRepository,
     readings: ReadingLookup,
-    hour: int = PUSH_LOCAL_HOUR,
+    hour: int | None = None,
+    slot: PushSlot = "morning",
 ) -> PushDispatchResult:
-    """Send morning pushes for one timezone cohort after daily readings exist.
+    """Send pushes for one timezone cohort after daily readings exist.
 
-    Idempotent per device + local calendar day via ``last_sent_on``.
+    Idempotent per device + local calendar day + slot (morning / evening).
     """
     tz = normalize_timezone(timezone)
     reading_date = local_date(tz, when)
     day_key = reading_date.isoformat()
     targets = devices.list_enabled_for_timezone(tz)
     client = get_apns_client()
+    expected_hour = hour if hour is not None else slot_hour(slot)
 
     attempted = 0
     sent = 0
@@ -261,14 +345,33 @@ def dispatch_timezone_pushes(
     errors: list[str] = []
 
     for target in targets:
-        if not target.daily_push_enabled:
+        allowed, reason = may_send_slot(
+            slot=slot,
+            day_key=day_key,
+            morning_sent_on=target.morning_sent_on or target.last_sent_on,
+            evening_sent_on=target.evening_sent_on,
+            evening_wind_down_enabled=target.evening_wind_down_enabled,
+            daily_push_enabled=target.daily_push_enabled,
+            mute_until=target.mute_until,
+            timezone_name=target.timezone,
+            when=when,
+            quiet_start_hour=target.quiet_hours_start,
+            quiet_end_hour=target.quiet_hours_end,
+        )
+        # Hour filter: may_send_slot already checks slot hour; if caller passes
+        # a custom hour (NS-34 tests), also enforce it.
+        if hour is not None and local_hour(target.timezone, when) != expected_hour:
             skipped += 1
             continue
-        if target.last_sent_on == day_key:
+        if not allowed:
             skipped += 1
-            continue
-        if not is_push_hour(target.timezone, when, hour=hour):
-            skipped += 1
+            logger.info(
+                "push_skip reason=%s user=%s slot=%s date=%s",
+                reason,
+                target.user_id,
+                slot,
+                day_key,
+            )
             continue
 
         attempted += 1
@@ -286,22 +389,27 @@ def dispatch_timezone_pushes(
             transit_data=transit_data,
             reading_text=reading_text,
         )
+        push_type = "daily_morning" if slot == "morning" else "daily_evening"
         result = client.send(
             APNsMessage(
                 device_token=target.apns_token,
                 title=copy.title,
                 body=copy.body,
                 payload={
-                    "type": "daily_morning",
+                    "type": push_type,
+                    "slot": slot,
                     "reading_date": day_key,
                     "bazi": copy.bazi_fragment,
                     "ziwei": copy.ziwei_fragment,
+                    "category": PUSH_CATEGORY_ID,
+                    "actions": ["MUTE_24H", "MUTE_7D"],
                 },
                 environment=target.environment,
+                category=PUSH_CATEGORY_ID,
             )
         )
         if result.ok:
-            devices.mark_sent(target.device_id, day_key)
+            devices.mark_sent(target.device_id, day_key, slot=slot)
             sent += 1
         else:
             failed += 1
@@ -314,5 +422,6 @@ def dispatch_timezone_pushes(
         sent=sent,
         skipped=skipped,
         failed=failed,
+        slot=slot,
         errors=errors,
     )

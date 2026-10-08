@@ -9,6 +9,7 @@ struct ProfileView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \LocalUserProfile.createdAt) private var profiles: [LocalUserProfile]
     @State private var remindersOn = DailyReminderScheduler.isEnabled
+    @State private var eveningWindDownOn = PushCadenceSettings.eveningWindDownEnabled
     @State private var statusMessage: String?
     @State private var showDingpan = false
     @State private var showBirthEditor = false
@@ -91,6 +92,34 @@ struct ProfileView: View {
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
                                 }
+
+                                // NS-61 — ethical cadence prefs
+                                Toggle(isOn: $eveningWindDownOn) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("晚間收心提醒")
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
+                                        Text("晚上 20:00 · 需另開；每天最多兩則")
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                    }
+                                }
+                                .tint(Color.northStarCinnabar)
+                                .disabled(!remindersOn)
+                                .onChange(of: eveningWindDownOn) { _, on in
+                                    Task { await updateEveningWindDown(on, profile: profile) }
+                                }
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("安靜時段")
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                        .foregroundStyle(Color.northStarParchment)
+                                    Text("預設 \(PushCadenceSettings.quietHoursLabelZh) · 此時段不推播")
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                }
+                                .padding(.vertical, 6)
+                                .accessibilityIdentifier("profile.quietHours")
                             }
 
                             section("已存命盤") {
@@ -411,12 +440,28 @@ struct ProfileView: View {
             }
         } else {
             DailyReminderScheduler.disable()
+            eveningWindDownOn = false
+            PushCadenceSettings.eveningWindDownEnabled = false
             await PushNotificationService.disableRemotePush(
                 apiClient: environment.apiClient,
-                accessToken: environment.authSessionStore.bearerToken
+                accessToken: environment.authSessionStore.bearerToken,
+                reason: "profile_toggle"
             )
             statusMessage = "已關閉提醒"
         }
+    }
+
+    @MainActor
+    private func updateEveningWindDown(_ on: Bool, profile: LocalUserProfile) async {
+        PushCadenceSettings.eveningWindDownEnabled = on
+        await PushNotificationService.syncCadencePreferences(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken
+        )
+        if remindersOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        statusMessage = on ? "已開啟晚間收心（每日最多兩則）" : "已關閉晚間收心"
     }
 
     @MainActor

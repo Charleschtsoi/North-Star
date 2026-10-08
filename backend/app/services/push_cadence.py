@@ -1,0 +1,225 @@
+"""Ethical push cadence + quiet hours (NS-61).
+
+Defaults
+--------
+- 1 morning push/day (~08:00 local)
+- Hard cap ≤2/day; the second slot is evening wind-down and requires opt-in
+- Quiet hours 22:00–07:00 local (inclusive start, exclusive end across midnight)
+- One-tap mute 24h / 7d pauses delivery without forcing permanent opt-out
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+PushSlot = Literal["morning", "evening"]
+_DEFAULT_TZ = "Asia/Taipei"
+
+
+def _normalize_tz(name: str | None) -> str:
+    raw = (name or _DEFAULT_TZ).strip() or _DEFAULT_TZ
+    try:
+        ZoneInfo(raw)
+    except ZoneInfoNotFoundError:
+        return _DEFAULT_TZ
+    return raw
+
+MORNING_HOUR = 8
+EVENING_HOUR = 20
+DEFAULT_QUIET_START_HOUR = 22
+DEFAULT_QUIET_END_HOUR = 7
+DEFAULT_DAILY_CAP = 1
+HARD_DAILY_CAP = 2
+
+MUTE_DURATIONS: dict[str, timedelta] = {
+    "24h": timedelta(hours=24),
+    "7d": timedelta(days=7),
+}
+
+# Notification action identifiers (iOS UNNotificationAction) — keep in sync with Swift.
+MUTE_24H_ACTION = "MUTE_24H"
+MUTE_7D_ACTION = "MUTE_7D"
+PUSH_CATEGORY_ID = "northstar.daily.ethical"
+
+
+@dataclass(frozen=True, slots=True)
+class QuietHours:
+    """Local quiet window; wraps past midnight when start > end."""
+
+    start_hour: int = DEFAULT_QUIET_START_HOUR
+    end_hour: int = DEFAULT_QUIET_END_HOUR
+
+    def __post_init__(self) -> None:
+        if not (0 <= self.start_hour <= 23 and 0 <= self.end_hour <= 23):
+            raise ValueError("quiet hour must be 0–23")
+
+
+def parse_hour(value: int | str | None, *, default: int) -> int:
+    """Parse an hour int or ``HH:MM`` / ``HH`` string; fall back to default."""
+    if value is None:
+        return default
+    if isinstance(value, int):
+        return value if 0 <= value <= 23 else default
+    raw = str(value).strip()
+    if not raw:
+        return default
+    try:
+        hour = int(raw.split(":", 1)[0])
+    except ValueError:
+        return default
+    return hour if 0 <= hour <= 23 else default
+
+
+def format_hour(hour: int) -> str:
+    """Format hour as ``HH:00`` for API responses."""
+    return f"{int(hour):02d}:00"
+
+
+def daily_cap(*, evening_wind_down_enabled: bool) -> int:
+    """Return the max pushes/day for this preference set."""
+    if evening_wind_down_enabled:
+        return HARD_DAILY_CAP
+    return DEFAULT_DAILY_CAP
+
+
+def slot_hour(slot: PushSlot) -> int:
+    return MORNING_HOUR if slot == "morning" else EVENING_HOUR
+
+
+def local_hour(tz_name: str, when: datetime) -> int:
+    tz = ZoneInfo(_normalize_tz(tz_name))
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when.astimezone(tz).hour
+
+
+def in_quiet_hours(
+    tz_name: str,
+    when: datetime,
+    *,
+    quiet: QuietHours | None = None,
+) -> bool:
+    """True when local clock is inside quiet hours (default 22:00–07:00)."""
+    window = quiet or QuietHours()
+    hour = local_hour(tz_name, when)
+    start, end = window.start_hour, window.end_hour
+    if start == end:
+        return False
+    if start < end:
+        # Same-day window (unusual): e.g. 01:00–05:00 nap.
+        return start <= hour < end
+    # Overnight window: e.g. 22:00–07:00 → hour>=22 or hour<7.
+    return hour >= start or hour < end
+
+
+def is_muted(mute_until: str | None, when: datetime) -> bool:
+    """True when ``mute_until`` (ISO-8601) is still in the future."""
+    if not mute_until:
+        return False
+    try:
+        until = datetime.fromisoformat(mute_until.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if until.tzinfo is None:
+        until = until.replace(tzinfo=timezone.utc)
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when < until
+
+
+def mute_until_iso(duration: str, *, now: datetime | None = None) -> str:
+    """Compute mute expiry ISO for ``24h`` / ``7d`` (UTC)."""
+    key = duration.strip().lower()
+    delta = MUTE_DURATIONS.get(key)
+    if delta is None:
+        raise ValueError(f"unsupported mute duration: {duration}")
+    base = now or datetime.now(timezone.utc)
+    if base.tzinfo is None:
+        base = base.replace(tzinfo=timezone.utc)
+    return (base + delta).astimezone(timezone.utc).isoformat()
+
+
+def sends_on_day(
+    *,
+    morning_sent_on: str | None,
+    evening_sent_on: str | None,
+    day_key: str,
+) -> int:
+    count = 0
+    if morning_sent_on == day_key:
+        count += 1
+    if evening_sent_on == day_key:
+        count += 1
+    return count
+
+
+def may_send_slot(
+    *,
+    slot: PushSlot,
+    day_key: str,
+    morning_sent_on: str | None,
+    evening_sent_on: str | None,
+    evening_wind_down_enabled: bool,
+    daily_push_enabled: bool,
+    mute_until: str | None,
+    timezone_name: str,
+    when: datetime,
+    quiet_start_hour: int = DEFAULT_QUIET_START_HOUR,
+    quiet_end_hour: int = DEFAULT_QUIET_END_HOUR,
+) -> tuple[bool, str]:
+    """Decide whether a slot may fire. Returns (allowed, skip_reason)."""
+    if not daily_push_enabled:
+        return False, "opted_out"
+    if is_muted(mute_until, when):
+        return False, "muted"
+    quiet = QuietHours(start_hour=quiet_start_hour, end_hour=quiet_end_hour)
+    if in_quiet_hours(timezone_name, when, quiet=quiet):
+        return False, "quiet_hours"
+    if local_hour(timezone_name, when) != slot_hour(slot):
+        return False, "wrong_hour"
+    if slot == "evening" and not evening_wind_down_enabled:
+        return False, "evening_not_opted_in"
+    if slot == "morning" and morning_sent_on == day_key:
+        return False, "morning_already_sent"
+    if slot == "evening" and evening_sent_on == day_key:
+        return False, "evening_already_sent"
+    cap = daily_cap(evening_wind_down_enabled=evening_wind_down_enabled)
+    already = sends_on_day(
+        morning_sent_on=morning_sent_on,
+        evening_sent_on=evening_sent_on,
+        day_key=day_key,
+    )
+    if already >= cap:
+        return False, "daily_cap"
+    if already >= HARD_DAILY_CAP:
+        return False, "hard_cap"
+    return True, "ok"
+
+
+__all__ = [
+    "DEFAULT_DAILY_CAP",
+    "DEFAULT_QUIET_END_HOUR",
+    "DEFAULT_QUIET_START_HOUR",
+    "EVENING_HOUR",
+    "HARD_DAILY_CAP",
+    "MORNING_HOUR",
+    "MUTE_24H_ACTION",
+    "MUTE_7D_ACTION",
+    "MUTE_DURATIONS",
+    "PUSH_CATEGORY_ID",
+    "PushSlot",
+    "QuietHours",
+    "daily_cap",
+    "format_hour",
+    "in_quiet_hours",
+    "is_muted",
+    "local_hour",
+    "may_send_slot",
+    "mute_until_iso",
+    "parse_hour",
+    "sends_on_day",
+    "slot_hour",
+]

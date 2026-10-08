@@ -52,8 +52,27 @@ HARMFUL_RELATION_TERMS: tuple[str, ...] = (
     "不看會倒霉",
 )
 
+# NS-61 — miss-and-suffer FOMO / fatalism beyond push fear lexicon.
+FOMO_FATALISM_TERMS: tuple[str, ...] = (
+    "錯過會",
+    "再不看會",
+    "錯過今天就",
+    "再不打開",
+    "命運已定",
+    "注定倒霉",
+    "躲不掉",
+    "無法改變今天",
+    "保證治好",
+    "必定患病",
+    "今天會生病",
+    "miss this and",
+    "you'll regret missing",
+)
+
 _ALL_BANNED = tuple(
-    dict.fromkeys((*FEAR_TERMS, *ILLNESS_DEATH_TERMS, *HARMFUL_RELATION_TERMS))
+    dict.fromkeys(
+        (*FEAR_TERMS, *ILLNESS_DEATH_TERMS, *HARMFUL_RELATION_TERMS, *FOMO_FATALISM_TERMS)
+    )
 )
 _BANNED_RE = re.compile(
     "|".join(re.escape(t) for t in _ALL_BANNED if t.strip()),

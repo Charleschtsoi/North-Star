@@ -1,10 +1,11 @@
 import Foundation
 import UserNotifications
 
-/// Morning reminder (NS-34 / NS-61) — local 08:00 + optional APNs via `PushNotificationService`.
+/// Morning (+ optional evening) reminders with quiet hours / mute (NS-34 / NS-61).
 enum DailyReminderScheduler {
-    static let defaultHour = 8
+    static let defaultHour = PushCadenceSettings.morningHour
     static let notificationID = "northstar.daily.morning"
+    static let eveningNotificationID = "northstar.daily.evening"
     private static let enabledKey = "northstar.daily.remindersEnabled"
 
     static var isEnabled: Bool {
@@ -23,24 +24,64 @@ enum DailyReminderScheduler {
 
     static func scheduleMorningReminder(profile: LocalUserProfile, hour: Int = defaultHour, minute: Int = 0) async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [notificationID])
+        center.removePendingNotificationRequests(withIdentifiers: [
+            notificationID,
+            eveningNotificationID,
+        ])
 
         guard isEnabled else { return }
-        // Also request APNs so backend can deliver personalized copy after the daily batch.
-        await MainActor.run { PushNotificationService.registerForRemoteNotifications() }
+        if PushCadenceSettings.isMuted { return }
 
-        // Schedule the next morning with that day's BaZi line; refresh on foreground (NS-75).
+        await MainActor.run {
+            PushNotificationService.registerEthicalCategories()
+            PushNotificationService.registerForRemoteNotifications()
+        }
+
         let nextFire = nextMorning(hour: hour, minute: minute)
-        let content = UNMutableNotificationContent()
-        content.title = "\(Brand.appName) · 今天這一句"
-        content.body = DailyGuidanceLibrary.notificationBody(for: nextFire, profile: profile, record: true)
-        content.sound = .default
-        content.userInfo = ["northstar_day": dayKey(nextFire)]
+        if !PushCadenceSettings.inQuietHours(date: nextFire) {
+            let content = UNMutableNotificationContent()
+            content.title = "\(Brand.appName) · 今天這一句"
+            content.body = DailyGuidanceLibrary.notificationBody(for: nextFire, profile: profile, record: true)
+            content.sound = .default
+            content.categoryIdentifier = PushCadenceSettings.categoryId
+            content.userInfo = ["northstar_day": dayKey(nextFire), "slot": "morning"]
 
-        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-        let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
-        try? await center.add(request)
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
+            try? await center.add(request)
+        }
+
+        if PushCadenceSettings.eveningWindDownEnabled {
+            await scheduleEveningWindDown(profile: profile, relativeTo: nextFire)
+        }
+    }
+
+    private static func scheduleEveningWindDown(profile: LocalUserProfile, relativeTo morning: Date) async {
+        let cal = Calendar.current
+        var comps = cal.dateComponents([.year, .month, .day], from: morning)
+        comps.hour = PushCadenceSettings.eveningHour
+        comps.minute = 0
+        comps.second = 0
+        guard let evening = cal.date(from: comps) else { return }
+        if PushCadenceSettings.inQuietHours(date: evening) { return }
+        if PushCadenceSettings.isMuted { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = "\(Brand.appName) · 晚間一息"
+        content.body = DailyGuidanceLibrary.notificationBody(for: evening, profile: profile, record: false)
+        content.sound = .default
+        content.categoryIdentifier = PushCadenceSettings.categoryId
+        content.userInfo = ["northstar_day": dayKey(evening), "slot": "evening"]
+
+        let triggerComps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: evening)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: eveningNotificationID,
+            content: content,
+            trigger: trigger
+        )
+        try? await UNUserNotificationCenter.current().add(request)
     }
 
     /// Call on app foreground so the pending body tracks 流日.
@@ -72,6 +113,9 @@ enum DailyReminderScheduler {
     static func disable() {
         isEnabled = false
         UNUserNotificationCenter.current()
-            .removePendingNotificationRequests(withIdentifiers: [notificationID])
+            .removePendingNotificationRequests(withIdentifiers: [
+                notificationID,
+                eveningNotificationID,
+            ])
     }
 }

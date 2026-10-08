@@ -22,6 +22,7 @@ class APNsMessage:
     body: str
     payload: dict[str, Any] = field(default_factory=dict)
     environment: str = "sandbox"
+    category: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
