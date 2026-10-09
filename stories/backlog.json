@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-06T16:29:08Z",
+  "synced_at": "2026-10-09T16:12:27Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -1997,7 +1997,28 @@
         "NS-33",
         "NS-42"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Widgets/WidgetDailyPayload.swift",
+        "ios/NorthStar/Widgets/WidgetDailyStore.swift",
+        "ios/NorthStar/Widgets/WidgetScorePolicy.swift",
+        "ios/NorthStar/Widgets/WidgetDeepLink.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPublisher.swift",
+        "ios/NorthStarWidget/NorthStarWidgetBundle.swift",
+        "ios/NorthStarWidget/DailyGuidanceWidget.swift",
+        "ios/NorthStarWidget/Info.plist",
+        "ios/NorthStarWidget/NorthStarWidget.entitlements",
+        "ios/NorthStar/NorthStar.entitlements",
+        "ios/NorthStar/NorthStarRelease.entitlements",
+        "ios/project.yml",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStarTests/WidgetDailyTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_widgets_ns62.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P1",
@@ -2006,7 +2027,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181c987ffd3e4631b7db9",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-63",
@@ -5802,6 +5823,65 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3f27161f1261819f9cabf1a7f7cbe967",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-188",
+      "title": "合盤 — Home 「今日可看」 soft doorway to one accepted friendship (finite · no social feed)",
+      "description": "As someone who already has ≥1 accepted 合盤 friendship, I want a calm Home 「今日可看」 doorway to one person today — so I can reopen social life guidance without hunting a feed, ranking friends, or getting nudged to invite someone new.",
+      "acceptance": [
+        "With ≥1 accepted friendship, Home may show one 「今日可看」 doorway chip (繁中 primary; English secondary optional) naming at most one friend",
+        "Chip targets an accepted friendship only; tap opens that friendship detail (prefer scroll-to 「今日相處」 / 「今天這句」 if present) — never opens invite mint, contacts, or Explore",
+        "Selection is deterministic for the local calendar day (e.g. rotate among accepted friends or last-opened-with-today-content); never ranked by “worst chemistry,” unread, or neglect days",
+        "Dismiss / 「稍後」 hides the chip until next local day rollover; same-day Home revisit stays calm (no red badge, no “you skipped 合盤”)",
+        "When user has 0 accepted friends, this chip does not appear — empty-state invite timing stays NS-104 (do not merge)",
+        "No push notification required for the doorway; if any future push mentions social, it must not narrate the friend’s private fortune (charter)",
+        "Free 1-friend MVP gets the full doorway (not a paywall teaser)",
+        "Analytics (NS-50): hepan_home_door_view, hepan_home_door_tap, hepan_home_door_dismiss"
+      ],
+      "depends_on": [
+        "NS-35"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3f37161f1261816f8348f49ac65a94f2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-189",
+      "title": "合盤 — 「再來一眼」 calm return after quiet stretch (no guilt · no unread FOMO)",
+      "description": "As someone who has not opened a particular 合盤 friendship for several quiet days, I want a calm 「再來一眼」 return face — so reconnecting with that relationship guidance feels inviting and useful, never like I failed a social streak or that they are “waiting unread.”",
+      "acceptance": [
+        "Track last meaningful open of each accepted friendship (detail view with 「今日相處」 or equivalent — not accidental tab peek)",
+        "After ≥N quiet local days (default in 5–14 range), list row and/or detail may show 「再來一眼」 label + ≤2 short agency sentences (繁中 primary)",
+        "Copy is curiosity/agency (“想再看一眼你們今天的節奏”) — banned: abandonment shame, “你很久沒關心”, unread FOMO about the other person, fate %, doom/忌 weaponization",
+        "Opening friendship clears quiet-stretch framing for that pair until the next quiet threshold; same-session revisit stays normal calm face (no replay of NS-161 初見)",
+        "No push that says the friend is waiting / hasn’t opened; no shared streak; no red social badge stack (align NS-170 badge ethics for social)",
+        "Distinct from personal Daily short-gap (NS-180) — this is friendship-scoped only",
+        "Free 1-friend MVP included (not paywall teaser)",
+        "Analytics (NS-50): hepan_quiet_return_view, hepan_quiet_return_open"
+      ],
+      "depends_on": [
+        "NS-35"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3f37161f126181eb9030ef6c84a7ef49",
       "status": "not_started"
     }
   ]

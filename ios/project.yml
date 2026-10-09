@@ -49,9 +49,36 @@ targets:
     dependencies:
       - sdk: AuthenticationServices.framework
       - sdk: StoreKit.framework
+      - sdk: WidgetKit.framework
+      - target: NorthStarWidget
     scheme:
       testTargets:
         - NorthStarTests
+  NorthStarWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NorthStarWidget
+      - path: NorthStar/Widgets
+        excludes:
+          - WidgetDailyPublisher.swift
+      - path: NorthStar/Navigation/AppTab.swift
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.beichen.ios.widget
+      PRODUCT_NAME: NorthStarWidget
+      INFOPLIST_FILE: NorthStarWidget/Info.plist
+      CODE_SIGN_ENTITLEMENTS: NorthStarWidget/NorthStarWidget.entitlements
+      GENERATE_INFOPLIST_FILE: false
+      CURRENT_PROJECT_VERSION: 7
+      MARKETING_VERSION: 0.6.0
+      VERSIONING_SYSTEM: "apple-generic"
+      CODE_SIGN_STYLE: Automatic
+      SWIFT_STRICT_CONCURRENCY: complete
+      LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+      SKIP_INSTALL: true
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
   NorthStarTests:
     type: bundle.unit-test
     platform: iOS
@@ -69,6 +96,7 @@ schemes:
     build:
       targets:
         NorthStar: all
+        NorthStarWidget: all
         NorthStarTests: [test]
     test:
       targets:
@@ -82,6 +110,7 @@ schemes:
     build:
       targets:
         NorthStar: all
+        NorthStarWidget: all
     run:
       config: Staging
     archive:
