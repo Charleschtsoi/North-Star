@@ -370,3 +370,9 @@
 - Branch: feat/NS-60 → merged to main (PR #72)
 - Files: ios/NorthStar/Models/MorningRitualState.swift, ios/NorthStar/Views/MorningRitualCTA.swift, ios/NorthStar/Views/ChartHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/MorningRitualTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_morning_ritual_ns60.py, stories/backlog.json, stories/sync.md
 - Notes: 命盤 Home hero CTA 「今日指引」 with 日主·命宮主星 chip; calm loading/empty/error bilingual copy; deep-link to Daily (NS-32); `morning_ritual_tap` analytics. 14 Linux AC smoke tests green.
+
+## NS-62: Widgets — glanceable daily guidance (Home/Lock)
+- Completed: 2026-10-09
+- Branch: feat/NS-62 → merged to main (PR #74)
+- Files: ios/NorthStarWidget/**, ios/NorthStar/Widgets/**, entitlements + project.yml, AnalyticsEvent/Service, DailyHomeView, NorthStarApp, WidgetDailyTests, backend/tests/test_widgets_ns62.py, stories sync
+- Notes: WidgetKit small+medium with 日主·命宮 + one-liner; App Group publish from Daily; deep-link `from=widget`; stale 「資料稍歇」; free career-only vs premium four-score strip; `widget_tap`. 20 Linux AC smoke tests green. Synced NS-188/189.
