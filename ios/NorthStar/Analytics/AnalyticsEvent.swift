@@ -26,6 +26,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushMute24h = "push_mute_24h"
     /// User disabled daily push; optional reason property (NS-61).
     case pushOptOut = "push_opt_out"
+    /// Home / Lock Screen widget tapped → Daily (NS-62).
+    case widgetTap = "widget_tap"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -56,6 +58,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningRitualTap: return "點擊晨間指引"
         case .pushMute24h: return "靜音推播二十四小時"
         case .pushOptOut: return "關閉推播"
+        case .widgetTap: return "點擊桌面小工具"
         }
     }
 }

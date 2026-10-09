@@ -1,3 +1,19 @@
+## 2026-10-09T16:05Z — Daily sync (NS-62 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-62](https://app.notion.com/p/3b57161f126181c987ffd3e4631b7db9) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-62 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-62 AC vs backlog:** identical — no AC text updates required
+  - iOS WidgetKit small + medium: identity (日主·命宮) + today's AI one-liner (or 宜忌 headline)
+  - Deep link to daily fortune screen
+  - Updates at least once/day after daily batch; graceful stale state
+  - Respects free/premium rules for which score categories show
+  - Analytics: `widget_tap`
+- **Files inferred (backlog `files` was empty):** WidgetKit extension + App Group payload/store/score policy/publisher; host Daily publish + deep-link analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-188**, **NS-189** appended
+- **Current story:** NS-62 (depends_on NS-32 ✅ NS-33 ✅ NS-42 ✅)
+- **Notion status:** NS-62 → In progress
+
 ## 2026-10-08T16:05Z — Daily sync (NS-61 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-61](https://app.notion.com/p/3b57161f1261815f9a9bcc48ce395138) + Stories DB

@@ -38,6 +38,15 @@ final class AnalyticsTests: XCTestCase {
         let all = Set(AnalyticsEvent.allCases.map(\.rawValue))
         XCTAssertTrue(Set(names).isSubset(of: all))
         XCTAssertTrue(all.contains("morning_ritual_tap"))
+        XCTAssertTrue(all.contains("widget_tap"))
+    }
+
+    func testWidgetTapHelper() {
+        AnalyticsService.shared.trackWidgetTap(family: "systemMedium", isStale: true)
+        XCTAssertEqual(memory.count(of: .widgetTap), 1)
+        XCTAssertEqual(memory.events.first?.properties["destination"], "daily")
+        XCTAssertEqual(memory.events.first?.properties["is_stale"], "true")
+        XCTAssertEqual(memory.events.first?.properties["family"], "systemMedium")
     }
 
     func testMorningRitualTapHelper() {

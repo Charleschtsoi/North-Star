@@ -90,6 +90,10 @@ struct NorthStarApp: App {
                     AnalyticsService.bootstrap(stage: appEnvironment.stage.rawValue)
                 }
                 .onOpenURL { url in
+                    // NS-62 — widget tap analytics before routing to Daily.
+                    if WidgetDeepLink.isWidgetSource(url) {
+                        AnalyticsService.shared.trackWidgetTap()
+                    }
                     _ = navigation.open(url: url)
                 }
         }

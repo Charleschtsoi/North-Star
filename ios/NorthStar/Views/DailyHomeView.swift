@@ -57,6 +57,18 @@ struct DailyHomeView: View {
                    let natal = NatalBaZiCaster.cast(from: profile) {
                     NatalBaZiCaster.persist(natal, onto: profile)
                 }
+                // NS-62 — publish App Group payload after daily surface resolves (post-batch).
+                if let profile {
+                    let guidance = DailyGuidanceLibrary.guidance(
+                        profile: profile,
+                        cachedChart: environment.chart
+                    )
+                    WidgetDailyPublisher.publish(
+                        guidance: guidance,
+                        identity: identityChip(profile, guidance: guidance),
+                        isPremium: environment.entitlementStore.isPremium
+                    )
+                }
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
             }
         }

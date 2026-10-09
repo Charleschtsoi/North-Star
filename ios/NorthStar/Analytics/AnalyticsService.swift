@@ -134,6 +134,19 @@ final class AnalyticsService {
         }
         track(.pushOptOut, props)
     }
+
+    /// NS-62 — Home / Lock Screen widget tap deep-links into Daily.
+    func trackWidgetTap(family: String? = nil, isStale: Bool = false) {
+        var props: [String: String] = [
+            "destination": "daily",
+            "source": WidgetDeepLink.sourceQueryValue,
+            "is_stale": isStale ? "true" : "false",
+        ]
+        if let family {
+            props["family"] = family
+        }
+        track(.widgetTap, props)
+    }
 }
 
 extension Bundle {
