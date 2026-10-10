@@ -1,3 +1,19 @@
+## 2026-10-10T16:05Z — Daily sync (NS-63 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-63](https://app.notion.com/p/3b57161f126181aeb1b5f284f4026206) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-63 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-63 AC vs backlog:** identical — no AC text updates required
+  - Greeting component reusable on Home, Daily, Profile
+  - Format example: 「早安，壬水 · 紫微天府」 with daypart variants
+  - Falls back gracefully if only one system chart ready
+  - Motion: subtle ink-fade, no spammy animation loops
+  - Localization keys for 繁中 / EN
+- **Files inferred (backlog `files` was empty):** `IdentityGreeting.swift` + `IdentityGreetingView.swift`; wire ChartHome / DailyHome / Profile; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-190**, **NS-191** appended
+- **Current story:** NS-63 (depends_on NS-26 ✅)
+- **Notion status:** NS-63 → In progress
+
 ## 2026-10-09T16:05Z — Daily sync (NS-62 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-62](https://app.notion.com/p/3b57161f126181c987ffd3e4631b7db9) + Stories DB

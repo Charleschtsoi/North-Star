@@ -25,6 +25,15 @@ struct ProfileView: View {
         activeProfileStore.resolve(from: profiles)
     }
 
+    /// NS-63 — daypart identity greeting source for Profile.
+    private var dualIdentity: DualIdentitySummary? {
+        DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: profile.flatMap { NatalBaZiCaster.resolve(for: $0, cachedChart: environment.chart) },
+            profile: profile
+        )
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -34,6 +43,13 @@ struct ProfileView: View {
                         Text("我的")
                             .font(NorthStarType.display(34))
                             .foregroundStyle(Color.northStarParchment)
+
+                        // NS-63 — reusable 日主·命宮 daypart greeting (Profile surface).
+                        IdentityGreetingView(
+                            model: IdentityGreetingModel.resolve(identity: dualIdentity),
+                            language: preferences.language
+                        )
+                        .accessibilityIdentifier("identityGreeting.surface.profile")
 
                         if let profile {
                             section("出生") {

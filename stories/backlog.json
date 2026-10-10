@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-09T16:18:12Z",
+  "synced_at": "2026-10-10T16:05:33Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2043,7 +2043,15 @@
       "depends_on": [
         "NS-26"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/IdentityGreeting.swift",
+        "ios/NorthStar/Views/IdentityGreetingView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStarTests/IdentityGreetingTests.swift",
+        "backend/tests/test_identity_greeting_ns63.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -2052,7 +2060,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181aeb1b5f284f4026206",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-64",
@@ -5882,6 +5890,64 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3f37161f126181eb9030ef6c84a7ef49",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-190",
+      "title": "Explore — 「學完試一件」 optional post-lesson life try (agency, not homework)",
+      "description": "As someone who just finished a finite Explore micro-lesson, I want one optional, agency-framed life try tied to the concept and my chart — so literacy becomes something I can gently practice today, not only vocabulary I memorize.",
+      "acceptance": [
+        "After a chart-grounded micro-lesson reaches NS-149 close-ready state, show optional secondary CTA 「學完試一件」 (visually secondary to 「這一頁夠了」)",
+        "Try copy is one agency suggestion (繁中 primary), grounded in the lesson concept + stored chart fact (日主 / 命宮 / palace / star) — never medical, financial, fear, or “must do or else”",
+        "Skip / dismiss leaves no incomplete badge, streak break, or “homework left” copy",
+        "Accepting the try does not auto-open next lesson, consume a second NS-177 budget slot, or navigate into an infinite practice feed",
+        "Optional soft “done for me” mark is local-only, celebratory-calm, never public / competitive",
+        "Distinct from Daily NS-158 「今日落實」 (Daily 可選 carry) — this is Explore post-lesson transfer only",
+        "Analytics: explore_life_try_shown / explore_life_try_accept / explore_life_try_skip (no shame metrics)"
+      ],
+      "depends_on": [
+        "NS-149"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3f47161f126181378741d22107c60e66",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-191",
+      "title": "Explore — 「今日盤語」 life-tied term doorway on Explore hub (from today’s guidance)",
+      "description": "As someone who already received today’s Daily guidance (or peeked my 命盤), I want Explore’s hub to offer 「今日盤語」 — one or two terms that actually appeared in my life guidance today — so opening 探索 feels like deepening today’s calm reading, not browsing a random textbook.",
+      "acceptance": [
+        "Explore hub shows 「今日盤語」 rail with max 2 term chips sourced from today’s local Daily payload / chart terms already present in that day’s guidance JSON",
+        "Each chip opens finite explain (NS-95/NS-47/NS-134 pattern) with NS-149 close; counts toward NS-177 daily lesson budget when it is a full micro-lesson (glossary peek-only may be exempt per NS-177 rules)",
+        "If Daily not yet generated / empty term set: hide rail or show calm 「今天還沒有新的盤語」 — never fake urgency terms",
+        "Copy frames identity + usefulness (「出現在你今天的指引」) — never 「你必須學會否則…」",
+        "Distinct from NS-64 (card lives on Daily), NS-94 (first-open natal path), NS-135 (only when previously learned), NS-121 (adjacent after lesson)",
+        "No infinite glossary feed, trending topics, or community doomscroll under this rail",
+        "Analytics: explore_today_terms_shown / explore_today_term_open"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-94",
+        "NS-177"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3f47161f12618172b2fded569157b5cb",
       "status": "not_started"
     }
   ]
