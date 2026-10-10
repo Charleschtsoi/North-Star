@@ -40,6 +40,11 @@ struct ChartHomeView: View {
         )
     }
 
+    /// NS-63 — daypart identity greeting for Home.
+    private var identityGreeting: IdentityGreetingModel {
+        IdentityGreetingModel.resolve(identity: dualIdentity)
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -47,6 +52,14 @@ struct ChartHomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 28) {
                         header
+                        // NS-63 — reusable 日主·命宮 daypart greeting (Home surface).
+                        IdentityGreetingView(
+                            model: identityGreeting,
+                            animateOnAppear: false
+                        )
+                        .opacity(appear ? 1 : 0)
+                        .offset(y: appear ? 0 : 6)
+                        .accessibilityIdentifier("identityGreeting.surface.home")
                         // NS-60 — primary 「今日指引」 CTA (deep-links to NS-32 Daily).
                         MorningRitualCTA(model: morningRitual, onOpenDaily: openMorningRitual)
                             .opacity(appear ? 1 : 0)

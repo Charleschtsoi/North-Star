@@ -27,6 +27,17 @@ struct DailyHomeView: View {
                     ScrollView(showsIndicators: false) {
                         VStack(alignment: .leading, spacing: 0) {
                             topBar(profile, guidance: guidance)
+                            // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
+                            IdentityGreetingView(
+                                model: IdentityGreetingModel.resolve(
+                                    identity: dualIdentity(for: profile)
+                                ),
+                                animateOnAppear: false
+                            )
+                            .padding(.top, 18)
+                            .opacity(appear ? 1 : 0)
+                            .offset(y: appear ? 0 : 6)
+                            .accessibilityIdentifier("identityGreeting.surface.daily")
                             hero(guidance)
                                 .padding(.top, 28)
                             ziweiTransit(guidance)
@@ -305,6 +316,15 @@ struct DailyHomeView: View {
         }
         let name = profile.displayName.isEmpty ? "你" : profile.displayName
         return "\(name) · \(profile.cityNameZh)"
+    }
+
+    /// NS-63 — dual identity for the daypart greeting on Daily.
+    private func dualIdentity(for profile: LocalUserProfile) -> DualIdentitySummary? {
+        DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )
     }
 
     private func performCheckIn() {
