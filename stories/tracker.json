@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-63",
-  "status": "in_progress",
+  "current_story": "NS-64",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -336,11 +336,16 @@
       "id": "NS-62",
       "completed_at": "2026-10-09T16:18:12Z",
       "branch": "feat/NS-62"
+    },
+    {
+      "id": "NS-63",
+      "completed_at": "2026-10-10T16:07:47Z",
+      "branch": "feat/NS-63"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-10-10T16:05:33Z",
-  "last_completed": "NS-62",
-  "note": "NS-63 in progress — Identity greeting",
-  "updated_at": "2026-10-10T16:05:33Z"
+  "last_sync_at": "2026-10-10T16:07:47Z",
+  "last_completed": "NS-63",
+  "note": "NS-63 completed; next NS-64",
+  "updated_at": "2026-10-10T16:07:47Z"
 }

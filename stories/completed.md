@@ -1,3 +1,9 @@
+## NS-63: Identity greeting — 日主·命宮 personal welcome
+- Completed: 2026-10-10T16:07:47Z
+- Branch: feat/NS-63 → merged to main (PR #75)
+- Files: `IdentityGreeting.swift`, `IdentityGreetingView.swift`, ChartHomeView / DailyHomeView / ProfileView, XCTest + Linux smoke tests
+- Notes: Daypart greeting 「早安/午安/晚安，{日主} · {命宮主星}」 reusable on Home/Daily/Profile; 八字-only / 紫微-only fallbacks; one-shot ink-fade; 繁中/EN localization keys. Synced NS-190–191. Notion NS-63 → Done. **7** NS-63 tests green (`tests/test_identity_greeting_ns63.py`).
+
 ## NS-61: Push — ethical cadence & quiet hours (positive habit)
 - Completed: 2026-10-08T16:15:00Z
 - Branch: feat/NS-61 → merged to main (PR #73)
