@@ -147,6 +147,26 @@ final class AnalyticsService {
         }
         track(.widgetTap, props)
     }
+
+    /// NS-64 — 「今日一識」 card surfaced / opened on Daily.
+    func trackDailyLessonOpen(lessonId: String, kind: String, term: String) {
+        track(.dailyLessonOpen, [
+            "lesson_id": lessonId,
+            "kind": kind,
+            "term": term,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-64 — primary CTA 「讀完了」 (finite complete).
+    func trackDailyLessonComplete(lessonId: String, kind: String, term: String) {
+        track(.dailyLessonComplete, [
+            "lesson_id": lessonId,
+            "kind": kind,
+            "term": term,
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {

@@ -5,6 +5,8 @@ import SwiftData
 struct DailyHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
+    @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var preferences: AppPreferencesStore
     @Query private var profiles: [LocalUserProfile]
 
     @State private var checkedIn = DailyCheckInStore.hasCheckedIn()
@@ -42,6 +44,9 @@ struct DailyHomeView: View {
                                 .padding(.top, 28)
                             ziweiTransit(guidance)
                                 .padding(.top, 24)
+                            // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
+                            dailyLessonSection(guidance)
+                                .padding(.top, 28)
                             categoryPager(guidance)
                                 .padding(.top, 36)
                             yiJi(guidance)
@@ -136,6 +141,70 @@ struct DailyHomeView: View {
                 .tracking(1.5)
                 .opacity(appear ? 1 : 0)
         }
+    }
+
+    /// NS-64 — one curiosity-loop lesson tied to today's 干支 or 流日 star.
+    private func dailyLessonSection(_ guidance: DailyGuidance) -> some View {
+        let lesson = DailyLessonLibrary.resolve(
+            dayPillarLabel: guidance.dayPillarLabel,
+            liuriMajorStars: liuriMajorStars(dayPillarLabel: guidance.dayPillarLabel)
+        )
+        return DailyLessonCard(
+            lesson: lesson,
+            language: preferences.language,
+            onOpen: {
+                AnalyticsService.shared.trackDailyLessonOpen(
+                    lessonId: lesson.id,
+                    kind: lesson.kind.rawValue,
+                    term: lesson.termZh
+                )
+            },
+            onComplete: {
+                AnalyticsService.shared.trackDailyLessonComplete(
+                    lessonId: lesson.id,
+                    kind: lesson.kind.rawValue,
+                    term: lesson.termZh
+                )
+            },
+            onLearnMore: {
+                // Secondary path → Explore 命理學堂 (NS-47 glossary stub / academy).
+                navigation.selectedTab = .explore
+            }
+        )
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 8)
+        .accessibilityIdentifier("dailyLesson.surface.daily")
+    }
+
+    /// Major stars sitting in today's 流日 palace (for star-anchored lessons).
+    private func liuriMajorStars(dayPillarLabel: String?) -> [String] {
+        guard let chart = environment.chart,
+              let dayPillar = dayPillarLabel,
+              dayPillar.count >= 2 else { return [] }
+        let branchChar = String(dayPillar.suffix(1))
+        let branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+        guard let branchIdx = branches.firstIndex(of: branchChar) else { return [] }
+        guard let palaces = chart.ziwei?["palaces"] as? [[String: Any]] else { return [] }
+        for palace in palaces {
+            if let bi = palace["branch_index"] as? Int, bi == branchIdx {
+                if let stars = palace["stars"] as? [[String: Any]] {
+                    return stars.compactMap { star in
+                        guard let name = star["name"] as? String else { return nil }
+                        let cls = (star["class"] as? String) ?? (star["category"] as? String) ?? ""
+                        if cls.contains("major") || cls.contains("主星") {
+                            return name
+                        }
+                        // Fallback: known fourteen majors by name.
+                        let majors = [
+                            "紫微", "天機", "太陽", "武曲", "天同", "廉貞",
+                            "天府", "太陰", "貪狼", "巨門", "天相", "天梁", "七殺", "破軍",
+                        ]
+                        return majors.contains(name) ? name : nil
+                    }
+                }
+            }
+        }
+        return []
     }
 
     /// 紫微流日 section — shows which natal palace today activates (NS-32 AC2).

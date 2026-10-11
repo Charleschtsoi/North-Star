@@ -39,6 +39,26 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(Set(names).isSubset(of: all))
         XCTAssertTrue(all.contains("morning_ritual_tap"))
         XCTAssertTrue(all.contains("widget_tap"))
+        XCTAssertTrue(all.contains("daily_lesson_open"))
+        XCTAssertTrue(all.contains("daily_lesson_complete"))
+    }
+
+    func testDailyLessonAnalyticsHelpers() {
+        AnalyticsService.shared.trackDailyLessonOpen(
+            lessonId: "stem.壬",
+            kind: "ganzhi",
+            term: "壬"
+        )
+        AnalyticsService.shared.trackDailyLessonComplete(
+            lessonId: "stem.壬",
+            kind: "ganzhi",
+            term: "壬"
+        )
+        XCTAssertEqual(memory.count(of: .dailyLessonOpen), 1)
+        XCTAssertEqual(memory.count(of: .dailyLessonComplete), 1)
+        XCTAssertEqual(memory.events.first?.properties["surface"], "daily")
+        XCTAssertEqual(memory.events.first?.properties["lesson_id"], "stem.壬")
+        XCTAssertEqual(memory.events.last?.properties["term"], "壬")
     }
 
     func testWidgetTapHelper() {

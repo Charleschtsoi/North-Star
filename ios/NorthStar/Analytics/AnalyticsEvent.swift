@@ -28,6 +28,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushOptOut = "push_opt_out"
     /// Home / Lock Screen widget tapped → Daily (NS-62).
     case widgetTap = "widget_tap"
+    /// Daily 「今日一識」 micro-lesson opened / surfaced (NS-64).
+    case dailyLessonOpen = "daily_lesson_open"
+    /// Daily 「今日一識」 primary CTA completed (NS-64).
+    case dailyLessonComplete = "daily_lesson_complete"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -59,6 +63,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushMute24h: return "靜音推播二十四小時"
         case .pushOptOut: return "關閉推播"
         case .widgetTap: return "點擊桌面小工具"
+        case .dailyLessonOpen: return "開啟今日一識"
+        case .dailyLessonComplete: return "完成今日一識"
         }
     }
 }

@@ -2077,7 +2077,16 @@
         "NS-32",
         "NS-40"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyLesson.swift",
+        "ios/NorthStar/Views/DailyLessonCard.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyLessonTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_lesson_ns64.py"
+      ],
       "epic": "10-AI Layer",
       "phase": "Phase 2",
       "priority": "P2",
@@ -2087,7 +2096,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f12618197badce68bbf147025",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-65",
@@ -5948,6 +5957,72 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3f47161f12618172b2fded569157b5cb",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-192",
+      "title": "Onboarding — 「首日只問一次」 first-session secondary-ask budget (push / Apple / widget / friends)",
+      "description": "As a new user who just finished my first 今日指引, I want at most one calm secondary ask in that first session — so I can Allow a morning reminder (or save my chart) without a nag stack of push + Apple + widget + friends sheets killing the wow.",
+      "acceptance": [
+        "Define FirstSessionAskBudget (or equivalent): after first Daily value in the install’s first local day, ≤1 secondary sheet from the set {NS-86, NS-109, NS-96, NS-104}",
+        "Default priority when multiple are eligible: NS-86 → NS-109 → NS-96 → NS-104 (document; product may override once in code comments / flag — no runtime config surface)",
+        "Declining / 「稍後」 on the chosen ask does not immediately show the next ask in the same session",
+        "NS-192 does not call requestAuthorization itself — NS-86 remains the only soft-ask→OS path",
+        "NS-93 still strips mid-flow OS permission; budget only governs post-Daily secondary asks",
+        "Analytics (NS-50): first_session_ask_shown (ask_id), first_session_ask_deferred, first_session_ask_accepted, first_session_ask_suppressed (ask_id, reason=budget)",
+        "QA: guest path; Reduce Motion; VoiceOver; verify NS-86+NS-109 cannot both present before backgrounding"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-109",
+        "NS-96",
+        "NS-104",
+        "NS-78",
+        "NS-92",
+        "NS-93",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f57161f126181d4ad7ce3a8b32d463c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-193",
+      "title": "Onboarding — 「明天會有新一句」 first-session tomorrow seal (finite close → kind anticipation)",
+      "description": "As a new user who just completed my first 今日指引, I want one calm 「明天會有新一句」 seal — so I leave feeling finished and gently curious about tomorrow, without streak pressure or a permission ambush.",
+      "acceptance": [
+        "One-shot seal after first-session Daily complete (NS-78 signal or Stage-A-sufficient close); firstSessionTomorrowSealShown never repeats on later days",
+        "Copy (繁中 primary / EN secondary), e.g. 「今天這樣就夠了。明天會有新的一句指引。」 / \"That's enough for today. Tomorrow brings a new line.\" — agency, never debt",
+        "Primary dismiss 「去過今天」 / \"Go live the day\" returns to calm done Daily / Home — invitation to leave the phone",
+        "If NS-192 budget still open, seal may offer one quiet secondary CTA into the winning ask (default NS-86) — never two CTAs that open different ask sheets",
+        "Ban: streak counts, “day 1 of 7,” broken-flame, “別錯過明天運勢,” medical/financial guarantees, rectification upsells",
+        "Distinct from NS-78 (reusable daily done chrome) — this is onboarding arc closure + tomorrow teaching; may sit above/after NS-78 footer once",
+        "Distinct from NS-140 (evening→morning for returners) and NS-65/180 (welcome-back after gaps)",
+        "Analytics (NS-50): first_session_seal_shown, first_session_seal_dismissed, first_session_seal_to_ask (ask_id nullable)",
+        "QA: Reduce Motion; VoiceOver; seal skipped if user backgrounds before complete; no seal on day 2+"
+      ],
+      "depends_on": [
+        "NS-92",
+        "NS-78",
+        "NS-192",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f57161f1261810c8fd6c04cf32a9553",
       "status": "not_started"
     }
   ]
