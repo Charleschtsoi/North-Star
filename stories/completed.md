@@ -1,3 +1,9 @@
+## NS-64: Daily — 今日一識 micro-lesson curiosity loop
+- Completed: 2026-10-11T16:09:26Z
+- Branch: feat/NS-64 → merged to main (PR #76)
+- Files: `DailyLesson.swift`, `DailyLessonCard.swift`, DailyHomeView, AnalyticsEvent/Service, XCTest + Linux smoke tests
+- Notes: Finite Daily 「今日一識」 card keyed to 流日干支 / 流日星; ≤120 繁中 + EN; 「讀完了」 primary + 「學多一點」→Explore; `daily_lesson_open` / `daily_lesson_complete`. Synced NS-192–193. Notion NS-64 → Done. **7** NS-64 tests green (`tests/test_daily_lesson_ns64.py`).
+
 ## NS-63: Identity greeting — 日主·命宮 personal welcome
 - Completed: 2026-10-10T16:07:47Z
 - Branch: feat/NS-63 → merged to main (PR #75)
