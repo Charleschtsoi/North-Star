@@ -1,3 +1,19 @@
+## 2026-10-11T16:05Z — Daily sync (NS-64 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-64](https://app.notion.com/p/3b57161f12618197badce68bbf147025) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-64 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-64 AC vs backlog:** identical — no AC text updates required
+  - Daily surface shows one lesson card linked to today's 干支 or 流日 star
+  - Lesson length ≤ ~120 繁中 characters + optional EN
+  - Learn more routes to glossary stub or Explore
+  - No autoplay video; finite — exactly one lesson primary CTA
+  - Analytics: `daily_lesson_open`, `daily_lesson_complete`
+- **Files inferred (backlog `files` was empty):** `DailyLesson.swift` + `DailyLessonCard.swift`; wire DailyHomeView; analytics helpers; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-192**, **NS-193** appended
+- **Current story:** NS-64 (depends_on NS-32 ✅ NS-40 ✅)
+- **Notion status:** NS-64 → In progress
+
 ## 2026-10-10T16:05Z — Daily sync (NS-63 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-63](https://app.notion.com/p/3b57161f126181aeb1b5f284f4026206) + Stories DB
