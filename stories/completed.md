@@ -1,3 +1,9 @@
+## NS-65: Re-engagement — kind welcome-back (no shame streaks)
+- Completed: 2026-10-12
+- Branch: feat/NS-65 → merged to main (PR #77)
+- Files: ios/NorthStar/Models/WelcomeBackModel.swift, ios/NorthStar/Views/WelcomeBackSheet.swift, ios/NorthStar/Views/RootView.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/WelcomeBackTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_welcome_back_ns65.py, stories/backlog.json, stories/sync.md
+- Notes: Quiet-period welcome-back sheet (≥2 local days without daily_open); today summary + ≤3 calm highlights; CTA → Daily; no red broken-streak UI; analytics welcome_back_shown / welcome_back_continue. Synced NS-194/195. Notion NS-65 → Done. **7** NS-65 tests green (`tests/test_welcome_back_ns65.py`).
+
 ## NS-64: Daily — 今日一識 micro-lesson curiosity loop
 - Completed: 2026-10-11T16:09:26Z
 - Branch: feat/NS-64 → merged to main (PR #76)
