@@ -32,6 +32,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyLessonOpen = "daily_lesson_open"
     /// Daily 「今日一識」 primary CTA completed (NS-64).
     case dailyLessonComplete = "daily_lesson_complete"
+    /// Welcome-back sheet shown after quiet period (NS-65).
+    case welcomeBackShown = "welcome_back_shown"
+    /// Welcome-back primary CTA → Daily (NS-65).
+    case welcomeBackContinue = "welcome_back_continue"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -65,6 +69,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .widgetTap: return "點擊桌面小工具"
         case .dailyLessonOpen: return "開啟今日一識"
         case .dailyLessonComplete: return "完成今日一識"
+        case .welcomeBackShown: return "顯示歡迎回來"
+        case .welcomeBackContinue: return "繼續今日指引"
         }
     }
 }

@@ -1,3 +1,19 @@
+## 2026-10-12T16:05Z — Daily sync (NS-65 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-65](https://app.notion.com/p/3b57161f1261817d9823f78093690405) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-65 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-65 AC vs backlog:** identical — no AC text updates required
+  - Detect quiet period (no `daily_open` for N days, configurable default 2)
+  - Show welcome-back card: short summary of today's guidance + optional "highlights since you left" (max 3 bullets)
+  - No red broken-streak UI; if streak exists later, loss is soft-worded or omitted in MVP
+  - One primary CTA → today's daily screen
+  - Analytics: `welcome_back_shown`, `welcome_back_continue`
+- **Files inferred (backlog `files` was empty):** `WelcomeBackModel.swift` + `WelcomeBackSheet.swift`; wire RootView/MainTabView; persist last `daily_open` day; analytics helpers; soften Daily streak chrome; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-194**, **NS-195** appended
+- **Current story:** NS-65 (depends_on NS-32 ✅ NS-50 ✅)
+- **Notion status:** NS-65 → In progress
+
 ## 2026-10-11T16:05Z — Daily sync (NS-64 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-64](https://app.notion.com/p/3b57161f12618197badce68bbf147025) + Stories DB

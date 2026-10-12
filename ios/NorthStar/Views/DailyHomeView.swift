@@ -69,6 +69,8 @@ struct DailyHomeView: View {
                 streak = DailyCheckInStore.streak
                 // NS-50 — daily habit open (D7 / DAU retention signal).
                 AnalyticsService.shared.trackDailyOpen(source: "tab")
+                // NS-65 — persist local day of daily_open for quiet-period detection.
+                WelcomeBackPolicy.recordDailyOpen()
                 if let profile, profile.cachedNatalJSON == nil,
                    let natal = NatalBaZiCaster.cast(from: profile) {
                     NatalBaZiCaster.persist(natal, onto: profile)
@@ -355,10 +357,13 @@ struct DailyHomeView: View {
             .opacity(appear ? 1 : 0)
 
             HStack {
-                if streak > 0 {
-                    Text(checkedIn ? "你已經連續回來 \(streak) 天" : "連續紀錄 \(streak) 天")
+                // NS-65 — soft presence only; omit streak chrome after a quiet return
+                // (no red broken-streak UI; MVP omits loss messaging entirely).
+                if streak > 0 && checkedIn && !isQuietReturnDay {
+                    Text("你已經連續回來 \(streak) 天")
                         .font(NorthStarType.caption(12))
                         .foregroundStyle(Color.northStarGold.opacity(0.75))
+                        .accessibilityIdentifier("daily.checkIn.softStreak")
                 }
                 Spacer()
                 Text(environment.chartSyncLabel)
@@ -401,6 +406,11 @@ struct DailyHomeView: View {
         withAnimation(.easeInOut(duration: 0.28)) {
             checkedIn = true
         }
+    }
+
+    /// NS-65 — true when welcome-back was shown for today's return (omit streak line).
+    private var isQuietReturnDay: Bool {
+        WelcomeBackPolicy.shownForReturnDay() == WelcomeBackPolicy.dayKey()
     }
 }
 
