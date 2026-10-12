@@ -167,6 +167,22 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-65 — kind welcome-back sheet after quiet `daily_open` gap.
+    func trackWelcomeBackShown(quietDays: Int) {
+        track(.welcomeBackShown, [
+            "quiet_days": String(quietDays),
+            "threshold": String(WelcomeBackPolicy.defaultQuietDays),
+        ])
+    }
+
+    /// NS-65 — primary CTA 「看看今天」 → Daily.
+    func trackWelcomeBackContinue(quietDays: Int) {
+        track(.welcomeBackContinue, [
+            "quiet_days": String(quietDays),
+            "destination": "daily",
+        ])
+    }
 }
 
 extension Bundle {

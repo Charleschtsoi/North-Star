@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-10T16:05:33Z",
+  "synced_at": "2026-10-12T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB. NS-192–193 appended 2026-10-11 from Notion Stories DB. NS-194–195 appended 2026-10-12 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2113,7 +2113,17 @@
         "NS-32",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/WelcomeBackModel.swift",
+        "ios/NorthStar/Views/WelcomeBackSheet.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/WelcomeBackTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_welcome_back_ns65.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -2122,7 +2132,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f1261817d9823f78093690405",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-66",
@@ -6023,6 +6033,63 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3f57161f1261810c8fd6c04cf32a9553",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-194",
+      "title": "Retention — Lock Screen 「只放一句」 accessory contract (no streak / score rings)",
+      "description": "As someone who glances at my iPhone Lock Screen before unlocking, I want 北辰’s Lock Screen / accessory widgets to show only a calm identity line + today’s one sentence (or 「已收」) — never streak days, score rings, or unread FOMO — so the glance feels like a soft life cue, not a habit report card.",
+      "acceptance": [
+        "Lock Screen accessory families (circular, rectangular, inline as supported) render only identity + one day-bound line, or 「今日已收」 when today’s ritual is complete",
+        "Explicitly omit on Lock Screen: streak integers, heatmap dots, four-score rings/bars, unread badge >0, Live Activities retention chrome",
+        "Incomplete / unread state uses calm parchment/ink typography — never red “missed” or traffic-light guilt",
+        "Day-bound payload respects NS-110 freshness; stale uses NS-166 calm face (not blank guilt)",
+        "Tap → same deep-link contract as NS-62 / NS-181 (finite land); analytics: lockscreen_widget_tap (distinct from widget_tap if useful)",
+        "Snapshot / UI tests cover unread + complete Lock Screen faces; no streak string in accessibility labels",
+        "Tone: 繁中 primary / EN secondary; modern, slightly philosophical"
+      ],
+      "depends_on": [
+        "NS-62"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f67161f12618128b83ac023505c2d07",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-195",
+      "title": "Retention — 「旅途也算今天」 travel/timezone day-bound kindness (no miss guilt)",
+      "description": "As someone who travels across timezones (or hits DST), I want 北辰’s “today” and quiet-hour ritual to follow my lived local day kindly — without telling me I “missed” a morning in another city — so life guidance still feels personal when my clock moves.",
+      "acceptance": [
+        "Daily day-key and widget payload day-key use local YYYY-MM-DD (document in code comment + test)",
+        "Re-entry daysSilent computed from local day keys with DST-safe date diff (no raw ms/86400000)",
+        "On timezone change detected at cold/warm open: optional once-per-shift dismissible banner/line with permission tone; no missed-day count",
+        "Never show home-city “you slept through” / FOMO copy after TZ change",
+        "Crossing midnight while suspended: resume refreshes “today” via existing day-change path (align with NS-113/110)",
+        "Analytics: timezone_shift_kindness_shown, daily_day_key logged as local date string",
+        "Unit tests: eastbound shorten, westbound double-day, DST spring-forward — no false +1 silent day"
+      ],
+      "depends_on": [
+        "NS-110",
+        "NS-65",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f67161f126181a7a0d8d935599bd8be",
       "status": "not_started"
     }
   ]

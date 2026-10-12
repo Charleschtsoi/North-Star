@@ -41,6 +41,17 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("widget_tap"))
         XCTAssertTrue(all.contains("daily_lesson_open"))
         XCTAssertTrue(all.contains("daily_lesson_complete"))
+        XCTAssertTrue(all.contains("welcome_back_shown"))
+        XCTAssertTrue(all.contains("welcome_back_continue"))
+    }
+
+    func testWelcomeBackAnalyticsHelpers() {
+        AnalyticsService.shared.trackWelcomeBackShown(quietDays: 2)
+        AnalyticsService.shared.trackWelcomeBackContinue(quietDays: 2)
+        XCTAssertEqual(memory.count(of: .welcomeBackShown), 1)
+        XCTAssertEqual(memory.count(of: .welcomeBackContinue), 1)
+        XCTAssertEqual(memory.events.first?.properties["quiet_days"], "2")
+        XCTAssertEqual(memory.events.last?.properties["destination"], "daily")
     }
 
     func testDailyLessonAnalyticsHelpers() {
