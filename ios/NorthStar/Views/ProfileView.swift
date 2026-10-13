@@ -10,6 +10,7 @@ struct ProfileView: View {
     @Query(sort: \LocalUserProfile.createdAt) private var profiles: [LocalUserProfile]
     @State private var remindersOn = DailyReminderScheduler.isEnabled
     @State private var eveningWindDownOn = PushCadenceSettings.eveningWindDownEnabled
+    @State private var eveningHour = PushCadenceSettings.eveningHour
     @State private var statusMessage: String?
     @State private var showDingpan = false
     @State private var showBirthEditor = false
@@ -109,21 +110,45 @@ struct ProfileView: View {
                                     Task { await updateReminders(on, profile: profile) }
                                 }
 
-                                // NS-61 — ethical cadence prefs
+                                // NS-61 / NS-66 — evening wind-down opt-in (default OFF)
                                 Toggle(isOn: $eveningWindDownOn) {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text("晚間收心提醒")
+                                        Text("晚間收心")
                                             .font(NorthStarType.body(16, weight: .medium))
                                             .foregroundStyle(Color.northStarParchment)
-                                        Text("晚上 20:00 · 需另開；每天最多兩則")
+                                        Text("預設關閉 · 開啟後每日最多兩則；含晚間反思卡")
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.75))
                                     }
                                 }
                                 .tint(Color.northStarCinnabar)
                                 .disabled(!remindersOn)
+                                .accessibilityIdentifier("profile.eveningWindDown")
                                 .onChange(of: eveningWindDownOn) { _, on in
                                     Task { await updateEveningWindDown(on, profile: profile) }
+                                }
+
+                                if eveningWindDownOn {
+                                    // NS-66 — user-chosen local evening window
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text("晚間提醒時段")
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
+                                        Picker("晚間提醒時段", selection: $eveningHour) {
+                                            ForEach(EveningWindDownLibrary.allowedEveningHours, id: \.self) { hour in
+                                                Text(String(format: "%02d:00", hour)).tag(hour)
+                                            }
+                                        }
+                                        .pickerStyle(.segmented)
+                                        .accessibilityIdentifier("profile.eveningWindow")
+                                        .onChange(of: eveningHour) { _, hour in
+                                            Task { await updateEveningHour(hour, profile: profile) }
+                                        }
+                                        Text("僅在所選時段發送本地提醒 · 計入每日上限")
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                    }
+                                    .padding(.vertical, 4)
                                 }
 
                                 VStack(alignment: .leading, spacing: 4) {
@@ -478,6 +503,16 @@ struct ProfileView: View {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         statusMessage = on ? "已開啟晚間收心（每日最多兩則）" : "已關閉晚間收心"
+    }
+
+    @MainActor
+    private func updateEveningHour(_ hour: Int, profile: LocalUserProfile) async {
+        PushCadenceSettings.eveningHour = hour
+        eveningHour = PushCadenceSettings.eveningHour
+        if remindersOn, eveningWindDownOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        statusMessage = "晚間提醒設為 \(PushCadenceSettings.eveningWindowLabelZh)"
     }
 
     @MainActor

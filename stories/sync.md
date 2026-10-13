@@ -1,3 +1,19 @@
+## 2026-10-13T16:10Z — Daily sync (NS-66 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-66](https://app.notion.com/p/3b57161f126181b7b9cbe91e1b8ab8c1) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-66 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-66 AC vs backlog:** identical — no AC text updates required
+  - Profile toggle: Evening wind-down (default OFF)
+  - Evening card: 1 reflection question + 1 sentence tying to today's dual reading
+  - Optional local notification only if toggle on and within user-chosen window
+  - Counts toward NS-61 daily cap
+  - Save optional private journal note locally (SwiftData) — no social share by default
+- **Files inferred (backlog `files` was empty):** `EveningWindDown.swift` + `EveningJournalEntry.swift` + `EveningWindDownCard.swift`; wire Profile window picker + Daily card; extend PushCadenceSettings/DailyReminderScheduler; analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-196**, **NS-197**, **NS-198**, **NS-199** appended
+- **Current story:** NS-66 (depends_on NS-32 ✅ NS-40 ✅ NS-61 ✅ NS-37 ✅)
+- **Notion status:** NS-66 → In progress
+
 ## 2026-10-12T16:05Z — Daily sync (NS-65 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-65](https://app.notion.com/p/3b57161f1261817d9823f78093690405) + Stories DB

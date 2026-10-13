@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-12T16:05:00Z",
+  "synced_at": "2026-10-13T16:10:40Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB. NS-192–193 appended 2026-10-11 from Notion Stories DB. NS-194–195 appended 2026-10-12 from Notion Stories DB.",
   "stories": [
@@ -2151,7 +2151,20 @@
         "NS-61",
         "NS-37"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/EveningWindDown.swift",
+        "ios/NorthStar/Models/EveningJournalEntry.swift",
+        "ios/NorthStar/Views/EveningWindDownCard.swift",
+        "ios/NorthStar/Services/PushCadenceSettings.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/EveningWindDownTests.swift",
+        "backend/tests/test_evening_wind_down_ns66.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -2160,7 +2173,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181b7b9cbe91e1b8ab8c1",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-67",
@@ -6090,6 +6103,137 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3f67161f126181a7a0d8d935599bd8be",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-196",
+      "title": "Morning — 「開門見句」 cold-open time-to-sentence (cache-first Stage-A ≤3s)",
+      "description": "As someone who opens 北辰 half-awake (cold start or from the morning push), I want 今日一句 to appear within about three seconds — from a warm local cache when the network is slow — so the morning ritual starts with calm usefulness, not a spinner or empty shell.",
+      "acceptance": [
+        "On cold open / morning push deep-link, Stage-A sentence text is visible within ≤3s when a warm same-day cache exists (device local clock / day-key)",
+        "Prefetch or persist Stage-A payload after prior successful Daily fetch / push hydrate; cache key = local dayKey (align NS-113)",
+        "Wrong-day or expired cache is not presented as today’s guidance; fall back to skeleton → fetch → sentence, or offline calm line",
+        "Offline with warm cache: full Stage-A skim works without network; complete flag (NS-78) still local",
+        "Ban: indefinite full-screen spinner, “運勢載入失敗請重試” panic loops, fear FOMO while waiting, paywall before first sentence",
+        "Push deep-link lands Stage-A without flashing unrelated tabs for >1 frame (soft: align NS-77)",
+        "Analytics: morning_time_to_sentence_ms, morning_stage_a_cache_hit (NS-50); no content payloads",
+        "Unit/UI test: warm-cache cold open asserts sentence ≤3s without network"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-113",
+        "NS-77",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f77161f126181db8003c956ab75c694",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-197",
+      "title": "Morning — 「錯過也溫柔」 post-window open without overdue / miss guilt chrome",
+      "description": "As someone who opens 北辰 after the usual morning window (busy commute, slept in, travel), I want today’s guidance to greet me without “you missed morning” / overdue / red-dot pressure, so I can still take a calm finite skim — or leave it — without shame.",
+      "acceptance": [
+        "After local morning window end, first open of an unread day shows Stage-A / Home unread CTA without overdue, missed, or catch-up-guilt chrome",
+        "Ban copy/UI: 「你錯過了今早」「運勢已過期」「斷了連續」「趕快補看」「未完成紅點」 streak meters",
+        "App icon badge does not encode “missed morning” (align NS-170 0/1 ritual semantics — never miss-count)",
+        "If Retention catch-up (NS-65/180) is offered, it is opt-in and never auto-shown as a blocking sheet on post-window morning open",
+        "NS-169 late/weekend tone may apply; it must remain invitation, not reprimand",
+        "Complete vs unread still driven only by NS-78/113 day-key — lateness does not auto-complete or auto-fail the ritual",
+        "Analytics: morning_post_window_open, morning_overdue_chrome_blocked (debug assert 0 in prod); no content payloads",
+        "Snapshot/UI test: post-window unread open has zero overdue strings / red-dot miss affordances"
+      ],
+      "depends_on": [
+        "NS-78",
+        "NS-113",
+        "NS-60",
+        "NS-77",
+        "NS-169"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f77161f12618170a371cd22a30c279f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-198",
+      "title": "Push — 「從設定回來」 Settings-return grant detect + calm confirm (no soft-ask re-fire)",
+      "description": "As someone who previously tapped Don’t Allow and later opens system Settings from 北辰 to turn reminders on, I want the app to notice when I return with permission granted — and calmly confirm the morning ritual — so recovery actually completes instead of silently failing or re-nagging.",
+      "acceptance": [
+        "On scenePhase → .active (and appDidBecomeActive), re-query notification authorization; never cache “denied” across a Settings round-trip",
+        "Detect newly granted after a recovery intent: status was denied (or app recorded settings_recovery_opened) and is now authorized or provisional",
+        "On newly granted: invoke shared post-grant path with NS-156 ACs (≤1 confirm/install; first send waits for next ritual day-key; no welcome blast)",
+        "Never re-fire NS-86 soft-ask or requestAuthorization after Settings return",
+        "If still denied after return: no modal, no badge nag; Profile notifications row stays honest (「系統通知已關閉」 + one Settings CTA only on intentional toggle)",
+        "Analytics (NS-50): settings_recovery_returned, settings_recovery_granted, settings_recovery_still_denied, plus existing NS-156 post-allow events when confirm shows",
+        "QA: kill app mid-Settings; airplane mode; provisional path; bilingual VoiceOver; Reduce Motion"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-156",
+        "NS-34",
+        "NS-75",
+        "NS-87",
+        "NS-61",
+        "NS-128",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f87161f1261810aa44bce27374bf2e8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-199",
+      "title": "Push — 「稍後再問要有理由」 Later soft-ask re-trigger needs new value moment",
+      "description": "As someone who tapped 「稍後」 on the first soft-ask, I want the second ask to appear only after I’ve felt another clear moment of personal guidance — not just because three calendar days passed — so the ask feels earned, not naggy.",
+      "acceptance": [
+        "Soft-ask #1 timing remains NS-86 (after first meaningful 每日 / identity value)",
+        "Soft-ask #2 requires both: daysSinceLastSoftAsk ≥ 3 and newValueMomentSinceDefer == true",
+        "Default newValueMoment signals (document constants): second local-day Daily complete / 「今日已讀」; OR intentional Profile → Notifications visit; OR ritual clock change (NS-87) — pick one primary + optional OR list; ban “any app open”",
+        "Timer alone never shows soft-ask #2; total automatic soft-asks still ≤2 per NS-86",
+        "Later on #2 leaves notDetermined; no further automatic soft-asks (Settings / Profile toggle only thereafter)",
+        "Copy on #2 stays benefit-specific (晨間一句) — never “你一直拒絕” / streak / FOMO",
+        "Analytics (NS-50): soft_ask_value_gate_passed, soft_ask_value_gate_blocked, reuse soft_ask_shown with ask_index",
+        "Respects NS-192 first-session budget (no soft-ask #2 same session as #1)"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-78",
+        "NS-192",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f87161f126181f687ccd95992cf5a2b",
       "status": "not_started"
     }
   ]

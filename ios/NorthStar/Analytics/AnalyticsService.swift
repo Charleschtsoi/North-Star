@@ -183,6 +183,23 @@ final class AnalyticsService {
             "destination": "daily",
         ])
     }
+
+    /// NS-66 — evening wind-down reflection card shown (opt-in).
+    func trackEveningWindDownShown(dayKey: String) {
+        track(.eveningWindDownShown, [
+            "day_key": dayKey,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-66 — private on-device journal note saved (no social share).
+    func trackEveningJournalSaved(dayKey: String) {
+        track(.eveningJournalSaved, [
+            "day_key": dayKey,
+            "surface": "daily",
+            "shared": "false",
+        ])
+    }
 }
 
 extension Bundle {

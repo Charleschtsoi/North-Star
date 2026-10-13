@@ -36,6 +36,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case welcomeBackShown = "welcome_back_shown"
     /// Welcome-back primary CTA → Daily (NS-65).
     case welcomeBackContinue = "welcome_back_continue"
+    /// Evening wind-down card surfaced on Daily (NS-66).
+    case eveningWindDownShown = "evening_wind_down_shown"
+    /// Private evening journal note saved locally (NS-66).
+    case eveningJournalSaved = "evening_journal_saved"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -71,6 +75,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyLessonComplete: return "完成今日一識"
         case .welcomeBackShown: return "顯示歡迎回來"
         case .welcomeBackContinue: return "繼續今日指引"
+        case .eveningWindDownShown: return "顯示晚間收心"
+        case .eveningJournalSaved: return "保存晚間筆記"
         }
     }
 }

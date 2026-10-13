@@ -43,6 +43,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("daily_lesson_complete"))
         XCTAssertTrue(all.contains("welcome_back_shown"))
         XCTAssertTrue(all.contains("welcome_back_continue"))
+        XCTAssertTrue(all.contains("evening_wind_down_shown"))
+        XCTAssertTrue(all.contains("evening_journal_saved"))
+    }
+
+    func testEveningWindDownAnalyticsHelpers() {
+        AnalyticsService.shared.trackEveningWindDownShown(dayKey: "2026-10-13")
+        AnalyticsService.shared.trackEveningJournalSaved(dayKey: "2026-10-13")
+        XCTAssertEqual(memory.count(of: .eveningWindDownShown), 1)
+        XCTAssertEqual(memory.count(of: .eveningJournalSaved), 1)
+        XCTAssertEqual(memory.events.first?.properties["day_key"], "2026-10-13")
+        XCTAssertEqual(memory.events.last?.properties["shared"], "false")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningWindDownShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningJournalSaved))
     }
 
     func testWelcomeBackAnalyticsHelpers() {

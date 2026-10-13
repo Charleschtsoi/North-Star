@@ -100,5 +100,5 @@ struct RootView: View {
         .environmentObject(AppNavigationStore())
         .environmentObject(AppPreferencesStore())
         .environmentObject(ActiveProfileStore())
-        .modelContainer(for: LocalUserProfile.self, inMemory: true)
+        .modelContainer(for: [LocalUserProfile.self, EveningJournalEntry.self], inMemory: true)
 }
