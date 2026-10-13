@@ -13,7 +13,6 @@ from app.services.apns import APNsMessage, get_apns_client
 from app.services.push_cadence import (
     DEFAULT_QUIET_END_HOUR,
     DEFAULT_QUIET_START_HOUR,
-    EVENING_HOUR,
     MORNING_HOUR,
     PUSH_CATEGORY_ID,
     PushSlot,
