@@ -65,9 +65,10 @@ struct NorthStarApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             LocalUserProfile.self,
+            EveningJournalEntry.self, // NS-66 — private evening journal
         ])
-        // v4: calendarKind / birthTimePrecision / isLeapMonth (NS-22).
-        let configuration = ModelConfiguration("northstar-v3", isStoredInMemoryOnly: false)
+        // v5: EveningJournalEntry (NS-66). Prior: calendarKind / birthTimePrecision / isLeapMonth (NS-22).
+        let configuration = ModelConfiguration("northstar-v5", isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {

@@ -47,6 +47,11 @@ struct DailyHomeView: View {
                             // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
                             dailyLessonSection(guidance)
                                 .padding(.top, 28)
+                            // NS-66 — optional evening wind-down (Profile toggle, default OFF).
+                            if PushCadenceSettings.eveningWindDownEnabled {
+                                eveningWindDownSection(guidance, profile: profile)
+                                    .padding(.top, 28)
+                            }
                             categoryPager(guidance)
                                 .padding(.top, 36)
                             yiJi(guidance)
@@ -176,6 +181,25 @@ struct DailyHomeView: View {
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 8)
         .accessibilityIdentifier("dailyLesson.surface.daily")
+    }
+
+    /// NS-66 — evening reflection card when Profile 「晚間收心」 is on.
+    private func eveningWindDownSection(_ guidance: DailyGuidance, profile: LocalUserProfile) -> some View {
+        let content = EveningWindDownLibrary.resolve(guidance: guidance)
+        return EveningWindDownCard(
+            content: content,
+            language: preferences.language,
+            profileId: profile.id,
+            onShown: {
+                AnalyticsService.shared.trackEveningWindDownShown(dayKey: content.dayKey)
+            },
+            onJournalSaved: {
+                AnalyticsService.shared.trackEveningJournalSaved(dayKey: content.dayKey)
+            }
+        )
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 8)
+        .accessibilityIdentifier("eveningWindDown.surface.daily")
     }
 
     /// Major stars sitting in today's 流日 palace (for star-anchored lessons).

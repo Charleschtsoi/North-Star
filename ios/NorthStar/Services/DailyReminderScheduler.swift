@@ -58,21 +58,31 @@ enum DailyReminderScheduler {
     }
 
     private static func scheduleEveningWindDown(profile: LocalUserProfile, relativeTo morning: Date) async {
+        // NS-66 — only when opted in and inside the user-chosen evening window.
+        guard PushCadenceSettings.eveningWindDownEnabled else { return }
         let cal = Calendar.current
         var comps = cal.dateComponents([.year, .month, .day], from: morning)
         comps.hour = PushCadenceSettings.eveningHour
         comps.minute = 0
         comps.second = 0
         guard let evening = cal.date(from: comps) else { return }
-        if PushCadenceSettings.inQuietHours(date: evening) { return }
-        if PushCadenceSettings.isMuted { return }
+        // Re-check with the concrete fire date (quiet hours / mute / hour window).
+        guard EveningWindDownLibrary.mayScheduleLocalNotification(date: evening, calendar: cal)
+        else { return }
 
+        let guidance = DailyGuidanceLibrary.guidance(profile: profile)
+        let reflection = EveningWindDownLibrary.resolve(guidance: guidance, date: evening, calendar: cal)
         let content = UNMutableNotificationContent()
-        content.title = "\(Brand.appName) · 晚間一息"
-        content.body = DailyGuidanceLibrary.notificationBody(for: evening, profile: profile, record: false)
+        content.title = "\(Brand.appName) · 晚間收心"
+        // Prefer the reflection question; fall back to calm dual sentence.
+        content.body = reflection.questionZh
         content.sound = .default
         content.categoryIdentifier = PushCadenceSettings.categoryId
-        content.userInfo = ["northstar_day": dayKey(evening), "slot": "evening"]
+        content.userInfo = [
+            "northstar_day": dayKey(evening),
+            "slot": "evening",
+            "surface": "evening_wind_down",
+        ]
 
         let triggerComps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: evening)
         let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
