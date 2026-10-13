@@ -394,3 +394,9 @@
 - Branch: feat/NS-62 → merged to main (PR #74)
 - Files: ios/NorthStarWidget/**, ios/NorthStar/Widgets/**, entitlements + project.yml, AnalyticsEvent/Service, DailyHomeView, NorthStarApp, WidgetDailyTests, backend/tests/test_widgets_ns62.py, stories sync
 - Notes: WidgetKit small+medium with 日主·命宮 + one-liner; App Group publish from Daily; deep-link `from=widget`; stale 「資料稍歇」; free career-only vs premium four-score strip; `widget_tap`. 20 Linux AC smoke tests green. Synced NS-188/189.
+
+## NS-66: Evening — optional wind-down reflection card
+- Completed: 2026-10-13
+- Branch: feat/NS-66 → merged to main (PR #78)
+- Files: ios/NorthStar/Models/EveningWindDown.swift, EveningJournalEntry.swift, Views/EveningWindDownCard.swift; PushCadenceSettings/DailyReminderScheduler; ProfileView/DailyHomeView/NorthStarApp; Analytics; EveningWindDownTests; backend/tests/test_evening_wind_down_ns66.py; stories sync
+- Notes: Opt-in Profile 「晚間收心」(default OFF) + 19/20/21 window; Daily reflection question + dual-reading sentence; local evening notification gated by toggle/window/cap; private SwiftData journal (no social share). Synced NS-196–199. **6** NS-66 Linux smoke tests green.
