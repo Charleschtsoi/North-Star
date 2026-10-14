@@ -400,3 +400,10 @@
 - Branch: feat/NS-66 → merged to main (PR #78)
 - Files: ios/NorthStar/Models/EveningWindDown.swift, EveningJournalEntry.swift, Views/EveningWindDownCard.swift; PushCadenceSettings/DailyReminderScheduler; ProfileView/DailyHomeView/NorthStarApp; Analytics; EveningWindDownTests; backend/tests/test_evening_wind_down_ns66.py; stories sync
 - Notes: Opt-in Profile 「晚間收心」(default OFF) + 19/20/21 window; Daily reflection question + dual-reading sentence; local evening notification gated by toggle/window/cap; private SwiftData journal (no social share). Synced NS-196–199. **6** NS-66 Linux smoke tests green.
+
+## NS-67: 合盤 — relationship conversation starters
+- Completed: 2026-10-14
+- Branch: feat/NS-67 → merged to main (PR #79)
+- Files: ios/NorthStar/Models/HepanConversationPrompt.swift, HepanConversationPromptCard.swift; MatchHomeView; AnalyticsEvent/Service; HepanConversationPromptTests; backend/tests/test_hepan_conversation_prompts_ns67.py; stories sync
+- Notes: Day-bound 「今日可聊」 prompts from dual 八字×紫微 overlap; optional share (prompt text only); ban list vs bad-match ranking on push/home; analytics `hepan_prompt_view` / `hepan_prompt_share`. **4** NS-67 Linux smoke tests green.
+
