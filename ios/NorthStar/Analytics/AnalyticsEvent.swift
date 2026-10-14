@@ -40,6 +40,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case eveningWindDownShown = "evening_wind_down_shown"
     /// Private evening journal note saved locally (NS-66).
     case eveningJournalSaved = "evening_journal_saved"
+    /// 合盤 「今日可聊」 prompts surfaced on compatibility detail (NS-67).
+    case hepanPromptView = "hepan_prompt_view"
+    /// User shared optional conversation-starter text (NS-67).
+    case hepanPromptShare = "hepan_prompt_share"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -77,6 +81,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .welcomeBackContinue: return "繼續今日指引"
         case .eveningWindDownShown: return "顯示晚間收心"
         case .eveningJournalSaved: return "保存晚間筆記"
+        case .hepanPromptView: return "查看合盤話題"
+        case .hepanPromptShare: return "分享合盤話題"
         }
     }
 }

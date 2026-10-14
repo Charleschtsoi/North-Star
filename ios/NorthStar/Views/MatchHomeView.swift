@@ -7,6 +7,7 @@ import CoreImage.CIFilterBuiltins
 /// permission grants (summary + 八字 and/or 紫微).
 struct MatchHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var preferences: AppPreferencesStore
 
     @State private var usernameDraft = ""
     @State private var addUsername = ""
@@ -21,6 +22,8 @@ struct MatchHomeView: View {
     @State private var busy = false
     @State private var appear = false
     @State private var showPaywall = false
+    /// NS-67 — day-bound 「今日可聊」 prompts for the selected compare result.
+    @State private var conversationBundle: HepanConversationPromptBundle?
 
     var body: some View {
         NavigationStack {
@@ -209,6 +212,7 @@ struct MatchHomeView: View {
                         Button {
                             selectedFriend = friend
                             compareResult = nil
+                            conversationBundle = nil
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
@@ -302,6 +306,29 @@ struct MatchHomeView: View {
                     }
                 }
                 .padding(.top, 8)
+
+                // NS-67 — 「今日可聊」 conversation starters (non-judgmental).
+                if let conversationBundle {
+                    HepanConversationPromptCard(
+                        bundle: conversationBundle,
+                        language: preferences.language,
+                        onView: {
+                            AnalyticsService.shared.trackHepanPromptView(
+                                friendId: conversationBundle.friendId,
+                                category: conversationBundle.category,
+                                dayKey: conversationBundle.dayKey
+                            )
+                        },
+                        onShare: {
+                            AnalyticsService.shared.trackHepanPromptShare(
+                                friendId: conversationBundle.friendId,
+                                category: conversationBundle.category,
+                                dayKey: conversationBundle.dayKey
+                            )
+                        }
+                    )
+                    .accessibilityIdentifier("hepanPrompt.card")
+                }
             }
         }
     }
@@ -426,12 +453,22 @@ struct MatchHomeView: View {
         busy = true
         defer { busy = false }
         do {
-            compareResult = try await environment.apiClient.compareFriend(
+            let result = try await environment.apiClient.compareFriend(
                 CompareFriendRequestBody(
                     friendId: friend.userId,
                     category: selectedCategory.rawValue
                 ),
                 accessToken: token
+            )
+            compareResult = result
+            conversationBundle = HepanConversationPromptLibrary.resolve(
+                compare: result,
+                friendId: friend.userId,
+                friendUsername: friend.username,
+                dayMasterStem: environment.chart.map {
+                    String($0.identity.dayMaster.prefix(1))
+                },
+                mingGongStars: environment.chart?.identity.mingGongStars ?? []
             )
             errorMessage = nil
         } catch {
