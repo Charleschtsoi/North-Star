@@ -45,6 +45,8 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("welcome_back_continue"))
         XCTAssertTrue(all.contains("evening_wind_down_shown"))
         XCTAssertTrue(all.contains("evening_journal_saved"))
+        XCTAssertTrue(all.contains("hepan_prompt_view"))
+        XCTAssertTrue(all.contains("hepan_prompt_share"))
     }
 
     func testEveningWindDownAnalyticsHelpers() {
