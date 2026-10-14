@@ -200,6 +200,26 @@ final class AnalyticsService {
             "shared": "false",
         ])
     }
+
+    /// NS-67 — 「今日可聊」 conversation starters shown on 合盤 detail.
+    func trackHepanPromptView(friendId: String, category: String, dayKey: String) {
+        track(.hepanPromptView, [
+            "friend_id": friendId,
+            "category": category,
+            "day_key": dayKey,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-67 — optional share sheet including prompt text (no scores).
+    func trackHepanPromptShare(friendId: String, category: String, dayKey: String) {
+        track(.hepanPromptShare, [
+            "friend_id": friendId,
+            "category": category,
+            "day_key": dayKey,
+            "surface": "hepan",
+        ])
+    }
 }
 
 extension Bundle {

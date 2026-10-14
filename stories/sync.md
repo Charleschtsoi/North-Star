@@ -1,3 +1,18 @@
+## 2026-10-14T16:03Z — Daily sync (NS-67 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-67](https://app.notion.com/p/3b57161f126181b59400efcf017a77c9) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-67 page last edited:** 2026-08-07T07:42:01.384Z (unchanged)
+- **NS-67 AC vs backlog:** identical — no AC text updates required
+  - Compatibility detail shows 「今日可聊」 / conversation starters grounded in dual-system overlap (non-judgmental)
+  - Copy avoids ranking friends as bad matches in push/home surfaces
+  - Share sheet can include prompt text (optional)
+  - Analytics: `hepan_prompt_view`, `hepan_prompt_share`
+- **Files inferred (backlog `files` was empty):** `HepanConversationPrompt.swift` + `HepanConversationPromptCard.swift`; wire MatchHomeView compare detail; analytics helpers; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** none
+- **Current story:** NS-67 (depends_on NS-35 ✅ NS-36 ✅ NS-40 ✅)
+- **Notion status:** NS-67 → In progress
+
 ## 2026-10-13T16:10Z — Daily sync (NS-66 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-66](https://app.notion.com/p/3b57161f126181b7b9cbe91e1b8ab8c1) + Stories DB
