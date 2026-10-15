@@ -407,3 +407,9 @@
 - Files: ios/NorthStar/Models/HepanConversationPrompt.swift, HepanConversationPromptCard.swift; MatchHomeView; AnalyticsEvent/Service; HepanConversationPromptTests; backend/tests/test_hepan_conversation_prompts_ns67.py; stories sync
 - Notes: Day-bound 「今日可聊」 prompts from dual 八字×紫微 overlap; optional share (prompt text only); ban list vs bad-match ranking on push/home; analytics `hepan_prompt_view` / `hepan_prompt_share`. **4** NS-67 Linux smoke tests green.
 
+
+## NS-68: Explore — 循序命理學堂 (personal layered path)
+- Completed: 2026-10-15
+- Branch: feat/NS-68 → merged to main (PR #80)
+- Files: ExplorePathModule.swift, ExplorePathCard.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExplorePathTests.swift, backend/app/content/explore_path/modules.json, backend/tests/test_explore_path_ns68.py, stories sync/backlog
+- Notes: Fixed progressive path (十二宮→十四主星→日主五行→四化) with my-chart grounding, one unlock/day, 「學完了」 finite end, explore_lesson_* analytics. Stub JSON does not replace NS-47. Synced NS-200/201. **8** Linux smoke tests green.
