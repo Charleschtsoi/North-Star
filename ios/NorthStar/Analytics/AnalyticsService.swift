@@ -220,6 +220,31 @@ final class AnalyticsService {
             "surface": "hepan",
         ])
     }
+
+    /// NS-68 — Explore progressive path lesson opened.
+    func trackExploreLessonOpen(moduleId: String) {
+        track(.exploreLessonOpen, [
+            "module_id": moduleId,
+            "surface": "explore",
+        ])
+    }
+
+    /// NS-68 — 「學完了」 finite complete (no autoplay next).
+    func trackExploreLessonComplete(moduleId: String) {
+        track(.exploreLessonComplete, [
+            "module_id": moduleId,
+            "surface": "explore",
+        ])
+    }
+
+    /// NS-68 — optional 「在命盤上看看」 handoff.
+    func trackExploreLessonToChart(moduleId: String) {
+        track(.exploreLessonToChart, [
+            "module_id": moduleId,
+            "destination": "charts",
+            "surface": "explore",
+        ])
+    }
 }
 
 extension Bundle {

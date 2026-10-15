@@ -1,15 +1,16 @@
 import SwiftUI
 import SwiftData
 
-/// Explore tab — 「問問你的盤」 + 命理學堂 glossary (NS-44 / NS-47).
+/// Explore tab — progressive 循序命理學堂 + 「問問你的盤」 + glossary (NS-68 / NS-44 / NS-47).
 ///
-/// First viewport stays one composition: brand, ask CTA, then academy entry —
-/// not a dashboard of competing modules. Phase 3 易經 stub (NS-52) sits below
-/// as a quiet secondary entry and is never MVP-critical.
+/// First viewport: brand, identity, today's path step, then ask / glossary.
+/// Phase 3 易經 stub (NS-52) stays a quiet secondary entry.
 struct ExploreHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var entitlements: EntitlementStore
+    @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var preferences: AppPreferencesStore
     @Query private var profiles: [LocalUserProfile]
 
     @StateObject private var qaStore = ExploreQAStore(
@@ -17,6 +18,9 @@ struct ExploreHomeView: View {
     )
     @State private var showChat = false
     @State private var appear = false
+    @State private var pathRows: [ExplorePathRow] = ExplorePathProgressStore.rows()
+    @State private var activeLesson: ExplorePathLesson?
+    @State private var showLesson = false
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -28,6 +32,13 @@ struct ExploreHomeView: View {
                     VStack(alignment: .leading, spacing: 28) {
                         header
                         identityLine
+                        ExplorePathCard(
+                            rows: pathRows,
+                            language: preferences.language,
+                            onOpen: openModule
+                        )
+                        .opacity(appear ? 1 : 0)
+                        .offset(y: appear ? 0 : 10)
                         askCard
                         academyCard
                         // Secondary Phase 3 stub — below first-viewport composition.
@@ -45,16 +56,47 @@ struct ExploreHomeView: View {
                     .environmentObject(activeProfileStore)
                     .environmentObject(entitlements)
             }
+            .navigationDestination(isPresented: $showLesson) {
+                if let lesson = activeLesson {
+                    ExploreLessonView(
+                        lesson: lesson,
+                        language: preferences.language,
+                        initiallyCompleted: ExplorePathProgressStore.isCompleted(lesson.id),
+                        onOpen: {
+                            AnalyticsService.shared.trackExploreLessonOpen(moduleId: lesson.id.rawValue)
+                        },
+                        onComplete: {
+                            let dayKey = ExplorePathProgressStore.dayKey()
+                            ExplorePathProgressStore.markCompleted(lesson.id)
+                            _ = ExplorePathProgressStore.syncDailyUnlock(on: dayKey)
+                            pathRows = ExplorePathProgressStore.rows(on: dayKey)
+                            AnalyticsService.shared.trackExploreLessonComplete(moduleId: lesson.id.rawValue)
+                        },
+                        onSeeOnChart: {
+                            AnalyticsService.shared.trackExploreLessonToChart(moduleId: lesson.id.rawValue)
+                            navigation.selectedTab = .charts
+                        }
+                    )
+                }
+            }
             .onAppear {
                 qaStore.configure(
                     client: environment.apiClient,
                     accessTokenProvider: { environment.authSessionStore.bearerToken }
                 )
+                let dayKey = ExplorePathProgressStore.dayKey()
+                pathRows = ExplorePathProgressStore.rows(on: dayKey)
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 Task { await qaStore.refreshQuota() }
             }
         }
         .accessibilityIdentifier("explore.home")
+    }
+
+    private func openModule(_ id: ExplorePathModuleId) {
+        let facts = ExploreChartFacts.from(identity: resolvedIdentity)
+        activeLesson = ExplorePathLibrary.lesson(for: id, facts: facts)
+        showLesson = true
     }
 
     private var header: some View {

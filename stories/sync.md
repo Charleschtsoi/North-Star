@@ -1,3 +1,20 @@
+## 2026-10-15T16:05Z — Daily sync (NS-68 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-68](https://app.notion.com/p/3b57161f126181c48ebfcd0c8ba97a7a) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-68 page last edited:** 2026-08-07T16:02:36.722Z (unchanged)
+- **NS-68 AC vs backlog:** identical — no AC text updates required
+  - Progressive path: 十二宮職掌 → 十四主星性格 → 日主/五行 basics → 四化 intro (fixed v1 order)
+  - My-chart grounding from stored 日主 / 命宮 facts
+  - ≤3 min session; 「學完了」 end; no autoplay next
+  - Max one new module unlock suggestion per calendar day
+  - Analytics: `explore_lesson_open`, `explore_lesson_complete`, `explore_lesson_to_chart`
+  - Stub/MD content OK; does not replace NS-47 CMS
+- **Files inferred (backlog `files` was empty):** `ExplorePathModule.swift` + path/lesson views; wire ExploreHomeView; analytics; XCTest + Linux smoke; `backend/app/content/explore_path/modules.json`
+- **New stories in Notion not in backlog:** **NS-200**, **NS-201** appended
+- **Current story:** NS-68 (depends_on NS-25 ✅)
+- **Notion status:** NS-68 → In progress
+
 ## 2026-10-14T16:03Z — Daily sync (NS-67 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-67](https://app.notion.com/p/3b57161f126181b59400efcf017a77c9) + Stories DB
