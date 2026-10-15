@@ -2226,7 +2226,17 @@
       "depends_on": [
         "NS-25"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ExplorePathModule.swift",
+        "ios/NorthStar/Views/ExplorePathCard.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ExplorePathTests.swift",
+        "backend/app/content/explore_path/modules.json",
+        "backend/tests/test_explore_path_ns68.py"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 2",
       "priority": "P1",
@@ -2237,7 +2247,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181c48ebfcd0c8ba97a7a",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-69",
@@ -6242,6 +6252,68 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3f87161f126181f687ccd95992cf5a2b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-200",
+      "title": "Daily — 「讀完再分享」 soft share chrome after Stage-A skim (not first-viewport interrupt)",
+      "description": "As someone reading today’s guidance, I want the share control to appear after I have actually skimmed today’s lead — so sharing is an optional after-taste, not a first-viewport interrupt that pulls me out of the morning ritual.",
+      "acceptance": [
+        "Unread Daily first viewport: no toolbar/FAB/hero share control above the fold on default phone sizes (align NS-99)",
+        "Soft reveal rule (pick one, document): (A) user scrolls lead fully into view + ≥1s dwell, or (B) marks 「今日已讀」 / Stage-A complete — then show one calm 「分享今日」 control near terminus / below-fold actions",
+        "Reveal is once per local day-key; hiding/ignoring never spawns badges, banners, or “you haven’t shared” copy",
+        "Tap → existing NS-186 preview path (never jump straight to system sheet)",
+        "Post-complete same-day glance (NS-98) may keep a quiet secondary share; still no FOMO countdown / share-to-unlock",
+        "Ban list: no “朋友都在分享”, no timed share windows, no reshare of 忌/緩一緩, no mid-paywall on share chrome",
+        "Analytics (NS-50): daily_share_chrome_reveal, daily_share_chrome_tap, daily_share_chrome_ignored",
+        "UI test: cold open unread Daily → assert share chrome absent in first viewport; after reveal rule → present; Cancel preview → Daily undisturbed"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-103",
+        "NS-173",
+        "NS-186"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3f97161f126181af9162d95306a17565",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-201",
+      "title": "Daily — 「今日不變」 same-day payload stability (no mid-day reshuffle)",
+      "description": "As someone who reopens 每日 later the same day, I want today’s sentence, weather bands, and 宜忌 to stay the same — so guidance feels like a trustworthy notebook page, not a slot that re-rolls when I check again.",
+      "acceptance": [
+        "On first successful Daily payload commit for ritualDayKey, persist canonical snapshot (lead sentence, domain bands, 宜忌 items, provenance ids) to local store",
+        "Subsequent same-day opens / foregrounds / pull-to-refresh read the snapshot — do not re-call AI rewrite or reshuffle meter ranks",
+        "Allowed same-day mutations (document explicitly): NS-130 focus-lens emphasis / why-line selection from existing fields; NS-145 bookmark flag; NS-158 day-carry pick; NS-78 complete flag — not new generated prose",
+        "Network/AI failure after snapshot exists: keep showing snapshot (never blank “Something went wrong” wipe)",
+        "Before first successful paint: calm skeleton OK; once painted, no silent content swap within 500ms of appear",
+        "Day-key rollover (NS-113) clears snapshot → fresh compute; no “yesterday’s card mutated”",
+        "Analytics (NS-50): daily_payload_commit, daily_payload_reuse, daily_payload_blocked_regen",
+        "Test: commit snapshot → force refresh / AI mock returns different text → UI still shows original; next day-key → new text allowed"
+      ],
+      "depends_on": [
+        "NS-113",
+        "NS-32",
+        "NS-74"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/3f97161f126181cebae6d0b7925bc49d",
       "status": "not_started"
     }
   ]

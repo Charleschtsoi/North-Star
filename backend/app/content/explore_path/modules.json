@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "story": "NS-68",
+  "note": "Stub modules for Explore progressive path. Swift ExplorePathLibrary mirrors this until CMS owns long-form copy. Does not replace NS-47 glossary encyclopedia.",
+  "session_minutes_target": 3,
+  "order": [
+    "palace_roles",
+    "major_stars",
+    "day_master_wuxing",
+    "sihua_intro"
+  ],
+  "modules": [
+    {
+      "id": "palace_roles",
+      "title_zh": "十二宮職掌",
+      "title_en": "Twelve palaces",
+      "glossary_key": "ziwei.twelve_palaces",
+      "grounding_template_zh": "你的命宮主星是「{ming_gong}」——十二宮像人生房間，命宮是你坐下的那一間。",
+      "tone": "agency_map_not_verdict"
+    },
+    {
+      "id": "major_stars",
+      "title_zh": "十四主星性格",
+      "title_en": "Fourteen major stars",
+      "glossary_key": "ziwei.fourteen_stars",
+      "grounding_template_zh": "命宮見「{ming_gong}」——十四主星像性格音色，同一顆星在不同宮會換表達。",
+      "tone": "temperament_not_doom"
+    },
+    {
+      "id": "day_master_wuxing",
+      "title_zh": "日主與五行",
+      "title_en": "Day Master & five elements",
+      "glossary_key": "bazi.wuxing",
+      "grounding_template_zh": "你的日主是「{day_master}」——八字以日干為我，五行是節奏不是成績單。",
+      "tone": "identity_coordinates"
+    },
+    {
+      "id": "sihua_intro",
+      "title_zh": "四化入門",
+      "title_en": "Sihua introduction",
+      "glossary_key": "ziwei.sihua",
+      "grounding_template_zh": "日主「{day_master}」· 命宮「{ming_gong}」——四化是飛動的標註，不是威脅信。",
+      "tone": "labels_not_threats"
+    }
+  ],
+  "banned_fragments": [
+    "大凶",
+    "倒霉",
+    "必死",
+    "破財必",
+    "生病",
+    "癌症",
+    "保證獲利",
+    "一定發財",
+    "斷簽",
+    "連續打卡",
+    "錯過就沒了",
+    "你不學會"
+  ],
+  "unlock_policy": {
+    "max_new_unlocks_per_calendar_day": 1,
+    "reread_completed_allowed": true,
+    "autoplay_next": false,
+    "end_cta_zh": "學完了"
+  }
+}

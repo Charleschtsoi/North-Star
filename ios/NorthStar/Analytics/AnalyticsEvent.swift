@@ -44,6 +44,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanPromptView = "hepan_prompt_view"
     /// User shared optional conversation-starter text (NS-67).
     case hepanPromptShare = "hepan_prompt_share"
+    /// Explore path lesson opened (NS-68).
+    case exploreLessonOpen = "explore_lesson_open"
+    /// Explore path lesson marked 「學完了」 (NS-68).
+    case exploreLessonComplete = "explore_lesson_complete"
+    /// Explore lesson secondary CTA → 命盤 (NS-68).
+    case exploreLessonToChart = "explore_lesson_to_chart"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -83,6 +89,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .eveningJournalSaved: return "保存晚間筆記"
         case .hepanPromptView: return "查看合盤話題"
         case .hepanPromptShare: return "分享合盤話題"
+        case .exploreLessonOpen: return "開啟探索小課"
+        case .exploreLessonComplete: return "完成探索小課"
+        case .exploreLessonToChart: return "從探索回到命盤"
         }
     }
 }
