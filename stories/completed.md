@@ -413,3 +413,10 @@
 - Branch: feat/NS-68 → merged to main (PR #80)
 - Files: ExplorePathModule.swift, ExplorePathCard.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExplorePathTests.swift, backend/app/content/explore_path/modules.json, backend/tests/test_explore_path_ns68.py, stories sync/backlog
 - Notes: Fixed progressive path (十二宮→十四主星→日主五行→四化) with my-chart grounding, one unlock/day, 「學完了」 finite end, explore_lesson_* analytics. Stub JSON does not replace NS-47. Synced NS-200/201. **8** Linux smoke tests green.
+
+
+## NS-69: Explore ↔ 命盤 — contextual learn / see-on-chart handoff
+- Completed: 2026-10-16
+- Branch: feat/NS-69 → merged to main (PR #81)
+- Files: ChartExploreHandoff.swift, ChartExploreHandoffStore.swift, GlossaryAcademyView/InterpretationCardLoader/ShenShaSection/BaZiInteractiveChartView, ExploreLessonView/ExploreHomeView/ChartHomeView, NorthStarApp, AnalyticsEvent/Service, ChartExploreHandoffTests.swift, backend/tests/test_chart_explore_handoff_ns69.py, stories sync/backlog
+- Notes: Bidirectional finite handoff via glossary_key; 「了解這個概念」 / 「回到我的盤」; dual nudge once; calm missing stub; analytics chart_to_explore / explore_to_chart / dual_explain_toggle. Synced NS-202/203. **8** Linux smoke tests green.
