@@ -110,11 +110,11 @@ private struct ShenShaDetailSheet: View {
                         .foregroundStyle(Color.northStarParchment.opacity(0.4))
                         .lineSpacing(3)
 
-                    // NS-47: link 神煞 chip sheet into 命理學堂 glossary
+                    // NS-47 / NS-69: 神煞 sheet → Explore learn handoff
                     GlossaryLearnMoreLink(
                         term: hit.kind.rawValue,
                         systemHint: "bazi",
-                        label: "命理學堂 · 學多一點"
+                        label: ChartExploreCatalog.learnCTAZh
                     )
                 }
                 .padding(24)

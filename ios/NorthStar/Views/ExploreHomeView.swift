@@ -11,6 +11,8 @@ struct ExploreHomeView: View {
     @EnvironmentObject private var entitlements: EntitlementStore
     @EnvironmentObject private var navigation: AppNavigationStore
     @EnvironmentObject private var preferences: AppPreferencesStore
+    @EnvironmentObject private var chartSystems: ChartSystemStore
+    @EnvironmentObject private var handoff: ChartExploreHandoffStore
     @Query private var profiles: [LocalUserProfile]
 
     @StateObject private var qaStore = ExploreQAStore(
@@ -21,6 +23,10 @@ struct ExploreHomeView: View {
     @State private var pathRows: [ExplorePathRow] = ExplorePathProgressStore.rows()
     @State private var activeLesson: ExplorePathLesson?
     @State private var showLesson = false
+    /// NS-69 — glossary learn surface opened from chart handoff.
+    @State private var handoffEntryKey: String?
+    @State private var handoffTitleHint: String = ""
+    @State private var showHandoffEntry = false
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -62,6 +68,7 @@ struct ExploreHomeView: View {
                         lesson: lesson,
                         language: preferences.language,
                         initiallyCompleted: ExplorePathProgressStore.isCompleted(lesson.id),
+                        prefersReturnCopy: handoff.pendingChartReturn != nil,
                         onOpen: {
                             AnalyticsService.shared.trackExploreLessonOpen(moduleId: lesson.id.rawValue)
                         },
@@ -73,10 +80,41 @@ struct ExploreHomeView: View {
                             AnalyticsService.shared.trackExploreLessonComplete(moduleId: lesson.id.rawValue)
                         },
                         onSeeOnChart: {
-                            AnalyticsService.shared.trackExploreLessonToChart(moduleId: lesson.id.rawValue)
+                            // Prefer NS-69 restore when a chart bookmark exists.
+                            if handoff.pendingChartReturn != nil {
+                                handoff.returnToChart()
+                            } else {
+                                AnalyticsService.shared.trackExploreLessonToChart(moduleId: lesson.id.rawValue)
+                            }
+                            // Restore chart system from catalog module mapping when possible.
+                            if let term = ChartExploreCatalog.term(forKey: lesson.glossaryKey) {
+                                chartSystems.select(term.chartSystem)
+                            }
                             navigation.selectedTab = .charts
                         }
                     )
+                }
+            }
+            .navigationDestination(isPresented: $showHandoffEntry) {
+                if let key = handoffEntryKey {
+                    GlossaryEntryView(
+                        entryKey: key,
+                        titleHint: handoffTitleHint,
+                        showsReturnToChart: true,
+                        onReturnToChart: {
+                            // Capture system before returnToChart analytics; ChartHome consumes highlight.
+                            let system = handoff.pendingChartReturn?.chartSystem
+                                ?? ChartExploreCatalog.term(forKey: key)?.chartSystem
+                                ?? .ziwei
+                            handoff.returnToChart()
+                            chartSystems.select(system)
+                            showHandoffEntry = false
+                            navigation.selectedTab = .charts
+                        }
+                    )
+                    .environmentObject(environment)
+                    .environmentObject(preferences)
+                    .environmentObject(handoff)
                 }
             }
             .onAppear {
@@ -88,9 +126,29 @@ struct ExploreHomeView: View {
                 pathRows = ExplorePathProgressStore.rows(on: dayKey)
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 Task { await qaStore.refreshQuota() }
+                presentPendingHandoffIfNeeded()
+            }
+            .onChange(of: handoff.pendingLearn?.glossaryKey) { _, _ in
+                presentPendingHandoffIfNeeded()
             }
         }
         .accessibilityIdentifier("explore.home")
+    }
+
+    /// NS-69 — consume chart→Explore learn request (no automatic multi-hop).
+    private func presentPendingHandoffIfNeeded() {
+        guard let request = handoff.consumePendingLearn() else { return }
+        // Prefer NS-68 path module when catalog maps one; else glossary entry.
+        if let moduleId = ChartExploreCatalog.term(forKey: request.glossaryKey)?.exploreModuleId,
+           let pathId = ExplorePathModuleId(rawValue: moduleId) {
+            let facts = ExploreChartFacts.from(identity: resolvedIdentity)
+            activeLesson = ExplorePathLibrary.lesson(for: pathId, facts: facts)
+            showLesson = true
+            return
+        }
+        handoffEntryKey = request.glossaryKey
+        handoffTitleHint = request.titleHint
+        showHandoffEntry = true
     }
 
     private func openModule(_ id: ExplorePathModuleId) {

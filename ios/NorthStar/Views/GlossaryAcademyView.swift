@@ -131,14 +131,21 @@ struct GlossaryAcademyView: View {
     }
 }
 
-/// Single glossary Markdown entry screen.
+/// Single glossary Markdown entry screen (NS-47 + NS-69 return / dual nudge).
 struct GlossaryEntryView: View {
     let entryKey: String
     var titleHint: String = ""
+    /// When true, show 「回到我的盤」 (chart → Explore handoff return).
+    var showsReturnToChart: Bool = false
+    var onReturnToChart: (() -> Void)? = nil
 
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var preferences: AppPreferencesStore
+    @EnvironmentObject private var handoff: ChartExploreHandoffStore
     @State private var entry: GlossaryEntryDTO?
     @State private var loading = true
+    @State private var activeKey: String = ""
+    @State private var dualPartnerKey: String?
 
     var body: some View {
         ZStack {
@@ -159,9 +166,40 @@ struct GlossaryEntryView: View {
                             .lineSpacing(6)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
-                        Text("這則詞條暫時找不到。回命盤再點一次，或稍後重試。")
+                        // Calm stub — never error spam (NS-69).
+                        Text(ChartExploreHandoffL10n.missingStub(language: preferences.language))
                             .font(NorthStarType.body(15))
                             .foregroundStyle(Color.northStarParchment.opacity(0.65))
+                            .accessibilityIdentifier("explore.glossary.missingStub")
+                    }
+
+                    // Optional dual nudge — once per key, user-initiated (NS-69).
+                    if showsReturnToChart, handoff.shouldOfferDualToggle(for: entryKey) {
+                        Button {
+                            if let partner = handoff.toggleDualExplain(for: entryKey) {
+                                dualPartnerKey = partner
+                            }
+                        } label: {
+                            Text(dualToggleLabel)
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarCinnabar.opacity(0.9))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("explore.handoff.dualToggle")
+                    }
+
+                    if showsReturnToChart {
+                        Button {
+                            onReturnToChart?()
+                        } label: {
+                            Text(ChartExploreHandoffL10n.returnCTA(language: preferences.language))
+                                .font(NorthStarType.caption(13))
+                                .foregroundStyle(Color.northStarGold.opacity(0.95))
+                                .underline()
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 8)
+                        .accessibilityIdentifier("explore.handoff.returnToChart")
                     }
                 }
                 .padding(22)
@@ -170,11 +208,28 @@ struct GlossaryEntryView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("explore.glossary.entry")
         .task(id: entryKey) {
-            loading = true
-            let service = GlossaryService(client: environment.apiClient)
-            entry = try? await service.entry(key: entryKey)
-            loading = false
+            activeKey = entryKey
+            dualPartnerKey = nil
+            await loadEntry(key: entryKey)
         }
+        .task(id: dualPartnerKey) {
+            guard let dualPartnerKey else { return }
+            activeKey = dualPartnerKey
+            await loadEntry(key: dualPartnerKey)
+        }
+    }
+
+    private var dualToggleLabel: String {
+        let partner = ChartExploreCatalog.term(forKey: entryKey)?.dualGlossaryKey ?? ""
+        if partner.hasPrefix("bazi.") { return ChartExploreCatalog.dualBaziZh }
+        return ChartExploreCatalog.dualZiweiZh
+    }
+
+    private func loadEntry(key: String) async {
+        loading = true
+        let service = GlossaryService(client: environment.apiClient)
+        entry = try? await service.entry(key: key)
+        loading = false
     }
 
     /// Lightweight Markdown → plain text for SwiftUI Text (no full MD engine).
@@ -200,32 +255,32 @@ struct GlossaryEntryView: View {
     }
 }
 
-/// Chart-tap CTA that opens 命理學堂 for a resolved term (NS-47 AC3).
+/// Chart-tap secondary CTA → Explore learn for a term's `glossary_key` (NS-47 / NS-69).
+///
+/// Single CTA: 「了解這個概念」. Uses tab handoff (not in-sheet NavigationLink)
+/// so Explore can expose 「回到我的盤」 with chart mode + highlight restore.
 struct GlossaryLearnMoreLink: View {
     let term: String
     var systemHint: String? = nil
-    var label: String = "命理學堂 · 學多一點"
+    var label: String = ChartExploreCatalog.learnCTAZh
 
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var chartSystems: ChartSystemStore
+    @EnvironmentObject private var handoff: ChartExploreHandoffStore
+    @Environment(\.dismiss) private var dismiss
     @State private var entryKey: String?
     @State private var ready = false
 
     var body: some View {
         Group {
-            if let entryKey {
-                NavigationLink {
-                    GlossaryEntryView(entryKey: entryKey, titleHint: term)
-                        .environmentObject(environment)
-                } label: {
+            if ready {
+                // Always show one secondary CTA — missing CMS → calm Explore stub.
+                Button(action: openExploreHandoff) {
                     linkLabel
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("chart.glossary.learn_more")
-            } else if ready {
-                // Calm stub when term has no CMS entry yet.
-                Text("命理學堂尚無此詞 · \(term)")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.4))
             } else {
                 Text(label)
                     .font(NorthStarType.caption(12))
@@ -241,7 +296,6 @@ struct GlossaryLearnMoreLink: View {
                let key = resolved.entryKey {
                 entryKey = key
             } else {
-                // Local alias fallback when offline — major stars / palaces.
                 entryKey = Self.localKey(for: term, system: systemHint)
             }
             ready = true
@@ -260,29 +314,27 @@ struct GlossaryLearnMoreLink: View {
         .padding(.top, 4)
     }
 
+    private func openExploreHandoff() {
+        let catalogTerm = ChartExploreCatalog.resolve(
+            displayTerm: term,
+            systemHint: systemHint,
+            glossaryKey: entryKey
+        )
+        let key = catalogTerm?.glossaryKey ?? entryKey ?? "missing.\(term)"
+        let highlight = catalogTerm?.highlight ?? .generic(term)
+        let system = catalogTerm?.chartSystem ?? chartSystems.selected
+        handoff.openExploreFromChart(
+            glossaryKey: key,
+            titleHint: catalogTerm?.titleZh ?? term,
+            chartSystem: system,
+            highlight: highlight,
+            offersDualNudge: catalogTerm?.offersDualNudge ?? false
+        )
+        dismiss()
+        navigation.selectedTab = .explore
+    }
+
     static func localKey(for term: String, system: String?) -> String? {
-        let t = term.trimmingCharacters(in: .whitespacesAndNewlines)
-        let stars: Set<String> = [
-            "紫微", "天機", "太陽", "武曲", "天同", "廉貞",
-            "天府", "太陰", "貪狼", "巨門", "天相", "天梁", "七殺", "破軍",
-        ]
-        let palaces: Set<String> = [
-            "命宮", "兄弟", "夫妻", "子女", "財帛", "疾厄",
-            "遷移", "交友", "官祿", "事業", "田宅", "福德", "父母",
-        ]
-        if stars.contains(t) { return "ziwei.star.\(t)" }
-        if t == "事業" { return "ziwei.palace.官祿" }
-        if palaces.contains(t) {
-            return "ziwei.palace.\(t)"
-        }
-        if system == "bazi" {
-            let shishen: Set<String> = [
-                "比肩", "劫財", "食神", "傷官", "偏財", "正財",
-                "七殺", "正官", "偏印", "正印",
-            ]
-            if shishen.contains(t) { return "bazi.shishen" }
-            return "bazi.shensha"
-        }
-        return nil
+        ChartExploreCatalog.localKey(for: term, system: system)
     }
 }

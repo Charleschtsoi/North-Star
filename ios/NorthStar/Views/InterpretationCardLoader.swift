@@ -41,11 +41,11 @@ struct InterpretationCardLoader: View {
                     .lineSpacing(5)
                     .accessibilityIdentifier("ziwei.interpretation.text")
             }
-            // NS-47: chart tap → 命理學堂 glossary entry
+            // NS-47 / NS-69: chart tap → Explore learn (single secondary CTA)
             GlossaryLearnMoreLink(
                 term: glossaryTerm,
                 systemHint: "ziwei",
-                label: "命理學堂 · 學多一點"
+                label: ChartExploreCatalog.learnCTAZh
             )
         }
         .padding(.top, 6)

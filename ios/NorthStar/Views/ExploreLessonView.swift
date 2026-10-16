@@ -10,6 +10,8 @@ struct ExploreLessonView: View {
     let onOpen: () -> Void
     let onComplete: () -> Void
     let onSeeOnChart: () -> Void
+    /// When true, CTA reads 「回到我的盤」 (NS-69 restore path).
+    var prefersReturnCopy: Bool = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var completed: Bool
@@ -19,6 +21,7 @@ struct ExploreLessonView: View {
         lesson: ExplorePathLesson,
         language: AppPreferencesStore.Language = .zhHant,
         initiallyCompleted: Bool = false,
+        prefersReturnCopy: Bool = false,
         onOpen: @escaping () -> Void,
         onComplete: @escaping () -> Void,
         onSeeOnChart: @escaping () -> Void
@@ -26,10 +29,18 @@ struct ExploreLessonView: View {
         self.lesson = lesson
         self.language = language
         self.initiallyCompleted = initiallyCompleted
+        self.prefersReturnCopy = prefersReturnCopy
         self.onOpen = onOpen
         self.onComplete = onComplete
         self.onSeeOnChart = onSeeOnChart
         _completed = State(initialValue: initiallyCompleted)
+    }
+
+    private var returnLabel: String {
+        if prefersReturnCopy {
+            return ChartExploreHandoffL10n.returnCTA(language: language)
+        }
+        return ExplorePathL10n.string(ExplorePathKeys.seeOnChart, language: language)
     }
 
     var body: some View {
@@ -80,15 +91,15 @@ struct ExploreLessonView: View {
                     .disabled(completed)
                     .accessibilityIdentifier("exploreLesson.doneCTA")
 
-                    // Optional peek on 命盤 — secondary, user-initiated.
+                    // Optional peek / return to 命盤 — secondary, user-initiated (NS-68 / NS-69).
                     Button(action: handleSeeOnChart) {
-                        Text(ExplorePathL10n.string(ExplorePathKeys.seeOnChart, language: language))
+                        Text(returnLabel)
                             .font(NorthStarType.caption(13))
                             .foregroundStyle(Color.northStarGold.opacity(0.9))
                             .underline()
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("exploreLesson.seeOnChart")
+                    .accessibilityIdentifier(prefersReturnCopy ? "explore.handoff.returnToChart" : "exploreLesson.seeOnChart")
                 }
                 .padding(.horizontal, 22)
                 .padding(.top, 16)
