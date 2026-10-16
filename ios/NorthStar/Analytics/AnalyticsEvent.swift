@@ -50,6 +50,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreLessonComplete = "explore_lesson_complete"
     /// Explore lesson secondary CTA → 命盤 (NS-68).
     case exploreLessonToChart = "explore_lesson_to_chart"
+    /// Chart detail sheet CTA → Explore learn surface (NS-69).
+    case chartToExplore = "chart_to_explore"
+    /// Explore 「回到我的盤」 restores chart mode + highlight (NS-69).
+    case exploreToChart = "explore_to_chart"
+    /// Dual-system explain toggle 「八字怎麼說 / 紫微怎麼說」 (NS-69; once per key).
+    case dualExplainToggle = "dual_explain_toggle"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -92,6 +98,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreLessonOpen: return "開啟探索小課"
         case .exploreLessonComplete: return "完成探索小課"
         case .exploreLessonToChart: return "從探索回到命盤"
+        case .chartToExplore: return "從命盤了解概念"
+        case .exploreToChart: return "回到我的盤"
+        case .dualExplainToggle: return "切換雙盤解說"
         }
     }
 }

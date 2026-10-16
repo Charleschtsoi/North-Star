@@ -11,9 +11,12 @@ struct ChartHomeView: View {
     @EnvironmentObject private var chartSystems: ChartSystemStore
     @EnvironmentObject private var entitlements: EntitlementStore
     @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var handoff: ChartExploreHandoffStore
     @Query private var profiles: [LocalUserProfile]
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
+    /// NS-69 — highlight id restored from Explore 「回到我的盤」.
+    @State private var restoredHighlight: ChartHighlightTarget?
     @StateObject private var crossAnalysisStore = CrossAnalysisStore(
         client: APIClient(baseURL: URL(string: "http://127.0.0.1:8000")!)
     )
@@ -68,6 +71,12 @@ struct ChartHomeView: View {
                             DualIdentityCard(identity: dualIdentity, appear: appear)
                             crossAnalysisEntry(identity: dualIdentity)
                         }
+                        if let restoredHighlight {
+                            Text("回到焦點 · \(restoredHighlight.id)")
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarGold)
+                                .accessibilityIdentifier("chart.handoff.highlight")
+                        }
                         if let chart = environment.chart {
                             ChartSystemSegmentedControl(store: chartSystems)
                             chartSystemContent(chart)
@@ -95,8 +104,17 @@ struct ChartHomeView: View {
                 lastBirthFingerprint = birthFingerprint
                 // NS-50 — land on 命盤 counts as chart_view for the active system.
                 chartSystems.trackCurrentChartView()
+                applyPendingChartReturn()
                 if let profile {
                     await environment.syncChartIfPossible(for: profile)
+                }
+            }
+            .onChange(of: handoff.pendingChartReturn?.glossaryKey) { _, _ in
+                applyPendingChartReturn()
+            }
+            .onChange(of: navigation.selectedTab) { _, tab in
+                if tab == .charts {
+                    applyPendingChartReturn()
                 }
             }
             .onChange(of: birthFingerprint) { _, newValue in
@@ -113,6 +131,13 @@ struct ChartHomeView: View {
                 Task { await environment.applyBirthDataChange(on: profile) }
             }
         }
+    }
+
+    /// NS-69 — restore chart mode + highlight after Explore handoff.
+    private func applyPendingChartReturn() {
+        guard let context = handoff.consumeChartReturn() else { return }
+        chartSystems.select(context.chartSystem)
+        restoredHighlight = context.highlight
     }
 
     /// NS-45 — entry to premium 雙盤對讀 under the identity card.

@@ -59,6 +59,8 @@ struct NorthStarApp: App {
     @StateObject private var navigation = AppNavigationStore()
     /// NS-27 — 八字/紫微 selection lives for the app session (not disk).
     @StateObject private var chartSystems = ChartSystemStore()
+    /// NS-69 — Explore ↔ 命盤 contextual handoff (session-scoped).
+    @StateObject private var chartExploreHandoff = ChartExploreHandoffStore()
     @StateObject private var preferences = AppPreferencesStore()
     @StateObject private var activeProfileStore = ActiveProfileStore()
 
@@ -83,6 +85,7 @@ struct NorthStarApp: App {
                 .environmentObject(appEnvironment.entitlementStore)
                 .environmentObject(navigation)
                 .environmentObject(chartSystems)
+                .environmentObject(chartExploreHandoff)
                 .environmentObject(preferences)
                 .environmentObject(activeProfileStore)
                 .preferredColorScheme(preferences.appearance.colorScheme)

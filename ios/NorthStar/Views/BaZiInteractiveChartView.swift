@@ -153,9 +153,17 @@ struct BaZiInteractiveChartView: View {
 
     private var dayMasterLine: some View {
         let strength = dayMasterStrengthLabelZh ?? pattern.strength.labelZh
-        return Text("日主氣象  ·  \(natal.dayMasterLabelZh)  ·  \(strength)")
-            .font(NorthStarType.body(15))
-            .foregroundStyle(Color.northStarParchment)
+        return VStack(alignment: .leading, spacing: 8) {
+            Text("日主氣象  ·  \(natal.dayMasterLabelZh)  ·  \(strength)")
+                .font(NorthStarType.body(15))
+                .foregroundStyle(Color.northStarParchment)
+            // NS-69 — pillar / 日主 secondary CTA to Explore.
+            GlossaryLearnMoreLink(
+                term: "日主",
+                systemHint: "bazi",
+                label: ChartExploreCatalog.learnCTAZh
+            )
+        }
     }
 
     // MARK: - 大運 + 流年/流月 drill-down

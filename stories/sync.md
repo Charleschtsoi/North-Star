@@ -1,3 +1,21 @@
+## 2026-10-16T16:05Z — Daily sync (NS-69 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-69](https://app.notion.com/p/3b57161f126181df8d68f474bde6ec18) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-69 page last edited:** 2026-08-07T16:02:36.722Z (unchanged)
+- **NS-69 AC vs backlog:** identical — no AC text updates required
+  - Chart detail sheets: single secondary CTA 「了解這個概念」 for term `glossary_key`
+  - Explore: 「回到我的盤」 restores prior chart mode + highlight
+  - Stable glossary_key; missing content → calm stub
+  - Dual nudge once: 「八字怎麼說 / 紫微怎麼說」 (not a push)
+  - No automatic multi-hop
+  - Analytics: `chart_to_explore`, `explore_to_chart`, `dual_explain_toggle`
+- **Files inferred (backlog `files` was empty):** ChartExploreHandoff + HandoffStore; wire GlossaryLearnMoreLink / Explore / ChartHome / analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-202**, **NS-203** appended
+- **Current story:** NS-69 (depends_on NS-28 ✅ NS-29 ✅ NS-38 ✅)
+- **Notion status:** NS-69 → In progress
+
+
 ## 2026-10-15T16:05Z — Daily sync (NS-68 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-68](https://app.notion.com/p/3b57161f126181c48ebfcd0c8ba97a7a) + Stories DB

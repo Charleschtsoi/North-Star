@@ -2266,7 +2266,22 @@
         "NS-29",
         "NS-38"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ChartExploreHandoff.swift",
+        "ios/NorthStar/Navigation/ChartExploreHandoffStore.swift",
+        "ios/NorthStar/Views/GlossaryAcademyView.swift",
+        "ios/NorthStar/Views/InterpretationCardLoader.swift",
+        "ios/NorthStar/Views/ShenShaSection.swift",
+        "ios/NorthStar/Views/BaZiInteractiveChartView.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ChartExploreHandoffTests.swift",
+        "backend/tests/test_chart_explore_handoff_ns69.py"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 2",
       "priority": "P2",
@@ -2275,7 +2290,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b57161f126181df8d68f474bde6ec18",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-70",
@@ -6314,6 +6329,71 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3f97161f126181cebae6d0b7925bc49d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-202",
+      "title": "合盤 — 「收回邀請」 sender withdraw pending invite (end limbo · no FOMO)",
+      "description": "As someone who sent a 北辰 合盤 invite, I want a calm 「收回邀請」 that ends a still-pending invite — so an accidental send, a changed mind, or a no-contact boundary does not leave me (or them) stuck in limbo until expiry.",
+      "acceptance": [
+        "Inviter pending UI lists each outstanding invite with equal-agency actions: 等待中 (status) / 收回邀請 (terminal withdraw)",
+        "收回邀請 shows a calm confirm sheet (Cancel / Confirm equal weight); on confirm, invite → withdrawn (distinct from declined / expired / accepted)",
+        "Token/deeplink immediately rejects Accept; no 八字/紫微 score ever computed for that token",
+        "Silent to invitee by default: no push, no “對方收回邀請” shame sheet; if invitee opens the old link, show quiet closed copy (e.g. 「這次邀請已結束」)",
+        "Inviter pending row disappears or maps to closed without unread FOMO badges / red dots",
+        "Re-invite cooldown: same inviter→invitee pair cannot mint a new invite for ≥24h after withdraw",
+        "Analytics (NS-50): hepan_invite_withdrawn — no growth hack that optimizes against withdraw rate",
+        "QA: withdraw after accept fails (use NS-146); withdraw after decline/expire is no-op; concurrent invitee Accept races resolve server-side"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-160",
+        "NS-146",
+        "NS-35",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3fa7161f12618152912bf36e964f99c6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-203",
+      "title": "合盤 — 「這句可以跳過」 talk-starter pass (no score · no guilt)",
+      "description": "As someone looking at a 合盤 conversation starter with a friend, I want a calm 「先跳過」 that skips today’s line without explanation — so guidance stays useful when I’m ready, and never grades our friendship for skipping.",
+      "acceptance": [
+        "Talk-starter surfaces (NS-174 day-bound required; NS-67 if present) expose equal-agency 先跳過 — not buried in overflow only",
+        "Skip requires no reason picker, no “are you sure your friendship is okay?” confirm; optional light confirm only if accidental tap rate is high in QA",
+        "Same local day-key: skipped card does not reappear on reopen for that friendship; no mid-day forced replacement line",
+        "Friend is never notified of skip; no unread / “they passed” social badge",
+        "Copy stays agency: e.g. 「今天先這樣」 — never “你錯過了合盤” / streak break / fate warning",
+        "Analytics (NS-50): hepan_talk_passed (friendship_id hashed) — do not use pass rate as a guilt re-engagement trigger",
+        "QA: skip then share same day blocked; skip does not revoke friendship (NS-146); Home 「今日可看」 respects passed state without FOMO substitute card"
+      ],
+      "depends_on": [
+        "NS-174",
+        "NS-67",
+        "NS-118",
+        "NS-188",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fa7161f126181f7af0de59a91a9ac07",
       "status": "not_started"
     }
   ]

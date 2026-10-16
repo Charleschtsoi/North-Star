@@ -245,6 +245,43 @@ final class AnalyticsService {
             "surface": "explore",
         ])
     }
+
+    /// NS-69 — chart detail secondary CTA → Explore learn.
+    func trackChartToExplore(glossaryKey: String, chartSystem: String) {
+        track(.chartToExplore, [
+            "glossary_key": glossaryKey,
+            "chart_system": chartSystem,
+            "surface": "chart",
+            "destination": "explore",
+        ])
+    }
+
+    /// NS-69 — Explore 「回到我的盤」.
+    func trackExploreToChart(
+        glossaryKey: String,
+        chartSystem: String? = nil,
+        highlightKind: String? = nil,
+        highlightId: String? = nil
+    ) {
+        var props: [String: String] = [
+            "glossary_key": glossaryKey,
+            "surface": "explore",
+            "destination": "charts",
+        ]
+        if let chartSystem { props["chart_system"] = chartSystem }
+        if let highlightKind { props["highlight_kind"] = highlightKind }
+        if let highlightId { props["highlight_id"] = highlightId }
+        track(.exploreToChart, props)
+    }
+
+    /// NS-69 — dual explain toggle (once per key; not a push).
+    func trackDualExplainToggle(glossaryKey: String, side: String) {
+        track(.dualExplainToggle, [
+            "glossary_key": glossaryKey,
+            "side": side,
+            "surface": "explore",
+        ])
+    }
 }
 
 extension Bundle {
