@@ -420,3 +420,10 @@
 - Branch: feat/NS-69 → merged to main (PR #81)
 - Files: ChartExploreHandoff.swift, ChartExploreHandoffStore.swift, GlossaryAcademyView/InterpretationCardLoader/ShenShaSection/BaZiInteractiveChartView, ExploreLessonView/ExploreHomeView/ChartHomeView, NorthStarApp, AnalyticsEvent/Service, ChartExploreHandoffTests.swift, backend/tests/test_chart_explore_handoff_ns69.py, stories sync/backlog
 - Notes: Bidirectional finite handoff via glossary_key; 「了解這個概念」 / 「回到我的盤」; dual nudge once; calm missing stub; analytics chart_to_explore / explore_to_chart / dual_explain_toggle. Synced NS-202/203. **8** Linux smoke tests green.
+
+## NS-70: Retention — intentional Pause ritual (agency mute)
+- Completed: 2026-10-17
+- Branch: feat/NS-70 → merged to main (PR #82)
+- Files: GuidancePause.swift, GuidancePauseSheet.swift, ProfileView/RootView, DailyReminderScheduler, EveningWindDown, WidgetDailyPayload/Publisher, DailyGuidanceWidget, Analytics, APIClient, PushNotificationService; backend push_cadence/dispatch/schemas/api; test_guidance_pause_ns70.py, GuidancePauseTests.swift; stories sync/backlog
+- Notes: Profile 暫停每日指引 (3/7/14/自訂); suppress morning+evening while paused; 「暫停至」+提早恢復; resume → NS-65 welcome; widget 「暫停中」; pause_until API; analytics pause_*; no subscription/chart delete. Synced NS-204/205. **9** Linux smoke tests green.
+

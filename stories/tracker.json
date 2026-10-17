@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-70",
-  "status": "in_progress",
+  "current_story": "NS-71",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -371,11 +371,16 @@
       "id": "NS-69",
       "completed_at": "2026-10-16T16:10:45Z",
       "branch": "feat/NS-69"
+    },
+    {
+      "id": "NS-70",
+      "completed_at": "2026-10-17T16:10:50Z",
+      "branch": "feat/NS-70"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-10-17T16:10:00Z",
-  "last_completed": "NS-69",
-  "note": "NS-70 in progress — intentional Pause ritual",
-  "updated_at": "2026-10-17T16:10:00Z"
+  "last_sync_at": "2026-10-17T16:10:50Z",
+  "last_completed": "NS-70",
+  "note": "NS-70 completed; next NS-71",
+  "updated_at": "2026-10-17T16:10:50Z"
 }
