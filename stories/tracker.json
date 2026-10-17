@@ -1,6 +1,6 @@
 {
   "current_story": "NS-70",
-  "status": "not_started",
+  "status": "in_progress",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -374,8 +374,8 @@
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-10-16T16:10:45Z",
+  "last_sync_at": "2026-10-17T16:10:00Z",
   "last_completed": "NS-69",
-  "note": "NS-69 completed; next NS-70",
-  "updated_at": "2026-10-16T16:10:45Z"
+  "note": "NS-70 in progress — intentional Pause ritual",
+  "updated_at": "2026-10-17T16:10:00Z"
 }

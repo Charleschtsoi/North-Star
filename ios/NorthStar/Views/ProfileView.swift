@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 struct ProfileView: View {
     @EnvironmentObject private var environment: AppEnvironment
@@ -17,6 +18,9 @@ struct ProfileView: View {
     @State private var editorProfile: LocalUserProfile?
     @State private var showAddChart = false
     @State private var showPaywall = false
+    @State private var showPauseSheet = false
+    @State private var pauseStatusLabel: String? = GuidancePauseSettings.statusLabelZh()
+    @State private var isGuidancePaused = GuidancePauseSettings.isPaused
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -161,6 +165,60 @@ struct ProfileView: View {
                                 }
                                 .padding(.vertical, 6)
                                 .accessibilityIdentifier("profile.quietHours")
+
+                                // NS-70 — intentional Pause ritual (agency mute)
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(GuidancePauseSettings.string(
+                                        GuidancePauseSettings.KeysL10n.title,
+                                        language: preferences.language
+                                    ))
+                                    .font(NorthStarType.body(16, weight: .medium))
+                                    .foregroundStyle(Color.northStarParchment)
+
+                                    if isGuidancePaused, let pauseStatusLabel {
+                                        Text(pauseStatusLabel)
+                                            .font(NorthStarType.caption(13))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.9))
+                                            .accessibilityIdentifier("profile.pauseStatus")
+
+                                        Button {
+                                            Task { await resumePauseEarly(profile: profile) }
+                                        } label: {
+                                            Text(GuidancePauseSettings.string(
+                                                GuidancePauseSettings.KeysL10n.earlyResume,
+                                                language: preferences.language
+                                            ))
+                                            .font(NorthStarType.body(15, weight: .medium))
+                                            .foregroundStyle(Color.northStarCinnabar)
+                                        }
+                                        .accessibilityIdentifier("profile.pauseEarlyResume")
+                                    } else {
+                                        Text(GuidancePauseSettings.string(
+                                            GuidancePauseSettings.KeysL10n.subtitle,
+                                            language: preferences.language
+                                        ))
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                        .fixedSize(horizontal: false, vertical: true)
+
+                                        Button {
+                                            showPauseSheet = true
+                                        } label: {
+                                            Text(preferences.language == .en ? "Choose a pause" : "選擇暫停時長")
+                                                .font(NorthStarType.body(15, weight: .medium))
+                                                .foregroundStyle(Color.northStarParchment)
+                                                .frame(maxWidth: .infinity)
+                                                .padding(.vertical, 12)
+                                                .overlay(
+                                                    Rectangle()
+                                                        .stroke(Color.northStarGold.opacity(0.45), lineWidth: 1)
+                                                )
+                                        }
+                                        .accessibilityIdentifier("profile.pauseOpen")
+                                    }
+                                }
+                                .padding(.vertical, 6)
+                                .accessibilityIdentifier("profile.guidancePause")
                             }
 
                             section("已存命盤") {
@@ -364,10 +422,124 @@ struct ProfileView: View {
                 SoftPaywallView(highlight: .fullTimelines)
                     .environmentObject(entitlements)
             }
+            .sheet(isPresented: $showPauseSheet) {
+                GuidancePauseSheet(
+                    isPaused: isGuidancePaused,
+                    statusLabel: pauseStatusLabel,
+                    onStartDays: { days in
+                        guard let profile else { return }
+                        Task { await startPause(days: days, profile: profile) }
+                    },
+                    onStartCustom: { date in
+                        guard let profile else { return }
+                        Task { await startPause(until: date, profile: profile) }
+                    },
+                    onResumeEarly: {
+                        guard let profile else { return }
+                        Task { await resumePauseEarly(profile: profile) }
+                    }
+                )
+                .environmentObject(preferences)
+            }
+            .onAppear {
+                refreshPauseStatus()
+            }
             .task {
                 await entitlements.refresh()
             }
         }
+    }
+
+    private func refreshPauseStatus() {
+        _ = GuidancePauseSettings.consumeAutoExpiryIfNeeded()
+        isGuidancePaused = GuidancePauseSettings.isPaused
+        pauseStatusLabel = GuidancePauseSettings.statusLabelZh()
+    }
+
+    @MainActor
+    private func startPause(days: Int, profile: LocalUserProfile) async {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        let until = GuidancePauseSettings.startPause(days: days, identityLine: identity)
+        AnalyticsService.shared.trackPauseStarted(days: days, until: until)
+        await PushNotificationService.syncPause(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken,
+            pauseUntil: until
+        )
+        // Clear pending morning/evening locals while paused.
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: [
+                DailyReminderScheduler.notificationID,
+                DailyReminderScheduler.eveningNotificationID,
+            ]
+        )
+        republishWidget(profile: profile)
+        refreshPauseStatus()
+        statusMessage = GuidancePauseSettings.statusLabelZh() ?? "已暫停每日指引"
+    }
+
+    @MainActor
+    private func startPause(until endDate: Date, profile: LocalUserProfile) async {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        let until = GuidancePauseSettings.startPause(until: endDate, identityLine: identity)
+        AnalyticsService.shared.trackPauseStarted(days: nil, until: until)
+        await PushNotificationService.syncPause(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken,
+            pauseUntil: until
+        )
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: [
+                DailyReminderScheduler.notificationID,
+                DailyReminderScheduler.eveningNotificationID,
+            ]
+        )
+        republishWidget(profile: profile)
+        refreshPauseStatus()
+        statusMessage = GuidancePauseSettings.statusLabelZh() ?? "已暫停每日指引"
+    }
+
+    @MainActor
+    private func resumePauseEarly(profile: LocalUserProfile) async {
+        GuidancePauseSettings.resumeEarly()
+        AnalyticsService.shared.trackPauseEarlyResume()
+        AnalyticsService.shared.trackPauseEnded(reason: "early_resume")
+        await PushNotificationService.clearPause(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken
+        )
+        if remindersOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        republishWidget(profile: profile)
+        refreshPauseStatus()
+        statusMessage = "已提早恢復每日指引"
+    }
+
+    @MainActor
+    private func republishWidget(profile: LocalUserProfile) {
+        let guidance = DailyGuidanceLibrary.guidance(
+            profile: profile,
+            cachedChart: environment.chart
+        )
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        WidgetDailyPublisher.publish(
+            guidance: guidance,
+            identity: identity,
+            isPremium: environment.entitlementStore.isPremium
+        )
     }
 
     @MainActor

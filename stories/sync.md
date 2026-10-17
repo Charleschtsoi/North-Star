@@ -1,3 +1,21 @@
+## 2026-10-17T16:05Z — Daily sync (NS-70 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-70](https://app.notion.com/p/3b67161f1261818a8041ea5e0194667a) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-70 page last edited:** 2026-08-08T16:03:26.150Z (unchanged)
+- **NS-70 AC vs backlog:** identical — no AC text updates required
+  - Profile: 暫停每日指引 with 3天 / 7天 / 14天 / 自訂結束日
+  - Suppress morning remote + evening local while paused; no guilt pings
+  - Status 「暫停至 {date}」 + 提早恢復
+  - Resume → NS-65-style welcome; no broken-streak chrome
+  - Widget paused state OR last calm identity line
+  - Analytics: pause_started / pause_ended / pause_early_resume
+  - Pause does not cancel subscription or delete chart data
+- **Files inferred (backlog `files` was empty):** GuidancePause + sheet; Profile/Root/scheduler/evening/widget/analytics; backend pause_until + POST /push/pause; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-204**, **NS-205** appended
+- **Current story:** NS-70 (depends_on NS-37 ✅ NS-61 ✅ NS-34 ✅)
+- **Notion status:** NS-70 → In progress
+
 ## 2026-10-16T16:05Z — Daily sync (NS-69 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-69](https://app.notion.com/p/3b57161f126181df8d68f474bde6ec18) + Stories DB

@@ -16,10 +16,12 @@ enum WidgetDailyPublisher {
         isPremium: Bool,
         date: Date = .now,
         store: WidgetDailyStore = WidgetDailyStore(),
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        isPaused: Bool = GuidancePauseSettings.isPaused
     ) -> WidgetDailyPayload {
         let day = WidgetDailyStore.calendarDay(for: date, calendar: calendar)
         let yiHeadline: String? = {
+            if isPaused { return nil }
             if let first = guidance.doList.first, !first.isEmpty {
                 return "宜 · \(first)"
             }
@@ -30,16 +32,29 @@ enum WidgetDailyPublisher {
         }
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime]
+        let resolvedIdentity: String = {
+            if isPaused {
+                if let kept = GuidancePauseSettings.lastIdentityLine?
+                    .trimmingCharacters(in: .whitespacesAndNewlines), !kept.isEmpty {
+                    return kept
+                }
+            }
+            return (identity?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap {
+                $0.isEmpty ? nil : $0
+            } ?? WidgetDailyCopy.emptyIdentityZh
+        }()
+        if !isPaused, let identity, !identity.isEmpty {
+            GuidancePauseSettings.lastIdentityLine = identity
+        }
         let payload = WidgetDailyPayload(
             calendarDay: day,
-            identity: (identity?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap {
-                $0.isEmpty ? nil : $0
-            } ?? WidgetDailyCopy.emptyIdentityZh,
-            oneLiner: guidance.headline,
+            identity: resolvedIdentity,
+            oneLiner: isPaused ? WidgetDailyCopy.pausedOneLinerZh : guidance.headline,
             yiJiHeadline: yiHeadline,
-            scoreCategories: categories,
+            scoreCategories: isPaused ? [] : categories,
             isPremium: isPremium,
-            publishedAt: formatter.string(from: date)
+            publishedAt: formatter.string(from: date),
+            isPaused: isPaused
         )
         _ = store.save(payload)
         reloadTimelines()

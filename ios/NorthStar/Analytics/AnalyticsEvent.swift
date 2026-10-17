@@ -56,6 +56,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreToChart = "explore_to_chart"
     /// Dual-system explain toggle 「八字怎麼說 / 紫微怎麼說」 (NS-69; once per key).
     case dualExplainToggle = "dual_explain_toggle"
+    /// Intentional Pause started from Profile (NS-70).
+    case pauseStarted = "pause_started"
+    /// Pause ended (auto expiry or early resume) (NS-70).
+    case pauseEnded = "pause_ended"
+    /// User tapped 提早恢復 while Pause was active (NS-70).
+    case pauseEarlyResume = "pause_early_resume"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -101,6 +107,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .chartToExplore: return "從命盤了解概念"
         case .exploreToChart: return "回到我的盤"
         case .dualExplainToggle: return "切換雙盤解說"
+        case .pauseStarted: return "開始暫停指引"
+        case .pauseEnded: return "結束暫停指引"
+        case .pauseEarlyResume: return "提早恢復指引"
         }
     }
 }

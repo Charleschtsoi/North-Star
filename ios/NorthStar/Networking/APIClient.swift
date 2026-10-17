@@ -223,6 +223,43 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// NS-70 — intentional Pause until ISO timestamp (suppress remote morning push).
+    func pausePush(
+        accessToken: String,
+        pauseUntil: String,
+        reason: String? = nil
+    ) async throws -> PausePushResponse {
+        let url = baseURL.appending(path: "push/pause")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(
+            PausePushRequest(pauseUntil: pauseUntil, reason: reason)
+        )
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(PausePushResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    /// NS-70 — clear Pause on early resume (does not cancel subscription).
+    func resumePushPause(accessToken: String) async throws -> PausePushResponse {
+        let url = baseURL.appending(path: "push/pause/resume")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(PausePushResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
 
     // MARK: - 命理學堂 glossary (NS-47)
 

@@ -27,14 +27,21 @@ struct RootView: View {
         .preferredColorScheme(preferences.appearance.colorScheme)
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, let profile = onboarded else { return }
+            // NS-70 — auto-end Pause when window elapses; queue kind welcome.
+            if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
+                AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
+            }
             Task {
                 await DailyReminderScheduler.refreshIfNeeded(profile: profile)
             }
-            // NS-65 — kind welcome-back after quiet period (once per return day).
+            // NS-65 / NS-70 — kind welcome-back after quiet period or Pause resume.
             evaluateWelcomeBack(profile: profile)
         }
         .onAppear {
             guard let profile = onboarded else { return }
+            if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
+                AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
+            }
             evaluateWelcomeBack(profile: profile)
         }
         .sheet(isPresented: $showWelcomeBack, onDismiss: {
@@ -54,15 +61,18 @@ struct RootView: View {
         }
     }
 
-    /// NS-65 — detect quiet `daily_open` gap and present catch-up sheet once.
+    /// NS-65 / NS-70 — quiet-gap or post-Pause kind welcome (never broken-streak chrome).
     private func evaluateWelcomeBack(profile: LocalUserProfile) {
-        guard WelcomeBackPolicy.evaluate() else { return }
+        let fromPause = GuidancePauseSettings.consumePendingWelcome()
+        let fromQuiet = WelcomeBackPolicy.evaluate()
+        guard fromPause || fromQuiet else { return }
+
         let todayKey = WelcomeBackPolicy.dayKey()
         let lastOpen = WelcomeBackPolicy.lastDailyOpenDay() ?? todayKey
         let quietDays = WelcomeBackPolicy.daysBetween(
             lastOpenDayKey: lastOpen,
             todayKey: todayKey
-        ) ?? WelcomeBackPolicy.defaultQuietDays
+        ) ?? (fromPause ? 1 : WelcomeBackPolicy.defaultQuietDays)
 
         let guidance = DailyGuidanceLibrary.guidance(
             profile: profile,

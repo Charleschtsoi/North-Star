@@ -157,10 +157,13 @@ enum EveningWindDownLibrary {
         calendar: Calendar = .current,
         eveningEnabled: Bool = PushCadenceSettings.eveningWindDownEnabled,
         eveningHour: Int = PushCadenceSettings.eveningHour,
-        isMuted: Bool = PushCadenceSettings.isMuted
+        isMuted: Bool = PushCadenceSettings.isMuted,
+        isPaused: Bool = GuidancePauseSettings.isPaused
     ) -> Bool {
         guard eveningEnabled else { return false }
         guard !isMuted else { return false }
+        // NS-70 — intentional Pause suppresses evening wind-down locals.
+        guard !isPaused else { return false }
         guard allowedEveningHours.contains(eveningHour) else { return false }
         if PushCadenceSettings.inQuietHours(date: date, calendar: calendar) {
             return false

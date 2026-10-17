@@ -282,6 +282,33 @@ final class AnalyticsService {
             "surface": "explore",
         ])
     }
+
+    /// NS-70 — intentional Pause started (finite agency mute).
+    func trackPauseStarted(days: Int?, until: Date) {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        var props: [String: String] = [
+            "pause_until": formatter.string(from: until),
+            "surface": "profile",
+        ]
+        if let days { props["days"] = String(days) }
+        track(.pauseStarted, props)
+    }
+
+    /// NS-70 — Pause ended (auto expiry or after early resume).
+    func trackPauseEnded(reason: String) {
+        track(.pauseEnded, [
+            "reason": reason,
+            "surface": "profile",
+        ])
+    }
+
+    /// NS-70 — one-tap 提早恢復.
+    func trackPauseEarlyResume() {
+        track(.pauseEarlyResume, [
+            "surface": "profile",
+        ])
+    }
 }
 
 extension Bundle {
