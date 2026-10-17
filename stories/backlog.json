@@ -2311,7 +2311,27 @@
         "NS-61",
         "NS-34"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/GuidancePause.swift",
+        "ios/NorthStar/Views/GuidancePauseSheet.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Models/EveningWindDown.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPayload.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPublisher.swift",
+        "ios/NorthStarWidget/DailyGuidanceWidget.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/GuidancePauseTests.swift",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/app/schemas/push.py",
+        "backend/app/api/push.py",
+        "backend/tests/test_guidance_pause_ns70.py"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 2",
       "priority": "P2",
@@ -2320,7 +2340,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b67161f1261818a8041ea5e0194667a",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-71",
@@ -6394,6 +6414,61 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3fa7161f126181f7af0de59a91a9ac07",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-204",
+      "title": "Explore — 「為何這篇」 transparent why-this-lesson (care, not surveillance)",
+      "description": "As someone opening 探索 and seeing a suggested micro-lesson or 「今日盤語」 doorway, I want a calm one-line 「為何這篇」 that names why this appeared for me — so personalization feels like care I can trust, not a mysterious feed pushing me to study.",
+      "acceptance": [
+        "Explore hub suggestion surfaces (path next step, adjacent nudge, 今日盤語 promote-to-lesson) include a one-line 「為何這篇」 from a closed enum of plain reasons (today guidance term / natal identity / prior lesson adjacency / user-saved term) — never free-form AI scare copy",
+        "Why line is optional-expand or always visible but ≤1 sentence; 繁中 primary / English secondary",
+        "Skip / 「先不要」 dismisses the suggestion for today without red badge, streak loss, or “you’re falling behind” copy",
+        "Distinct from NS-191 (doorway source of day’s terms), NS-121 (adjacent pick), NS-177 (budget cap), NS-134 (jargon disclosure)",
+        "No surveillance framing (“we noticed you ignored…”) and no FOMO countdown on unread lessons",
+        "Analytics: explore_why_shown / explore_why_open / explore_suggestion_skip"
+      ],
+      "depends_on": [
+        "NS-177"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3fb7161f126181928ae4ef8a4f61bd8d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-205",
+      "title": "Explore — 「找這個詞」 calm glossary lookup (type-to-find · finite card)",
+      "description": "As someone who heard a 八字/紫微 term in Daily, from a friend, or offline and want to understand it now, I want a calm 「找這個詞」 lookup on Explore — type or paste a short query, get a finite glossary card — so curiosity does not die into an infinite curriculum scroll.",
+      "acceptance": [
+        "Explore exposes 「找這個詞」 search (SwiftUI) over local/glossary index from NS-47; supports 繁中 term + common alias; debounce; max useful results ≤8 then stop",
+        "Selecting a result opens existing finite explain sheet (NS-95/NS-134/NS-149 patterns) — one card, clear close, no autoplay next lesson",
+        "Empty / no-match: calm copy + optional link to NS-120 finite Q&A — no “you should learn X first” guilt path",
+        "Search does not open an infinite related-feed, trending topics, or ad/upsell marketplace",
+        "Distinct from NS-191 (day-sourced rail), NS-95 (inline Daily chips), NS-94 (first-open natal landing), NS-163 (system spaced revisit)",
+        "Respects NS-177: full micro-lesson CTA from a result counts toward daily budget; peek-only glossary card may be exempt per NS-177 rules",
+        "Analytics: explore_term_search / explore_term_search_open / explore_term_search_empty"
+      ],
+      "depends_on": [
+        "NS-47"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fb7161f1261813bb212decb561caa80",
       "status": "not_started"
     }
   ]

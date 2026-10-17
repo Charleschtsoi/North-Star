@@ -187,6 +187,39 @@ enum PushNotificationService {
             NSLog("POST /push/mute failed: \(error.localizedDescription)")
         }
     }
+
+    /// NS-70 — sync intentional Pause end to backend (suppress remote morning push).
+    static func syncPause(
+        apiClient: APIClient,
+        accessToken: String?,
+        pauseUntil: Date
+    ) async {
+        guard let accessToken else { return }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        do {
+            _ = try await apiClient.pausePush(
+                accessToken: accessToken,
+                pauseUntil: formatter.string(from: pauseUntil),
+                reason: "profile_pause"
+            )
+        } catch {
+            NSLog("POST /push/pause failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// NS-70 — clear Pause on early resume (does not cancel subscription).
+    static func clearPause(
+        apiClient: APIClient,
+        accessToken: String?
+    ) async {
+        guard let accessToken else { return }
+        do {
+            _ = try await apiClient.resumePushPause(accessToken: accessToken)
+        } catch {
+            NSLog("POST /push/pause/resume failed: \(error.localizedDescription)")
+        }
+    }
 }
 
 // MARK: - API payloads (NS-34 / NS-61)
@@ -250,6 +283,7 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
     let quietHoursStart: String?
     let quietHoursEnd: String?
     let muteUntil: String?
+    let pauseUntil: String?
     let optOutReason: String?
 
     enum CodingKeys: String, CodingKey {
@@ -260,6 +294,7 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
         case quietHoursStart = "quiet_hours_start"
         case quietHoursEnd = "quiet_hours_end"
         case muteUntil = "mute_until"
+        case pauseUntil = "pause_until"
         case optOutReason = "opt_out_reason"
     }
 
@@ -272,7 +307,28 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
         quietHoursStart = try c.decodeIfPresent(String.self, forKey: .quietHoursStart)
         quietHoursEnd = try c.decodeIfPresent(String.self, forKey: .quietHoursEnd)
         muteUntil = try c.decodeIfPresent(String.self, forKey: .muteUntil)
+        pauseUntil = try c.decodeIfPresent(String.self, forKey: .pauseUntil)
         optOutReason = try c.decodeIfPresent(String.self, forKey: .optOutReason)
+    }
+}
+
+struct PausePushRequest: Encodable, Sendable {
+    let pauseUntil: String
+    let reason: String?
+
+    enum CodingKeys: String, CodingKey {
+        case pauseUntil = "pause_until"
+        case reason
+    }
+}
+
+struct PausePushResponse: Decodable, Equatable, Sendable {
+    let pauseUntil: String?
+    let dailyPushEnabled: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case pauseUntil = "pause_until"
+        case dailyPushEnabled = "daily_push_enabled"
     }
 }
 

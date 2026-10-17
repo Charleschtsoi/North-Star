@@ -14,6 +14,8 @@ from app.schemas.push import (
     DeviceRegistrationResponse,
     MutePushRequest,
     MutePushResponse,
+    PausePushRequest,
+    PausePushResponse,
     PushPreferencesRequest,
     PushPreferencesResponse,
 )
@@ -23,6 +25,7 @@ from app.services.push_cadence import (
     format_hour,
     mute_until_iso,
     parse_hour,
+    pause_until_iso,
 )
 from app.services.push_dispatch import MemoryPushDeviceRepository, normalize_timezone
 
@@ -52,6 +55,7 @@ def _prefs_response(target) -> PushPreferencesResponse:
         quiet_hours_start=format_hour(target.quiet_hours_start),
         quiet_hours_end=format_hour(target.quiet_hours_end),
         mute_until=target.mute_until,
+        pause_until=target.pause_until,
         opt_out_reason=target.opt_out_reason,
     )
 
@@ -100,6 +104,7 @@ def get_preferences(
             quiet_hours_start=format_hour(DEFAULT_QUIET_START_HOUR),
             quiet_hours_end=format_hour(DEFAULT_QUIET_END_HOUR),
             mute_until=None,
+            pause_until=None,
             opt_out_reason=None,
         )
     return _prefs_response(target)
@@ -180,5 +185,75 @@ def mute_pushes(
     return MutePushResponse(
         mute_until=until,
         duration=body.duration,
+        daily_push_enabled=target.daily_push_enabled,
+    )
+
+
+@router.post(
+    "/pause",
+    response_model=PausePushResponse,
+    summary="Start intentional Pause (NS-70 agency mute)",
+)
+def start_pause(
+    body: PausePushRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryPushDeviceRepository, Depends(get_push_device_repo)],
+) -> PausePushResponse:
+    """Finite Pause overlay — suppresses morning + evening pushes; keeps opt-in."""
+    if body.duration is None and not body.pause_until:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Provide duration (3d/7d/14d) or pause_until",
+        )
+    try:
+        until = pause_until_iso(duration=body.duration, until=body.pause_until)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+    target = repo.set_preferences(
+        user_id=user.id,
+        pause_until=until,
+    )
+    if target is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No APNs device registered — call PUT /push/device first",
+        )
+    logger.info(
+        "push_pause_started user=%s until=%s reason=%s",
+        user.id,
+        until,
+        body.reason,
+    )
+    return PausePushResponse(
+        pause_until=until,
+        daily_push_enabled=target.daily_push_enabled,
+    )
+
+
+@router.post(
+    "/pause/resume",
+    response_model=PausePushResponse,
+    summary="Early resume from intentional Pause (NS-70)",
+)
+def resume_pause(
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryPushDeviceRepository, Depends(get_push_device_repo)],
+) -> PausePushResponse:
+    """Clear Pause without cancelling subscription or deleting chart data."""
+    target = repo.set_preferences(
+        user_id=user.id,
+        clear_pause=True,
+    )
+    if target is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No APNs device registered — call PUT /push/device first",
+        )
+    logger.info("push_pause_ended user=%s reason=early_resume", user.id)
+    return PausePushResponse(
+        pause_until=None,
         daily_push_enabled=target.daily_push_enabled,
     )

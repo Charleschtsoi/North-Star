@@ -30,7 +30,9 @@ enum DailyReminderScheduler {
         ])
 
         guard isEnabled else { return }
+        // NS-61 short mute OR NS-70 intentional Pause — both suppress locals.
         if PushCadenceSettings.isMuted { return }
+        if GuidancePauseSettings.isPaused { return }
 
         await MainActor.run {
             PushNotificationService.registerEthicalCategories()

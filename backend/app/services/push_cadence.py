@@ -39,6 +39,13 @@ MUTE_DURATIONS: dict[str, timedelta] = {
     "7d": timedelta(days=7),
 }
 
+# NS-70 intentional Pause presets (distinct from short mute actions).
+PAUSE_DURATIONS: dict[str, timedelta] = {
+    "3d": timedelta(days=3),
+    "7d": timedelta(days=7),
+    "14d": timedelta(days=14),
+}
+
 # Notification action identifiers (iOS UNNotificationAction) — keep in sync with Swift.
 MUTE_24H_ACTION = "MUTE_24H"
 MUTE_7D_ACTION = "MUTE_7D"
@@ -115,12 +122,12 @@ def in_quiet_hours(
     return hour >= start or hour < end
 
 
-def is_muted(mute_until: str | None, when: datetime) -> bool:
-    """True when ``mute_until`` (ISO-8601) is still in the future."""
-    if not mute_until:
+def _until_active(until_iso: str | None, when: datetime) -> bool:
+    """True when an ISO-8601 expiry timestamp is still in the future."""
+    if not until_iso:
         return False
     try:
-        until = datetime.fromisoformat(mute_until.replace("Z", "+00:00"))
+        until = datetime.fromisoformat(until_iso.replace("Z", "+00:00"))
     except ValueError:
         return False
     if until.tzinfo is None:
@@ -130,12 +137,53 @@ def is_muted(mute_until: str | None, when: datetime) -> bool:
     return when < until
 
 
+def is_muted(mute_until: str | None, when: datetime) -> bool:
+    """True when ``mute_until`` (ISO-8601) is still in the future."""
+    return _until_active(mute_until, when)
+
+
+def is_paused(pause_until: str | None, when: datetime) -> bool:
+    """True when intentional Pause (NS-70) is still active."""
+    return _until_active(pause_until, when)
+
+
 def mute_until_iso(duration: str, *, now: datetime | None = None) -> str:
     """Compute mute expiry ISO for ``24h`` / ``7d`` (UTC)."""
     key = duration.strip().lower()
     delta = MUTE_DURATIONS.get(key)
     if delta is None:
         raise ValueError(f"unsupported mute duration: {duration}")
+    base = now or datetime.now(timezone.utc)
+    if base.tzinfo is None:
+        base = base.replace(tzinfo=timezone.utc)
+    return (base + delta).astimezone(timezone.utc).isoformat()
+
+
+def pause_until_iso(
+    *,
+    duration: str | None = None,
+    until: str | None = None,
+    now: datetime | None = None,
+) -> str:
+    """Compute Pause expiry ISO from a preset (``3d``/``7d``/``14d``) or absolute ``until``.
+
+    Does not cancel subscription or delete chart data — prefs overlay only (NS-70).
+    """
+    if until:
+        # Validate / normalize absolute timestamp.
+        try:
+            parsed = datetime.fromisoformat(until.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError(f"invalid pause_until: {until}") from exc
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc).isoformat()
+    if not duration:
+        raise ValueError("pause requires duration or until")
+    key = duration.strip().lower()
+    delta = PAUSE_DURATIONS.get(key)
+    if delta is None:
+        raise ValueError(f"unsupported pause duration: {duration}")
     base = now or datetime.now(timezone.utc)
     if base.tzinfo is None:
         base = base.replace(tzinfo=timezone.utc)
@@ -169,10 +217,13 @@ def may_send_slot(
     when: datetime,
     quiet_start_hour: int = DEFAULT_QUIET_START_HOUR,
     quiet_end_hour: int = DEFAULT_QUIET_END_HOUR,
+    pause_until: str | None = None,
 ) -> tuple[bool, str]:
     """Decide whether a slot may fire. Returns (allowed, skip_reason)."""
     if not daily_push_enabled:
         return False, "opted_out"
+    if is_paused(pause_until, when):
+        return False, "paused"
     if is_muted(mute_until, when):
         return False, "muted"
     quiet = QuietHours(start_hour=quiet_start_hour, end_hour=quiet_end_hour)
@@ -209,6 +260,7 @@ __all__ = [
     "MUTE_24H_ACTION",
     "MUTE_7D_ACTION",
     "MUTE_DURATIONS",
+    "PAUSE_DURATIONS",
     "PUSH_CATEGORY_ID",
     "PushSlot",
     "QuietHours",
@@ -216,10 +268,12 @@ __all__ = [
     "format_hour",
     "in_quiet_hours",
     "is_muted",
+    "is_paused",
     "local_hour",
     "may_send_slot",
     "mute_until_iso",
     "parse_hour",
+    "pause_until_iso",
     "sends_on_day",
     "slot_hour",
 ]

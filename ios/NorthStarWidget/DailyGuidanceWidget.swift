@@ -117,6 +117,12 @@ struct DailyGuidanceWidgetView: View {
 
     private func smallFace(_ payload: WidgetDailyPayload) -> some View {
         VStack(alignment: .leading, spacing: 8) {
+            if payload.isPaused {
+                Text(WidgetDailyCopy.pausedBadgeZh)
+                    .font(.system(size: 12, weight: .medium, design: .serif))
+                    .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
+                    .lineLimit(1)
+            }
             Text(payload.identity)
                 .font(.system(size: 12, weight: .medium, design: .serif))
                 .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
@@ -139,7 +145,7 @@ struct DailyGuidanceWidgetView: View {
         )
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(WidgetDailyCopy.brandZh)
+                Text(payload.isPaused ? WidgetDailyCopy.pausedBadgeZh : WidgetDailyCopy.brandZh)
                     .font(.system(size: 13, weight: .semibold, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                 Spacer()
@@ -152,7 +158,8 @@ struct DailyGuidanceWidgetView: View {
                 .font(.system(size: 17, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(2)
-            if WidgetScorePolicy.showsScoreStrip(isPremium: payload.isPremium, categories: payload.scoreCategories) {
+            if !payload.isPaused,
+               WidgetScorePolicy.showsScoreStrip(isPremium: payload.isPremium, categories: payload.scoreCategories) {
                 HStack(spacing: 12) {
                     ForEach(scores) { cat in
                         VStack(alignment: .leading, spacing: 2) {

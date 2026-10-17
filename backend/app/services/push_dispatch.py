@@ -98,6 +98,7 @@ class PushTarget:
     quiet_hours_start: int = DEFAULT_QUIET_START_HOUR
     quiet_hours_end: int = DEFAULT_QUIET_END_HOUR
     mute_until: str | None = None
+    pause_until: str | None = None
     morning_sent_on: str | None = None
     evening_sent_on: str | None = None
     opt_out_reason: str | None = None
@@ -139,6 +140,8 @@ class PushDeviceRepository(Protocol):
         quiet_hours_end: int | None = None,
         mute_until: str | None = None,
         clear_mute: bool = False,
+        pause_until: str | None = None,
+        clear_pause: bool = False,
         opt_out_reason: str | None = None,
     ) -> PushTarget | None: ...
 
@@ -197,6 +200,7 @@ class MemoryPushDeviceRepository:
             ),
             quiet_hours_end=existing.quiet_hours_end if existing else quiet_hours_end,
             mute_until=existing.mute_until if existing else None,
+            pause_until=existing.pause_until if existing else None,
             morning_sent_on=existing.morning_sent_on if existing else None,
             evening_sent_on=existing.evening_sent_on if existing else None,
             opt_out_reason=existing.opt_out_reason if existing else None,
@@ -218,12 +222,21 @@ class MemoryPushDeviceRepository:
         quiet_hours_end: int | None = None,
         mute_until: str | None = None,
         clear_mute: bool = False,
+        pause_until: str | None = None,
+        clear_pause: bool = False,
         opt_out_reason: str | None = None,
     ) -> PushTarget | None:
         token = self._by_user.get(user_id)
         if not token:
             return None
         current = self._by_token[token]
+        next_pause: str | None
+        if clear_pause:
+            next_pause = None
+        elif pause_until is not None:
+            next_pause = pause_until
+        else:
+            next_pause = current.pause_until
         updated = replace(
             current,
             daily_push_enabled=(
@@ -245,6 +258,7 @@ class MemoryPushDeviceRepository:
                 current.quiet_hours_end if quiet_hours_end is None else quiet_hours_end
             ),
             mute_until=None if clear_mute else (mute_until if mute_until is not None else current.mute_until),
+            pause_until=next_pause,
             opt_out_reason=(
                 opt_out_reason
                 if opt_out_reason is not None
@@ -352,6 +366,7 @@ def dispatch_timezone_pushes(
             evening_wind_down_enabled=target.evening_wind_down_enabled,
             daily_push_enabled=target.daily_push_enabled,
             mute_until=target.mute_until,
+            pause_until=target.pause_until,
             timezone_name=target.timezone,
             when=when,
             quiet_start_hour=target.quiet_hours_start,

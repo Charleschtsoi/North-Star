@@ -59,6 +59,7 @@ class PushPreferencesResponse(BaseModel):
     quiet_hours_start: str = "22:00"
     quiet_hours_end: str = "07:00"
     mute_until: str | None = None
+    pause_until: str | None = None
     opt_out_reason: str | None = None
 
 
@@ -72,4 +73,23 @@ class MutePushRequest(BaseModel):
 class MutePushResponse(BaseModel):
     mute_until: str
     duration: Literal["24h", "7d"]
+    daily_push_enabled: bool = True
+
+
+class PausePushRequest(BaseModel):
+    """Intentional Pause ritual (NS-70) — finite agency mute overlay."""
+
+    duration: Literal["3d", "7d", "14d"] | None = Field(
+        default=None,
+        description="Preset Pause length (3 / 7 / 14 days).",
+    )
+    pause_until: str | None = Field(
+        default=None,
+        description="Absolute ISO-8601 end (自訂結束日); mutually exclusive with duration.",
+    )
+    reason: str | None = Field(default=None, max_length=128)
+
+
+class PausePushResponse(BaseModel):
+    pause_until: str | None = None
     daily_push_enabled: bool = True
