@@ -427,3 +427,9 @@
 - Files: GuidancePause.swift, GuidancePauseSheet.swift, ProfileView/RootView, DailyReminderScheduler, EveningWindDown, WidgetDailyPayload/Publisher, DailyGuidanceWidget, Analytics, APIClient, PushNotificationService; backend push_cadence/dispatch/schemas/api; test_guidance_pause_ns70.py, GuidancePauseTests.swift; stories sync/backlog
 - Notes: Profile 暫停每日指引 (3/7/14/自訂); suppress morning+evening while paused; 「暫停至」+提早恢復; resume → NS-65 welcome; widget 「暫停中」; pause_until API; analytics pause_*; no subscription/chart delete. Synced NS-204/205. **9** Linux smoke tests green.
 
+
+## NS-71: Retention — long-gap episodic re-entry (14+ days)
+- Completed: 2026-10-18
+- Branch: feat/NS-71 → merged to main (PR #83)
+- Files: ios/NorthStar/Models/ReentryPolicy.swift, LongGapReentry.swift, Views/LongGapReentrySheet.swift, RootView.swift, WelcomeBackModel.swift, GuidancePause.swift, AnalyticsEvent/Service, LongGapReentryTests.swift, AnalyticsTests/WelcomeBackTests updates, backend/tests/test_long_gap_reentry_ns71.py, stories sync/backlog
+- Notes: ReentryPolicy routes short (≥2 NS-65) vs long (≥14) quiet gaps; episodic today-only sheet with identity + warm welcome + CTA; optional last-card glance; Pause resume ≥14 prefers long-gap; analytics long_gap_reentry_*. Synced NS-206/207. **7** Linux smoke tests green.
