@@ -204,7 +204,7 @@ def test_status_ui_and_welcome_after_resume():
     assert "GuidancePauseSettings.consumePendingWelcome" in root
     assert "GuidancePauseSettings.consumeAutoExpiryIfNeeded" in root
     assert "WelcomeBackSheet" in root
-    assert "evaluateWelcomeBack" in root
+    assert "evaluateReentry" in root
 
 
 # --- AC: Widget paused state ---

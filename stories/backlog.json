@@ -2360,7 +2360,18 @@
         "NS-32",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ReentryPolicy.swift",
+        "ios/NorthStar/Models/LongGapReentry.swift",
+        "ios/NorthStar/Views/LongGapReentrySheet.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Models/WelcomeBackModel.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/LongGapReentryTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_long_gap_reentry_ns71.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -6469,6 +6480,63 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3fb7161f1261813bb212decb561caa80",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-206",
+      "title": "Retention — Home small 「只放一句」 anti-score contract (free glance stays sentence)",
+      "description": "As someone who keeps 北辰 on a Home Screen small widget for a quiet daily glance, I want that square to show only 日主·命宮 + today’s one sentence (or 「今日已收」) — never score rings, streak chrome, or a paywall teaser — so the glance feels like calm life guidance I can trust forever.",
+      "acceptance": [
+        "Home Screen small widget shows at most: 日主·命宮 + one day-bound line, or 「今日已收」 complete face",
+        "Explicitly omit on Home small: streak counts, four-score rings/bars, heatmap, unread badge chrome, Live Activities, paywall/upgrade teaser copy",
+        "Free tier: identity + sentence (or complete face) always available — never gated, never replaced by “subscribe to see today’s line”",
+        "Home Screen medium may keep NS-62 premium score strip; this story does not redesign medium",
+        "Day-bound payload respects NS-110; stale uses NS-166 calm face",
+        "Tap → NS-62 / NS-181 finite land; analytics: home_small_widget_tap (or reuse widget_tap with size=small)",
+        "Snapshot / UI tests: free unread, free complete, premium unread — no score string / upgrade CTA in small accessibility labels",
+        "Tone: 繁中 primary / EN secondary; modern, slightly philosophical"
+      ],
+      "depends_on": [
+        "NS-62"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fc7161f12618173a234ee23a1f895bb",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-207",
+      "title": "Retention — StandBy 「床頭一句」 nightstand calm face (evening-aware · no meters)",
+      "description": "As someone who charges their iPhone on the nightstand in StandBy, I want 北辰 to show one large, calm sentence (今日指引 or optional evening wind-down line / 「今晚已收」) — readable from across the bed — so the end of day can still feel like a soft life cue without unlocking or scrolling.",
+      "acceptance": [
+        "Documented StandBy-supported widget configuration (reuse small/rectangular family with StandBy-optimized typography — large, high contrast 水墨)",
+        "Content priority: (1) evening complete → 「今晚已收」; (2) evening window + evening enabled → one wind-down line; (3) else today’s day-bound sentence or 「今日已收」",
+        "Explicitly omit: streak meters, score rings, badge counts, Live Activities retention chrome, fear/FOMO copy, upgrade teasers",
+        "Respects NS-70 Pause / quiet faces (no “you missed wind-down” when Pause active)",
+        "Day/evening keys stay local (align NS-195); stale → NS-166 calm face",
+        "Analytics: standby_widget_shown, standby_widget_tap (if tappable)",
+        "Snapshot tests for morning / evening / complete StandBy faces; accessibility labels contain no streak/score strings",
+        "Tone: 繁中 primary / EN secondary; soft, philosophical — never sleep-medicine claims"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-66"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 3",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fc7161f1261810c9c87e1c4fc7580a3",
       "status": "not_started"
     }
   ]

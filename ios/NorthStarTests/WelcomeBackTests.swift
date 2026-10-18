@@ -167,7 +167,8 @@ final class WelcomeBackTests: XCTestCase {
             encoding: .utf8
         )
         XCTAssertTrue(rootView.contains("WelcomeBackSheet"))
-        XCTAssertTrue(rootView.contains("evaluateWelcomeBack"))
+        XCTAssertTrue(rootView.contains("evaluateReentry"))
+        XCTAssertTrue(rootView.contains("ReentryPolicy.evaluate"))
         XCTAssertTrue(rootView.contains("trackWelcomeBackShown"))
         XCTAssertTrue(rootView.contains("trackWelcomeBackContinue"))
         XCTAssertTrue(rootView.contains("navigation.selectedTab = .daily"))

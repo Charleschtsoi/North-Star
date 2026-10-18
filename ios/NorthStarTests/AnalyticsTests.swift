@@ -69,6 +69,17 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(memory.events.last?.properties["destination"], "daily")
     }
 
+    func testLongGapReentryAnalyticsHelpers() {
+        AnalyticsService.shared.trackLongGapReentryShown(silenceDays: 21)
+        AnalyticsService.shared.trackLongGapReentryContinue(silenceDays: 21)
+        XCTAssertEqual(memory.count(of: .longGapReentryShown), 1)
+        XCTAssertEqual(memory.count(of: .longGapReentryContinue), 1)
+        XCTAssertEqual(memory.events.first?.properties["silence_days"], "21")
+        XCTAssertEqual(memory.events.last?.properties["destination"], "daily")
+        XCTAssertEqual(AnalyticsEvent.longGapReentryShown.rawValue, "long_gap_reentry_shown")
+        XCTAssertEqual(AnalyticsEvent.longGapReentryContinue.rawValue, "long_gap_reentry_continue")
+    }
+
     func testDailyLessonAnalyticsHelpers() {
         AnalyticsService.shared.trackDailyLessonOpen(
             lessonId: "stem.壬",

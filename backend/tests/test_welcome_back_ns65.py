@@ -62,8 +62,8 @@ def test_welcome_back_content_and_sheet():
 def test_wired_on_root_once_per_return():
     root = _read("ios/NorthStar/Views/RootView.swift")
     assert "WelcomeBackSheet" in root
-    assert "evaluateWelcomeBack" in root
-    assert "WelcomeBackPolicy.evaluate" in root
+    assert "evaluateReentry" in root
+    assert "ReentryPolicy.evaluate" in root
     assert "WelcomeBackPolicy.markShown" in root
     assert "navigation.selectedTab = .daily" in root
     assert "showWelcomeBack" in root
@@ -108,6 +108,7 @@ def test_analytics_events_and_helpers():
     root = _read("ios/NorthStar/Views/RootView.swift")
     assert "trackWelcomeBackShown" in root
     assert "trackWelcomeBackContinue" in root
+    assert "case .shortGap" in root or "shortGap" in root
 
 
 # --- XCTest companion ---
@@ -123,6 +124,7 @@ def test_xctest_companion_covers_acceptance():
     assert "testRootViewWiresWelcomeBackSheet" in tests
     assert "welcome_back_shown" in tests
     assert "welcome_back_continue" in tests
+    assert "evaluateReentry" in tests
 
     analytics_tests = _read("ios/NorthStarTests/AnalyticsTests.swift")
     assert "welcome_back_shown" in analytics_tests

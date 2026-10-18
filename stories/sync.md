@@ -1,4 +1,24 @@
+## 2026-10-18T16:05Z — Daily sync (NS-71 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-71](https://app.notion.com/p/3b67161f1261814da634c83f4f536c25) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-71 page last edited:** 2026-08-08T16:03:26.150Z (unchanged)
+- **NS-71 AC vs backlog:** identical — no AC text updates required
+  - Detect long gap: no `daily_open` for ≥14 days (configurable; distinct from NS-65)
+  - Episodic sheet once per return: identity + warm 繁中 welcome + CTA → today's Daily
+  - Omit multi-day catch-up bullets for long gaps
+  - No broken-streak UI / missed-days red chrome / paywall-first
+  - Optional secondary: last-available daily card only
+  - Pause (NS-70) ended + silence ≥14 → prefer this path
+  - Analytics: `long_gap_reentry_shown`, `long_gap_reentry_continue`
+  - Tone: modern, slightly philosophical; agency; no fear FOMO
+- **Files inferred (backlog `files` was empty):** ReentryPolicy + LongGapReentry + sheet; RootView routing; analytics; WelcomeBackModel comment; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-206**, **NS-207** appended
+- **Current story:** NS-71 (depends_on NS-32 ✅ NS-50 ✅)
+- **Notion status:** NS-71 → In progress
+
 ## 2026-10-17T16:05Z — Daily sync (NS-70 run)
+
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-70](https://app.notion.com/p/3b67161f1261818a8041ea5e0194667a) + Stories DB
 - **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)

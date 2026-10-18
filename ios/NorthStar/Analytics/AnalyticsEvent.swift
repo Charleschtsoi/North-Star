@@ -62,6 +62,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pauseEnded = "pause_ended"
     /// User tapped 提早恢復 while Pause was active (NS-70).
     case pauseEarlyResume = "pause_early_resume"
+    /// Long-gap episodic re-entry sheet shown (≥14 quiet days) (NS-71).
+    case longGapReentryShown = "long_gap_reentry_shown"
+    /// Long-gap primary CTA → today's Daily (NS-71).
+    case longGapReentryContinue = "long_gap_reentry_continue"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -110,6 +114,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pauseStarted: return "開始暫停指引"
         case .pauseEnded: return "結束暫停指引"
         case .pauseEarlyResume: return "提早恢復指引"
+        case .longGapReentryShown: return "顯示長間隔回歸"
+        case .longGapReentryContinue: return "繼續今日長間隔指引"
         }
     }
 }
