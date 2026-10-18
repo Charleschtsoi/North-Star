@@ -309,6 +309,22 @@ final class AnalyticsService {
             "surface": "profile",
         ])
     }
+
+    /// NS-71 — episodic long-gap re-entry sheet (≥14 quiet `daily_open` days).
+    func trackLongGapReentryShown(silenceDays: Int) {
+        track(.longGapReentryShown, [
+            "silence_days": String(silenceDays),
+            "threshold": String(ReentryPolicy.longGapDays),
+        ])
+    }
+
+    /// NS-71 — primary CTA 「看看今天」 → Daily (today only).
+    func trackLongGapReentryContinue(silenceDays: Int) {
+        track(.longGapReentryContinue, [
+            "silence_days": String(silenceDays),
+            "destination": "daily",
+        ])
+    }
 }
 
 extension Bundle {

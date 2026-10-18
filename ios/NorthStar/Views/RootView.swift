@@ -11,6 +11,10 @@ struct RootView: View {
 
     @State private var welcomeBackContent: WelcomeBackContent?
     @State private var showWelcomeBack = false
+    @State private var longGapContent: LongGapReentryContent?
+    @State private var showLongGap = false
+    @State private var lastCardHeadline: String?
+    @State private var lastCardBody: String?
 
     private var onboarded: LocalUserProfile? {
         profiles.first(where: \.hasCompletedOnboarding)
@@ -34,15 +38,15 @@ struct RootView: View {
             Task {
                 await DailyReminderScheduler.refreshIfNeeded(profile: profile)
             }
-            // NS-65 / NS-70 — kind welcome-back after quiet period or Pause resume.
-            evaluateWelcomeBack(profile: profile)
+            // NS-65 / NS-70 / NS-71 — re-entry after quiet period or Pause resume.
+            evaluateReentry(profile: profile)
         }
         .onAppear {
             guard let profile = onboarded else { return }
             if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
             }
-            evaluateWelcomeBack(profile: profile)
+            evaluateReentry(profile: profile)
         }
         .sheet(isPresented: $showWelcomeBack, onDismiss: {
             welcomeBackContent = nil
@@ -59,35 +63,124 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
             }
         }
+        .sheet(isPresented: $showLongGap, onDismiss: {
+            longGapContent = nil
+            lastCardHeadline = nil
+            lastCardBody = nil
+        }) {
+            if let content = longGapContent {
+                LongGapReentrySheet(
+                    content: content,
+                    language: preferences.language,
+                    lastCardHeadline: lastCardHeadline,
+                    lastCardBody: lastCardBody,
+                    onContinue: {
+                        handleLongGapContinue()
+                    },
+                    onOpenLastCard: content.lastAvailableDayKey == nil
+                        ? nil
+                        : { /* glance sheet is local to LongGapReentrySheet */ }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+        }
     }
 
-    /// NS-65 / NS-70 — quiet-gap or post-Pause kind welcome (never broken-streak chrome).
-    private func evaluateWelcomeBack(profile: LocalUserProfile) {
-        let fromPause = GuidancePauseSettings.consumePendingWelcome()
-        let fromQuiet = WelcomeBackPolicy.evaluate()
-        guard fromPause || fromQuiet else { return }
+    /// NS-65 / NS-70 / NS-71 — route short vs long quiet-gap re-entry (never broken-streak chrome).
+    private func evaluateReentry(profile: LocalUserProfile) {
+        // Peek Pause flag so long-gap preference can win before consume.
+        let pendingPause = GuidancePauseSettings.pendingWelcomeAfterPause
+        let band = ReentryPolicy.evaluate(pendingPauseWelcome: pendingPause)
+        guard band != .none else { return }
+
+        // Consume one-shot Pause welcome when we actually show a sheet.
+        _ = GuidancePauseSettings.consumePendingWelcome()
 
         let todayKey = WelcomeBackPolicy.dayKey()
-        let lastOpen = WelcomeBackPolicy.lastDailyOpenDay() ?? todayKey
-        let quietDays = WelcomeBackPolicy.daysBetween(
-            lastOpenDayKey: lastOpen,
-            todayKey: todayKey
-        ) ?? (fromPause ? 1 : WelcomeBackPolicy.defaultQuietDays)
+        let lastOpen = WelcomeBackPolicy.lastDailyOpenDay()
+        let silence = ReentryPolicy.silenceDays()
+            ?? (pendingPause ? ReentryPolicy.shortGapDays : ReentryPolicy.longGapDays)
 
         let guidance = DailyGuidanceLibrary.guidance(
             profile: profile,
             cachedChart: environment.chart
         )
-        let content = WelcomeBackCopy.build(
+        WelcomeBackPolicy.markShown(forReturnDay: todayKey)
+
+        switch band {
+        case .longGap:
+            presentLongGap(
+                profile: profile,
+                guidance: guidance,
+                silenceDays: silence,
+                returnDayKey: todayKey,
+                lastOpenDayKey: lastOpen
+            )
+        case .shortGap:
+            let content = WelcomeBackCopy.build(
+                guidance: guidance,
+                quietDays: silence,
+                returnDayKey: todayKey,
+                language: preferences.language
+            )
+            welcomeBackContent = content
+            showWelcomeBack = true
+            AnalyticsService.shared.trackWelcomeBackShown(quietDays: silence)
+        case .none:
+            break
+        }
+    }
+
+    private func presentLongGap(
+        profile: LocalUserProfile,
+        guidance: DailyGuidance,
+        silenceDays: Int,
+        returnDayKey: String,
+        lastOpenDayKey: String?
+    ) {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+            ?? guidance.dayMasterLabelZh
+            ?? Brand.appName
+
+        // Prefetch last-available card (single prior day only — not an archive).
+        if let lastOpenDayKey,
+           let lastDate = Self.date(fromDayKey: lastOpenDayKey),
+           lastOpenDayKey != returnDayKey
+        {
+            let lastGuidance = DailyGuidanceLibrary.guidance(
+                for: lastDate,
+                profile: profile,
+                cachedChart: environment.chart
+            )
+            lastCardHeadline = lastGuidance.headline
+            let body = lastGuidance.body.trimmingCharacters(in: .whitespacesAndNewlines)
+            if body.count <= 120 {
+                lastCardBody = body.isEmpty ? nil : body
+            } else {
+                let idx = body.index(body.startIndex, offsetBy: 120)
+                lastCardBody = String(body[..<idx]) + "…"
+            }
+        } else {
+            lastCardHeadline = nil
+            lastCardBody = nil
+        }
+
+        let content = LongGapReentryCopy.build(
+            identityLine: identity,
             guidance: guidance,
-            quietDays: quietDays,
-            returnDayKey: todayKey,
+            silenceDays: silenceDays,
+            returnDayKey: returnDayKey,
+            lastAvailableDayKey: (lastOpenDayKey != returnDayKey) ? lastOpenDayKey : nil,
             language: preferences.language
         )
-        WelcomeBackPolicy.markShown(forReturnDay: todayKey)
-        welcomeBackContent = content
-        showWelcomeBack = true
-        AnalyticsService.shared.trackWelcomeBackShown(quietDays: quietDays)
+        longGapContent = content
+        showLongGap = true
+        AnalyticsService.shared.trackLongGapReentryShown(silenceDays: silenceDays)
     }
 
     private func handleWelcomeBackContinue() {
@@ -96,6 +189,25 @@ struct RootView: View {
         showWelcomeBack = false
         // One primary CTA → today's daily screen (NS-32).
         navigation.selectedTab = .daily
+    }
+
+    private func handleLongGapContinue() {
+        let silence = longGapContent?.silenceDays ?? ReentryPolicy.longGapDays
+        AnalyticsService.shared.trackLongGapReentryContinue(silenceDays: silence)
+        showLongGap = false
+        navigation.selectedTab = .daily
+    }
+
+    /// Parse `yyyy-MM-dd` to a noon-safe local date for guidance lookup.
+    private static func date(fromDayKey key: String, calendar: Calendar = .current) -> Date? {
+        let parts = key.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        var comps = DateComponents()
+        comps.year = parts[0]
+        comps.month = parts[1]
+        comps.day = parts[2]
+        comps.hour = 12
+        return calendar.date(from: comps)
     }
 }
 

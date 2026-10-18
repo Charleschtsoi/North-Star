@@ -46,7 +46,8 @@ enum GuidancePauseSettings {
         }
     }
 
-    /// One-shot flag: next cold/warm open should show NS-65-style welcome.
+    /// One-shot flag: next cold/warm open should show kind re-entry
+    /// (NS-65 short-gap, or NS-71 long-gap when silence ≥14).
     static var pendingWelcomeAfterPause: Bool {
         get { UserDefaults.standard.bool(forKey: Keys.pendingWelcome) }
         set { UserDefaults.standard.set(newValue, forKey: Keys.pendingWelcome) }

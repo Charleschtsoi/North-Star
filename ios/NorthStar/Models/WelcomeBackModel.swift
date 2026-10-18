@@ -3,7 +3,8 @@ import Foundation
 /// Quiet-period re-entry policy for a kind welcome-back sheet (NS-65).
 ///
 /// Detects gaps in `daily_open` (local calendar day keys) without shame streaks.
-/// Threshold `N` defaults to 2 missed days — distinct from longer-gap stories (e.g. NS-71).
+/// Threshold `N` defaults to 2 missed days. Long gaps (≥14) route via ``ReentryPolicy``
+/// to the NS-71 episodic sheet instead of this short-gap catch-up surface.
 enum WelcomeBackPolicy {
     /// Configurable quiet-period length in local calendar days (acceptance default: 2).
     static let defaultQuietDays = 2
