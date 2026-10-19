@@ -98,6 +98,8 @@ struct NorthStarApp: App {
                     if WidgetDeepLink.isWidgetSource(url) {
                         AnalyticsService.shared.trackWidgetTap()
                     }
+                    // NS-77 — `open` marks external destination so morning daypart
+                    // land yields to notification / widget / universal-link routes.
                     _ = navigation.open(url: url)
                 }
         }

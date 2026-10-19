@@ -1,3 +1,20 @@
+## 2026-10-19T16:05Z — Daily sync (NS-77 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-77](https://app.notion.com/p/3b77161f126181cc8ee6cb5fbaaab7d2) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-77 page last edited:** 2026-08-09T16:01:54.314Z (unchanged)
+- **NS-77 AC vs backlog:** identical — no AC text updates required
+  - Cold/warm open without deep-link → morning window (~05:00–11:00) lands on 每日
+  - Outside morning window: do not forcibly override last-selected tab
+  - Notification / widget / universal-link destinations win over daypart default
+  - First paint: identity line + today's guidance headline in one viewport
+  - Analytics: `cold_open_landed_daily` with `daypart`, `via_notification=false`
+  - Optional setting 「早晨開啟時先看每日」 default ON
+- **Files inferred (backlog `files` was empty):** ColdOpenDaypartPolicy + RootView/AppNavigationStore wiring; Profile toggle; analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-208**, **NS-209** appended
+- **Current story:** NS-77 (depends_on NS-25 ✅ NS-32 ✅ NS-74 ✅)
+- **Notion status:** NS-77 → In progress
+
 ## 2026-10-18T16:05Z — Daily sync (NS-71 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-71](https://app.notion.com/p/3b67161f1261814da634c83f4f536c25) + Stories DB

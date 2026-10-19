@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-14T16:02:57Z",
+  "synced_at": "2026-10-19T16:04:55Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB. NS-192–193 appended 2026-10-11 from Notion Stories DB. NS-194–195 appended 2026-10-12 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53–58 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53→NS-54 ∥ NS-56→NS-57 → NS-20 → NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112–113 appended 2026-08-31 from Notion Stories DB. NS-114–115 appended 2026-09-01 from Notion Stories DB. NS-116–117 appended 2026-09-02 from Notion Stories DB. NS-132–133 appended 2026-09-10 from Notion Stories DB. NS-134–135 appended 2026-09-11 from Notion Stories DB. NS-142–143 appended 2026-09-14 from Notion Stories DB. NS-144–145 appended 2026-09-16 from Notion Stories DB. NS-146–153 appended 2026-09-21 from Notion Stories DB. NS-154–155 appended 2026-09-22 from Notion Stories DB. NS-156–159 appended 2026-09-25 from Notion Stories DB. NS-160–163 appended 2026-09-26 from Notion Stories DB. NS-172–175 appended 2026-10-01 from Notion Stories DB. NS-176–177 appended 2026-10-03 from Notion Stories DB. NS-178–179 appended 2026-10-04 from Notion Stories DB. NS-188–189 appended 2026-10-09 from Notion Stories DB. NS-190–191 appended 2026-10-10 from Notion Stories DB. NS-192–193 appended 2026-10-11 from Notion Stories DB. NS-194–195 appended 2026-10-12 from Notion Stories DB. NS-208–209 appended 2026-10-19 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2543,7 +2543,21 @@
         "NS-32",
         "NS-74"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ColdOpenDaypartPolicy.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ColdOpenDaypartTests.swift",
+        "backend/tests/test_cold_open_daypart_ns77.py",
+        "stories/backlog.json",
+        "stories/sync.md",
+        "stories/tracker.json",
+        "stories/completed.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -2552,7 +2566,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f126181cc8ee6cb5fbaaab7d2",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-78",
@@ -6537,6 +6551,73 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3fc7161f1261810c9c87e1c4fc7580a3",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-208",
+      "title": "Onboarding — 「先體驗再談訂閱」 activation funnel no-paywall contract (splash → first Daily)",
+      "description": "As a new user walking from Welcome through my first 今日指引, I want zero StoreKit / soft-paywall chrome until I’ve felt the dual-chart wow and finished today’s free ritual — so 北辰 earns trust as a calm life-guidance companion before any subscription ask.",
+      "acceptance": [
+        "Define ActivationFunnelPaywallPolicy: allowsPaywall == false while session state ∈ {welcome, birthCapture, generate, dualReveal, dualLens, dailyHandoff, firstDailyInProgress} until firstDailyComplete == true",
+        "Ban auto-modal / fullScreenCover StoreKit soft paywall on Splash, Welcome, any birth-capture step, NS-150 wait, NS-24 reveal, NS-136 beat, and NS-92 land",
+        "Ban hard account wall before first Daily complete — Apple Sign In stays soft/post-value (NS-109); guest may complete wow + Daily",
+        "Distinct from NS-116: this story covers activation path before/into first Daily; NS-116 continues to own every subsequent Daily morning ritual",
+        "Distinct from NS-42: does not change entitlement matrix or price; only when soft paywall may present",
+        "Distinct from NS-192/86/109: permission/account soft-asks are not paywalls — but must not be visually bundled with a subscription sheet in the same breath",
+        "Allowed after first Daily complete: dismissible soft Premium banner/sheet (benefit-forward), or user-initiated Premium-labeled depth — never fear “unlock before luck fades”",
+        "Analytics (NS-50): activation_paywall_blocked (assert 0 on happy path), activation_first_daily_complete, activation_soft_upsell_after_first_daily",
+        "QA: free/guest path Splash → first 「今日已讀」 with Premium=false presents zero paywall; Reduce Motion / VoiceOver unchanged"
+      ],
+      "depends_on": [
+        "NS-42",
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-78",
+        "NS-50",
+        "NS-116"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fd7161f12618129b68cc70b2d9ef3d8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-209",
+      "title": "Onboarding — 「命盤也在」 first-session 命盤 soft doorway (week-1 dual-toggle seed)",
+      "description": "As a new user who just finished my first 今日指引, I want one quiet invitation to peek at 命盤 — so I discover that both 八字 and 紫微 live one tap away, without a tutorial dump or leaving the calm close of day one.",
+      "acceptance": [
+        "One-shot firstSessionChartsDoorwayShown after first Daily complete in install’s first local day; never repeats on day 2+",
+        "Copy (繁中 primary / EN secondary) names both lenses gently — e.g. 「八字節奏 · 紫微領域，都在命盤」 — no 「你還沒看完雙盤」 guilt",
+        "Primary CTA opens 命盤 tab on 雙盤 summary (NS-26) with toggle visible (NS-27); does not auto-play a multi-step coach mark tour",
+        "Secondary 「稍後」 / \"Later\" dismisses permanently for the session/day flag; no re-nag same session",
+        "Distinct from NS-136 (onboarding dual-lens before Daily); distinct from NS-92 (handoff into Daily); distinct from Explore lessons (NS-69/148)",
+        "Must respect NS-192 ask budget: if a secondary ask sheet is showing, doorway waits or yields — never stacks with push/Apple/widget/friends sheets",
+        "Ban: paywall on doorway, friends FOMO, “unlock full chart,” forced peek of both systems before dismiss",
+        "Analytics (NS-50): charts_doorway_shown, charts_doorway_opened, charts_doorway_dismissed, charts_doorway_toggle_used (within 10 min of open)",
+        "QA: VoiceOver; Reduce Motion; guest path; doorway suppressed if user already opened 命盤 earlier in the same first session"
+      ],
+      "depends_on": [
+        "NS-78",
+        "NS-26",
+        "NS-27",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fd7161f12618199968ad646ee5309cb",
       "status": "not_started"
     }
   ]

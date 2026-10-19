@@ -325,6 +325,15 @@ final class AnalyticsService {
             "destination": "daily",
         ])
     }
+
+    /// NS-77 — cold/warm open daypart landed on 每日 (not via notification).
+    func trackColdOpenLandedDaily(daypart: String, viaNotification: Bool = false) {
+        track(.coldOpenLandedDaily, [
+            "daypart": daypart,
+            "via_notification": viaNotification ? "true" : "false",
+            "destination": "daily",
+        ])
+    }
 }
 
 extension Bundle {

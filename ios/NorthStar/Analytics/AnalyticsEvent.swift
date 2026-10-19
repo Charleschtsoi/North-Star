@@ -66,6 +66,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case longGapReentryShown = "long_gap_reentry_shown"
     /// Long-gap primary CTA → today's Daily (NS-71).
     case longGapReentryContinue = "long_gap_reentry_continue"
+    /// Morning cold/warm open landed on 每日 via daypart default (NS-77).
+    case coldOpenLandedDaily = "cold_open_landed_daily"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -116,6 +118,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pauseEarlyResume: return "提早恢復指引"
         case .longGapReentryShown: return "顯示長間隔回歸"
         case .longGapReentryContinue: return "繼續今日長間隔指引"
+        case .coldOpenLandedDaily: return "早晨開啟落在每日"
         }
     }
 }

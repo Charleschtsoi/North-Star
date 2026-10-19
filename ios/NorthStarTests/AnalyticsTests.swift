@@ -47,6 +47,7 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("evening_journal_saved"))
         XCTAssertTrue(all.contains("hepan_prompt_view"))
         XCTAssertTrue(all.contains("hepan_prompt_share"))
+        XCTAssertTrue(all.contains("cold_open_landed_daily"))
     }
 
     func testEveningWindDownAnalyticsHelpers() {
@@ -78,6 +79,15 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(memory.events.last?.properties["destination"], "daily")
         XCTAssertEqual(AnalyticsEvent.longGapReentryShown.rawValue, "long_gap_reentry_shown")
         XCTAssertEqual(AnalyticsEvent.longGapReentryContinue.rawValue, "long_gap_reentry_continue")
+    }
+
+    func testColdOpenLandedDailyAnalyticsHelper() {
+        AnalyticsService.shared.trackColdOpenLandedDaily(daypart: "morning", viaNotification: false)
+        XCTAssertEqual(memory.count(of: .coldOpenLandedDaily), 1)
+        XCTAssertEqual(memory.events.first?.properties["daypart"], "morning")
+        XCTAssertEqual(memory.events.first?.properties["via_notification"], "false")
+        XCTAssertEqual(AnalyticsEvent.coldOpenLandedDaily.rawValue, "cold_open_landed_daily")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.coldOpenLandedDaily))
     }
 
     func testDailyLessonAnalyticsHelpers() {
