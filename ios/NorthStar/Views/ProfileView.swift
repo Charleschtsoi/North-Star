@@ -12,6 +12,8 @@ struct ProfileView: View {
     @State private var remindersOn = DailyReminderScheduler.isEnabled
     @State private var eveningWindDownOn = PushCadenceSettings.eveningWindDownEnabled
     @State private var eveningHour = PushCadenceSettings.eveningHour
+    /// NS-77 — 「早晨開啟時先看每日」 (default ON).
+    @State private var morningOpenDailyOn = ColdOpenDaypartPolicy.preferDailyOnMorningOpen
     @State private var statusMessage: String?
     @State private var showDingpan = false
     @State private var showBirthEditor = false
@@ -112,6 +114,30 @@ struct ProfileView: View {
                                 .tint(Color.northStarCinnabar)
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
+                                }
+
+                                // NS-77 — morning cold-open lands on 每日 (default ON; no guilt copy)
+                                Toggle(isOn: $morningOpenDailyOn) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(preferences.language == .en
+                                              ? ColdOpenDaypartPolicy.settingTitleEn
+                                              : ColdOpenDaypartPolicy.settingTitleZh)
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
+                                        Text(preferences.language == .en
+                                              ? ColdOpenDaypartPolicy.settingDetailEn
+                                              : ColdOpenDaypartPolicy.settingDetailZh)
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                    }
+                                }
+                                .tint(Color.northStarCinnabar)
+                                .accessibilityIdentifier("profile.morningOpenDaily")
+                                .onChange(of: morningOpenDailyOn) { _, on in
+                                    ColdOpenDaypartPolicy.preferDailyOnMorningOpen = on
+                                    statusMessage = on
+                                        ? "已開啟早晨先看每日"
+                                        : "已關閉早晨先看每日（保留上次分頁）"
                                 }
 
                                 // NS-61 / NS-66 — evening wind-down opt-in (default OFF)

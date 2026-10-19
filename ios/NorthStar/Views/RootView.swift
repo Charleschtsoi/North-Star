@@ -15,6 +15,8 @@ struct RootView: View {
     @State private var showLongGap = false
     @State private var lastCardHeadline: String?
     @State private var lastCardBody: String?
+    /// NS-77 — avoid double-firing morning land on onAppear + scenePhase.active.
+    @State private var didApplyColdOpenThisActivation = false
 
     private var onboarded: LocalUserProfile? {
         profiles.first(where: \.hasCompletedOnboarding)
@@ -30,7 +32,14 @@ struct RootView: View {
         }
         .preferredColorScheme(preferences.appearance.colorScheme)
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active, let profile = onboarded else { return }
+            if phase != .active {
+                // Allow another cold-open evaluation on the next foreground.
+                didApplyColdOpenThisActivation = false
+                return
+            }
+            guard let profile = onboarded else { return }
+            // NS-77 — morning cold/warm open lands on 每日 (before re-entry sheets).
+            applyColdOpenDaypartIfNeeded()
             // NS-70 — auto-end Pause when window elapses; queue kind welcome.
             if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
@@ -43,6 +52,8 @@ struct RootView: View {
         }
         .onAppear {
             guard let profile = onboarded else { return }
+            // NS-77 — morning cold/warm open lands on 每日.
+            applyColdOpenDaypartIfNeeded()
             if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
             }
@@ -84,6 +95,19 @@ struct RootView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+        }
+    }
+
+    /// NS-77 — icon open in morning window → 每日 (deep links win; setting default ON).
+    private func applyColdOpenDaypartIfNeeded() {
+        guard !didApplyColdOpenThisActivation else { return }
+        didApplyColdOpenThisActivation = true
+        let landed = ColdOpenDaypartPolicy.applyIfNeeded(to: navigation)
+        if landed {
+            AnalyticsService.shared.trackColdOpenLandedDaily(
+                daypart: ColdOpenDaypartPolicy.daypartName(),
+                viaNotification: false
+            )
         }
     }
 
