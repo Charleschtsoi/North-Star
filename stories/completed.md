@@ -1,3 +1,9 @@
+## NS-77: Morning — cold-open daypart lands on 每日
+- Completed: 2026-10-19T16:07:48Z
+- Branch: feat/NS-77 → merged to main (PR #84)
+- Files: ios/NorthStar/Models/ColdOpenDaypartPolicy.swift, AppNavigationStore.swift, RootView.swift, NorthStarApp.swift, ProfileView.swift, AnalyticsEvent/Service, ColdOpenDaypartTests.swift, backend/tests/test_cold_open_daypart_ns77.py, stories/*
+- Notes: Morning (05–11) cold/warm icon opens land on 每日 when 「早晨開啟時先看每日」 is ON (default). Deep links/widgets/notifications suppress daypart land. Analytics `cold_open_landed_daily` with daypart + via_notification=false. Synced NS-208/209. Notion NS-77 → Done. **8** NS-77 tests green (`tests/test_cold_open_daypart_ns77.py`).
+
 ## NS-65: Re-engagement — kind welcome-back (no shame streaks)
 - Completed: 2026-10-12
 - Branch: feat/NS-65 → merged to main (PR #77)
