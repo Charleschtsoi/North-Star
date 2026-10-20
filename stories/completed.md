@@ -440,12 +440,6 @@
 - Files: ios/NorthStar/Models/ReentryPolicy.swift, LongGapReentry.swift, Views/LongGapReentrySheet.swift, RootView.swift, WelcomeBackModel.swift, GuidancePause.swift, AnalyticsEvent/Service, LongGapReentryTests.swift, AnalyticsTests/WelcomeBackTests updates, backend/tests/test_long_gap_reentry_ns71.py, stories sync/backlog
 - Notes: ReentryPolicy routes short (≥2 NS-65) vs long (≥14) quiet gaps; episodic today-only sheet with identity + warm welcome + CTA; optional last-card glance; Pause resume ≥14 prefers long-gap; analytics long_gap_reentry_*. Synced NS-206/207. **7** Linux smoke tests green.
 
-## NS-77: Morning — cold-open daypart lands on 每日
-- Completed: 2026-10-19
-- Branch: feat/NS-77 → merged to main (PR #84)
-- Files: ColdOpenDaypartPolicy.swift, RootView/AppNavigationStore, ProfileView toggle, Analytics, ColdOpenDaypartTests, backend/tests/test_cold_open_daypart_ns77.py, stories sync/backlog
-- Notes: Morning 05–11 cold/warm open → 每日 when setting ON (default); deep links win; analytics cold_open_landed_daily. Synced NS-208/209. **8** Linux smoke tests green.
-
 ## NS-78: Morning — finite 「今日已讀」 ritual complete state
 - Completed: 2026-10-20
 - Branch: feat/NS-78 → merged to main (PR #85)
