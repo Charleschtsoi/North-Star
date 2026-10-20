@@ -146,13 +146,25 @@ class TestChartTapLinks:
         path = IOS / "Views" / "InterpretationCardLoader.swift"
         source = path.read_text(encoding="utf-8")
         assert "Glossary" in source or "glossary" in source
-        assert "命理學堂" in source or "學多一點" in source
+        # NS-69 handoff CTA replaced legacy 「學多一點」 copy.
+        assert (
+            "命理學堂" in source
+            or "學多一點" in source
+            or "ChartExploreCatalog" in source
+            or "了解這個概念" in source
+        )
 
     def test_shensha_sheet_links_glossary(self):
         path = IOS / "Views" / "ShenShaSection.swift"
         source = path.read_text(encoding="utf-8")
         assert "glossary" in source.lower() or "Glossary" in source
-        assert "命理學堂" in source or "學多一點" in source
+        # NS-69 handoff CTA replaced legacy 「學多一點」 copy.
+        assert (
+            "命理學堂" in source
+            or "學多一點" in source
+            or "ChartExploreCatalog" in source
+            or "了解這個概念" in source
+        )
 
     def test_explore_home_hosts_academy(self):
         path = IOS / "Views" / "ExploreHomeView.swift"
