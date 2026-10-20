@@ -85,8 +85,9 @@ def test_no_shame_streak_copy_on_welcome_back_surfaces():
     assert "沒有進度要追" in model
     assert "Nothing owed" in model or "nothing to catch up" in model.lower()
     assert "containsBannedShame" in model
-    # Quiet-return path omits streak chrome (MVP).
-    assert "isQuietReturnDay" in daily
+    # NS-78 — Daily drops streak chrome entirely (stronger than quiet-return omit).
+    assert "softStreak" not in daily
+    assert "連續回來" not in daily
     assert "northStarCinnabar" not in sheet
 
 
