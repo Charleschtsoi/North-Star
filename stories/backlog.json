@@ -2605,7 +2605,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "id": "NS-79",
@@ -2631,7 +2631,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3b87161f12618187b7d4d9ac8d62679a",
-      "status": "in_progress",
+      "status": "not_started",
       "notes": "Synced from Notion 2026-08-12; Story ID property may drift in Notion UI"
     },
     {
