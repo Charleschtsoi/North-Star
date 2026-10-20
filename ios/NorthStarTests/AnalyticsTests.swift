@@ -123,6 +123,15 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(memory.events.first?.properties["phase"], "ready")
     }
 
+    func testMorningRitualCompleteHelper() {
+        AnalyticsService.shared.trackMorningRitualComplete(durationSec: 42, usedExplicitDone: true)
+        XCTAssertEqual(memory.count(of: .morningRitualComplete), 1)
+        XCTAssertEqual(memory.events.first?.properties["duration_sec"], "42")
+        XCTAssertEqual(memory.events.first?.properties["used_explicit_done"], "true")
+        XCTAssertEqual(memory.events.first?.properties["surface"], "daily")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningRitualComplete))
+    }
+
     func testTrackSignupIdentifiesUser() {
         AnalyticsService.shared.trackSignup(userId: "user-42", isNew: true)
         XCTAssertEqual(memory.identifiedUserId, "user-42")

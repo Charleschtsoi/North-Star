@@ -334,6 +334,15 @@ final class AnalyticsService {
             "destination": "daily",
         ])
     }
+
+    /// NS-78 — morning 「今日已讀」 ritual complete (finite session closure).
+    func trackMorningRitualComplete(durationSec: Int, usedExplicitDone: Bool) {
+        track(.morningRitualComplete, [
+            "duration_sec": String(max(0, durationSec)),
+            "used_explicit_done": usedExplicitDone ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {

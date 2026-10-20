@@ -178,11 +178,12 @@ final class WelcomeBackTests: XCTestCase {
             encoding: .utf8
         )
         XCTAssertTrue(daily.contains("WelcomeBackPolicy.recordDailyOpen"))
-        XCTAssertTrue(daily.contains("isQuietReturnDay"))
         XCTAssertFalse(daily.contains("斷簽"))
         XCTAssertFalse(daily.contains("破功"))
-        // No red/cinnabar streak-break styling on quiet return path.
-        XCTAssertTrue(daily.contains("softStreak") || daily.contains("isQuietReturnDay"))
+        // NS-78 — Daily complete has no streak counter / broken-flame chrome.
+        XCTAssertFalse(daily.contains("softStreak"))
+        XCTAssertFalse(daily.contains("連續回來"))
+        XCTAssertTrue(daily.contains("MorningRitualStore") || daily.contains("morningRitualComplete"))
 
         let sheet = try String(
             contentsOf: root.appendingPathComponent("NorthStar/Views/WelcomeBackSheet.swift"),

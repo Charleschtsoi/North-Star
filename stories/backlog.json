@@ -2586,7 +2586,17 @@
         "NS-74",
         "NS-60"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningRitualComplete.swift",
+        "ios/NorthStar/Views/MorningRitualCompleteFooter.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningRitualCompleteTests.swift",
+        "ios/NorthStarTests/WelcomeBackTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_ritual_complete_ns78.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -2595,7 +2605,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-79",
@@ -6618,6 +6628,128 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3fd7161f12618199968ad646ee5309cb",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-210",
+      "title": "Morning — 「點進去還是這句」 Home→Daily Stage-A string continuity (anti bait-and-switch)",
+      "description": "As a returning user who sees today’s guidance teaser on Chart Home (命盤) and taps into 每日, I want the same Stage-A 「今日一句」 string on both surfaces so the morning path feels trustworthy — not a teaser that bait-and-switches into different copy.",
+      "acceptance": [
+        "When Chart Home CTA is in ready / unread state for today’s day-key, it renders the same Stage-A 今日一句 string (Unicode-identical) that unread Daily first viewport uses for that day-key",
+        "Tap CTA → Daily lands with that string already visible (or ≤1 frame of shared skeleton) — no second AI/network rewrite that changes the sentence",
+        "Complete / empty / error states stay calm and must not invent a different preview sentence than Daily would show",
+        "Widget / Lock Screen faces are out of scope (NS-206 / NS-194); this story is in-app Home CTA ↔ Daily only",
+        "Analytics: morning_home_daily_sentence_match (bool) on CTA→Daily land; mismatch logs once per day-key (NS-50)",
+        "Unit/UI test: fixture payload → Home teaser string == Daily Stage-A string; regenerate stub must not diverge after tap",
+        "Tone: 繁中 primary / EN secondary; agency language only"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fe7161f12618163997cc27a096a09c6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-211",
+      "title": "Morning — 「少動見句」 Reduce Motion quiet first-open (no decorative delay)",
+      "description": "As a half-awake user with Reduce Motion on (or who needs a calmer first paint), I want today’s 「今日一句」 to appear without decorative ink-wash / shimmer delays so the morning ritual stays glanceable and kind.",
+      "acceptance": [
+        "If accessibilityReduceMotion is true, morning unread Daily first paint does not play ink-wash dissolve, 太極 spinner loops, or star shimmer that delay or obscure Stage-A sentence",
+        "Sentence + identity remain visible per NS-99 / NS-196 — motion preference must never block or postpone content availability",
+        "Chart Home MorningRitualCTA ready state likewise uses a static/cross-fade ≤150ms when Reduce Motion is on (no multi-second decorative sequence)",
+        "Reduce Motion OFF keeps existing 水墨 motion language elsewhere; this story does not delete brand motion globally",
+        "UI test / snapshot: Reduce Motion on → no long-running animation tokens on morning first viewport accessibility tree",
+        "Analytics optional: morning_reduce_motion_quiet_open=true (NS-50)",
+        "Tone unchanged: calm, agency; no “enable motion for full fortune” upsell"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-196",
+        "NS-60"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3fe7161f126181f1974bc10561e6b27f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-212",
+      "title": "Push — 「預覽就是這句」 soft-ask mock uses today's Stage-A (exact continuity)",
+      "description": "As someone who just read today's guidance and now sees the soft-ask, I want the lock-screen mock to show the same Stage-A sentence I just skimmed — so Allow feels like continuing a calm ritual, not agreeing to an unknown teaser.",
+      "acceptance": [
+        "Soft-ask mock body = today's Stage-A sentence string when Stage-A is available at soft-ask show time",
+        "If Stage-A is longer than Dynamic Type / mock layout allows, visible text must be a strict prefix of Stage-A (ellipsis OK) — never a different paraphrase or fear teaser",
+        "Mock title follows NS-185 collapsed-first (identity or brand) — body remains the complete-clause / Stage-A contract",
+        "Soft-ask still gates OS prompt only on Allow; Later still leaves notDetermined (NS-86 unchanged)",
+        "Mock copy never includes upsell, streak, FOMO, medical/financial guarantees, or 忌/cruelty language (align NS-101 / NS-157)",
+        "If Stage-A unavailable (edge fail), fall back to a single calm non-personal line that still states 「晨間一句今日指引」 — never invent a fake today’s fortune",
+        "Analytics (NS-50): soft_ask_mock_stage_a_bound / soft_ask_mock_fallback; keep existing soft-ask events",
+        "QA: 繁中 primary / EN secondary; VoiceOver reads mock as preview; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-99",
+        "NS-101",
+        "NS-185"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/3ff7161f12618194b182f34d6a57f1ba",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-213",
+      "title": "Push — 「摘要別吞掉晨間」 Scheduled Summary kindness + relevance (never Time Sensitive)",
+      "description": "As someone who opted into morning guidance, I want 北辰's daily line to still feel like a morning ritual even if iOS Scheduled Summary or Focus softens delivery — so I don't think the app went silent and churn, and so 北辰 never cheats with Time Sensitive or Critical to force its way through.",
+      "acceptance": [
+        "Daily guidance notifications remain Passive interruption level (NS-142) — AC fails if Time Sensitive or Critical is used to beat Summary",
+        "Composer sets relevanceScore ≥ documented threshold for morning 「今日一句」 so Summary featuring prefers it when batched",
+        "One finite in-app education surface (Profile Notifications or post-ritual tip, ≤1 show until dismissed): explains Scheduled Summary / Focus; CTA 「打開系統設定」 → UIApplication.openSettingsURLString; secondary 「知道了」",
+        "Education copy 繁中 primary: calm, agency — never “你錯過了命運” / red badge FOMO / streak loss",
+        "Trigger for tip: user-initiated Notifications prefs visit or (optional) first local-day open after ritual window with authorized + no same-day guidance notification open — never a second push nagging about muted push",
+        "Analytics (NS-50): push_summary_edu_shown / _open_settings / _dismissed; push_relevance_score_set",
+        "Regression: quiet hours (NS-128), already-done suppress (NS-100), post-Allow confirm (NS-156) unchanged"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-61",
+        "NS-100",
+        "NS-128",
+        "NS-142",
+        "NS-156",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/3ff7161f126181ca9dd5de757a246082",
       "status": "not_started"
     }
   ]

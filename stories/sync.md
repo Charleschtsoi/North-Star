@@ -1,3 +1,20 @@
+## 2026-10-20T16:05Z — Daily sync (NS-78 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-78](https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-78 page last edited:** 2026-08-09T16:01:54.314Z (unchanged)
+- **NS-78 AC vs backlog:** identical — no AC text updates required
+  - Minimal complete: identity visible + primary insight seen + (check-in OR explicit 「今日已讀」)
+  - Soft ink-fade done banner 「今日指引已收到。去過你的一天吧。」 / EN secondary
+  - No streak / day X / broken-flame / shame
+  - Local-day scoped; resets after midnight
+  - Max 1 secondary nudge after complete
+  - Analytics: `morning_ritual_complete` with `duration_sec`, `used_explicit_done`
+  - Works offline with NS-73/74 content path
+- **Files inferred (backlog `files` was empty):** MorningRitualComplete + Footer; DailyHomeView wiring; analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-210**, **NS-211**, **NS-212**, **NS-213** appended
+- **Current story:** NS-78 (depends_on NS-32 ✅ NS-74 ✅ NS-60 ✅)
+- **Notion status:** NS-78 → In progress
 ## 2026-10-19T16:05Z — Daily sync (NS-77 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-77](https://app.notion.com/p/3b77161f126181cc8ee6cb5fbaaab7d2) + Stories DB

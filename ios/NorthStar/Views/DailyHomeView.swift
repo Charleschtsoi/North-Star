@@ -9,8 +9,10 @@ struct DailyHomeView: View {
     @EnvironmentObject private var preferences: AppPreferencesStore
     @Query private var profiles: [LocalUserProfile]
 
-    @State private var checkedIn = DailyCheckInStore.hasCheckedIn()
-    @State private var streak = DailyCheckInStore.streak
+    /// NS-78 — morning ritual complete (local-day; no streak chrome).
+    @State private var ritualComplete = MorningRitualStore.isComplete()
+    @State private var identityVisible = false
+    @State private var primaryInsightSeen = false
     @State private var selectedCategory = 0
     @State private var appear = false
     @StateObject private var shareServiceHolder = ShareServiceHolder()
@@ -40,8 +42,10 @@ struct DailyHomeView: View {
                             .opacity(appear ? 1 : 0)
                             .offset(y: appear ? 0 : 6)
                             .accessibilityIdentifier("identityGreeting.surface.daily")
+                            .onAppear { identityVisible = true }
                             hero(guidance)
                                 .padding(.top, 28)
+                                .onAppear { primaryInsightSeen = !guidance.headline.isEmpty }
                             ziweiTransit(guidance)
                                 .padding(.top, 24)
                             // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
@@ -58,7 +62,8 @@ struct DailyHomeView: View {
                                 .padding(.top, 32)
                             shareSection(profile, guidance: guidance)
                                 .padding(.top, 28)
-                            checkIn(guidance)
+                            // NS-78 — finite 「今日已讀」 complete (replaces streak check-in chrome).
+                            morningRitualCompleteSection(guidance)
                                 .padding(.top, 36)
                                 .padding(.bottom, 48)
                         }
@@ -70,8 +75,19 @@ struct DailyHomeView: View {
             .navigationBarHidden(true)
             .onAppear {
                 shareServiceHolder.bind(apiClient: environment.apiClient)
-                checkedIn = DailyCheckInStore.hasCheckedIn()
-                streak = DailyCheckInStore.streak
+                // Bridge same-day legacy check-in → NS-78 complete (no streak UI).
+                if DailyCheckInStore.hasCheckedIn(), !MorningRitualStore.isComplete() {
+                    _ = MorningRitualStore.markComplete(
+                        condition: MorningRitualCompleteCondition(
+                            identityVisible: true,
+                            primaryInsightSeen: true,
+                            usedCheckIn: true,
+                            usedExplicitDone: false
+                        )
+                    )
+                }
+                ritualComplete = MorningRitualStore.isComplete()
+                MorningRitualStore.markSessionStarted()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
                 AnalyticsService.shared.trackDailyOpen(source: "tab")
                 // NS-65 — persist local day of daily_open for quiet-period detection.
@@ -370,31 +386,49 @@ struct DailyHomeView: View {
         .opacity(appear ? 1 : 0)
     }
 
-    private func checkIn(_ guidance: DailyGuidance) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Button(action: performCheckIn) {
-                Text(checkedIn ? "今日已讀" : "收下今天這一句")
+    /// NS-78 — 「今日已讀」 control → soft ink-fade done banner (no streak / day-X).
+    private func morningRitualCompleteSection(_ guidance: DailyGuidance) -> some View {
+        let skimReady = identityVisible && primaryInsightSeen && !guidance.headline.isEmpty
+        let secondary: String? = {
+            guard ritualComplete else { return nil }
+            // Max 1 quiet secondary nudge — optional 今日一識 curiosity (NS-64), dismissible.
+            let lesson = DailyLessonLibrary.resolve(
+                dayPillarLabel: guidance.dayPillarLabel,
+                liuriMajorStars: liuriMajorStars(dayPillarLabel: guidance.dayPillarLabel)
+            )
+            if DailyLessonProgressStore.isCompleted(dayKey: lesson.dayKey) {
+                return nil
             }
-            .buttonStyle(NorthStarPrimaryButtonStyle())
-            .disabled(checkedIn)
-            .sensoryFeedback(.success, trigger: checkedIn)
+            return preferences.language == .en
+                ? MorningRitualCompleteCopy.secondaryNudgeEn
+                : MorningRitualCompleteCopy.secondaryNudgeZh
+        }()
+
+        return VStack(alignment: .leading, spacing: 12) {
+            MorningRitualCompleteFooter(
+                isComplete: ritualComplete,
+                canMarkDone: skimReady,
+                language: preferences.language,
+                secondaryNudgeTitle: secondary,
+                onExplicitDone: { performMorningRitualComplete(usedExplicitDone: true) },
+                onSecondaryNudge: secondary == nil
+                    ? nil
+                    : {
+                        // Quiet scroll-adjacent path: open Explore academy (NS-47/64).
+                        navigation.selectedTab = .explore
+                    }
+            )
+            .sensoryFeedback(.success, trigger: ritualComplete)
             .opacity(appear ? 1 : 0)
 
             HStack {
-                // NS-65 — soft presence only; omit streak chrome after a quiet return
-                // (no red broken-streak UI; MVP omits loss messaging entirely).
-                if streak > 0 && checkedIn && !isQuietReturnDay {
-                    Text("你已經連續回來 \(streak) 天")
-                        .font(NorthStarType.caption(12))
-                        .foregroundStyle(Color.northStarGold.opacity(0.75))
-                        .accessibilityIdentifier("daily.checkIn.softStreak")
-                }
                 Spacer()
                 Text(environment.chartSyncLabel)
                     .font(NorthStarType.caption(11))
                     .foregroundStyle(Color.northStarParchment.opacity(0.4))
             }
         }
+        .accessibilityIdentifier("morningRitual.completeSection")
     }
 
     private var todayLabel: String {
@@ -425,16 +459,33 @@ struct DailyHomeView: View {
         )
     }
 
-    private func performCheckIn() {
-        streak = DailyCheckInStore.checkIn()
-        withAnimation(.easeInOut(duration: 0.28)) {
-            checkedIn = true
-        }
-    }
+    /// NS-78 — mark morning ritual complete via explicit 「今日已讀」 (or check-in path).
+    private func performMorningRitualComplete(usedExplicitDone: Bool, usedCheckIn: Bool = false) {
+        var condition = MorningRitualCompleteCondition(
+            identityVisible: identityVisible,
+            primaryInsightSeen: primaryInsightSeen,
+            usedCheckIn: usedCheckIn,
+            usedExplicitDone: usedExplicitDone
+        )
+        // Skim surfaces already appeared — treat as seen when user taps done.
+        if !condition.identityVisible { condition.identityVisible = true }
+        if !condition.primaryInsightSeen { condition.primaryInsightSeen = true }
 
-    /// NS-65 — true when welcome-back was shown for today's return (omit streak line).
-    private var isQuietReturnDay: Bool {
-        WelcomeBackPolicy.shownForReturnDay() == WelcomeBackPolicy.dayKey()
+        let day = MorningRitualStore.dayKey()
+        let already = MorningRitualStore.isComplete(dayKey: day)
+        guard MorningRitualStore.markComplete(condition: condition) else { return }
+
+        withAnimation(.easeInOut(duration: 0.45)) {
+            ritualComplete = true
+        }
+
+        if !already, MorningRitualStore.shouldFireAnalytics(dayKey: day) {
+            AnalyticsService.shared.trackMorningRitualComplete(
+                durationSec: MorningRitualStore.durationSeconds(),
+                usedExplicitDone: usedExplicitDone
+            )
+            MorningRitualStore.markAnalyticsFired(dayKey: day)
+        }
     }
 }
 
