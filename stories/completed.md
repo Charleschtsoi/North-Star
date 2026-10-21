@@ -445,3 +445,9 @@
 - Branch: feat/NS-78 → merged to main (PR #85)
 - Files: ios/NorthStar/Models/MorningRitualComplete.swift, Views/MorningRitualCompleteFooter.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, MorningRitualCompleteTests.swift, WelcomeBackTests/AnalyticsTests updates, backend/tests/test_morning_ritual_complete_ns78.py, stories sync/backlog
 - Notes: Local-day MorningRitualStore; identity+insight+explicit 「今日已讀」; soft ink-fade done banner; no streak chrome; max 1 quiet secondary nudge; analytics morning_ritual_complete. Synced NS-210–213. **8** Linux smoke tests green.
+
+## NS-79: Deploy chart API to Fly.io (sin, scale-to-zero)
+- Completed: 2026-10-21
+- Branch: feat/NS-79 → merged to main (PR #86)
+- Files: backend/fly.toml, backend/FLY.md, backend/scripts/fly_deploy.sh, backend/app/chart_cache.py, config/env.fly.example, backend/tests/test_fly_deploy_ns79.py, stories sync/backlog
+- Notes: Tier-1 Fly host `northstar-api` (sin, scale-to-zero); no Postgres/Redis; empty REDIS_URL → memory chart cache; iOS Staging/Release already → `https://northstar-api.fly.dev`. **11** NS-79 tests green. Owner must run `fly auth login && ./scripts/fly_deploy.sh` once — cloud agent has no Fly token; live `/health` was hung pre-redeploy.
