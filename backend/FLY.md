@@ -1,4 +1,4 @@
-# Deploy NorthStar API on Fly.io
+# Deploy NorthStar API on Fly.io (NS-79)
 
 **No separate GitHub repo.** Fly builds `backend/Dockerfile` from this monorepo.
 
@@ -6,7 +6,20 @@ Cost posture: scale-to-zero (`min_machines_running = 0`), Singapore (`sin`), no 
 
 iOS bundle ID remains `app.beichen.ios` (App Store Connect cannot change it). API host uses **northstar** naming.
 
-## One-time setup (your Mac)
+## Tier 1 contract
+
+| Concern | Tier 1 (this story) |
+| --- | --- |
+| Host | `northstar-api` in region `sin` |
+| Endpoints | `GET /health`, `POST /charts/generate` |
+| Postgres | **None** (`AUTH_PERSIST_DB=false`) |
+| Redis | **None** (empty `REDIS_URL` → in-process chart cache) |
+| Scale | `min_machines_running = 0` (cold start OK) |
+| iOS URL | `https://northstar-api.fly.dev` (Staging + Release xcconfig) |
+
+## One-time setup (your Mac — required for live `*.fly.dev`)
+
+Cloud agents cannot `fly auth login`. Run once on a machine with your Fly account:
 
 1. Install CLI: https://fly.io/docs/hands-on/install-flyctl/
 2. Log in: `fly auth login`
@@ -15,14 +28,15 @@ iOS bundle ID remains `app.beichen.ios` (App Store Connect cannot change it). AP
 ```bash
 cd ~/Developer/North-Star/backend
 fly apps create northstar-api   # skip if fly.toml app already exists on your account
-fly deploy
+./scripts/fly_deploy.sh         # wraps: fly deploy --app northstar-api --remote-only
+# or: fly deploy
 ```
 
 If you previously created `beichen-api`, either:
 - deploy the new `northstar-api` and point DNS/iOS at it, then `fly apps destroy beichen-api`, or
 - `fly apps create northstar-api` fresh (recommended clean name).
 
-Optional secrets (only if you use them later):
+Optional secrets (only if you use them later — **not** required for Tier 1 chart sync):
 
 ```bash
 fly secrets set SENTRY_DSN=... JWT_SECRET=...

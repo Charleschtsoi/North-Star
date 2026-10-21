@@ -90,8 +90,12 @@ def reset_chart_cache() -> None:
 
 
 def _try_redis(url: str) -> ChartCacheBackend | None:
+    """Connect to Redis when a real URL is set; else skip (Fly Tier 1)."""
+    normalized = (url or "").strip()
+    if not normalized or normalized.lower() in {"memory", "none", "disabled"}:
+        return None
     try:
-        cache = RedisChartCache(url)
+        cache = RedisChartCache(normalized)
         cache.ping()
         return cache
     except Exception as exc:  # noqa: BLE001 — any Redis failure → memory
