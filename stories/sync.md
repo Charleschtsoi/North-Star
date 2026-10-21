@@ -1,3 +1,21 @@
+## 2026-10-21T16:05Z — Daily sync (NS-79 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-79](https://app.notion.com/p/3b87161f12618187b7d4d9ac8d62679a) + [Fly brief](https://app.notion.com/p/3b87161f12618141a059cec5382dc04e) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-79 page last edited:** 2026-08-10T03:14:06.313Z (unchanged)
+- **NS-79 AC vs backlog:** identical — no AC text updates required
+  - `backend/fly.toml` + Dockerfile deployable (sin, scale-to-zero)
+  - Docs: `backend/FLY.md`, deploy script
+  - `fly deploy` succeeds; `GET /health` 200 on `*.fly.dev` (owner Mac + `fly auth login` — cloud agent has no Fly token)
+  - `POST /charts/generate` works without Postgres
+  - iOS Release/Staging → Fly URL (or custom domain after certs)
+  - No always-on Postgres/Redis on Fly for Tier 1
+- **Files inferred (backlog `files` was empty):** fly.toml / FLY.md / fly_deploy.sh / Dockerfile env; chart_cache empty-REDIS skip; env.fly.example; Release+Staging xcconfig (already pointed); `test_fly_deploy_ns79.py`
+- **New stories in Notion not in backlog:** none (newest still NS-210–213 from 2026-10-20)
+- **Current story:** NS-79 (depends_on NS-20 ✅)
+- **Notion status:** NS-79 → In progress
+- **Ops note:** `northstar-api.fly.dev` TLS answers but `/health` hung from this VM (no `FLY_API_TOKEN`). Owner should run `backend/scripts/fly_deploy.sh` once after `fly auth login`.
+
 ## 2026-10-20T16:05Z — Daily sync (NS-78 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-78](https://app.notion.com/p/3b77161f126181faaa98ce897d2ac27b) + Stories DB

@@ -22,6 +22,10 @@ primary_region = "sin"
   PYTHONPATH = "/app"
   # CORS: iOS app is native (no browser origin). Keep permissive for health checks / future web.
   CORS_ORIGINS = "*"
+  # Tier 1 — chart sync only: no Postgres / Redis (NS-79).
+  AUTH_PERSIST_DB = "false"
+  # Empty → in-process chart cache (see app/chart_cache.py). Do not attach Fly Redis yet.
+  REDIS_URL = ""
 
 [http_service]
   internal_port = 8000
