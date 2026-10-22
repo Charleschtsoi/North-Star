@@ -1,3 +1,9 @@
+## NS-86: Push — soft-ask after first 每日 value (opt-in quality)
+- Completed: 2026-10-22T16:25:00Z
+- Branch: feat/NS-86 → merged to main (PR #87)
+- Files: NotificationPermissionCoordinator.swift, NotificationSoftAskSheet.swift, DailyHomeView.swift, OnboardingView.swift, ProfileView.swift, AnalyticsEvent/Service, NotificationSoftAskTests.swift, backend/tests/test_push_soft_ask_ns86.py, stories/*
+- Notes: Post-value soft-ask (≤2 shows, ≥3-day spacing); Allow → OS dialog; Later leaves notDetermined; onboarding no longer burns dialog; Profile Settings recovery when denied; analytics soft_ask_* + os_permission_* + settings_recovery_opened. Synced NS-214–217. Notion NS-86 → Done. **9** NS-86 tests green (`tests/test_push_soft_ask_ns86.py`).
+
 ## NS-77: Morning — cold-open daypart lands on 每日
 - Completed: 2026-10-19T16:07:48Z
 - Branch: feat/NS-77 → merged to main (PR #84)
