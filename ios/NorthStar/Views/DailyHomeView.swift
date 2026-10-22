@@ -16,6 +16,11 @@ struct DailyHomeView: View {
     @State private var selectedCategory = 0
     @State private var appear = false
     @StateObject private var shareServiceHolder = ShareServiceHolder()
+    /// NS-86 — post-value soft-ask (never on cold launch).
+    @State private var showSoftAsk = false
+    @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
+    @State private var softAskMockBody = ""
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -109,8 +114,88 @@ struct DailyHomeView: View {
                     )
                 }
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
+                // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
+                Task { await considerSoftAskAfterFirstValue() }
+            }
+            .sheet(isPresented: $showSoftAsk) {
+                NotificationSoftAskSheet(
+                    mockTitle: softAskMockTitle,
+                    mockBody: softAskMockBody,
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onAllow: { Task { await handleSoftAskAllow() } },
+                    onLater: { handleSoftAskLater() }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
             }
         }
+    }
+
+    /// NS-86 — after identity + Stage-A guidance are on screen, maybe present soft-ask.
+    @MainActor
+    private func considerSoftAskAfterFirstValue() async {
+        guard let profile else { return }
+        // First-value gate: dual identity crumb and/or today's headline.
+        let guidance = DailyGuidanceLibrary.guidance(
+            profile: profile,
+            cachedChart: environment.chart
+        )
+        let hasValue = !guidance.headline.isEmpty
+            || dualIdentity(for: profile) != nil
+        guard hasValue else { return }
+        NotificationPermissionCoordinator.markFirstValueSeen()
+
+        // Brief pause so soft-ask never races the first paint (Reduce Motion → shorter).
+        let delayNs: UInt64 = accessibilityReduceMotion ? 300_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+
+        let status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+        guard NotificationPermissionCoordinator.evaluate(osStatus: status) else { return }
+
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        softAskMockTitle = NotificationSoftAskCopy.mockTitle(
+            identity: identity,
+            language: preferences.language
+        )
+        softAskMockBody = NotificationSoftAskCopy.mockBody(
+            for: profile,
+            cachedChart: environment.chart,
+            language: preferences.language
+        )
+        NotificationPermissionCoordinator.recordSoftAskShown()
+        AnalyticsService.shared.trackSoftAskShown(
+            autoShowCount: NotificationPermissionCoordinator.automaticShowCount()
+        )
+        showSoftAsk = true
+    }
+
+    @MainActor
+    private func handleSoftAskAllow() async {
+        AnalyticsService.shared.trackSoftAskAccepted()
+        showSoftAsk = false
+        // Soft-ask Allow is the only automatic path to the OS dialog.
+        let granted = await NotificationPermissionCoordinator.requestOSAuthorizationFromSoftAsk()
+        AnalyticsService.shared.trackOSPermissionResult(granted: granted)
+        guard granted, let profile else { return }
+        DailyReminderScheduler.isEnabled = true
+        await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        await PushNotificationService.enableRemotePush(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken
+        )
+    }
+
+    @MainActor
+    private func handleSoftAskLater() {
+        AnalyticsService.shared.trackSoftAskDeferred()
+        NotificationPermissionCoordinator.recordDeferred()
+        showSoftAsk = false
+        // OS authorization stays notDetermined — never invoke the OS dialog from Later.
     }
 
     private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {

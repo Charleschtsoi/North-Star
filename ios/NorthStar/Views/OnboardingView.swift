@@ -403,17 +403,19 @@ struct OnboardingView: View {
             }
             .frame(maxHeight: 260)
 
+            // NS-86 — interest only; never call requestAuthorization here (soft-ask after first 每日).
             Toggle(isOn: $enableReminders) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("每天早上提醒我（可略過）")
+                    Text("我想收到晨間提醒（可略過）")
                         .font(NorthStarType.body(15, weight: .medium))
                         .foregroundStyle(Color.northStarParchment)
-                    Text("本地通知 · 進入後再決定也可以")
+                    Text("看過今日指引後再輕柔詢問 · 不會立刻跳出系統對話框")
                         .font(NorthStarType.caption(12))
                         .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
             }
             .tint(Color.northStarCinnabar)
+            .accessibilityIdentifier("onboarding.remindersInterest")
 
             Text(Brand.privacyPromiseZh)
                 .font(NorthStarType.caption(11))
@@ -632,17 +634,9 @@ struct OnboardingView: View {
         profile.relationshipLabel = "自己"
         try? modelContext.save()
 
-        if enableReminders {
-            let granted = await DailyReminderScheduler.requestAuthorization()
-            if granted {
-                DailyReminderScheduler.isEnabled = true
-                await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
-                await PushNotificationService.enableRemotePush(
-                    apiClient: environment.apiClient,
-                    accessToken: environment.authSessionStore.bearerToken
-                )
-            }
-        }
+        // NS-86 — persist interest only; OS dialog waits for post-value soft-ask.
+        NotificationPermissionCoordinator.markInterestedInReminders(enableReminders)
+        // Do not call the OS authorization API on onboarding finish (soft-ask owns that).
 
         // Best-effort sync if reveal used offline content.
         if environment.chart == nil {
