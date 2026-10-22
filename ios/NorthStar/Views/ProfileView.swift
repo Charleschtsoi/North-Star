@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 import UserNotifications
 
 struct ProfileView: View {
@@ -23,6 +24,8 @@ struct ProfileView: View {
     @State private var showPauseSheet = false
     @State private var pauseStatusLabel: String? = GuidancePauseSettings.statusLabelZh()
     @State private var isGuidancePaused = GuidancePauseSettings.isPaused
+    /// NS-86 — Settings recovery when OS notifications are denied.
+    @State private var showSettingsRecovery = false
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -467,6 +470,28 @@ struct ProfileView: View {
                 )
                 .environmentObject(preferences)
             }
+            .alert(
+                preferences.language == .en
+                    ? "Notifications are off"
+                    : "通知權限已關閉",
+                isPresented: $showSettingsRecovery
+            ) {
+                Button(preferences.language == .en ? "Open Settings" : "打開系統設定") {
+                    AnalyticsService.shared.trackSettingsRecoveryOpened(source: "profile_toggle")
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button(preferences.language == .en ? "Not now" : "暫時不用", role: .cancel) {
+                    remindersOn = false
+                }
+            } message: {
+                Text(
+                    preferences.language == .en
+                        ? "To enable morning reminders, allow Notifications for 北辰 in Settings."
+                        : "若要開啟晨間提醒，請到系統設定允許北辰的通知。"
+                )
+            }
             .onAppear {
                 refreshPauseStatus()
             }
@@ -663,6 +688,13 @@ struct ProfileView: View {
     @MainActor
     private func updateReminders(_ on: Bool, profile: LocalUserProfile) async {
         if on {
+            let status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+            // NS-86 — denied → Settings deep-link only on intentional Profile toggle (no soft-ask nag).
+            if NotificationPermissionCoordinator.shouldOfferSettingsRecovery(osStatus: status) {
+                remindersOn = false
+                showSettingsRecovery = true
+                return
+            }
             let granted = await DailyReminderScheduler.requestAuthorization()
             if granted {
                 DailyReminderScheduler.isEnabled = true
@@ -671,11 +703,18 @@ struct ProfileView: View {
                     apiClient: environment.apiClient,
                     accessToken: environment.authSessionStore.bearerToken
                 )
+                AnalyticsService.shared.trackPushOptIn(granted: true)
                 statusMessage = "已開啟每日 08:00 提醒"
             } else {
                 remindersOn = false
                 DailyReminderScheduler.disable()
-                statusMessage = "請在系統設定允許通知"
+                // Fresh denial from this intentional request — offer Settings once.
+                let after = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+                if after == .denied {
+                    showSettingsRecovery = true
+                } else {
+                    statusMessage = "請在系統設定允許通知"
+                }
             }
         } else {
             DailyReminderScheduler.disable()

@@ -1,3 +1,21 @@
+## 2026-10-22T16:05Z — Daily sync (NS-86 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-86](https://app.notion.com/p/3b87161f12618117b02fc4eb915a3075) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-86 page last edited:** 2026-08-10T16:06:57.584Z (unchanged)
+- **NS-86 AC vs backlog:** identical — no AC text updates required
+  - Never `requestAuthorization` on cold launch / before first guidance or identity value
+  - Soft-ask UI 繁中; mock lock-screen; CTA 「開啟晨間提醒」; secondary 「稍後」
+  - Allow → OS dialog only; Later leaves `notDetermined`; ≤2 autoshows; ≥3 days spacing
+  - OS denied → no soft-ask; Settings deep-link only on intentional Profile toggle
+  - Copy: one calm morning line + mute — no FOMO/streak/paywall
+  - Analytics: `soft_ask_shown` / `accepted` / `deferred`, `os_permission_granted` / `denied`, `settings_recovery_opened`
+  - QA: bilingual; VoiceOver; Reduce Motion
+- **Files inferred (backlog `files` was empty):** `NotificationPermissionCoordinator` + `NotificationSoftAskSheet`; DailyHomeView / OnboardingView / ProfileView wiring; analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-214**, **NS-215**, **NS-216**, **NS-217** appended
+- **Current story:** NS-86 (depends_on NS-34 ✅ NS-75 ✅)
+- **Notion status:** NS-86 → In progress
+
 ## 2026-10-21T16:05Z — Daily sync (NS-79 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-79](https://app.notion.com/p/3b87161f12618187b7d4d9ac8d62679a) + [Fly brief](https://app.notion.com/p/3b87161f12618141a059cec5382dc04e) + Stories DB

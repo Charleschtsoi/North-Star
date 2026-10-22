@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-21T16:18:30Z",
+  "synced_at": "2026-10-22T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2784,7 +2784,17 @@
         "NS-34",
         "NS-75"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Services/NotificationPermissionCoordinator.swift",
+        "ios/NorthStar/Views/NotificationSoftAskSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/NotificationSoftAskTests.swift",
+        "backend/tests/test_push_soft_ask_ns86.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -2793,7 +2803,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3b87161f12618117b02fc4eb915a3075",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-87",
@@ -6760,6 +6770,125 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3ff7161f126181ca9dd5de757a246082",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-214",
+      "title": "Daily \u2014 \u300c\u5b89\u5168\u5340\u5167\u4e00\u53e5\u300d Stories share safe-zone layout (anti-cutoff)",
+      "description": "As someone sharing today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d to Instagram Stories, I want the sentence + identity + quiet brand mark to sit inside Instagram\u2019s safe zone \u2014 so friends can actually read the line, not lose it under the profile bubble or reply bar.",
+      "acceptance": [
+        "Export canvas = 1080\u00d71920; safe band \u2248 Y 250\u20131670 (or \u226513% top/bottom inset) and \u226590 px side margins",
+        "Default composition (NS-131): identity crumb + \u300c\u4eca\u65e5\u4e00\u53e5\u300d + quiet wordmark all inside the safe band",
+        "Optional weather band (NS-131 toggle) also stays inside safe band",
+        "NS-186 preview matches export crop 1:1 (or shows subtle safe-zone guide for QA)",
+        "Snapshot / visual fixtures prove Stage-A bounding box never intersects reserved overlay rects",
+        "Ban list unchanged: no meters, no \u5fcc columns, no fear FOMO CTAs, no full birth datetime PII",
+        "Analytics: daily_stories_share_safezone_ok; no \u201cshare harder\u201d re-prompt if user cancels"
+      ],
+      "depends_on": [
+        "NS-46",
+        "NS-131",
+        "NS-186"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4007161f126181d59fb6cd15b74c900e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-215",
+      "title": "Daily \u2014 \u300c\u5b57\u96a8\u4eba\u8b80\u300d Dynamic Type Stage-A contract (no clip, no shrink-to-fit)",
+      "description": "As someone who reads \u6bcf\u65e5 with larger system text (or tired morning eyes), I want \u300c\u4eca\u65e5\u4e00\u53e5\u300d and the core Daily card to grow with Dynamic Type without clipping or forced single-line shrink \u2014 so the morning ritual stays calm and readable.",
+      "acceptance": [
+        "Stage-A uses a scalable text style (title/title2 or project token) \u2014 not fixed UIFont that ignores content size",
+        "At default \u2192 AX5: sentence fully readable via wrap + scroll; no mid-word clip; prefer wrap over ellipsis",
+        "\u300c\u4eca\u65e5\u53ef\u9078 / \u4eca\u65e5\u7de9\u4e00\u7de9\u300d rows (NS-89) reflow; tap targets \u226544 pt after scale",
+        "Score/weather chips (NS-88) may stack vertically at accessibility sizes",
+        "First-viewport skim still prioritizes Stage-A (NS-99); larger text may push scores below fold",
+        "VoiceOver still announces agency language (NS-88); no \u300c\u5931\u6557\u300d/grade wording from Dynamic Type",
+        "Snapshot or UI test matrix: Large, AX1, AX3 for Daily Stage-A",
+        "Ban: shrink-to-fit that makes Stage-A tiny; ban horizontal marquee of the sentence"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-74",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4007161f1261814d8b8fe0e6a7d78a6f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-216",
+      "title": "\u5408\u76e4 \u2014 \u300c\u804a\u5728\u5916\u9762\u300d offline talk path \u00b7 no in-app DM (trust contract)",
+      "description": "As someone using \u5317\u8fb0 \u5408\u76e4 with a friend I already know, I want conversation to happen in the channels we already use (Messages / face-to-face) \u2014 with zero in-app DM / stranger inbox \u2014 so inviting and reopening \u5408\u76e4 feels safe, useful, and relationship-first.",
+      "acceptance": [
+        "Product contract: no in-app DMs, friend inbox, stranger discovery chat, or Connect-style matching UI in \u5408\u76e4 MVP/Phase 2",
+        "Accepted friendship detail shows dismissible education chip \u7e41\u4e2d e.g. \u300c\u9019\u53e5\u7559\u7d66\u4f60\u5011\u5728\u5916\u9762\u804a\u300d \u2014 once per friendship; never blocking",
+        "Primary post-prompt action remains \u300c\u5e36\u8d70\u9019\u53e5\u300d / system share / copy \u2014 not \u201cSend in \u5317\u8fb0\u201d",
+        "Empty \u5408\u76e4 / invite preview never promises in-app chat as a benefit of accepting",
+        "No unread badge, red-dot, or push copy implying the friend messaged you in \u5317\u8fb0",
+        "Analytics: hepan_offline_talk_chip_view / _dismiss; hepan_today_line_share / hepan_prompt_share \u2014 not in-app reply metrics",
+        "Regression test or lint guard documents the ban so a future ChatView fails the story check"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-67",
+        "NS-174"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4017161f1261819cad19f1a222e1d073",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-217",
+      "title": "\u5408\u76e4 \u2014 \u300c\u76f8\u8655\u5361\u300d shareable weather card (accepted friend \u00b7 no fate %)",
+      "description": "As someone with an accepted \u5408\u76e4 friendship, I want one calm, water-ink \u300c\u76f8\u8655\u5361\u300d I can drop into a group chat \u2014 so \u5408\u76e4 becomes a shareable language for care without ranking, fate %, or chart overshare.",
+      "acceptance": [
+        "Accepted \u5408\u76e4 detail offers one calm \u300c\u5206\u4eab\u76f8\u8655\u5361\u300d action after weather / \u4eca\u65e5\u76f8\u8655 skim (not first-viewport interrupt)",
+        "Card payload: \u6c34\u58a8 palette; pair label; weather metaphor from NS-105 (not numeric fate %); \u22641 agency sentence (\u7e41\u4e2d); optional \u5317\u8fb0 mark",
+        "Banned on card: overall compatibility %, red/green ranking, \u5fcc/doom lines, full pillars / \u5341\u4e8c\u5bae, birth time/place, unread chrome",
+        "Respects NS-119 summary scope \u2014 summary-safe fields only",
+        "System share sheet + copy-alt text; Stories export follows NS-214 safe-zone if Stories-sized",
+        "If shipped free, no paywall teaser that hides \u201cbad chemistry\u201d",
+        "Analytics: hepan_weather_card_open / _share / _copy",
+        "No push that auto-shares the card or narrates \u201cyour friend posted you\u201d"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-119",
+        "NS-35"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4017161f1261819a8194f35c4b300636",
       "status": "not_started"
     }
   ]

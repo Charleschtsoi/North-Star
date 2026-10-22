@@ -70,6 +70,18 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case coldOpenLandedDaily = "cold_open_landed_daily"
     /// Morning ritual marked 「今日已讀」 for the local day (NS-78).
     case morningRitualComplete = "morning_ritual_complete"
+    /// Soft-ask sheet shown after first 每日 value (NS-86).
+    case softAskShown = "soft_ask_shown"
+    /// Soft-ask primary CTA 「開啟晨間提醒」 (NS-86).
+    case softAskAccepted = "soft_ask_accepted"
+    /// Soft-ask secondary 「稍後」 — leaves notDetermined (NS-86).
+    case softAskDeferred = "soft_ask_deferred"
+    /// OS notification permission granted after soft-ask Allow (NS-86).
+    case osPermissionGranted = "os_permission_granted"
+    /// OS notification permission denied after soft-ask Allow (NS-86).
+    case osPermissionDenied = "os_permission_denied"
+    /// Profile intentional toggle opened Settings recovery while denied (NS-86).
+    case settingsRecoveryOpened = "settings_recovery_opened"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -122,6 +134,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .longGapReentryContinue: return "繼續今日長間隔指引"
         case .coldOpenLandedDaily: return "早晨開啟落在每日"
         case .morningRitualComplete: return "完成今日已讀"
+        case .softAskShown: return "顯示推播軟詢問"
+        case .softAskAccepted: return "接受推播軟詢問"
+        case .softAskDeferred: return "稍後推播軟詢問"
+        case .osPermissionGranted: return "系統通知已允許"
+        case .osPermissionDenied: return "系統通知已拒絕"
+        case .settingsRecoveryOpened: return "開啟通知設定復原"
         }
     }
 }

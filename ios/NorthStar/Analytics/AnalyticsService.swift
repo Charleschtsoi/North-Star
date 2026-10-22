@@ -343,6 +343,42 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-86 — soft-ask presented after first 每日 / identity value.
+    func trackSoftAskShown(autoShowCount: Int) {
+        track(.softAskShown, [
+            "auto_show_count": String(autoShowCount),
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-86 — soft-ask Allow (before OS dialog).
+    func trackSoftAskAccepted() {
+        track(.softAskAccepted, ["surface": "daily"])
+    }
+
+    /// NS-86 — soft-ask Later (OS stays notDetermined).
+    func trackSoftAskDeferred() {
+        track(.softAskDeferred, ["surface": "daily"])
+    }
+
+    /// NS-86 — OS permission result after soft-ask Allow.
+    func trackOSPermissionResult(granted: Bool) {
+        if granted {
+            track(.osPermissionGranted, ["surface": "soft_ask"])
+            trackPushOptIn(granted: true)
+        } else {
+            track(.osPermissionDenied, ["surface": "soft_ask"])
+        }
+    }
+
+    /// NS-86 — user-initiated Settings recovery while OS denied.
+    func trackSettingsRecoveryOpened(source: String = "profile_toggle") {
+        track(.settingsRecoveryOpened, [
+            "source": source,
+            "surface": "profile",
+        ])
+    }
 }
 
 extension Bundle {
