@@ -457,3 +457,10 @@
 - Branch: feat/NS-79 → merged to main (PR #86)
 - Files: backend/fly.toml, backend/FLY.md, backend/scripts/fly_deploy.sh, backend/app/chart_cache.py, config/env.fly.example, backend/tests/test_fly_deploy_ns79.py, stories sync/backlog
 - Notes: Tier-1 Fly host `northstar-api` (sin, scale-to-zero); no Postgres/Redis; empty REDIS_URL → memory chart cache; iOS Staging/Release already → `https://northstar-api.fly.dev`. **11** NS-79 tests green. Owner must run `fly auth login && ./scripts/fly_deploy.sh` once — cloud agent has no Fly token; live `/health` was hung pre-redeploy.
+
+## NS-87: Push — user-chosen morning send time (ritual clock)
+- Completed: 2026-10-23
+- Branch: feat/NS-87 → merged to main (PR #88)
+- Files: PushCadenceSettings morning clock + DailyReminderScheduler; Profile 「晨間提醒時間」 DatePicker; PushNotificationService / APIClient morning_send_time; AnalyticsEvent/Service; push schemas/api/cadence/dispatch/tasks; MorningReminderTimeTests + test_morning_send_time_ns87.py; stories sync/backlog
+- Notes: Default 08:00 local ritual clock; quiet-hours clamp + inline hint; same-session reschedule; APNs prefs + per-user morning_send_hour dispatch; analytics push_send_time_set / push_scheduled_at; invitation copy. Synced NS-218/219. **12** NS-87 Linux smoke tests green.
+
