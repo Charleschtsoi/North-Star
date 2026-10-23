@@ -1,9 +1,13 @@
 import Foundation
 import UserNotifications
 
-/// Morning (+ optional evening) reminders with quiet hours / mute (NS-34 / NS-61).
+/// Morning (+ optional evening) reminders with quiet hours / mute (NS-34 / NS-61 / NS-87).
+///
+/// Morning fire time comes from ``PushCadenceSettings.morningReminderMinutes``
+/// (default 08:00 local) — the single source of truth shared with APNs prefs.
 enum DailyReminderScheduler {
-    static let defaultHour = PushCadenceSettings.morningHour
+    static let defaultHour = PushCadenceSettings.defaultMorningHour
+    static let defaultMinute = PushCadenceSettings.defaultMorningMinute
     static let notificationID = "northstar.daily.morning"
     static let eveningNotificationID = "northstar.daily.evening"
     private static let enabledKey = "northstar.daily.remindersEnabled"
@@ -22,7 +26,16 @@ enum DailyReminderScheduler {
         }
     }
 
-    static func scheduleMorningReminder(profile: LocalUserProfile, hour: Int = defaultHour, minute: Int = 0) async {
+    /// Schedule the next morning (and optional evening) local notification.
+    ///
+    /// When `hour` / `minute` are omitted, uses the user-chosen ritual clock
+    /// from ``PushCadenceSettings`` (NS-87). Changing that preference and
+    /// calling this again reschedules within the same session.
+    static func scheduleMorningReminder(
+        profile: LocalUserProfile,
+        hour: Int? = nil,
+        minute: Int? = nil
+    ) async {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [
             notificationID,
@@ -34,12 +47,19 @@ enum DailyReminderScheduler {
         if PushCadenceSettings.isMuted { return }
         if GuidancePauseSettings.isPaused { return }
 
+        let sendHour = hour ?? PushCadenceSettings.morningSendHour
+        let sendMinute = minute ?? PushCadenceSettings.morningSendMinute
+        // Defensive clamp — prefs setter already clamps; keep schedule safe.
+        let clamped = PushCadenceSettings.clampMorningMinutes(sendHour * 60 + sendMinute)
+        let fireHour = clamped.minutes / 60
+        let fireMinute = clamped.minutes % 60
+
         await MainActor.run {
             PushNotificationService.registerEthicalCategories()
             PushNotificationService.registerForRemoteNotifications()
         }
 
-        let nextFire = nextMorning(hour: hour, minute: minute)
+        let nextFire = nextMorning(hour: fireHour, minute: fireMinute)
         if !PushCadenceSettings.inQuietHours(date: nextFire) {
             let content = UNMutableNotificationContent()
             content.title = "\(Brand.appName) · 今天這一句"
@@ -52,6 +72,15 @@ enum DailyReminderScheduler {
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
             try? await center.add(request)
+
+            await MainActor.run {
+                AnalyticsService.shared.trackPushScheduledAt(
+                    hour: fireHour,
+                    minute: fireMinute,
+                    dayKey: dayKey(nextFire),
+                    slot: "morning"
+                )
+            }
         }
 
         if PushCadenceSettings.eveningWindDownEnabled {
@@ -97,6 +126,9 @@ enum DailyReminderScheduler {
     }
 
     /// Call on app foreground so the pending body tracks 流日.
+    ///
+    /// Also re-applies the current timezone + ritual clock (NS-87) without
+    /// requiring an app reinstall.
     static func refreshIfNeeded(profile: LocalUserProfile) async {
         guard isEnabled else { return }
         await scheduleMorningReminder(profile: profile)

@@ -299,8 +299,9 @@ class TestPushCeleryAndIOS:
         onboarding = (
             REPO_ROOT / "ios" / "NorthStar" / "Views" / "OnboardingView.swift"
         ).read_text(encoding="utf-8")
-        assert "DailyReminderScheduler" in onboarding
-        assert "enableReminders" in onboarding or "PushNotificationService" in onboarding
+        # NS-86 — onboarding records interest only; soft-ask / Profile own OS dialog.
+        assert "enableReminders" in onboarding
+        assert "markInterestedInReminders" in onboarding
 
         profile = (
             REPO_ROOT / "ios" / "NorthStar" / "Views" / "ProfileView.swift"

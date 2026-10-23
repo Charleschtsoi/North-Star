@@ -379,6 +379,27 @@ final class AnalyticsService {
             "surface": "profile",
         ])
     }
+
+    /// NS-87 — user chose morning ritual send time (hour bucket for dashboards).
+    func trackPushSendTimeSet(hour: Int, minute: Int, clamped: Bool) {
+        track(.pushSendTimeSet, [
+            "hour_bucket": String(format: "%02d", max(0, min(23, hour))),
+            "minute": String(format: "%02d", max(0, min(59, minute))),
+            "clamped": clamped ? "true" : "false",
+            "surface": "profile",
+        ])
+    }
+
+    /// NS-87 — schedule refresh sanity (local notification / future APNs).
+    func trackPushScheduledAt(hour: Int, minute: Int, dayKey: String, slot: String = "morning") {
+        track(.pushScheduledAt, [
+            "hour_bucket": String(format: "%02d", max(0, min(23, hour))),
+            "minute": String(format: "%02d", max(0, min(59, minute))),
+            "day_key": dayKey,
+            "slot": slot,
+            "timezone": TimeZone.current.identifier,
+        ])
+    }
 }
 
 extension Bundle {

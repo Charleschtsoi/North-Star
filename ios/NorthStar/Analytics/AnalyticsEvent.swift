@@ -82,6 +82,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case osPermissionDenied = "os_permission_denied"
     /// Profile intentional toggle opened Settings recovery while denied (NS-86).
     case settingsRecoveryOpened = "settings_recovery_opened"
+    /// User set morning ritual send clock (NS-87); property `hour_bucket`.
+    case pushSendTimeSet = "push_send_time_set"
+    /// Local / remote schedule refreshed for morning ritual clock (NS-87).
+    case pushScheduledAt = "push_scheduled_at"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -140,6 +144,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .osPermissionGranted: return "系統通知已允許"
         case .osPermissionDenied: return "系統通知已拒絕"
         case .settingsRecoveryOpened: return "開啟通知設定復原"
+        case .pushSendTimeSet: return "設定晨間提醒時間"
+        case .pushScheduledAt: return "已排程晨間提醒"
         }
     }
 }

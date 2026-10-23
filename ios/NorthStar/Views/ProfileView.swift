@@ -13,6 +13,11 @@ struct ProfileView: View {
     @State private var remindersOn = DailyReminderScheduler.isEnabled
     @State private var eveningWindDownOn = PushCadenceSettings.eveningWindDownEnabled
     @State private var eveningHour = PushCadenceSettings.eveningHour
+    /// NS-87 — morning ritual clock (default 08:00 local).
+    @State private var morningSendDate = ProfileView.dateFromMorningMinutes(
+        PushCadenceSettings.morningReminderMinutes
+    )
+    @State private var morningQuietHint: String?
     /// NS-77 — 「早晨開啟時先看每日」 (default ON).
     @State private var morningOpenDailyOn = ColdOpenDaypartPolicy.preferDailyOnMorningOpen
     @State private var statusMessage: String?
@@ -109,14 +114,56 @@ struct ProfileView: View {
                                         Text("每日早上提醒")
                                             .font(NorthStarType.body(16, weight: .medium))
                                             .foregroundStyle(Color.northStarParchment)
-                                        Text("早上 08:00 · 本地提醒 + 個人化推播")
+                                        Text(preferences.language == .en
+                                              ? "Local + personalized · \(PushCadenceSettings.morningWindowLabelZh)"
+                                              : "早上 \(PushCadenceSettings.morningWindowLabelZh) · 本地提醒 + 個人化推播")
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.75))
                                     }
                                 }
                                 .tint(Color.northStarCinnabar)
+                                .accessibilityIdentifier("profile.dailyMorningReminders")
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
+                                }
+
+                                if remindersOn {
+                                    // NS-87 — user-chosen morning ritual clock
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text(preferences.language == .en
+                                              ? PushCadenceSettings.morningTimeLabelEn
+                                              : PushCadenceSettings.morningTimeLabelZh)
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                            .foregroundStyle(Color.northStarParchment)
+                                        DatePicker(
+                                            "",
+                                            selection: $morningSendDate,
+                                            displayedComponents: .hourAndMinute
+                                        )
+                                        .labelsHidden()
+                                        .tint(Color.northStarCinnabar)
+                                        .accessibilityIdentifier("profile.morningSendTime")
+                                        .accessibilityLabel(
+                                            preferences.language == .en
+                                                ? PushCadenceSettings.morningTimeLabelEn
+                                                : PushCadenceSettings.morningTimeLabelZh
+                                        )
+                                        .onChange(of: morningSendDate) { _, date in
+                                            Task { await updateMorningSendTime(date, profile: profile) }
+                                        }
+                                        Text(preferences.language == .en
+                                              ? PushCadenceSettings.morningTimeInviteEn
+                                              : PushCadenceSettings.morningTimeInviteZh)
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                        if let morningQuietHint {
+                                            Text(morningQuietHint)
+                                                .font(NorthStarType.caption(12))
+                                                .foregroundStyle(Color.northStarCinnabar.opacity(0.9))
+                                                .accessibilityIdentifier("profile.morningQuietHint")
+                                        }
+                                    }
+                                    .padding(.vertical, 4)
                                 }
 
                                 // NS-77 — morning cold-open lands on 每日 (default ON; no guilt copy)
@@ -704,7 +751,7 @@ struct ProfileView: View {
                     accessToken: environment.authSessionStore.bearerToken
                 )
                 AnalyticsService.shared.trackPushOptIn(granted: true)
-                statusMessage = "已開啟每日 08:00 提醒"
+                statusMessage = "已開啟每日 \(PushCadenceSettings.morningWindowLabelZh) 提醒"
             } else {
                 remindersOn = false
                 DailyReminderScheduler.disable()
@@ -750,6 +797,50 @@ struct ProfileView: View {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         statusMessage = "晚間提醒設為 \(PushCadenceSettings.eveningWindowLabelZh)"
+    }
+
+    /// NS-87 — persist ritual clock, clamp out of quiet hours, reschedule same session.
+    @MainActor
+    private func updateMorningSendTime(_ date: Date, profile: LocalUserProfile) async {
+        let cal = Calendar.current
+        let hour = cal.component(.hour, from: date)
+        let minute = cal.component(.minute, from: date)
+        let clamped = PushCadenceSettings.setMorningSendTime(hour: hour, minute: minute)
+        morningSendDate = Self.dateFromMorningMinutes(PushCadenceSettings.morningReminderMinutes)
+        if clamped {
+            morningQuietHint = preferences.language == .en
+                ? PushCadenceSettings.morningQuietHintEn
+                : PushCadenceSettings.morningQuietHintZh
+        } else {
+            morningQuietHint = nil
+        }
+        AnalyticsService.shared.trackPushSendTimeSet(
+            hour: PushCadenceSettings.morningSendHour,
+            minute: PushCadenceSettings.morningSendMinute,
+            clamped: clamped
+        )
+        await PushNotificationService.syncCadencePreferences(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken
+        )
+        if remindersOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        statusMessage = preferences.language == .en
+            ? "Morning reminder set to \(PushCadenceSettings.morningWindowLabelZh)"
+            : "晨間提醒設為 \(PushCadenceSettings.morningWindowLabelZh)"
+    }
+
+    /// Anchor DatePicker selection on a fixed civil day (time-of-day only).
+    private static func dateFromMorningMinutes(_ minutes: Int) -> Date {
+        var comps = DateComponents()
+        comps.year = 2026
+        comps.month = 1
+        comps.day = 15
+        comps.hour = minutes / 60
+        comps.minute = minutes % 60
+        comps.second = 0
+        return Calendar.current.date(from: comps) ?? Date()
     }
 
     @MainActor

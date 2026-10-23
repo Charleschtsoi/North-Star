@@ -44,6 +44,7 @@ final class PushCadenceTests: XCTestCase {
             eveningWindDownEnabled: true,
             quietHoursStart: "22:00",
             quietHoursEnd: "07:00",
+            morningSendTime: "08:00",
             optOutReason: "too_many"
         )
         let data = try JSONEncoder().encode(body)

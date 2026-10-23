@@ -1,3 +1,14 @@
+## 2026-10-23T16:05Z — Daily sync (NS-87 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-87](https://app.notion.com/p/3b87161f126181858c7eef37458b5785) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-87 page last edited:** 2026-08-10T16:06:57.584Z (unchanged)
+- **NS-87 AC vs backlog:** refreshed to match Notion acceptance wording (ritual clock / quiet-hours clamp / analytics / invitation copy)
+- **Files inferred (backlog `files` was empty):** PushCadenceSettings morning clock + DailyReminderScheduler; Profile 「晨間提醒時間」 picker; push prefs API `morning_send_time`; analytics `push_send_time_set` / `push_scheduled_at`; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-218**, **NS-219** appended
+- **Current story:** NS-87 (depends_on NS-61 ✅ NS-75 ✅ NS-86 ✅)
+- **Notion status:** NS-87 → In progress
+
 ## 2026-10-22T16:05Z — Daily sync (NS-86 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-86](https://app.notion.com/p/3b87161f12618117b02fc4eb915a3075) + Stories DB

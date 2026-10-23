@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-22T16:10:00Z",
+  "synced_at": "2026-10-23T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2810,20 +2810,35 @@
       "title": "Push \u2014 user-chosen morning send time (ritual clock)",
       "description": "As someone building a morning life-guidance habit, I want to choose the clock time for my one daily reminder so it lands when I actually have a minute.",
       "acceptance": [
-        "Profile Notifications time picker \u300c\u6668\u9593\u63d0\u9192\u6642\u9593\u300d default 08:00 local",
-        "Preference drives DailyReminderScheduler and future APNs morning job",
-        "Send time outside quiet hours; clamp/hint if inside",
-        "Changing time/timezone reschedules same session",
-        "Master toggle OFF disables; ON requires OS permission (NS-86 recovery if denied)",
-        "Analytics: push_send_time_set, push_scheduled_at",
-        "Invitation tone copy \u2014 no streak/guilt"
+        "Profile (or Notifications prefs) exposes a time picker \u300c\u6668\u9593\u63d0\u9192\u6642\u9593\u300d default 08:00 local; label \u7e41\u4e2d primary / English secondary",
+        "Stored preference drives DailyReminderScheduler (NS-75) and any APNs morning job (NS-34) \u2014 single source of truth",
+        "Send time must fall outside quiet hours (NS-61); if user picks inside quiet hours, clamp or inline hint to adjust quiet hours / time (no silent failure)",
+        "Changing time or timezone reschedules the next local notification within the same session (no app reinstall)",
+        "Master daily-push toggle OFF disables scheduling; ON requires OS permission (handoff to NS-86 recovery if denied)",
+        "Analytics: push_send_time_set with hour bucket; push_scheduled_at sanity on schedule refresh",
+        "Copy: invitation tone \u2014 \u300c\u9078\u4e00\u500b\u4f60\u771f\u6b63\u6709\u7a7a\u7684\u65e9\u6668\u7247\u523b\u300d \u2014 never streak/guilt language"
       ],
       "depends_on": [
         "NS-61",
         "NS-75",
         "NS-86"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Services/PushCadenceSettings.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/MorningReminderTimeTests.swift",
+        "backend/app/schemas/push.py",
+        "backend/app/api/push.py",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/app/tasks/push_notifications.py",
+        "backend/tests/test_morning_send_time_ns87.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P2",
@@ -6889,6 +6904,60 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4017161f1261819a8194f35c4b300636",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-218",
+      "title": "Explore \u2014 \u300c\u7d04\u5169\u5206\u9418\u300d honest duration before open (finite expect)",
+      "description": "As someone deciding whether to open an Explore micro-lesson, I want a calm \u300c\u7d04\u5169\u5206\u9418\u300d (or similar honest duration) shown before I tap in \u2014 so I know this is a short, finite curiosity bite I can finish, not an unbounded study session.",
+      "acceptance": [
+        "Each micro-lesson content item exposes durationMinutes (int, default 2; clamp 1\u20135 for Phase 2 bites)",
+        "Explore hub suggestion surfaces render \u300c\u7d04 N \u5206\u9418\u300d (\u7e41\u4e2d primary / English secondary e.g. \"~2 min\") adjacent to title \u2014 visible before open",
+        "In-lesson header may echo the same duration once; no fake countdown timer, no hurry urgency chrome",
+        "If content would exceed declared duration band, split into separate bites or revise copy \u2014 do not hide long lessons behind a short label",
+        "Distinct from NS-177 (caps how many lessons/day), NS-149 (close UI), NS-204 (why this), NS-106 (resume)",
+        "Analytics: explore_duration_shown / explore_open_with_duration (N bucket)"
+      ],
+      "depends_on": [
+        "NS-68"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4027161f12618135b17dfad5085219ab",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-219",
+      "title": "Explore \u2014 \u300c\u6536\u9032\u5c0f\u5323\u300d user-saved terms shelf (pin \u00b7 no streak)",
+      "description": "As someone who looked up or learned a \u516b\u5b57/\u7d2b\u5fae term and want it nearby later, I want a calm \u300c\u6536\u9032\u5c0f\u5323\u300d save \u2014 pin a finite glossary card into my personal shelf \u2014 so I can return by curiosity, not by hunting a feed or waiting for a system reminder.",
+      "acceptance": [
+        "Finite explain card shows optional \u300c\u6536\u9032\u5c0f\u5323\u300d / \u300c\u5df2\u6536\u9032\u300d toggle; persists savedTermIds[] (SwiftData or user prefs API)",
+        "Explore hub has \u300c\u6211\u7684\u5c0f\u5323\u300d entry (not a home-screen badge); list shows labelZh + optional one-line \u767d\u8a71; tap reopens existing finite card",
+        "Soft cap (e.g. \u226430 pins) with calm \"\u5c0f\u5323\u5df2\u6eff \u2014 \u5148\u653e\u958b\u4e00\u500b\" \u2014 never paywall the shelf for Free",
+        "No streak, XP, completion %, or \"you haven't reviewed\" guilt on the shelf; NS-163 may optionally prefer saved terms but must not force review",
+        "Distinct from NS-205 (find-now search), NS-163 (system spaced revisit), NS-162 (own-words recall), NS-135 (Daily soft resurface)",
+        "Analytics: explore_term_save / explore_term_unsave / explore_shelf_open"
+      ],
+      "depends_on": [
+        "NS-205"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4027161f126181b4814aec92c3314a0b",
       "status": "not_started"
     }
   ]
