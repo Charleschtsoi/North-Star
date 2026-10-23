@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import UserNotifications
 
-/// APNs registration + ethical cadence sync (NS-34 / NS-61).
+/// APNs registration + ethical cadence sync (NS-34 / NS-61 / NS-87).
 ///
-/// Local `DailyReminderScheduler` schedules 08:00 (+ optional evening);
-/// this service registers the device token and notification actions
-/// (mute 24h / mute 7d) with the backend.
+/// Local `DailyReminderScheduler` schedules the user-chosen morning ritual
+/// clock (default 08:00) plus optional evening; this service registers the
+/// device token and notification actions (mute 24h / mute 7d) with the backend.
 @MainActor
 enum PushNotificationService {
     private static let tokenDefaultsKey = "northstar.push.apnsTokenHex"
@@ -56,7 +56,7 @@ enum PushNotificationService {
     }
 
     static func didFailToRegister(error: Error) {
-        // Soft-fail: local 08:00 reminder still works without APNs.
+        // Soft-fail: local morning ritual reminder still works without APNs.
         NSLog("APNs registration failed: \(error.localizedDescription)")
     }
 
@@ -95,6 +95,7 @@ enum PushNotificationService {
                 eveningWindDownEnabled: nil,
                 quietHoursStart: nil,
                 quietHoursEnd: nil,
+                morningSendTime: nil,
                 optOutReason: reason
             )
         } catch {
@@ -129,7 +130,7 @@ enum PushNotificationService {
         }
     }
 
-    /// Sync quiet hours + evening wind-down to `PATCH /push/preferences`.
+    /// Sync quiet hours + evening wind-down + morning ritual clock to `PATCH /push/preferences`.
     static func syncCadencePreferences(
         apiClient: APIClient,
         accessToken: String?
@@ -144,6 +145,7 @@ enum PushNotificationService {
                 eveningWindDownEnabled: PushCadenceSettings.eveningWindDownEnabled,
                 quietHoursStart: start,
                 quietHoursEnd: end,
+                morningSendTime: PushCadenceSettings.morningSendTimeAPI,
                 optOutReason: nil
             )
         } catch {
@@ -255,6 +257,8 @@ struct PushPreferencesRequest: Encodable, Sendable {
     var eveningWindDownEnabled: Bool?
     var quietHoursStart: String?
     var quietHoursEnd: String?
+    /// Local morning ritual clock ``HH:MM`` (NS-87); default 08:00.
+    var morningSendTime: String?
     var optOutReason: String?
 
     enum CodingKeys: String, CodingKey {
@@ -262,6 +266,7 @@ struct PushPreferencesRequest: Encodable, Sendable {
         case eveningWindDownEnabled = "evening_wind_down_enabled"
         case quietHoursStart = "quiet_hours_start"
         case quietHoursEnd = "quiet_hours_end"
+        case morningSendTime = "morning_send_time"
         case optOutReason = "opt_out_reason"
     }
 
@@ -271,6 +276,7 @@ struct PushPreferencesRequest: Encodable, Sendable {
         try container.encodeIfPresent(eveningWindDownEnabled, forKey: .eveningWindDownEnabled)
         try container.encodeIfPresent(quietHoursStart, forKey: .quietHoursStart)
         try container.encodeIfPresent(quietHoursEnd, forKey: .quietHoursEnd)
+        try container.encodeIfPresent(morningSendTime, forKey: .morningSendTime)
         try container.encodeIfPresent(optOutReason, forKey: .optOutReason)
     }
 }
@@ -282,6 +288,7 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
     let eveningWindDownEnabled: Bool?
     let quietHoursStart: String?
     let quietHoursEnd: String?
+    let morningSendTime: String?
     let muteUntil: String?
     let pauseUntil: String?
     let optOutReason: String?
@@ -293,6 +300,7 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
         case eveningWindDownEnabled = "evening_wind_down_enabled"
         case quietHoursStart = "quiet_hours_start"
         case quietHoursEnd = "quiet_hours_end"
+        case morningSendTime = "morning_send_time"
         case muteUntil = "mute_until"
         case pauseUntil = "pause_until"
         case optOutReason = "opt_out_reason"
@@ -306,6 +314,7 @@ struct PushPreferencesResponse: Decodable, Equatable, Sendable {
         eveningWindDownEnabled = try c.decodeIfPresent(Bool.self, forKey: .eveningWindDownEnabled)
         quietHoursStart = try c.decodeIfPresent(String.self, forKey: .quietHoursStart)
         quietHoursEnd = try c.decodeIfPresent(String.self, forKey: .quietHoursEnd)
+        morningSendTime = try c.decodeIfPresent(String.self, forKey: .morningSendTime)
         muteUntil = try c.decodeIfPresent(String.self, forKey: .muteUntil)
         pauseUntil = try c.decodeIfPresent(String.self, forKey: .pauseUntil)
         optOutReason = try c.decodeIfPresent(String.self, forKey: .optOutReason)

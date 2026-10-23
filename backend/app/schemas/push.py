@@ -32,7 +32,7 @@ class DeviceRegistrationResponse(BaseModel):
 
 
 class PushPreferencesRequest(BaseModel):
-    """Update daily push opt-in + ethical cadence prefs (NS-61)."""
+    """Update daily push opt-in + ethical cadence prefs (NS-61 / NS-87)."""
 
     daily_push_enabled: bool | None = None
     evening_wind_down_enabled: bool | None = None
@@ -43,6 +43,10 @@ class PushPreferencesRequest(BaseModel):
     quiet_hours_end: str | None = Field(
         default=None,
         description="Local quiet-hours end, e.g. '07:00' (default).",
+    )
+    morning_send_time: str | None = Field(
+        default=None,
+        description="Local morning ritual clock HH:MM (default 08:00; NS-87).",
     )
     opt_out_reason: str | None = Field(
         default=None,
@@ -58,6 +62,7 @@ class PushPreferencesResponse(BaseModel):
     evening_wind_down_enabled: bool = False
     quiet_hours_start: str = "22:00"
     quiet_hours_end: str = "07:00"
+    morning_send_time: str = "08:00"
     mute_until: str | None = None
     pause_until: str | None = None
     opt_out_reason: str | None = None

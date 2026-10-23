@@ -1,9 +1,9 @@
-"""Celery tasks — ethical cadence APNs dispatch (NS-34 / NS-61).
+"""Celery tasks — ethical cadence APNs dispatch (NS-34 / NS-61 / NS-87).
 
 Flow
 ----
-1. ``dispatch_due_timezone_pushes`` (Beat, hourly) — find timezones at morning
-   (~08:00) or evening wind-down (~20:00) local hour
+1. ``dispatch_due_timezone_pushes`` (Beat, hourly) — find timezones due for
+   morning (per-user ritual clock, default ~08:00) or evening wind-down (~20:00)
 2. ``send_timezone_morning_pushes`` — deliver personalized copy for that cohort
 """
 
@@ -22,6 +22,7 @@ from app.services.push_dispatch import (
     MemoryReadingLookup,
     dispatch_timezone_pushes,
     is_push_hour,
+    normalize_timezone,
     timezones_due_for_slot,
 )
 
@@ -79,7 +80,13 @@ def dispatch_due_timezone_pushes(
         }
 
     for slot in slots:
-        for tz in timezones_due_for_slot(zones, when, slot=slot):
+        if slot == "morning":
+            # NS-87 — per-user morning_send_hour; consider every known TZ each
+            # hour and let may_send_slot filter by the stored ritual clock.
+            due_zones = sorted({normalize_timezone(z) for z in zones})
+        else:
+            due_zones = timezones_due_for_slot(zones, when, slot=slot)
+        for tz in due_zones:
             send_timezone_morning_pushes.delay(tz, when.isoformat(), slot=slot)
             enqueued.append({"timezone": tz, "slot": slot})
 

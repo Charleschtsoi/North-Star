@@ -178,6 +178,7 @@ final class APIClient: @unchecked Sendable {
         eveningWindDownEnabled: Bool? = nil,
         quietHoursStart: String? = nil,
         quietHoursEnd: String? = nil,
+        morningSendTime: String? = nil,
         optOutReason: String? = nil
     ) async throws -> PushPreferencesResponse {
         let url = baseURL.appending(path: "push/preferences")
@@ -191,6 +192,7 @@ final class APIClient: @unchecked Sendable {
             eveningWindDownEnabled: eveningWindDownEnabled,
             quietHoursStart: quietHoursStart,
             quietHoursEnd: quietHoursEnd,
+            morningSendTime: morningSendTime,
             optOutReason: optOutReason
         )
         request.httpBody = try encoder.encode(body)

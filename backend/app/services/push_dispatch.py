@@ -85,7 +85,7 @@ def timezones_due_for_slot(
 
 @dataclass(frozen=True, slots=True)
 class PushTarget:
-    """One opted-in device ready for ethical cadence pushes (NS-34 / NS-61)."""
+    """One opted-in device ready for ethical cadence pushes (NS-34 / NS-61 / NS-87)."""
 
     device_id: UUID
     user_id: UUID
@@ -97,6 +97,7 @@ class PushTarget:
     evening_wind_down_enabled: bool = False
     quiet_hours_start: int = DEFAULT_QUIET_START_HOUR
     quiet_hours_end: int = DEFAULT_QUIET_END_HOUR
+    morning_send_hour: int = MORNING_HOUR
     mute_until: str | None = None
     pause_until: str | None = None
     morning_sent_on: str | None = None
@@ -138,6 +139,7 @@ class PushDeviceRepository(Protocol):
         evening_wind_down_enabled: bool | None = None,
         quiet_hours_start: int | None = None,
         quiet_hours_end: int | None = None,
+        morning_send_hour: int | None = None,
         mute_until: str | None = None,
         clear_mute: bool = False,
         pause_until: str | None = None,
@@ -199,6 +201,9 @@ class MemoryPushDeviceRepository:
                 existing.quiet_hours_start if existing else quiet_hours_start
             ),
             quiet_hours_end=existing.quiet_hours_end if existing else quiet_hours_end,
+            morning_send_hour=(
+                existing.morning_send_hour if existing else MORNING_HOUR
+            ),
             mute_until=existing.mute_until if existing else None,
             pause_until=existing.pause_until if existing else None,
             morning_sent_on=existing.morning_sent_on if existing else None,
@@ -220,6 +225,7 @@ class MemoryPushDeviceRepository:
         evening_wind_down_enabled: bool | None = None,
         quiet_hours_start: int | None = None,
         quiet_hours_end: int | None = None,
+        morning_send_hour: int | None = None,
         mute_until: str | None = None,
         clear_mute: bool = False,
         pause_until: str | None = None,
@@ -256,6 +262,11 @@ class MemoryPushDeviceRepository:
             ),
             quiet_hours_end=(
                 current.quiet_hours_end if quiet_hours_end is None else quiet_hours_end
+            ),
+            morning_send_hour=(
+                current.morning_send_hour
+                if morning_send_hour is None
+                else morning_send_hour
             ),
             mute_until=None if clear_mute else (mute_until if mute_until is not None else current.mute_until),
             pause_until=next_pause,
@@ -371,9 +382,10 @@ def dispatch_timezone_pushes(
             when=when,
             quiet_start_hour=target.quiet_hours_start,
             quiet_end_hour=target.quiet_hours_end,
+            morning_send_hour=target.morning_send_hour,
         )
-        # Hour filter: may_send_slot already checks slot hour; if caller passes
-        # a custom hour (NS-34 tests), also enforce it.
+        # Hour filter: may_send_slot already checks per-user morning hour;
+        # if caller passes a custom hour (NS-34 tests), also enforce it.
         if hour is not None and local_hour(target.timezone, when) != expected_hour:
             skipped += 1
             continue

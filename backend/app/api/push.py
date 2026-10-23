@@ -22,8 +22,12 @@ from app.schemas.push import (
 from app.services.push_cadence import (
     DEFAULT_QUIET_END_HOUR,
     DEFAULT_QUIET_START_HOUR,
+    MORNING_HOUR,
+    clamp_morning_send_hour,
+    format_hhmm,
     format_hour,
     mute_until_iso,
+    parse_hhmm,
     parse_hour,
     pause_until_iso,
 )
@@ -54,6 +58,7 @@ def _prefs_response(target) -> PushPreferencesResponse:
         evening_wind_down_enabled=target.evening_wind_down_enabled,
         quiet_hours_start=format_hour(target.quiet_hours_start),
         quiet_hours_end=format_hour(target.quiet_hours_end),
+        morning_send_time=format_hhmm(getattr(target, "morning_send_hour", MORNING_HOUR)),
         mute_until=target.mute_until,
         pause_until=target.pause_until,
         opt_out_reason=target.opt_out_reason,
@@ -103,6 +108,7 @@ def get_preferences(
             evening_wind_down_enabled=False,
             quiet_hours_start=format_hour(DEFAULT_QUIET_START_HOUR),
             quiet_hours_end=format_hour(DEFAULT_QUIET_END_HOUR),
+            morning_send_time=format_hhmm(MORNING_HOUR),
             mute_until=None,
             pause_until=None,
             opt_out_reason=None,
@@ -130,6 +136,20 @@ def patch_preferences(
         if body.quiet_hours_end is not None
         else None
     )
+    morning_hour: int | None = None
+    if body.morning_send_time is not None:
+        raw_hour, _minute = parse_hhmm(body.morning_send_time, default_hour=MORNING_HOUR)
+        # Clamp using the quiet window that will apply after this patch.
+        existing = repo.get_preferences(user.id)
+        q_start = quiet_start if quiet_start is not None else (
+            existing.quiet_hours_start if existing is not None else DEFAULT_QUIET_START_HOUR
+        )
+        q_end = quiet_end if quiet_end is not None else (
+            existing.quiet_hours_end if existing is not None else DEFAULT_QUIET_END_HOUR
+        )
+        morning_hour, _clamped = clamp_morning_send_hour(
+            raw_hour, quiet_start=q_start, quiet_end=q_end
+        )
     opt_out_reason = body.opt_out_reason
     if body.daily_push_enabled is False and opt_out_reason:
         logger.info(
@@ -143,6 +163,7 @@ def patch_preferences(
         evening_wind_down_enabled=body.evening_wind_down_enabled,
         quiet_hours_start=quiet_start,
         quiet_hours_end=quiet_end,
+        morning_send_hour=morning_hour,
         opt_out_reason=opt_out_reason if body.daily_push_enabled is False else None,
         clear_mute=body.daily_push_enabled is True,
     )

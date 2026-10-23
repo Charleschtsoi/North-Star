@@ -85,6 +85,65 @@ def format_hour(hour: int) -> str:
     return f"{int(hour):02d}:00"
 
 
+def format_hhmm(hour: int, minute: int = 0) -> str:
+    """Format local clock as ``HH:MM`` for API responses (NS-87)."""
+    return f"{int(hour):02d}:{int(minute):02d}"
+
+
+def parse_hhmm(
+    value: str | None,
+    *,
+    default_hour: int = MORNING_HOUR,
+    default_minute: int = 0,
+) -> tuple[int, int]:
+    """Parse ``HH:MM`` / ``HH`` into (hour, minute); fall back to defaults."""
+    if value is None:
+        return default_hour, default_minute
+    raw = str(value).strip()
+    if not raw:
+        return default_hour, default_minute
+    parts = raw.split(":", 1)
+    try:
+        hour = int(parts[0])
+        minute = int(parts[1]) if len(parts) > 1 and parts[1] != "" else 0
+    except ValueError:
+        return default_hour, default_minute
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return default_hour, default_minute
+    return hour, minute
+
+
+def clamp_morning_send_hour(
+    hour: int,
+    *,
+    quiet_start: int = DEFAULT_QUIET_START_HOUR,
+    quiet_end: int = DEFAULT_QUIET_END_HOUR,
+) -> tuple[int, bool]:
+    """Clamp a morning send hour outside quiet hours (NS-87).
+
+    Returns ``(hour, clamped)``. Overnight quiet (e.g. 22→07): morning-side
+    lands clamp to quiet end; evening-side lands clamp to quiet_start - 1.
+    """
+    if not (0 <= hour <= 23):
+        return MORNING_HOUR, True
+    # Reuse the same overnight / same-day logic as in_quiet_hours (hour-level).
+    start, end = quiet_start, quiet_end
+    in_quiet: bool
+    if start == end:
+        in_quiet = False
+    elif start < end:
+        in_quiet = start <= hour < end
+    else:
+        in_quiet = hour >= start or hour < end
+    if not in_quiet:
+        return hour, False
+    if start > end:
+        if hour < end:
+            return end, True
+        return (start + 23) % 24, True
+    return end, True
+
+
 def daily_cap(*, evening_wind_down_enabled: bool) -> int:
     """Return the max pushes/day for this preference set."""
     if evening_wind_down_enabled:
@@ -218,6 +277,7 @@ def may_send_slot(
     quiet_start_hour: int = DEFAULT_QUIET_START_HOUR,
     quiet_end_hour: int = DEFAULT_QUIET_END_HOUR,
     pause_until: str | None = None,
+    morning_send_hour: int = MORNING_HOUR,
 ) -> tuple[bool, str]:
     """Decide whether a slot may fire. Returns (allowed, skip_reason)."""
     if not daily_push_enabled:
@@ -229,7 +289,10 @@ def may_send_slot(
     quiet = QuietHours(start_hour=quiet_start_hour, end_hour=quiet_end_hour)
     if in_quiet_hours(timezone_name, when, quiet=quiet):
         return False, "quiet_hours"
-    if local_hour(timezone_name, when) != slot_hour(slot):
+    expected_hour = (
+        morning_send_hour if slot == "morning" else slot_hour(slot)
+    )
+    if local_hour(timezone_name, when) != expected_hour:
         return False, "wrong_hour"
     if slot == "evening" and not evening_wind_down_enabled:
         return False, "evening_not_opted_in"
@@ -264,7 +327,9 @@ __all__ = [
     "PUSH_CATEGORY_ID",
     "PushSlot",
     "QuietHours",
+    "clamp_morning_send_hour",
     "daily_cap",
+    "format_hhmm",
     "format_hour",
     "in_quiet_hours",
     "is_muted",
@@ -272,6 +337,7 @@ __all__ = [
     "local_hour",
     "may_send_slot",
     "mute_until_iso",
+    "parse_hhmm",
     "parse_hour",
     "pause_until_iso",
     "sends_on_day",
