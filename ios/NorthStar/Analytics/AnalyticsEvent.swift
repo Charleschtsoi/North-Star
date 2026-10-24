@@ -86,6 +86,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushSendTimeSet = "push_send_time_set"
     /// Local / remote schedule refreshed for morning ritual clock (NS-87).
     case pushScheduledAt = "push_scheduled_at"
+    /// Daily weather meter tapped for why-line (NS-88).
+    case dailyScoreTap = "daily_score_tap"
+    /// Daily focus weather domain surfaced (NS-88).
+    case dailyScoreFocusView = "daily_score_focus_view"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -146,6 +150,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .settingsRecoveryOpened: return "開啟通知設定復原"
         case .pushSendTimeSet: return "設定晨間提醒時間"
         case .pushScheduledAt: return "已排程晨間提醒"
+        case .dailyScoreTap: return "點擊今日氣象"
+        case .dailyScoreFocusView: return "查看焦點氣象"
         }
     }
 }

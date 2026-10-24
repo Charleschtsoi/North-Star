@@ -13,7 +13,6 @@ struct DailyHomeView: View {
     @State private var ritualComplete = MorningRitualStore.isComplete()
     @State private var identityVisible = false
     @State private var primaryInsightSeen = false
-    @State private var selectedCategory = 0
     @State private var appear = false
     @StateObject private var shareServiceHolder = ShareServiceHolder()
     /// NS-86 — post-value soft-ask (never on cold launch).
@@ -61,7 +60,8 @@ struct DailyHomeView: View {
                                 eveningWindDownSection(guidance, profile: profile)
                                     .padding(.top, 28)
                             }
-                            categoryPager(guidance)
+                            // NS-88 — scores as weather / agency (not casino meters).
+                            weatherScores(guidance)
                                 .padding(.top, 36)
                             yiJi(guidance)
                                 .padding(.top, 32)
@@ -372,43 +372,30 @@ struct DailyHomeView: View {
         return "命宮"
     }
 
-    private func categoryPager(_ guidance: DailyGuidance) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("今日四象")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold.opacity(0.8))
-                .tracking(2)
-
-            TabView(selection: $selectedCategory) {
-                ForEach(Array(guidance.categories.enumerated()), id: \.element.id) { index, cat in
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(cat.title)
-                                .font(NorthStarType.display(22))
-                                .foregroundStyle(Color.northStarParchment)
-                            Spacer()
-                            Text("\(cat.score)")
-                                .font(NorthStarType.display(40, weight: .medium))
-                                .foregroundStyle(Color.northStarCinnabar)
-                        }
-                        Text(cat.line)
-                            .font(NorthStarType.body(15))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(20)
-                    .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-                    .overlay(
-                        Rectangle()
-                            .stroke(Color.northStarGold.opacity(0.22), lineWidth: 1)
-                    )
-                    .tag(index)
-                }
+    /// NS-88 — 「今日氣象」 ink/gold bands; focus free; no casino TabView.
+    private func weatherScores(_ guidance: DailyGuidance) -> some View {
+        let meters = DailyWeatherScoreMapper.meters(
+            from: guidance,
+            isPremium: environment.entitlementStore.isPremium
+        )
+        return DailyWeatherScoreStrip(
+            meters: meters,
+            language: preferences.language,
+            onFocusView: {
+                let focusID = meters.first(where: \.isFocus)?.id ?? "career"
+                AnalyticsService.shared.trackDailyScoreFocusView(domainId: focusID)
+            },
+            onTap: { meter in
+                AnalyticsService.shared.trackDailyScoreTap(
+                    domainId: meter.id,
+                    band: meter.band.rawValue,
+                    isFocus: meter.isFocus
+                )
             }
-            .tabViewStyle(.page(indexDisplayMode: .automatic))
-            .frame(height: 180)
-        }
+        )
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 8)
+        .accessibilityIdentifier("dailyWeather.surface.daily")
     }
 
     private func yiJi(_ guidance: DailyGuidance) -> some View {
