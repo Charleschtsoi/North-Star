@@ -464,3 +464,8 @@
 - Files: PushCadenceSettings morning clock + DailyReminderScheduler; Profile 「晨間提醒時間」 DatePicker; PushNotificationService / APIClient morning_send_time; AnalyticsEvent/Service; push schemas/api/cadence/dispatch/tasks; MorningReminderTimeTests + test_morning_send_time_ns87.py; stories sync/backlog
 - Notes: Default 08:00 local ritual clock; quiet-hours clamp + inline hint; same-session reschedule; APNs prefs + per-user morning_send_hour dispatch; analytics push_send_time_set / push_scheduled_at; invitation copy. Synced NS-218/219. **12** NS-87 Linux smoke tests green.
 
+## NS-88: Daily — scores as weather / agency (not casino meters)
+- Completed: 2026-10-24T16:06:32Z
+- Branch: feat/NS-88 → merged to main
+- Files: ios/NorthStar/Models/DailyWeatherScore.swift, ios/NorthStar/Views/DailyWeatherScoreStrip.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/DailyWeatherScoreTests.swift, backend/tests/test_daily_weather_scores_ns88.py, stories/backlog.json, stories/sync.md
+- Notes: Replaced casino numeric TabView with ink/gold 「今日氣象」 bands; focus domain from engine focus tag stays free; tap why-line uses 日主×流日; analytics daily_score_tap / daily_score_focus_view; 9 Linux smoke tests green. PR #89.
