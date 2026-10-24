@@ -400,6 +400,24 @@ final class AnalyticsService {
             "timezone": TimeZone.current.identifier,
         ])
     }
+
+    /// NS-88 — user tapped a readable weather domain for the why-line.
+    func trackDailyScoreTap(domainId: String, band: String, isFocus: Bool) {
+        track(.dailyScoreTap, [
+            "domain_id": domainId,
+            "band": band,
+            "is_focus": isFocus ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-88 — focus weather domain presented (once per strip appear).
+    func trackDailyScoreFocusView(domainId: String) {
+        track(.dailyScoreFocusView, [
+            "domain_id": domainId,
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {

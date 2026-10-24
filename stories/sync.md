@@ -1,3 +1,22 @@
+## 2026-10-24T16:05Z — Daily sync (NS-88 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-88](https://app.notion.com/p/3ba7161f126181db8178f7aa4e8283fb) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-88 page last edited:** 2026-08-12T16:26:00.256Z (unchanged)
+- **NS-88 AC vs backlog:** identical — no AC text updates required
+  - Meter labels 事業/感情/體力/心情 (document vs Spec 財運/健康)
+  - Visual: ink/金 bands — no red-flash danger / neon / casino motion
+  - VoiceOver agency language (e.g. 「感情 · 今日宜緩」)
+  - One focus domain from engine focus tag; others quieter
+  - Tap → why-line 日主 × 流日; no paywall on free focus
+  - Free: ≥1 readable domain; soft Premium hint — never fear blur
+  - Copy ban: no 大吉/大凶, medical/financial guarantees, FOMO
+  - Analytics: `daily_score_tap`, `daily_score_focus_view` (no score-anxiety events)
+- **Files inferred (backlog `files` was empty):** DailyWeatherScore mapper + DailyWeatherScoreStrip; DailyHomeView replace casino pager; analytics; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** none (newest still NS-218–219 from 2026-10-23)
+- **Current story:** NS-88 (depends_on NS-74 ✅ NS-73 ✅ NS-32 ✅ NS-40 ✅ NS-78 ✅ NS-42 ✅ NS-51 ✅)
+- **Notion status:** NS-88 → In progress
+
 ## 2026-10-23T16:05Z — Daily sync (NS-87 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-87](https://app.notion.com/p/3b87161f126181858c7eef37458b5785) + Stories DB
