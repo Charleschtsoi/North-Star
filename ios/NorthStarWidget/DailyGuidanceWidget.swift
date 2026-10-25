@@ -39,7 +39,7 @@ struct DailyGuidanceTimelineProvider: TimelineProvider {
                 calendarDay: WidgetDailyStore.calendarDay(for: .now),
                 identity: "壬水 · 紫微天府",
                 oneLiner: "今天先安頓自己，再靠近別人。",
-                yiJiHeadline: "宜 · 安靜待在一起",
+                yiJiHeadline: "今日可選 · 安靜待在一起",
                 scoreCategories: [
                     .init(id: "career", title: "事業", score: 72),
                     .init(id: "love", title: "感情", score: 68),

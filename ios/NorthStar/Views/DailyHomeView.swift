@@ -398,34 +398,23 @@ struct DailyHomeView: View {
         .accessibilityIdentifier("dailyWeather.surface.daily")
     }
 
+    /// NS-89 — 宜忌 as 「今日可選 / 今日緩一緩」 agency options (not 黃曆 doom).
     private func yiJi(_ guidance: DailyGuidance) -> some View {
-        HStack(alignment: .top, spacing: 28) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("宜")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarGold)
-                    .tracking(3)
-                ForEach(guidance.doList, id: \.self) { item in
-                    Text(item)
-                        .font(NorthStarType.body(15))
-                        .foregroundStyle(Color.northStarParchment)
-                }
+        let pair = DailyAgencyOptionMapper.items(from: guidance)
+        return DailyAgencyOptionsView(
+            chooseItems: pair.choose,
+            easeItems: pair.ease,
+            language: preferences.language,
+            onTap: { item in
+                AnalyticsService.shared.trackDailyAgencyTap(
+                    column: item.column.rawValue,
+                    itemId: item.id
+                )
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("忌")
-                    .font(NorthStarType.caption(12))
-                    .foregroundStyle(Color.northStarCinnabar.opacity(0.9))
-                    .tracking(3)
-                ForEach(guidance.dontList, id: \.self) { item in
-                    Text(item)
-                        .font(NorthStarType.body(15))
-                        .foregroundStyle(Color.northStarParchment.opacity(0.85))
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
+        )
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 8)
+        .accessibilityIdentifier("dailyAgency.surface.daily")
     }
 
     /// NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).

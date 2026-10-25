@@ -418,6 +418,15 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-89 — user tapped a 「今日可選 / 今日緩一緩」 row for the why-line.
+    func trackDailyAgencyTap(column: String, itemId: String) {
+        track(.dailyAgencyTap, [
+            "column": column,
+            "item_id": itemId,
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {

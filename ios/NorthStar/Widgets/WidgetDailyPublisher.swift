@@ -22,10 +22,8 @@ enum WidgetDailyPublisher {
         let day = WidgetDailyStore.calendarDay(for: date, calendar: calendar)
         let yiHeadline: String? = {
             if isPaused { return nil }
-            if let first = guidance.doList.first, !first.isEmpty {
-                return "宜 · \(first)"
-            }
-            return nil
+            // NS-89 — agency framing 「今日可選」; keep payload key yiJiHeadline.
+            return DailyAgencyOptionMapper.widgetHeadline(from: guidance)
         }()
         let categories = guidance.categories.map {
             WidgetScoreCategory(id: $0.id, title: $0.title, score: $0.score)
