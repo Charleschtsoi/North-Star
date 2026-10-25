@@ -1,3 +1,9 @@
+## NS-89: Daily — 宜忌 as 「可選 / 緩一緩」 agency options
+- Completed: 2026-10-25T16:05:50Z
+- Branch: feat/NS-89 → merged to main (PR #90)
+- Files: DailyAgencyOption.swift, DailyAgencyOptionsView.swift, DailyHomeView.swift, WidgetDailyPublisher.swift, DailyGuidanceWidget.swift, AnalyticsEvent/Service, DailyAgencyOptionTests.swift, WidgetDailyTests.swift, backend/tests/test_daily_agency_options_ns89.py, stories/*
+- Notes: Daily 宜/忌 → 「今日可選 / 今日緩一緩」; max 2/column; NS-73 why-sheet; ban list; free both columns; no failed UI; unified list; analytics `daily_agency_tap`. Synced NS-220–221. Notion NS-89 → Done. **10** NS-89 tests green (`tests/test_daily_agency_options_ns89.py`).
+
 ## NS-86: Push — soft-ask after first 每日 value (opt-in quality)
 - Completed: 2026-10-22T16:25:00Z
 - Branch: feat/NS-86 → merged to main (PR #87)
