@@ -49,12 +49,12 @@ final class WidgetDailyTests: XCTestCase {
             calendarDay: "2026-10-09",
             identity: "壬水 · 紫微天府",
             oneLiner: "  ",
-            yiJiHeadline: "宜 · 安靜待在一起",
+            yiJiHeadline: "今日可選 · 安靜待在一起",
             scoreCategories: [],
             isPremium: false,
             publishedAt: "2026-10-09T08:00:00Z"
         )
-        XCTAssertEqual(payload.displayOneLiner, "宜 · 安靜待在一起")
+        XCTAssertEqual(payload.displayOneLiner, "今日可選 · 安靜待在一起")
     }
 
     func testWidgetFamiliesDocumentedInKind() {

@@ -1,3 +1,21 @@
+## 2026-10-25T16:04Z — Daily sync (NS-89 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-89](https://app.notion.com/p/3ba7161f126181339782fb4d9592fa55) + Stories DB
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs last run)
+- **NS-89 page last edited:** 2026-08-12T16:26:23.754Z (unchanged)
+- **NS-89 AC vs backlog:** identical — no AC text updates required
+  - Surface 「今日可選」+「今日緩一緩」; no 大吉/大凶 badges
+  - Hard cap ≤2 per column; empty allowed
+  - Short verb phrases; optional why-line 日主 × 流日 (NS-73)
+  - Ban: medical/finance/ultimatum/death/FOMO/開運 upsell
+  - No failed UI for 緩一緩; 「今日已讀」 independent (NS-78)
+  - Free: both columns; never paywall 忌 as fear teaser
+  - Unified agency list when dual-system merges (not two 宜忌 walls)
+- **Files inferred (backlog `files` was empty):** DailyAgencyOption mapper + DailyAgencyOptionsView; DailyHomeView replace 宜/忌; widget crumb; analytics `daily_agency_tap`; XCTest + Linux smoke
+- **New stories in Notion not in backlog:** **NS-220**, **NS-221** appended (created 2026-10-24)
+- **Current story:** NS-89 (depends_on NS-74 ✅ NS-73 ✅ NS-32 ✅ NS-40 ✅ NS-78 ✅ NS-51 ✅)
+- **Notion status:** NS-89 → In progress
+
 ## 2026-10-24T16:05Z — Daily sync (NS-88 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-88](https://app.notion.com/p/3ba7161f126181db8178f7aa4e8283fb) + Stories DB

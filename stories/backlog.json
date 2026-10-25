@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-24T16:06:32Z",
+  "synced_at": "2026-10-25T16:04:42Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2913,7 +2913,22 @@
         "NS-78",
         "NS-51"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyAgencyOption.swift",
+        "ios/NorthStar/Views/DailyAgencyOptionsView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPublisher.swift",
+        "ios/NorthStarWidget/DailyGuidanceWidget.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyAgencyOptionTests.swift",
+        "ios/NorthStarTests/WidgetDailyTests.swift",
+        "backend/tests/test_daily_agency_options_ns89.py",
+        "stories/backlog.json",
+        "stories/sync.md",
+        "stories/tracker.json",
+        "stories/completed.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -2922,7 +2937,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ba7161f126181339782fb4d9592fa55",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-90",
@@ -6966,6 +6981,65 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4027161f126181b4814aec92c3314a0b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-220",
+      "title": "Retention \u2014 Siri/Spotlight \u300c\u4eca\u65e5\u4e00\u53e5\u300d App Shortcut (pull \u00b7 finite \u00b7 no push)",
+      "description": "As someone who wants today\u2019s life guidance without unlocking a full scroll session (or waiting for a push), I want to ask Siri or tap a Spotlight/Shortcuts entry for \u5317\u8fb0\u4eca\u65e5\u4e00\u53e5 and hear/see the same day-bound Stage-A sentence \u2014 then be done \u2014 so the habit can live as a calm pull ritual, not a FOMO ping.",
+      "acceptance": [
+        "Implement AppIntent e.g. GetTodayGuidanceIntent that reads App Group day-bound Stage-A payload (same source as widget / Home)",
+        "Register via AppShortcutsProvider with at least one \u7e41\u4e2d + one EN phrase including app name \u300c\u5317\u8fb0\u300d / BeiChen; available without user setup",
+        "perform() returns a short spoken/dialog result with the sentence; does not schedule any push/local notification",
+        "Optional: openAppWhenRun only when user explicitly chooses \u201copen Daily\u201d; default path finishes in Siri/Shortcuts without scrolling a feed",
+        "Already-received day \u2192 calm \u300c\u4eca\u65e5\u5df2\u6536\u300d-class response; no streak / miss / catch-up count spoken",
+        "Free forever for the sentence; no Pro upsell in dialog copy",
+        "String equals NS-210 Stage-A when both available (unit/snapshot test)",
+        "Analytics: app_shortcut_today_line (+ already_received flag) per NS-50 \u2014 no content body in events",
+        "Profile or widget-edu (NS-96) may show the phrase once as discoverability \u2014 dismissible, never nagging badge"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4037161f126181d3aeceddd68a0f067b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-221",
+      "title": "Retention \u2014 Watch \u300c\u8155\u4e0a\u4e00\u53e5\u300d complication (sentence-only \u00b7 no streak dial)",
+      "description": "As someone who wears an Apple Watch and wants life guidance without picking up the phone, I want a \u5317\u8fb0 complication that shows only today\u2019s one calm sentence (or \u300c\u5df2\u6536\u300d) \u2014 never a streak dial \u2014 so the wrist becomes a kind glance surface for the same daily ritual.",
+      "acceptance": [
+        "Ship a watchOS WidgetKit / ClockKit-compatible complication (prefer WidgetKit complications) reading App Group (or WatchConnectivity mirror) day-bound Stage-A",
+        "Families in MVP: at least one corner/circular + one rectangular/modular \u2014 sentence or identity+ellipsis; never score meters",
+        "Explicitly omit: streak counts, progress rings as retention chrome, red unread FOMO, Live Activities on wrist",
+        "Free users keep the sentence; no Pro lock on the complication face",
+        "Tap \u2192 finite watch detail OR iPhone Stage-A doorway (NS-181 spirit); no social/Explore dump",
+        "Evening-aware optional: after local evening window, prefer wind-down line when NS-66 payload exists \u2014 still one line, no guilt if morning unread",
+        "Analytics: watch_complication_tap (NS-50); no body text in events",
+        "Tone \u7e41\u4e2d primary; Dynamic Type / Reduce Motion respected on watch face where applicable"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 3",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4037161f12618129b6c3f0422adeb1c2",
       "status": "not_started"
     }
   ]
