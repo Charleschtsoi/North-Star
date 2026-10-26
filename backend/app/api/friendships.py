@@ -1,24 +1,29 @@
-"""合盤 friendships HTTP API — add friend + dual compatibility (NS-35)."""
+"""合盤 friendships HTTP API — add friend + dual compatibility (NS-35 / NS-90)."""
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from app.auth.deps import require_user
 from app.auth.service import AuthUser
 from app.schemas.friendships import (
+    AcceptInviteRequest,
     AddFriendRequest,
     ClaimUsernameRequest,
     ClaimUsernameResponse,
     CompareRequest,
     CompareResponse,
+    ContactsSyncRequest,
+    ContactsSyncResponse,
     FriendListItem,
     FriendshipEdgeResponse,
     FriendsBundleResponse,
+    HepanInviteResponse,
     PendingRequestItem,
+    ResendInviteRequest,
     RespondFriendRequest,
     SharePermissionsRequest,
     SharePermissionsResponse,
@@ -50,7 +55,27 @@ _ERROR_STATUS: dict[str, int] = {
     "chart_missing": status.HTTP_400_BAD_REQUEST,
     "free_limit": status.HTTP_402_PAYMENT_REQUIRED,
     "invalid_category": status.HTTP_422_UNPROCESSABLE_ENTITY,
+    "invite_not_found": status.HTTP_404_NOT_FOUND,
+    "invite_expired": status.HTTP_410_GONE,
+    "invite_revoked": status.HTTP_410_GONE,
+    "invite_already_accepted": status.HTTP_409_CONFLICT,
+    "invite_still_active": status.HTTP_409_CONFLICT,
 }
+
+
+def _invite_response(row: dict[str, Any]) -> HepanInviteResponse:
+    return HepanInviteResponse(
+        token=row["token"],
+        deep_link=row["deep_link"],
+        status=row["status"],
+        created_at=row["created_at"],
+        expires_at=row["expires_at"],
+        inviter_id=UUID(row["inviter_id"]),
+        accepted_by=UUID(row["accepted_by"]) if row.get("accepted_by") else None,
+        inviter_username=row.get("inviter_username"),
+        inviter_display_name=row.get("inviter_display_name"),
+        message_zh=row.get("message_zh"),
+    )
 
 
 def _raise(exc: FriendshipError) -> None:
@@ -153,12 +178,22 @@ def list_friends_bundle(
         )
         for row in (repo.list_pending_incoming(user.id) if me else [])
     ]
+    outgoing = [
+        _invite_response(row)
+        for row in (repo.list_pending_outgoing_invites(user.id) if me else [])
+    ]
+    contacts = repo.get_contacts_preference(user.id)
     return FriendsBundleResponse(
         me=me,
         friends=friends,
         pending_incoming=pending,
+        pending_outgoing_invites=outgoing,
         free_friend_limit=FREE_FRIEND_COMPARISON_LIMIT,
         is_premium=bool(me and me.is_premium),
+        contacts_sync=ContactsSyncResponse(
+            opt_in=contacts.opt_in,
+            auto_send_invites=False,
+        ),
     )
 
 
@@ -256,3 +291,115 @@ def compare_friend(
     except FriendshipError as exc:
         _raise(exc)
         raise  # pragma: no cover
+
+
+# --- NS-90 consent-first invite -------------------------------------------
+
+
+@router.post(
+    "/invites",
+    response_model=HepanInviteResponse,
+    summary="Mint opaque 合盤 invite (QR / share link; no birth payload)",
+)
+def create_hepan_invite(
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> HepanInviteResponse:
+    try:
+        invite = repo.create_invite(user.id)
+        return _invite_response(invite.to_public_dict())
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.get(
+    "/invites/{token}",
+    response_model=HepanInviteResponse,
+    summary="Peek invite status (no chart / birth data)",
+)
+def peek_hepan_invite(
+    token: str,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> HepanInviteResponse:
+    try:
+        return _invite_response(repo.peek_invite(token))
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.post(
+    "/invites/accept",
+    response_model=FriendshipEdgeResponse,
+    summary="Invitee accepts 合盤 invite (consent before scoring)",
+)
+def accept_hepan_invite(
+    body: AcceptInviteRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> FriendshipEdgeResponse:
+    try:
+        raw = (body.token or body.deep_link or "").strip()
+        edge = repo.accept_invite(user.id, raw)
+        return FriendshipEdgeResponse(
+            requester_id=edge.requester_id,
+            addressee_id=edge.addressee_id,
+            status=edge.status,
+            method=edge.method,
+        )
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.post(
+    "/invites/resend",
+    response_model=HepanInviteResponse,
+    summary="Resend after expire (quiet; no dark-pattern pressure)",
+)
+def resend_hepan_invite(
+    body: ResendInviteRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> HepanInviteResponse:
+    try:
+        invite = repo.resend_invite(user.id, body.token)
+        return _invite_response(invite.to_public_dict())
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.delete(
+    "/{friend_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Revoke / remove friend — clears shared chart access",
+    response_class=Response,
+)
+def revoke_friend(
+    friend_id: UUID,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> Response:
+    try:
+        repo.revoke_friend(user.id, friend_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.put(
+    "/contacts-sync",
+    response_model=ContactsSyncResponse,
+    summary="Opt-in contacts sync (never auto-sends invites)",
+)
+def put_contacts_sync(
+    body: ContactsSyncRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> ContactsSyncResponse:
+    pref = repo.set_contacts_opt_in(user.id, opt_in=body.opt_in)
+    return ContactsSyncResponse(opt_in=pref.opt_in, auto_send_invites=False)

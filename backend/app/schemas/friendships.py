@@ -1,4 +1,4 @@
-"""Pydantic schemas for 合盤 friendships API (NS-35)."""
+"""Pydantic schemas for 合盤 friendships API (NS-35 / NS-90)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field, model_validator
 
 CategoryLiteral = Literal["愛情", "友情", "事業夥伴"]
+InviteStatusLiteral = Literal["pending", "accepted", "expired", "revoked"]
 
 
 class ChartIdentityBody(BaseModel):
@@ -137,9 +138,54 @@ class CompareResponse(BaseModel):
     permissions: dict[str, Any]
 
 
+class HepanInviteResponse(BaseModel):
+    """Opaque invite — never includes birth date/time/place/chart JSON (NS-90)."""
+
+    token: str
+    deep_link: str
+    status: InviteStatusLiteral
+    created_at: str
+    expires_at: str
+    inviter_id: UUID
+    accepted_by: UUID | None = None
+    inviter_username: str | None = None
+    inviter_display_name: str | None = None
+    message_zh: str | None = None
+
+
+class AcceptInviteRequest(BaseModel):
+    token: str | None = None
+    deep_link: str | None = None
+
+    @model_validator(mode="after")
+    def exactly_one_token(self) -> AcceptInviteRequest:
+        has_token = bool(self.token and self.token.strip())
+        has_link = bool(self.deep_link and self.deep_link.strip())
+        if has_token == has_link:
+            raise ValueError("Provide exactly one of token or deep_link")
+        return self
+
+
+class ResendInviteRequest(BaseModel):
+    token: str
+
+
+class ContactsSyncRequest(BaseModel):
+    opt_in: bool = False
+
+
+class ContactsSyncResponse(BaseModel):
+    opt_in: bool
+    auto_send_invites: bool = False
+
+
 class FriendsBundleResponse(BaseModel):
     me: ClaimUsernameResponse | None = None
     friends: list[FriendListItem]
     pending_incoming: list[PendingRequestItem]
+    pending_outgoing_invites: list[HepanInviteResponse] = Field(default_factory=list)
     free_friend_limit: int
     is_premium: bool = False
+    contacts_sync: ContactsSyncResponse = Field(
+        default_factory=lambda: ContactsSyncResponse(opt_in=False, auto_send_invites=False)
+    )

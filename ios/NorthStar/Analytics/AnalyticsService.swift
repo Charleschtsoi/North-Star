@@ -427,6 +427,29 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-90 — opaque invite minted / shared (token prefix only; never birth data).
+    func trackHepanInviteSent(tokenPrefix: String) {
+        track(.hepanInviteSent, [
+            "token_prefix": tokenPrefix,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-90 — invitee accepted before any score is shown.
+    func trackHepanInviteAccepted() {
+        track(.hepanInviteAccepted, ["surface": "hepan"])
+    }
+
+    /// NS-90 — quiet expiry signal (no guilt nudge copy in product).
+    func trackHepanInviteExpired() {
+        track(.hepanInviteExpired, ["surface": "hepan"])
+    }
+
+    /// NS-90 — revoke / remove friend clears shared chart access.
+    func trackHepanShareRevoked() {
+        track(.hepanShareRevoked, ["surface": "hepan"])
+    }
 }
 
 extension Bundle {

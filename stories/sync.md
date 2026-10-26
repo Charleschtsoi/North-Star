@@ -1,3 +1,13 @@
+## 2026-10-26T16:00Z — Daily sync (NS-90 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-90](https://app.notion.com/p/3bb7161f126181bbba4be985ec8e8c70) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-90 AC vs backlog:** identical — no AC updates required
+- **New stories in Notion not in backlog:** **NS-222**, **NS-223** appended (Welcome duration honesty; generate-failure recovery)
+- **Current story:** NS-90 (depends_on NS-35 ✅ NS-03 ✅ NS-36 ✅ NS-22 ✅ NS-23 ✅)
+- **Notion status:** NS-90 → In progress
+- **Inferred files:** friendships invite token service + Match empty-state CTA + analytics events
+
 ## 2026-10-25T16:04Z — Daily sync (NS-89 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-89](https://app.notion.com/p/3ba7161f126181339782fb4d9592fa55) + Stories DB
