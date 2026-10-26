@@ -548,6 +548,102 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - 合盤 consent-first invites (NS-90)
+
+    func createHepanInvite(accessToken: String) async throws -> HepanInviteDTO {
+        let url = baseURL.appending(path: "friends/invites")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(HepanInviteDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func peekHepanInvite(token: String, accessToken: String) async throws -> HepanInviteDTO {
+        let url = baseURL.appending(path: "friends/invites/\(token)")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(HepanInviteDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func acceptHepanInvite(
+        _ body: AcceptInviteRequestBody,
+        accessToken: String
+    ) async throws -> FriendshipEdgeDTO {
+        let url = baseURL.appending(path: "friends/invites/accept")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(FriendshipEdgeDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func resendHepanInvite(
+        _ body: ResendInviteRequestBody,
+        accessToken: String
+    ) async throws -> HepanInviteDTO {
+        let url = baseURL.appending(path: "friends/invites/resend")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(HepanInviteDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func revokeFriend(friendId: String, accessToken: String) async throws {
+        let url = baseURL.appending(path: "friends/\(friendId)")
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        _ = try await perform(request)
+    }
+
+    func updateContactsSync(
+        _ body: ContactsSyncRequestBody,
+        accessToken: String
+    ) async throws -> ContactsSyncDTO {
+        let url = baseURL.appending(path: "friends/contacts-sync")
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ContactsSyncDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - Profile settings (NS-37)
 
     func fetchProfileSettings(accessToken: String) async throws -> ProfileSettingsResponse {

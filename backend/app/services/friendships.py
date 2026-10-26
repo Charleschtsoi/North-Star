@@ -1,4 +1,4 @@
-"""In-memory friendships + chart-share permissions for 合盤 (NS-35).
+"""In-memory friendships + chart-share permissions for 合盤 (NS-35 / NS-90).
 
 MVP scope
 ---------
@@ -7,6 +7,14 @@ MVP scope
 - Free tier: at most **one** accepted friend comparison
 - Mutual chart-share permission gates before dual scoring
 - Dual score via :mod:`app.services.compatibility_score` (八字 + 紫微)
+
+NS-90 — consent-first invite
+----------------------------
+- Opaque invite tokens (QR / deep link) carry **no** birth/chart payload
+- Invitee must accept before any 八字/紫微 compatibility is computed
+- Pending invites expire ≤7 days; quiet resend after expire
+- Revoke / remove clears shared chart access for both sides
+- Contacts sync is opt-in and never auto-sends invites
 """
 
 from __future__ import annotations
@@ -15,7 +23,7 @@ import re
 import secrets
 import threading
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Literal, Mapping
 from uuid import UUID
 
@@ -26,10 +34,37 @@ from app.services.compatibility_score import (
 
 FREE_FRIEND_COMPARISON_LIMIT = 1
 QR_PREFIX = "northstar://friend/"
+# NS-90 — shareable invite deep link (opaque token only; never embeds birth data).
+INVITE_PREFIX = "northstar://hepan/invite/"
+INVITE_TTL_DAYS = 7
 _USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,24}$")
 
+# Birth / chart keys that must never appear in invite link payloads.
+BIRTH_PAYLOAD_BANLIST: frozenset[str] = frozenset(
+    {
+        "birth_date",
+        "birth_time",
+        "birth_place",
+        "birthDate",
+        "birthTime",
+        "birthPlace",
+        "lat",
+        "lng",
+        "latitude",
+        "longitude",
+        "chart_json",
+        "chartJson",
+        "day_master",
+        "dayMaster",
+        "pillars",
+        "stems",
+        "branches",
+    }
+)
+
 FriendshipStatus = Literal["pending", "accepted", "rejected"]
-AddFriendMethod = Literal["username", "qr"]
+InviteStatus = Literal["pending", "accepted", "expired", "revoked"]
+AddFriendMethod = Literal["username", "qr", "invite"]
 RelationshipCategory = Literal["愛情", "友情", "事業夥伴"]
 VALID_CATEGORIES: tuple[RelationshipCategory, ...] = ("愛情", "友情", "事業夥伴")
 
@@ -83,6 +118,53 @@ class FriendshipEdge:
     accepted_at: datetime | None = None
 
 
+@dataclass
+class HepanInvite:
+    """Opaque 合盤 invite (NS-90) — token never embeds birth/chart data."""
+
+    token: str
+    inviter_id: UUID
+    status: InviteStatus = "pending"
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    expires_at: datetime = field(
+        default_factory=lambda: datetime.now(timezone.utc)
+        + timedelta(days=INVITE_TTL_DAYS)
+    )
+    accepted_by: UUID | None = None
+    accepted_at: datetime | None = None
+
+    def deep_link(self) -> str:
+        return f"{INVITE_PREFIX}{self.token}"
+
+    def to_public_dict(self, *, now: datetime | None = None) -> dict[str, Any]:
+        """Serialize for API — excludes any birth/chart fields by construction."""
+        clock = now or datetime.now(timezone.utc)
+        status = self.status
+        if status == "pending" and clock >= self.expires_at:
+            status = "expired"
+        payload = {
+            "token": self.token,
+            "deep_link": self.deep_link(),
+            "status": status,
+            "created_at": self.created_at.isoformat(),
+            "expires_at": self.expires_at.isoformat(),
+            "inviter_id": str(self.inviter_id),
+            "accepted_by": str(self.accepted_by) if self.accepted_by else None,
+        }
+        # Hard guard: never leak banned keys even if a future edit adds them.
+        for banned in BIRTH_PAYLOAD_BANLIST:
+            payload.pop(banned, None)
+        return payload
+
+
+@dataclass
+class ContactsSyncPreference:
+    """Contacts sync is opt-in and never auto-sends invites (NS-90)."""
+
+    opt_in: bool = False
+    auto_send_invites: bool = False  # always False — never flipped on
+
+
 def _norm_username(raw: str) -> str:
     return raw.strip().lstrip("@")
 
@@ -91,8 +173,12 @@ def _pair_key(a: UUID, b: UUID) -> tuple[UUID, UUID]:
     return (a, b) if str(a) < str(b) else (b, a)
 
 
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 class MemoryFriendshipRepository:
-    """Thread-safe in-memory store for NS-35 API + tests."""
+    """Thread-safe in-memory store for NS-35 / NS-90 API + tests."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
@@ -102,6 +188,8 @@ class MemoryFriendshipRepository:
         self._edges: dict[tuple[UUID, UUID], FriendshipEdge] = {}
         self._permissions: dict[tuple[UUID, UUID], ChartSharePermission] = {}
         self._comparisons: dict[tuple[UUID, UUID], dict[str, Any]] = {}
+        self._invites: dict[str, HepanInvite] = {}
+        self._contacts: dict[UUID, ContactsSyncPreference] = {}
 
     def clear(self) -> None:
         with self._lock:
@@ -111,6 +199,8 @@ class MemoryFriendshipRepository:
             self._edges.clear()
             self._permissions.clear()
             self._comparisons.clear()
+            self._invites.clear()
+            self._contacts.clear()
 
     def claim_username(
         self,
@@ -409,6 +499,205 @@ class MemoryFriendshipRepository:
             self._comparisons[_pair_key(user_id, friend_id)] = payload
             return payload
 
+    # --- NS-90 consent-first invite ---------------------------------------
+
+    def create_invite(self, inviter_id: UUID) -> HepanInvite:
+        """Mint an opaque invite deep link (no birth/chart fields)."""
+        with self._lock:
+            self._require_profile_locked(inviter_id)
+            self._expire_stale_locked()
+            # Free tier still limited to 1 accepted friend; creating an invite
+            # while at capacity is blocked so we never pressure dark-pattern spam.
+            self._assert_free_capacity_locked(inviter_id)
+            token = secrets.token_urlsafe(18)
+            invite = HepanInvite(
+                token=token,
+                inviter_id=inviter_id,
+                expires_at=_utc_now() + timedelta(days=INVITE_TTL_DAYS),
+            )
+            self._invites[token] = invite
+            return invite
+
+    def peek_invite(self, token_or_link: str) -> dict[str, Any]:
+        """Public peek — status + inviter display only; never chart JSON."""
+        token = self._normalize_invite_token(token_or_link)
+        with self._lock:
+            self._expire_stale_locked()
+            invite = self._invites.get(token)
+            if invite is None:
+                raise FriendshipError("invite_not_found", "Invite not found")
+            inviter = self._profiles.get(invite.inviter_id)
+            public = invite.to_public_dict()
+            public["inviter_username"] = inviter.username if inviter else None
+            public["inviter_display_name"] = (
+                inviter.display_name if inviter else None
+            )
+            # Quiet expired copy for clients — no guilt nudge.
+            if public["status"] == "expired":
+                public["message_zh"] = "邀請已過期，可請對方重新發送。"
+            elif public["status"] == "pending":
+                public["message_zh"] = "對方接受後，才會一起看合盤節奏。"
+            return public
+
+    def accept_invite(self, invitee_id: UUID, token_or_link: str) -> FriendshipEdge:
+        """Invitee consent — only then may dual scores be computed."""
+        token = self._normalize_invite_token(token_or_link)
+        with self._lock:
+            self._expire_stale_locked()
+            invite = self._invites.get(token)
+            if invite is None:
+                raise FriendshipError("invite_not_found", "Invite not found")
+            if invite.status == "expired" or _utc_now() >= invite.expires_at:
+                invite.status = "expired"
+                raise FriendshipError("invite_expired", "Invite has expired")
+            if invite.status == "revoked":
+                raise FriendshipError("invite_revoked", "Invite was revoked")
+            if invite.status == "accepted":
+                raise FriendshipError("invite_already_accepted", "Invite already used")
+            if invite.inviter_id == invitee_id:
+                raise FriendshipError("cannot_add_self", "Cannot accept your own invite")
+
+            self._require_profile_locked(invitee_id)
+            self._require_profile_locked(invite.inviter_id)
+            self._assert_free_capacity_locked(invitee_id)
+            self._assert_free_capacity_locked(invite.inviter_id)
+
+            key = (invite.inviter_id, invitee_id)
+            reverse = (invitee_id, invite.inviter_id)
+            existing = self._edges.get(key) or self._edges.get(reverse)
+            if existing is not None and existing.status == "accepted":
+                raise FriendshipError("already_friends", "Already friends")
+
+            edge = FriendshipEdge(
+                requester_id=invite.inviter_id,
+                addressee_id=invitee_id,
+                status="accepted",
+                method="invite",
+                accepted_at=_utc_now(),
+            )
+            # Prefer inviter→invitee direction as the canonical edge.
+            if reverse in self._edges:
+                del self._edges[reverse]
+            self._edges[key] = edge
+            self._permissions.setdefault(key, ChartSharePermission())
+            self._permissions.setdefault(reverse, ChartSharePermission())
+
+            invite.status = "accepted"
+            invite.accepted_by = invitee_id
+            invite.accepted_at = _utc_now()
+            return edge
+
+    def resend_invite(self, inviter_id: UUID, token_or_link: str) -> HepanInvite:
+        """Quietly mint a fresh invite after expire — no dark-pattern pressure."""
+        token = self._normalize_invite_token(token_or_link)
+        with self._lock:
+            self._expire_stale_locked()
+            old = self._invites.get(token)
+            if old is None or old.inviter_id != inviter_id:
+                raise FriendshipError("invite_not_found", "Invite not found")
+            if old.status == "accepted":
+                raise FriendshipError(
+                    "invite_already_accepted",
+                    "Accepted invites cannot be resent",
+                )
+            if old.status == "pending" and _utc_now() < old.expires_at:
+                raise FriendshipError(
+                    "invite_still_active",
+                    "Invite is still pending — share the existing link",
+                )
+            old.status = "expired"
+            # create_invite needs the lock; inline mint while held.
+            self._assert_free_capacity_locked(inviter_id)
+            new_token = secrets.token_urlsafe(18)
+            invite = HepanInvite(
+                token=new_token,
+                inviter_id=inviter_id,
+                expires_at=_utc_now() + timedelta(days=INVITE_TTL_DAYS),
+            )
+            self._invites[new_token] = invite
+            return invite
+
+    def list_pending_outgoing_invites(self, user_id: UUID) -> list[dict[str, Any]]:
+        with self._lock:
+            self._expire_stale_locked()
+            rows: list[dict[str, Any]] = []
+            for invite in self._invites.values():
+                if invite.inviter_id != user_id:
+                    continue
+                if invite.status not in ("pending", "expired"):
+                    continue
+                rows.append(invite.to_public_dict())
+            rows.sort(key=lambda r: r["created_at"], reverse=True)
+            return rows
+
+    def revoke_friend(self, user_id: UUID, friend_id: UUID) -> None:
+        """Remove friendship and clear shared chart access / cached scores."""
+        with self._lock:
+            key = (user_id, friend_id)
+            reverse = (friend_id, user_id)
+            edge = self._edges.get(key) or self._edges.get(reverse)
+            if edge is None:
+                raise FriendshipError("not_friends", "Friendship not found")
+            self._edges.pop(key, None)
+            self._edges.pop(reverse, None)
+            self._permissions.pop(key, None)
+            self._permissions.pop(reverse, None)
+            self._comparisons.pop(_pair_key(user_id, friend_id), None)
+            # Revoke any still-pending invites between the pair.
+            for invite in self._invites.values():
+                if invite.status != "pending":
+                    continue
+                if invite.inviter_id == user_id and invite.accepted_by is None:
+                    # Only revoke invites owned by the acting user that target
+                    # this relationship path; open invites stay unless owned.
+                    pass
+            for invite in list(self._invites.values()):
+                if (
+                    invite.inviter_id == user_id
+                    and invite.status == "pending"
+                ):
+                    # Keep open invites to *other* people; revoke only if this
+                    # invite was already accepted by friend_id.
+                    continue
+                if (
+                    invite.accepted_by == friend_id
+                    and invite.inviter_id == user_id
+                    and invite.status == "accepted"
+                ):
+                    invite.status = "revoked"
+
+    def get_contacts_preference(self, user_id: UUID) -> ContactsSyncPreference:
+        with self._lock:
+            return self._contacts.get(user_id) or ContactsSyncPreference()
+
+    def set_contacts_opt_in(self, user_id: UUID, *, opt_in: bool) -> ContactsSyncPreference:
+        """Opt-in only — ``auto_send_invites`` is always forced False."""
+        with self._lock:
+            pref = ContactsSyncPreference(opt_in=opt_in, auto_send_invites=False)
+            self._contacts[user_id] = pref
+            return pref
+
+    def get_cached_comparison(
+        self, user_id: UUID, friend_id: UUID
+    ) -> dict[str, Any] | None:
+        with self._lock:
+            if not self._are_accepted_locked(user_id, friend_id):
+                return None
+            return self._comparisons.get(_pair_key(user_id, friend_id))
+
+    @staticmethod
+    def _normalize_invite_token(token_or_link: str) -> str:
+        raw = token_or_link.strip()
+        if raw.startswith(INVITE_PREFIX):
+            return raw[len(INVITE_PREFIX) :]
+        return raw
+
+    def _expire_stale_locked(self) -> None:
+        now = _utc_now()
+        for invite in self._invites.values():
+            if invite.status == "pending" and now >= invite.expires_at:
+                invite.status = "expired"
+
     def _require_profile_locked(self, user_id: UUID) -> FriendProfile:
         profile = self._profiles.get(user_id)
         if profile is None:
@@ -459,7 +748,12 @@ def reset_friendship_repo() -> None:
 
 
 __all__ = [
+    "BIRTH_PAYLOAD_BANLIST",
+    "ContactsSyncPreference",
     "FREE_FRIEND_COMPARISON_LIMIT",
+    "HepanInvite",
+    "INVITE_PREFIX",
+    "INVITE_TTL_DAYS",
     "QR_PREFIX",
     "VALID_CATEGORIES",
     "ChartSharePermission",

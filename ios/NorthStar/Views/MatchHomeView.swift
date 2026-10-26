@@ -1,10 +1,11 @@
 import SwiftUI
 import CoreImage.CIFilterBuiltins
 
-/// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 MVP).
+/// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 / NS-90).
 ///
 /// Free plan: 1 friend comparison. Chart data is shared only after mutual
 /// permission grants (summary + 八字 and/or 紫微).
+/// NS-90: consent-first invite (QR / link) before any score is shown.
 struct MatchHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var preferences: AppPreferencesStore
@@ -12,16 +13,19 @@ struct MatchHomeView: View {
     @State private var usernameDraft = ""
     @State private var addUsername = ""
     @State private var addQR = ""
+    @State private var inviteTokenDraft = ""
     @State private var bundle: FriendsBundleDTO?
     @State private var selectedFriend: FriendListItemDTO?
     @State private var selectedCategory: HepanCategory = .friendship
     @State private var compareResult: CompatibilityCompareDTO?
+    @State private var activeInvite: HepanInviteDTO?
     @State private var shareBazi = true
     @State private var shareZiwei = true
     @State private var errorMessage: String?
     @State private var busy = false
     @State private var appear = false
     @State private var showPaywall = false
+    @State private var showShareInvite = false
     /// NS-67 — day-bound 「今日可聊」 prompts for the selected compare result.
     @State private var conversationBundle: HepanConversationPromptBundle?
 
@@ -34,12 +38,22 @@ struct MatchHomeView: View {
                         header
                         if let me = bundle?.me {
                             identityCard(me)
+                            if showsEmptyInviteState {
+                                HepanInviteEmptyState(
+                                    onInvite: { Task { await createInvite() } },
+                                    language: preferences.language
+                                )
+                            }
+                            inviteShareSection
+                            outgoingInvitesSection
                             addFriendSection
+                            acceptInviteSection
                             pendingSection
                             friendsSection
                             if let friend = selectedFriend {
                                 compareSection(friend)
                             }
+                            contactsSyncSection
                         } else {
                             claimUsernameSection
                         }
@@ -64,7 +78,19 @@ struct MatchHomeView: View {
                 SoftPaywallView(highlight: .unlimitedFriends)
                     .environmentObject(environment.entitlementStore)
             }
+            .sheet(isPresented: $showShareInvite) {
+                if let link = activeInvite?.deepLink {
+                    ActivityShareSheet(activityItems: [link])
+                }
+            }
         }
+    }
+
+    /// Empty 合盤: no accepted friends and no pending outgoing — show calm CTA.
+    private var showsEmptyInviteState: Bool {
+        let friendsEmpty = bundle?.friends.isEmpty ?? true
+        let outgoingEmpty = bundle?.pendingOutgoingInvites.isEmpty ?? true
+        return friendsEmpty && outgoingEmpty && activeInvite == nil
     }
 
     private var header: some View {
@@ -115,25 +141,115 @@ struct MatchHomeView: View {
             Text("@\(me.username)")
                 .font(NorthStarType.display(24))
                 .foregroundStyle(Color.northStarParchment)
-            Text("QR 邀請")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-            if let image = qrImage(me.qrPayload) {
-                Image(uiImage: image)
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 160, height: 160)
-                    .padding(12)
-                    .background(Color.northStarParchment)
-            }
-            Text(me.qrPayload)
-                .font(NorthStarType.caption(11))
-                .foregroundStyle(Color.northStarParchment.opacity(0.55))
-                .textSelection(.enabled)
             Text("免費合盤上限：\(bundle?.freeFriendLimit ?? 1) 位朋友")
                 .font(NorthStarType.body(13))
                 .foregroundStyle(Color.northStarParchment.opacity(0.65))
+        }
+    }
+
+    @ViewBuilder
+    private var inviteShareSection: some View {
+        if let invite = activeInvite {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(HepanInviteCopy.shareSheetHintZh)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold)
+                if let image = qrImage(invite.deepLink) {
+                    Image(uiImage: image)
+                        .interpolation(.none)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 160, height: 160)
+                        .padding(12)
+                        .background(Color.northStarParchment)
+                        .accessibilityIdentifier("hepan.invite.qr")
+                }
+                Text(invite.deepLink)
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.55))
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("hepan.invite.deepLink")
+                Button("分享邀請連結") {
+                    showShareInvite = true
+                }
+                .font(NorthStarType.body(15, weight: .medium))
+                .foregroundStyle(Color.northStarGold)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var outgoingInvitesSection: some View {
+        if let outgoing = bundle?.pendingOutgoingInvites, !outgoing.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(HepanInviteCopy.pendingOutgoingZh)
+                    .font(NorthStarType.display(20))
+                    .foregroundStyle(Color.northStarParchment)
+                ForEach(outgoing) { invite in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(invite.status == "expired"
+                                 ? HepanInviteCopy.expiredQuietZh
+                                 : HepanInviteCopy.pendingOutgoingZh)
+                                .font(NorthStarType.body(14))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                            Text(invite.deepLink)
+                                .font(NorthStarType.caption(11))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.5))
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        if invite.status == "expired" {
+                            Button(HepanInviteCopy.resendZh) {
+                                Task { await resendInvite(invite) }
+                            }
+                            .foregroundStyle(Color.northStarGold)
+                        } else {
+                            Button("顯示") {
+                                activeInvite = invite
+                            }
+                            .foregroundStyle(Color.northStarGold)
+                        }
+                    }
+                    .font(NorthStarType.body(15))
+                }
+            }
+        }
+    }
+
+    private var acceptInviteSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("收到邀請？")
+                .font(NorthStarType.display(20))
+                .foregroundStyle(Color.northStarParchment)
+            TextField("貼上邀請連結或 token", text: $inviteTokenDraft)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.northStarInkElevated)
+                .foregroundStyle(Color.northStarParchment)
+            Button("接受合盤邀請") {
+                Task { await acceptInvite() }
+            }
+            .buttonStyle(.plain)
+            .font(NorthStarType.body(15, weight: .medium))
+            .foregroundStyle(Color.northStarGold)
+        }
+    }
+
+    private var contactsSyncSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: Binding(
+                get: { bundle?.contactsSync.optIn ?? false },
+                set: { newValue in Task { await setContactsOptIn(newValue) } }
+            )) {
+                Text(HepanInviteCopy.contactsOptInZh)
+                    .foregroundStyle(Color.northStarParchment)
+            }
+            .tint(Color.northStarGold)
+            Text(HepanInviteCopy.contactsNeverAutoZh)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarParchment.opacity(0.55))
         }
     }
 
@@ -204,32 +320,39 @@ struct MatchHomeView: View {
                     .font(NorthStarType.display(20))
                     .foregroundStyle(Color.northStarParchment)
                 if friends.isEmpty {
-                    Text("還沒有朋友。用使用者名稱或 QR 邀請一位開始。")
-                        .font(NorthStarType.body(14))
-                        .foregroundStyle(Color.northStarParchment.opacity(0.65))
+                    EmptyView()
                 } else {
                     ForEach(friends) { friend in
-                        Button {
-                            selectedFriend = friend
-                            compareResult = nil
-                            conversationBundle = nil
-                        } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("@\(friend.username)")
-                                        .font(NorthStarType.body(16, weight: .medium))
-                                    Text(friend.canCompare ? "可合盤" : "需雙方開啟分享權限")
-                                        .font(NorthStarType.caption(12))
-                                        .foregroundStyle(Color.northStarGold.opacity(0.85))
+                        HStack {
+                            Button {
+                                selectedFriend = friend
+                                compareResult = nil
+                                conversationBundle = nil
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("@\(friend.username)")
+                                            .font(NorthStarType.body(16, weight: .medium))
+                                        Text(friend.canCompare ? "可合盤" : "需雙方開啟分享權限")
+                                            .font(NorthStarType.caption(12))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.85))
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .foregroundStyle(Color.northStarParchment.opacity(0.4))
                                 }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .foregroundStyle(Color.northStarParchment.opacity(0.4))
+                                .foregroundStyle(Color.northStarParchment)
+                                .padding(.vertical, 6)
                             }
-                            .foregroundStyle(Color.northStarParchment)
-                            .padding(.vertical, 6)
+                            .buttonStyle(.plain)
+
+                            Button(HepanInviteCopy.revokeZh) {
+                                Task { await revoke(friend) }
+                            }
+                            .font(NorthStarType.caption(12))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.55))
+                            .accessibilityHint(HepanInviteCopy.revokeConfirmZh)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -370,6 +493,119 @@ struct MatchHomeView: View {
                 ClaimUsernameRequestBody(username: usernameDraft, displayName: nil),
                 accessToken: token
             )
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func createInvite() async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        if !environment.entitlementStore.allows(.unlimitedFriends) {
+            let accepted = bundle?.friends.count ?? 0
+            if accepted >= environment.entitlementStore.snapshot.freeFriendLimit {
+                showPaywall = true
+                errorMessage = "免費版可合一位朋友。升級星命方案可解鎖更多合盤。"
+                return
+            }
+        }
+        busy = true
+        defer { busy = false }
+        do {
+            let invite = try await environment.apiClient.createHepanInvite(accessToken: token)
+            // Guard: share payload must stay birth-free.
+            precondition(HepanInviteLink.payloadContainsNoBirthData(invite.deepLink))
+            activeInvite = invite
+            AnalyticsService.shared.trackHepanInviteSent(tokenPrefix: String(invite.token.prefix(6)))
+            await refresh()
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+            if error.localizedDescription.localizedCaseInsensitiveContains("limit")
+                || error.localizedDescription.contains("免費")
+            {
+                showPaywall = true
+            }
+        }
+    }
+
+    @MainActor
+    private func acceptInvite() async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        let raw = inviteTokenDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !raw.isEmpty else { return }
+        busy = true
+        defer { busy = false }
+        do {
+            let body: AcceptInviteRequestBody
+            if HepanInviteLink.isInviteDeepLink(raw) {
+                body = AcceptInviteRequestBody(token: nil, deepLink: raw)
+            } else {
+                body = AcceptInviteRequestBody(token: raw, deepLink: nil)
+            }
+            _ = try await environment.apiClient.acceptHepanInvite(body, accessToken: token)
+            AnalyticsService.shared.trackHepanInviteAccepted()
+            AnalyticsService.shared.trackFriendAdd(method: "invite")
+            inviteTokenDraft = ""
+            await refresh()
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+            if error.localizedDescription.localizedCaseInsensitiveContains("expired")
+                || error.localizedDescription.contains("過期")
+            {
+                AnalyticsService.shared.trackHepanInviteExpired()
+            }
+        }
+    }
+
+    @MainActor
+    private func resendInvite(_ invite: HepanInviteDTO) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            let fresh = try await environment.apiClient.resendHepanInvite(
+                ResendInviteRequestBody(token: invite.token),
+                accessToken: token
+            )
+            activeInvite = fresh
+            AnalyticsService.shared.trackHepanInviteSent(tokenPrefix: String(fresh.token.prefix(6)))
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func revoke(_ friend: FriendListItemDTO) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            try await environment.apiClient.revokeFriend(
+                friendId: friend.userId,
+                accessToken: token
+            )
+            AnalyticsService.shared.trackHepanShareRevoked()
+            if selectedFriend?.userId == friend.userId {
+                selectedFriend = nil
+                compareResult = nil
+                conversationBundle = nil
+            }
+            await refresh()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func setContactsOptIn(_ optIn: Bool) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            let updated = try await environment.apiClient.updateContactsSync(
+                ContactsSyncRequestBody(optIn: optIn),
+                accessToken: token
+            )
+            // Never auto-send — product hard rule.
+            precondition(updated.autoSendInvites == false)
             await refresh()
         } catch {
             errorMessage = error.localizedDescription

@@ -92,6 +92,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyScoreFocusView = "daily_score_focus_view"
     /// Daily agency option row tapped for why-line (NS-89).
     case dailyAgencyTap = "daily_agency_tap"
+    /// 合盤 invite minted / shared (NS-90).
+    case hepanInviteSent = "hepan_invite_sent"
+    /// Invitee accepted consent-first invite (NS-90).
+    case hepanInviteAccepted = "hepan_invite_accepted"
+    /// Invite expired (quiet; no guilt nudge) (NS-90).
+    case hepanInviteExpired = "hepan_invite_expired"
+    /// Friend removed / share revoked (NS-90).
+    case hepanShareRevoked = "hepan_share_revoked"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -155,6 +163,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyScoreTap: return "點擊今日氣象"
         case .dailyScoreFocusView: return "查看焦點氣象"
         case .dailyAgencyTap: return "點擊今日可選"
+        case .hepanInviteSent: return "發送合盤邀請"
+        case .hepanInviteAccepted: return "接受合盤邀請"
+        case .hepanInviteExpired: return "合盤邀請過期"
+        case .hepanShareRevoked: return "解除合盤分享"
         }
     }
 }

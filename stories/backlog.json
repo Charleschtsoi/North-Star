@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-25T16:04:42Z",
+  "synced_at": "2026-10-26T16:01:57Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -2959,7 +2959,22 @@
         "NS-22",
         "NS-23"
       ],
-      "files": [],
+      "files": [
+        "backend/app/services/friendships.py",
+        "backend/app/schemas/friendships.py",
+        "backend/app/api/friendships.py",
+        "backend/tests/test_hepan_invite_ns90.py",
+        "ios/NorthStar/Models/HepanInvite.swift",
+        "ios/NorthStar/Models/FriendshipDTOs.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Views/HepanInviteEmptyState.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanInviteTests.swift",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -7040,6 +7055,75 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4037161f12618129b6c3f0422adeb1c2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-222",
+      "title": "Onboarding \u2014 \u300c\u7d04\u4e09\u5206\u9418\u300d Welcome time-to-first-Daily honesty (finite expect)",
+      "description": "As a new user on Welcome, I want a calm \u300c\u7d04\u4e09\u5206\u9418\uff0c\u5c31\u5230\u4eca\u65e5\u4e00\u53e5\u300d promise before I enter birth data \u2014 so I know activation is a short, finite ritual that ends at today\u2019s guidance, not an unbounded form gauntlet.",
+      "acceptance": [
+        "Welcome (post-Splash brand beat) shows a single duration line, e.g. \u300c\u7d04\u4e09\u5206\u9418\uff0c\u5c31\u5230\u4eca\u65e5\u4e00\u53e5\u300d / \"About 3 minutes to today\u2019s guidance\" \u2014 not a multi-slide feature tour",
+        "Line is visible before primary CTA into birth capture; no timer / progress bar that pressures speed",
+        "Distinct from NS-164 (in-flow step map during capture), NS-218 (Explore lesson minutes), NS-150 (compute wait after submit), NS-208 (paywall ban \u2014 orthogonal)",
+        "No StoreKit, Sign in with Apple, push, contacts, or friends prompts on Welcome (NS-93 / NS-86 / NS-109 / NS-208 remain owners)",
+        "If product path grows past ~4 minutes of honest user time, revise copy or cut steps \u2014 do not keep a dishonest \u300c\u4e09\u5206\u9418\u300d label",
+        "Skip/continue remains agency-forward; no guilt if user backgrounds the app (NS-122 owns resume)",
+        "Analytics (NS-50): `onboarding_welcome_duration_shown`, `onboarding_welcome_continue`",
+        "QA: Reduce Motion / VoiceOver read the duration line; \u7e41\u4e2d primary renders first"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-92",
+        "NS-164",
+        "NS-122",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4047161f1261810ca2aeea92c2098609",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-223",
+      "title": "Onboarding \u2014 \u300c\u6392\u76e4\u6c92\u6210\u529f\u300d calm generate-failure recovery (preserve \u00b7 retry \u00b7 edit)",
+      "description": "As a new user whose dual-chart generate fails (network, timeout, or engine error), I want a calm \u300c\u6392\u76e4\u6c92\u6210\u529f\u300d recovery that keeps my birth inputs and offers Retry / Edit \u2014 so I still reach my first wow without shame, fake charts, or restarting from Splash.",
+      "acceptance": [
+        "When generate fails (network / 5xx / client timeout / engine error) after confirm, present `OnboardingChartBuildFailedView` \u2014 not a system alert that dismisses into Splash",
+        "Preserve the confirmed birth payload in memory + draft store; Retry re-submits without retyping",
+        "Primary: \u300c\u518d\u8a66\u4e00\u6b21\u300d; Secondary: \u300c\u6aa2\u67e5\u51fa\u751f\u8cc7\u6599\u300d \u2192 returns to pre-generate review / last edit step with fields intact (pairs NS-178 / NS-122)",
+        "Optional tertiary: \u300c\u7a0d\u5f8c\u518d\u4f86\u300d \u2192 leaves draft so cold launch can resume (NS-122) \u2014 no guilt \u201cyou abandoned fate\u201d",
+        "Never show a placeholder / random / cached other user\u2019s chart; never invent \u65e5\u4e3b\u00b7\u547d\u5bae on failure",
+        "Distinct from NS-150 (happy-path staged wait), NS-122 (kill/relaunch draft resume), NS-179 (post-wow birth edit), NS-108 (unknown-time honesty)",
+        "No StoreKit, Apple Sign In, push, or friends prompts on failure (NS-208 / NS-93 / NS-86 / NS-109)",
+        "Copy: modern / philosophical; ban \u5927\u51f6\u3001\u904b\u52e2\u5df2\u6bc0\u3001\u8d95\u5feb\u91cd\u4f86 streak language; \u7e41\u4e2d primary",
+        "Analytics (NS-50): `onboarding_chart_build_failed`, `onboarding_chart_build_retry`, `onboarding_chart_build_edit`, `onboarding_chart_build_later`",
+        "QA: airplane mode after confirm \u2192 failure UI \u2192 Retry after network restores \u2192 NS-24 path; VoiceOver + Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-150",
+        "NS-22",
+        "NS-178",
+        "NS-122",
+        "NS-24",
+        "NS-208",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4047161f12618160a74eeef3cbc5db33",
       "status": "not_started"
     }
   ]
