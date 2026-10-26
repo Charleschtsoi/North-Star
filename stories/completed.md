@@ -475,3 +475,9 @@
 - Branch: feat/NS-88 → merged to main
 - Files: ios/NorthStar/Models/DailyWeatherScore.swift, ios/NorthStar/Views/DailyWeatherScoreStrip.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/DailyWeatherScoreTests.swift, backend/tests/test_daily_weather_scores_ns88.py, stories/backlog.json, stories/sync.md
 - Notes: Replaced casino numeric TabView with ink/gold 「今日氣象」 bands; focus domain from engine focus tag stays free; tap why-line uses 日主×流日; analytics daily_score_tap / daily_score_focus_view; 9 Linux smoke tests green. PR #89.
+
+## NS-90: 合盤 — consent-first invite accept (QR / link)
+- Completed: 2026-10-26T16:20:00Z
+- Branch: feat/NS-90 → merged to main (PR #91)
+- Files: backend/app/services/friendships.py, schemas/friendships.py, api/friendships.py, tests/test_hepan_invite_ns90.py; ios HepanInvite.swift, HepanInviteEmptyState.swift, MatchHomeView, FriendshipDTOs, APIClient, AnalyticsEvent/Service, HepanInviteTests; stories sync/backlog
+- Notes: Opaque `northstar://hepan/invite/{token}` (no birth/chart payload); accept-before-score; ≤7d quiet expiry + resend; revoke clears share; contacts opt-in never auto-sends; empty CTA 「邀請好友合盤」; analytics hepan_invite_*. Synced NS-222–223. **17** NS-90 tests green (+14 NS-35 still green).
