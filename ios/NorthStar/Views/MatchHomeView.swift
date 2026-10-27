@@ -16,8 +16,11 @@ struct MatchHomeView: View {
     @State private var inviteTokenDraft = ""
     @State private var bundle: FriendsBundleDTO?
     @State private var selectedFriend: FriendListItemDTO?
-    @State private var selectedCategory: HepanCategory = .friendship
+    /// NS-91 — relationship lens (友情 default); remembered per friend.
+    @State private var selectedLens: HepanRelationshipLens = .default
     @State private var compareResult: CompatibilityCompareDTO?
+    /// NS-91 — presentation derived from dual payload + active lens (no reload).
+    @State private var lensPresentation: HepanLensPresentation?
     @State private var activeInvite: HepanInviteDTO?
     @State private var shareBazi = true
     @State private var shareZiwei = true
@@ -28,6 +31,8 @@ struct MatchHomeView: View {
     @State private var showShareInvite = false
     /// NS-67 — day-bound 「今日可聊」 prompts for the selected compare result.
     @State private var conversationBundle: HepanConversationPromptBundle?
+    /// Tracks whether `hepan_lens_view` already fired for the current compare session.
+    @State private var didTrackLensView = false
 
     var body: some View {
         NavigationStack {
@@ -328,6 +333,10 @@ struct MatchHomeView: View {
                                 selectedFriend = friend
                                 compareResult = nil
                                 conversationBundle = nil
+                                lensPresentation = nil
+                                didTrackLensView = false
+                                // NS-91 — restore last lens for this pair (default 友情).
+                                selectedLens = HepanLensPreferenceStore.shared.lens(for: friend.userId)
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 4) {
@@ -380,27 +389,15 @@ struct MatchHomeView: View {
             .font(NorthStarType.body(14, weight: .medium))
             .foregroundStyle(Color.northStarGold)
 
-            Text("關係類型")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-            HStack(spacing: 10) {
-                ForEach(HepanCategory.allCases) { cat in
-                    Button(cat.rawValue) {
-                        selectedCategory = cat
-                    }
-                    .font(NorthStarType.body(13, weight: .medium))
-                    .foregroundStyle(
-                        selectedCategory == cat
-                            ? Color.northStarInk : Color.northStarParchment
-                    )
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(
-                        selectedCategory == cat
-                            ? Color.northStarGold : Color.northStarInkElevated
-                    )
+            // NS-91 — segmented lens (友情 default). Switching after compare
+            // retargets headline / factors / 「今日可聊」 in-session — no reload.
+            HepanRelationshipLensControl(
+                selection: $selectedLens,
+                language: preferences.language,
+                onSelect: { lens in
+                    applyLens(lens, friend: friend, trackSwitch: compareResult != nil)
                 }
-            }
+            )
 
             Button(busy ? "計算中…" : "查看雙盤分數") {
                 Task { await compare(with: friend) }
@@ -413,24 +410,33 @@ struct MatchHomeView: View {
             .background(Color.northStarCinnabar)
             .disabled(busy)
 
-            if let compareResult {
+            if let compareResult, let lensPresentation {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(compareResult.summaryZh)
+                    Text(lensPresentation.headline(language: preferences.language))
                         .font(NorthStarType.display(20))
                         .foregroundStyle(Color.northStarParchment)
+                        .accessibilityIdentifier("hepan.lens.headline")
                     Text("八字 \(compareResult.baziScore) · 紫微 \(compareResult.ziweiScore)")
                         .font(NorthStarType.body(15))
                         .foregroundStyle(Color.northStarGold)
-                    ForEach(HepanCategory.allCases) { cat in
-                        let score = compareResult.categories[cat.rawValue] ?? 0
-                        Text("\(cat.rawValue)：\(score)")
+                    ForEach(
+                        Array(lensPresentation.factorLines(language: preferences.language).enumerated()),
+                        id: \.offset
+                    ) { _, line in
+                        Text(line)
                             .font(NorthStarType.body(14))
                             .foregroundStyle(Color.northStarParchment.opacity(0.8))
                     }
+                    // Active lens score only — never a romance-ranked friend list.
+                    Text("\(selectedLens.labelZh)取向 \(lensPresentation.lensScore)")
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.85))
+                        .accessibilityIdentifier("hepan.lens.score")
                 }
                 .padding(.top, 8)
+                .accessibilityIdentifier("hepan.lens.detail")
 
-                // NS-67 — 「今日可聊」 conversation starters (non-judgmental).
+                // NS-67 — 「今日可聊」 conversation starters (lens-retargeted).
                 if let conversationBundle {
                     HepanConversationPromptCard(
                         bundle: conversationBundle,
@@ -589,6 +595,8 @@ struct MatchHomeView: View {
                 selectedFriend = nil
                 compareResult = nil
                 conversationBundle = nil
+                lensPresentation = nil
+                didTrackLensView = false
             }
             await refresh()
         } catch {
@@ -689,26 +697,63 @@ struct MatchHomeView: View {
         busy = true
         defer { busy = false }
         do {
+            // Fetch dual payload once; lens is a presentation layer (NS-91).
             let result = try await environment.apiClient.compareFriend(
                 CompareFriendRequestBody(
                     friendId: friend.userId,
-                    category: selectedCategory.rawValue
+                    category: selectedLens.rawValue
                 ),
                 accessToken: token
             )
             compareResult = result
-            conversationBundle = HepanConversationPromptLibrary.resolve(
-                compare: result,
-                friendId: friend.userId,
-                friendUsername: friend.username,
-                dayMasterStem: environment.chart.map {
-                    String($0.identity.dayMaster.prefix(1))
-                },
-                mingGongStars: environment.chart?.identity.mingGongStars ?? []
-            )
+            applyLens(selectedLens, friend: friend, trackSwitch: false)
+            if !didTrackLensView {
+                AnalyticsService.shared.trackHepanLensView(
+                    lens: selectedLens.analyticsValue,
+                    friendId: friend.userId
+                )
+                didTrackLensView = true
+            }
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Apply relationship lens to the current dual payload without network reload.
+    @MainActor
+    private func applyLens(
+        _ lens: HepanRelationshipLens,
+        friend: FriendListItemDTO,
+        trackSwitch: Bool
+    ) {
+        selectedLens = lens
+        HepanLensPreferenceStore.shared.setLens(lens, for: friend.userId)
+        guard let compareResult else {
+            lensPresentation = nil
+            conversationBundle = nil
+            return
+        }
+        lensPresentation = HepanLensPresentation.make(
+            compare: compareResult,
+            lens: lens,
+            friendUsername: friend.username
+        )
+        conversationBundle = HepanConversationPromptLibrary.resolve(
+            compare: compareResult,
+            friendId: friend.userId,
+            friendUsername: friend.username,
+            dayMasterStem: environment.chart.map {
+                String($0.identity.dayMaster.prefix(1))
+            },
+            mingGongStars: environment.chart?.identity.mingGongStars ?? [],
+            lens: lens
+        )
+        if trackSwitch {
+            AnalyticsService.shared.trackHepanLensSwitch(
+                lens: lens.analyticsValue,
+                friendId: friend.userId
+            )
         }
     }
 

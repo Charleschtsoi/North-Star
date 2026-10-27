@@ -450,6 +450,24 @@ final class AnalyticsService {
     func trackHepanShareRevoked() {
         track(.hepanShareRevoked, ["surface": "hepan"])
     }
+
+    /// NS-91 — 合盤 detail shown with active relationship lens.
+    func trackHepanLensView(lens: String, friendId: String) {
+        track(.hepanLensView, [
+            "lens": lens,
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-91 — user switched lens in-session (no reload).
+    func trackHepanLensSwitch(lens: String, friendId: String) {
+        track(.hepanLensSwitch, [
+            "lens": lens,
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
 }
 
 extension Bundle {
