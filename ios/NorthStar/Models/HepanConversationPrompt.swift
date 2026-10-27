@@ -93,6 +93,9 @@ enum HepanConversationPromptLibrary {
         "低配",
         "爛配",
         "不合盤",
+        "不合婚",
+        "大凶",
+        "不宜往來",
         "最差朋友",
         "最差配對",
         "配對失敗",
@@ -115,17 +118,22 @@ enum HepanConversationPromptLibrary {
     }
 
     /// Build 1–2 day-bound prompts from an existing dual compare payload.
+    ///
+    /// - Parameter lens: NS-91 relationship lens. When set, retargets category
+    ///   prompts without changing underlying dual scores (same-session switch).
     static func resolve(
         compare: CompatibilityCompareDTO,
         friendId: String,
         friendUsername: String,
         dayMasterStem: String? = nil,
         mingGongStars: [String] = [],
+        lens: HepanRelationshipLens? = nil,
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> HepanConversationPromptBundle {
+        let activeLens = lens ?? HepanRelationshipLens(rawValue: compare.category) ?? .default
         let dayKey = Self.dayKey(for: now, calendar: calendar)
-        let seed = abs("\(dayKey)|\(friendId)|\(compare.category)".hashValue)
+        let seed = abs("\(dayKey)|\(friendId)|\(activeLens.rawValue)".hashValue)
 
         var prompts: [HepanConversationPrompt] = []
 
@@ -138,9 +146,9 @@ enum HepanConversationPromptLibrary {
         )
         prompts.append(dual)
 
-        // Prompt 2 — category-framed (友情 default lens when present).
+        // Prompt 2 — lens-framed (友情 default when unspecified).
         let categoryPrompt = categoryPrompt(
-            compare: compare,
+            lens: activeLens,
             friendUsername: friendUsername,
             seed: seed &+ 17
         )
@@ -160,11 +168,11 @@ enum HepanConversationPromptLibrary {
         }
 
         return HepanConversationPromptBundle(
-            id: "hepan.prompt.\(dayKey).\(friendId)",
+            id: "hepan.prompt.\(dayKey).\(friendId).\(activeLens.rawValue)",
             dayKey: dayKey,
             friendId: friendId,
             friendUsername: friendUsername,
-            category: compare.category,
+            category: activeLens.rawValue,
             prompts: unique
         )
     }
@@ -250,13 +258,12 @@ enum HepanConversationPromptLibrary {
     }
 
     private static func categoryPrompt(
-        compare: CompatibilityCompareDTO,
+        lens: HepanRelationshipLens,
         friendUsername: String,
         seed: Int
     ) -> HepanConversationPrompt {
-        let category = compare.category
-        switch category {
-        case "愛情":
+        switch lens {
+        case .love:
             let options = [
                 (
                     "cat.love.a",
@@ -265,15 +272,15 @@ enum HepanConversationPromptLibrary {
                 ),
                 (
                     "cat.love.b",
-                    "不必評分。試試：「如果今晚只聊一件小事，你想聊什麼？」",
-                    "No scorekeeping. Try: “If we only talk about one small thing tonight, what would it be?”"
+                    "不必評分。試試可練習的溝通：「如果今晚只聊一件小事，你想聊什麼？」",
+                    "No scorekeeping. Try practicable talk: “If we only talk about one small thing tonight, what would it be?”"
                 ),
             ]
             let pick = options[seed % options.count]
             return HepanConversationPrompt(
                 id: pick.0, textZh: pick.1, textEn: pick.2, anchor: "category"
             )
-        case "事業夥伴":
+        case .career:
             let options = [
                 (
                     "cat.career.a",
@@ -290,8 +297,8 @@ enum HepanConversationPromptLibrary {
             return HepanConversationPrompt(
                 id: pick.0, textZh: pick.1, textEn: pick.2, anchor: "category"
             )
-        default:
-            // 友情 (default) and unknown → friendship framing.
+        case .friendship:
+            // 友情 (default) → friendship framing.
             let options = [
                 (
                     "cat.friend.a",
@@ -300,8 +307,8 @@ enum HepanConversationPromptLibrary {
                 ),
                 (
                     "cat.friend.b",
-                    "合盤不是排名。問一句：「這週哪一刻讓你笑出來？」就夠了。",
-                    "合盤 isn’t a ranking. Ask: “What made you laugh this week?” — that’s enough."
+                    "合盤看相處節奏，不是排名。問一句：「這週哪一刻讓你笑出來？」就夠了。",
+                    "合盤 is shared rhythm, not a ranking. Ask: “What made you laugh this week?” — that’s enough."
                 ),
             ]
             let pick = options[seed % options.count]

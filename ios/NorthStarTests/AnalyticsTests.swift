@@ -47,6 +47,8 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("evening_journal_saved"))
         XCTAssertTrue(all.contains("hepan_prompt_view"))
         XCTAssertTrue(all.contains("hepan_prompt_share"))
+        XCTAssertTrue(all.contains("hepan_lens_view"))
+        XCTAssertTrue(all.contains("hepan_lens_switch"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
     }
 

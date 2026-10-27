@@ -3003,7 +3003,16 @@
         "NS-67",
         "NS-40"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanRelationshipLens.swift",
+        "ios/NorthStar/Views/HepanRelationshipLensControl.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Models/HepanConversationPrompt.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanRelationshipLensTests.swift",
+        "backend/tests/test_hepan_relationship_lens_ns91.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P2",
@@ -3013,7 +3022,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3bb7161f1261819a805ff981628ace5c",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-92",
@@ -7124,6 +7133,70 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/4047161f12618160a74eeef3cbc5db33",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-224",
+      "title": "Morning \u2014 \u300c\u5207\u63db\u4e5f\u8b77\u53e5\u300d App Switcher privacy face (no Stage-A leak)",
+      "description": "As someone who opens \u5317\u8fb0 for a private morning skim on a shared phone (partner, kid, coworking), I want the App Switcher card to show a calm brand face \u2014 not my \u300c\u4eca\u65e5\u4e00\u53e5\u300d or identity chips \u2014 so I can keep the ritual without leaking personal guidance in the multitasking snapshot.",
+      "acceptance": [
+        "On scenePhase \u2192 inactive/background (document chosen hook that actually captures App Switcher snapshot), overlay a full-bleed privacy face before system snapshot",
+        "Privacy face shows brand-level signal only: \u5317\u8fb0 wordmark (or ink-wash mark) + optional short calm line \u300c\u7247\u523b\u4e4b\u5f8c\u300d / \"Be right back\" \u2014 no Stage-A text, identity chips, scores, \u5b9c\u5fcc, friend names",
+        "On return to active/foreground, overlay dismisses instantly (no animation that delays Stage-A re-show beyond 1 frame); ritual state (NS-78 complete flag, scroll) preserved",
+        "Applies at least when Daily Stage-A or Chart Home morning CTA is on-screen; default-on for all tabs is OK if simpler (one path)",
+        "Ban: blank panic black with no brand; fear \"someone might see your fate\" copy; paywall on the privacy face; Face ID hard-gate (out of scope)",
+        "Manual QA: open Daily \u2192 App Switcher \u2192 card shows privacy face only; return \u2192 same Stage-A string still there (align NS-210 / NS-201)",
+        "Analytics: `morning_privacy_face_shown` count only (NS-50); never log sentence content",
+        "UI test or snapshot test: resign-active inserts overlay; become-active removes it"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-60",
+        "NS-78",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4057161f12618146a298dfad1900422f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-225",
+      "title": "Morning \u2014 \u300c\u7121\u7db2\u4e5f\u6709\u53e5\u300d cache-miss offline Stage-A from local \u6d41\u65e5 (NS-73)",
+      "description": "As someone who opens \u5317\u8fb0 on a plane, subway dead zone, or during a server blip before today\u2019s Stage-A was cached, I still want a chart-grounded \u300c\u4eca\u65e5\u4e00\u53e5\u300d from the on-device \u6d41\u65e5 engine \u2014 not a spinner, panic retry loop, or empty \u201c\u9023\u4e0d\u4e0a\u201d dead end \u2014 so the morning ritual stays useful.",
+      "acceptance": [
+        "Path priority on cold morning open: (1) warm same-day Stage-A cache (NS-196) \u2192 (2) else if network OK fetch \u2192 (3) else if natal on device \u2192 NS-73 offline headline as Stage-A \u2192 (4) else calm empty/setup line (no fear)",
+        "Offline Stage-A uses NS-73 headline (\u7e41\u4e2d primary) with identity chips when available; body may stay one short agency sentence \u2014 not a full AI essay",
+        "Visible within \u22643s on device (no network wait); no indefinite spinner; no \u201c\u904b\u52e2\u8f09\u5165\u5931\u6557\u8acb\u91cd\u8a66\u201d panic loop",
+        "\u300c\u4eca\u65e5\u5df2\u8b80\u300d / complete flag works fully offline for this path (NS-78)",
+        "When online payload later arrives: if ritual not complete, may replace offline Stage-A once with full dual-core line; if already complete, do not reshuffle mid-day (align NS-201 / NS-210 trust)",
+        "Ban: fear FOMO (\u201c\u4f60\u932f\u904e\u4e86\u96f2\u7aef\u904b\u52e2\u201d), paywall before offline sentence, medical/financial guarantees, superstition marketplace upsell, inventing \u7d2b\u5fae offline if engine not local yet (\u516b\u5b57 \u6d41\u65e5 OK per NS-73 scope)",
+        "Analytics: `morning_stage_a_source` = `cache` | `network` | `offline_engine` | `empty` (NS-50); no content payloads",
+        "Unit/UI test: airplane mode + empty cache + natal present \u2192 Stage-A equals NS-73 golden fixture headline for that day-key"
+      ],
+      "depends_on": [
+        "NS-73",
+        "NS-72",
+        "NS-196",
+        "NS-99",
+        "NS-78"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Engine",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4057161f126181acb5d7ceecb598d70b",
       "status": "not_started"
     }
   ]

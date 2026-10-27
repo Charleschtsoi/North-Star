@@ -1,3 +1,20 @@
+## 2026-10-27T16:02Z — Daily sync (NS-91 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-91](https://app.notion.com/p/3bb7161f1261819a805ff981628ace5c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-91 page last edited:** 2026-08-13T16:30:13.799Z (unchanged)
+- **NS-91 AC vs backlog:** identical — no AC text updates required
+  - Segmented lens: 友情 (default) / 愛情 / 事業夥伴
+  - Same-session switch updates headline, factor emphasis, 「今日可聊」 (NS-67)
+  - Non-judgmental copy; ban 不合婚 / 大凶 / 不宜往來; prefer 相處節奏 / 可練習的溝通
+  - Home / empty / push never rank by romance score
+  - Analytics: `hepan_lens_view`, `hepan_lens_switch` with lens value
+  - 繁中 primary; EN secondary optional
+- **New stories in Notion not in backlog:** **NS-224**, **NS-225** appended (App Switcher privacy face; offline Stage-A from NS-73)
+- **Current story:** NS-91 (depends_on NS-35 ✅ NS-36 ✅ NS-67 ✅ NS-40 ✅)
+- **Notion status:** NS-91 → In progress
+- **Inferred files:** HepanRelationshipLens + control; MatchHomeView lens UX; prompt retarget; analytics; XCTest + Linux smoke
+
 ## 2026-10-26T16:00Z — Daily sync (NS-90 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-90](https://app.notion.com/p/3bb7161f126181bbba4be985ec8e8c70) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

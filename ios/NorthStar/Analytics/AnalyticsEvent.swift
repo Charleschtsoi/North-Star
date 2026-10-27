@@ -100,6 +100,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanInviteExpired = "hepan_invite_expired"
     /// Friend removed / share revoked (NS-90).
     case hepanShareRevoked = "hepan_share_revoked"
+    /// 合盤 detail opened with a relationship lens (NS-91); property `lens`.
+    case hepanLensView = "hepan_lens_view"
+    /// User switched relationship lens in-session (NS-91); property `lens`.
+    case hepanLensSwitch = "hepan_lens_switch"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -167,6 +171,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanInviteAccepted: return "接受合盤邀請"
         case .hepanInviteExpired: return "合盤邀請過期"
         case .hepanShareRevoked: return "解除合盤分享"
+        case .hepanLensView: return "查看合盤鏡頭"
+        case .hepanLensSwitch: return "切換合盤鏡頭"
         }
     }
 }
