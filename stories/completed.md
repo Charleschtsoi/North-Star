@@ -481,3 +481,9 @@
 - Branch: feat/NS-90 → merged to main (PR #91)
 - Files: backend/app/services/friendships.py, schemas/friendships.py, api/friendships.py, tests/test_hepan_invite_ns90.py; ios HepanInvite.swift, HepanInviteEmptyState.swift, MatchHomeView, FriendshipDTOs, APIClient, AnalyticsEvent/Service, HepanInviteTests; stories sync/backlog
 - Notes: Opaque `northstar://hepan/invite/{token}` (no birth/chart payload); accept-before-score; ≤7d quiet expiry + resend; revoke clears share; contacts opt-in never auto-sends; empty CTA 「邀請好友合盤」; analytics hepan_invite_*. Synced NS-222–223. **17** NS-90 tests green (+14 NS-35 still green).
+
+## NS-91: 合盤 — relationship lens (友情 default · agency switch)
+- Completed: 2026-10-27T16:09:40Z
+- Branch: feat/NS-91 → merged to main (PR #92)
+- Files: ios/NorthStar/Models/HepanRelationshipLens.swift, ios/NorthStar/Views/HepanRelationshipLensControl.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Models/HepanConversationPrompt.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanRelationshipLensTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_hepan_relationship_lens_ns91.py, stories/backlog.json, stories/sync.md
+- Notes: Segmented 友情/愛情/事業夥伴 lens; same-session switch retargets headline, factor emphasis, 「今日可聊」 without reload; ban 不合婚/大凶/不宜往來; analytics hepan_lens_view / hepan_lens_switch; per-friend lens memory. Synced NS-224–225. **5** NS-91 Linux smoke tests green (+4 NS-67 still green).
