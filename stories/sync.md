@@ -1253,3 +1253,20 @@
   - NS-02 … NS-52 = Not started → current story **NS-02**
 - **Locked decisions confirmed:** SwiftUI (not RN) · dual 八字+紫微 · 水墨 · $7.99/mo
 - **No acceptance-criteria diffs** (first import)
+## 2026-10-28T16:04Z — Daily sync (NS-92 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-92](https://app.notion.com/p/3c07161f12618176bf14f3da784c7ab9) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-92 page last edited:** 2026-08-18T16:02:22.921Z (unchanged)
+- **NS-92 AC vs backlog:** identical — no AC text updates required
+  - Post-reveal climax: 日主·命宮 + one agency sentence + 「看今日指引」
+  - Primary → free 每日 (NS-32); never paywall-first / empty Home / forced friends
+  - Secondary 「稍後再說」 quieter; no OS notification / hard paywall (pairs NS-93 / NS-86)
+  - Agency/wellness copy; dual grids optional drill-down
+  - Analytics: `onboarding_wow_shown`, `onboarding_to_daily_tap`, `onboarding_wow_skipped_secondary`
+- **Dependency fix:** Notion lists NS-93 as *pairs with* (soft), not a hard gate — removed `NS-93` from `depends_on` to break circular NS-92↔NS-93 block. Hard deps NS-22/23/24/26/25/32/50 all ✅
+- **New stories in Notion not in backlog:** **NS-226**, **NS-227**, **NS-228**, **NS-229** appended
+- **Current story:** NS-92
+- **Notion status:** NS-92 → In progress
+- **Inferred files:** OnboardingClimax model + OnboardingClimaxView; OnboardingView climax step; DualChartReveal continue → climax; analytics; XCTest + Linux smoke
+

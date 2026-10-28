@@ -104,6 +104,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanLensView = "hepan_lens_view"
     /// User switched relationship lens in-session (NS-91); property `lens`.
     case hepanLensSwitch = "hepan_lens_switch"
+    /// Onboarding climax (post-reveal wow) shown (NS-92).
+    case onboardingWowShown = "onboarding_wow_shown"
+    /// Primary 「看今日指引」 tapped on climax (NS-92).
+    case onboardingToDailyTap = "onboarding_to_daily_tap"
+    /// Secondary 「稍後再說」 on climax (NS-92).
+    case onboardingWowSkippedSecondary = "onboarding_wow_skipped_secondary"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -173,6 +179,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanShareRevoked: return "解除合盤分享"
         case .hepanLensView: return "查看合盤鏡頭"
         case .hepanLensSwitch: return "切換合盤鏡頭"
+        case .onboardingWowShown: return "顯示首次雙盤高潮"
+        case .onboardingToDailyTap: return "從高潮前往今日指引"
+        case .onboardingWowSkippedSecondary: return "稍後再說略過高潮"
         }
     }
 }

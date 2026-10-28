@@ -85,7 +85,10 @@ def test_onboarding_wires_reveal_step():
     assert "revealController" in onboarding
     assert "revealStep" in onboarding
     assert "beginReveal" in onboarding
-    assert "completeAfterReveal" in onboarding
+    # NS-92 — reveal continue → climax → finishOnboarding (was completeAfterReveal).
+    assert "advanceToClimax" in onboarding
+    assert "finishOnboarding" in onboarding
+    assert "OnboardingClimaxView" in onboarding
 
 
 def test_xctest_suite_covers_acceptance():

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-26T16:01:57Z",
+  "synced_at": "2026-10-28T16:06:36Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB.",
   "stories": [
@@ -3045,10 +3045,19 @@
         "NS-26",
         "NS-25",
         "NS-32",
-        "NS-50",
-        "NS-93"
+        "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/OnboardingClimax.swift",
+        "ios/NorthStar/Views/OnboardingClimaxView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/DualChartRevealView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingClimaxTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_climax_ns92.py"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3057,7 +3066,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c07161f12618176bf14f3da784c7ab9",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-93",
@@ -7197,6 +7206,132 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4057161f126181acb5d7ceecb598d70b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-226",
+      "title": "Push \u2014 \u300c\u9ede\u958b\u9084\u662f\u9019\u53e5\u300d notification tap \u2192 Daily Stage-A continuity (anti bait-and-switch)",
+      "description": "As someone who taps today's \u300c\u4eca\u65e5\u4e00\u53e5\u300d on the lock screen, I want the app to open Daily with the same sentence I just read \u2014 so the push feels like a doorway into a calm ritual, not a teaser that swaps for different copy or a paywall.",
+      "acceptance": [
+        "Notification tap / default open action routes to Daily tab (not Home-only, not Explore, not paywall-first)",
+        "Visible Stage-A on that open equals the Stage-A string used to compose today's payload (same store / day-key as NS-201 same-day stability)",
+        "If payload body was a Dynamic Type\u2013safe strict prefix of Stage-A, Daily still shows the full stored Stage-A \u2014 never a different paraphrase",
+        "Cold start and warm resume both pass AC; deep-link survives process death via day-key id in payload",
+        "First viewport after tap never shows Premium / upsell before Stage-A skim (align NS-208 activation ethic for returning users)",
+        "If Stage-A missing (rare fail), show calm offline/local fallback path (NS-225 / NS-73 family) \u2014 never invent a new \u201cfortune\u201d just for the tap",
+        "Analytics (NS-50): `push_tap_stage_a_match` / `push_tap_stage_a_mismatch` / `push_tap_fallback`; no PII in events",
+        "QA: \u7e41\u4e2d primary / EN secondary; VoiceOver announces Daily Stage-A; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-101",
+        "NS-201",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4067161f12618189b417f814ea9f1d67",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-227",
+      "title": "Push \u2014 \u300c\u8b80\u5b8c\u5c31\u6536\u8d77\u300d clear delivered ritual nudge after Daily complete (no NC guilt pile)",
+      "description": "As someone who already finished today's \u300c\u4eca\u65e5\u4e00\u53e5\u300d in the app (or via lock-screen Done), I want that morning nudge to disappear from Notification Center \u2014 so my phone doesn't keep an unread \u201cdebt\u201d that feels like I failed the ritual.",
+      "acceptance": [
+        "On Daily ritual complete (same definition as NS-100 \u201calready done\u201d), app removes today's ritual notification(s) from Notification Center via stable identifier / apns-collapse-id",
+        "NS-184 lock-screen Done also clears that delivered notification (single shared clearer)",
+        "Completing ritual does not remove unrelated category notifications (e.g. friend-accept if any) \u2014 only day's ritual / \u6668\u9593 id family",
+        "Pending same-day ritual local requests canceled; remote: collapse-id strategy documented so a later silent clear or next day's send replaces cleanly",
+        "If user has not completed ritual, delivered nudge remains (no auto-vanish on open alone unless product defines \u201cskim = complete\u201d \u2014 follow existing complete gate)",
+        "Never re-send a \u201cyou cleared us / you muted us\u201d guilt push after clear",
+        "Analytics (NS-50): `ritual_delivered_cleared` with source=`in_app`|`lock_screen_done`; no PII",
+        "QA: \u7e41\u4e2d/EN; works offline for local notifications; remote clear path tested with collapse-id"
+      ],
+      "depends_on": [
+        "NS-100",
+        "NS-170",
+        "NS-184",
+        "NS-34",
+        "NS-75"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4067161f126181c58853f63b49bde191",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-228",
+      "title": "Daily \u2014 \u300c\u8eab\u4efd\u53ef\u96b1\u300d share without \u65e5\u4e3b\u00b7\u547d\u5bae (privacy-first identity toggle)",
+      "description": "As someone sharing today\u2019s guidance, I want a clear \u300c\u4e0d\u986f\u793a\u8eab\u4efd\u300d toggle so the shared line/card can go out without my \u65e5\u4e3b\u00b7\u547d\u5bae, and still keep the calm sentence \u2014 so I can post or send without feeling personally exposed.",
+      "acceptance": [
+        "Preview / soft-share UI exposes labeled toggle \u300c\u986f\u793a\u8eab\u4efd\u300d(\u7e41\u4e2d primary; English secondary \u201cShow identity\u201d) \u2014 not buried only in Settings",
+        "Toggle on (default): payload may include \u65e5\u4e3b\u00b7\u547d\u5bae crumb per NS-103/NS-131 contracts",
+        "Toggle off: shared text and Stories raster contain no \u65e5\u4e3b / \u547d\u5bae\u4e3b\u661f / natal identity string; sentence (+ optional one \u53ef\u9078 if NS-173 path) still present",
+        "Off never re-introduces meters, \u5fcc/\u7de9 lists, birth datetime, or Premium CTAs",
+        "Choice survives Cancel\u2192reopen preview for the same day-key until user flips it; optional sticky user default OK",
+        "Ban list: no \u201c\u52a0\u4e0a\u8eab\u4efd\u66f4\u6709\u4eba\u770b\u201d, no share-to-unlock identity, no FOMO \u201cfriends see who you are\u201d",
+        "Analytics (NS-50): `daily_share_identity_on`, `daily_share_identity_off`, `daily_share_identity_toggle`",
+        "Snapshot / string fixtures: off-state payloads assert absence of identity tokens used in NS-63 string"
+      ],
+      "depends_on": [
+        "NS-103",
+        "NS-173",
+        "NS-131",
+        "NS-46",
+        "NS-186",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4077161f1261816a9685ecc0bb834d0a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-229",
+      "title": "Daily \u2014 \u300c\u5148\u5b58\u76f8\u7c3f\u300d save card / sentence without social post (keep \u2260 broadcast)",
+      "description": "As someone who finished today\u2019s skim, I want a first-class \u300c\u5132\u5b58\u300d action that saves today\u2019s sentence (and, when available, the Stories card image) to Photos / Files without opening a social destination \u2014 so I can keep the guidance privately or post later on my own terms.",
+      "acceptance": [
+        "Labeled \u300c\u5132\u5b58\u300d / \u201cSave\u201d control appears only after NS-200 reveal rules (never first-viewport interrupt)",
+        "Phase-1 minimum: one-tap saves today\u2019s share text contract (respecting NS-228 identity toggle if set in preview) via pasteboard and shows confirmation; optional write to Files/App Group dated snippet",
+        "When Stories renderer available (NS-46/NS-131): \u300c\u5132\u5b58\u5716\u7247\u300d writes to Photo Library after PHPhotoLibrary auth; denied \u2192 calm Settings deep-link, no nag loop",
+        "Save never auto-opens Instagram / Messages / other social targets",
+        "Ban list: no \u201c\u5132\u5b58\u5f8c\u8a18\u5f97\u767c\u9650\u52d5\u201d, no streak for saves, no paywall on save, no \u5fcc raster saved by default",
+        "Analytics (NS-50): `daily_save_tap`, `daily_save_text_ok`, `daily_save_image_ok`, `daily_save_photo_denied`",
+        "UI test: Save \u2192 no UIActivityViewController social-only path required; Daily remains on-screen"
+      ],
+      "depends_on": [
+        "NS-200",
+        "NS-103",
+        "NS-173",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4077161f126181d19513ca3e3caa5ef1",
       "status": "not_started"
     }
   ]

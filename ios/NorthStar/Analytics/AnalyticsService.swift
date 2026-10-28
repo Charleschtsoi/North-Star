@@ -468,6 +468,32 @@ final class AnalyticsService {
             "surface": "hepan",
         ])
     }
+
+    /// NS-92 — post-reveal climax surfaced (identity + Daily CTA).
+    func trackOnboardingWowShown(identity: String) {
+        // Do not send raw identity PII — only whether 命宮 stars were present.
+        let hasMing = identity.contains("·") && !identity.contains("命宮")
+        track(.onboardingWowShown, [
+            "surface": "onboarding_climax",
+            "has_ming_gong": hasMing ? "true" : "false",
+        ])
+    }
+
+    /// NS-92 — primary CTA 「看今日指引」.
+    func trackOnboardingToDailyTap() {
+        track(.onboardingToDailyTap, [
+            "destination": "daily",
+            "source": OnboardingClimaxContent.dailySource,
+        ])
+    }
+
+    /// NS-92 — secondary 「稍後再說」 (skips friends; no forced Daily).
+    func trackOnboardingWowSkippedSecondary() {
+        track(.onboardingWowSkippedSecondary, [
+            "surface": "onboarding_climax",
+            "action": "maybe_later",
+        ])
+    }
 }
 
 extension Bundle {
