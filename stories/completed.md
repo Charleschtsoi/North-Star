@@ -1,4 +1,11 @@
 ## NS-89: Daily — 宜忌 as 「可選 / 緩一緩」 agency options
+
+## NS-92: Onboarding — first wow → 今日指引 handoff
+- Completed: 2026-10-28T16:09:54Z
+- Branch: feat/NS-92 → merged to main (PR #93)
+- Files: OnboardingClimax.swift, OnboardingClimaxView.swift, OnboardingView.swift, DualChartRevealView.swift, AnalyticsEvent/Service, OnboardingClimaxTests.swift, AnalyticsTests.swift, NotificationSoftAskTests.swift, backend/tests/test_onboarding_climax_ns92.py (+ NS-24/NS-86 companion updates), stories/*
+- Notes: Post-reveal climax → 「看今日指引」 lands free 每日 (`onboarding_wow`); quieter 「稍後再說」; no OS dialog/paywall/forced friends; agency copy bans; analytics outside coreFunnel. Soft-paired NS-93 (removed circular hard dep). Synced NS-226–229. **6** NS-92 + **19** companion tests green.
+
 - Completed: 2026-10-25T16:05:50Z
 - Branch: feat/NS-89 → merged to main (PR #90)
 - Files: DailyAgencyOption.swift, DailyAgencyOptionsView.swift, DailyHomeView.swift, WidgetDailyPublisher.swift, DailyGuidanceWidget.swift, AnalyticsEvent/Service, DailyAgencyOptionTests.swift, WidgetDailyTests.swift, backend/tests/test_daily_agency_options_ns89.py, stories/*
