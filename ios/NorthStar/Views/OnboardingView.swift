@@ -4,7 +4,9 @@ import SwiftData
 /// Guided birth-data onboarding — Splash → Welcome → one focus per screen (NS-22).
 struct OnboardingView: View {
     @EnvironmentObject private var environment: AppEnvironment
+    @EnvironmentObject private var navigation: AppNavigationStore
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var displayName = ""
     /// Empty until user picks — gender is required (NS-22).
@@ -30,10 +32,13 @@ struct OnboardingView: View {
     @StateObject private var revealController = DualChartRevealController()
     /// Draft profile held through the dual-chart reveal before marking onboarding complete (NS-24).
     @State private var pendingProfile: LocalUserProfile?
+    /// NS-92 — climax identity payload after dual-chart reveal.
+    @State private var climaxContent: OnboardingClimaxContent?
 
-    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示
-    private let totalSteps = 8
+    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
+    private let totalSteps = 9
     private let revealStep = 7
+    private let climaxStep = 8
 
     private var filteredCities: [BirthCity] {
         BirthCity.search(cityQuery)
@@ -83,7 +88,20 @@ struct OnboardingView: View {
                     DualChartRevealView(
                         controller: revealController,
                         onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
-                        onContinue: { Task { await completeAfterReveal() } }
+                        onContinue: { advanceToClimax() }
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(.opacity)
+                } else if step == climaxStep {
+                    // NS-92 — identity + agency + Daily CTA (no paywall / OS dialog / forced friends).
+                    OnboardingClimaxView(
+                        content: climaxContent ?? OnboardingClimaxBuilder.make(
+                            identitySummary: DualIdentitySummary.productSpecExample,
+                            dayMaster: "壬水"
+                        ),
+                        reduceMotion: reduceMotion,
+                        onPrimaryDaily: { Task { await finishOnboarding(routeToDaily: true) } },
+                        onSecondarySkip: { Task { await finishOnboarding(routeToDaily: false) } }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .transition(.opacity)
@@ -131,7 +149,7 @@ struct OnboardingView: View {
         }
         .frame(height: 2)
         .padding(.horizontal, 24)
-        .opacity(step == revealStep ? 0 : 1)
+        .opacity((step == revealStep || step == climaxStep) ? 0 : 1)
     }
 
     // MARK: - Steps
@@ -622,12 +640,35 @@ struct OnboardingView: View {
         revealController.fail(message)
     }
 
-    /// Mark onboarding complete after summary / offline continue (NS-24).
+    /// NS-92 — leave dual-chart reveal for the calm climax (identity + Daily CTA).
     @MainActor
-    private func completeAfterReveal() async {
+    private func advanceToClimax() {
+        let reveal = revealController.content
+        climaxContent = OnboardingClimaxBuilder.make(
+            identitySummary: reveal?.identitySummary
+                ?? DualIdentitySummary.productSpecExample,
+            dayMaster: reveal?.dayMaster ?? ""
+        )
+        withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+            step = climaxStep
+        }
+    }
+
+    /// Mark onboarding complete after climax primary/secondary (NS-24 + NS-92).
+    ///
+    /// - Parameter routeToDaily: Primary CTA lands on free 每日; secondary skips quietly
+    ///   (no forced friends / paywall). Never requests OS notification authorization here.
+    @MainActor
+    private func finishOnboarding(routeToDaily: Bool) async {
         guard let profile = pendingProfile else { return }
         isSaving = true
         defer { isSaving = false }
+
+        if routeToDaily {
+            AnalyticsService.shared.trackOnboardingToDailyTap()
+        } else {
+            AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
+        }
 
         profile.hasCompletedOnboarding = true
         profile.isPrimary = true
@@ -637,6 +678,13 @@ struct OnboardingView: View {
         // NS-86 — persist interest only; OS dialog waits for post-value soft-ask.
         NotificationPermissionCoordinator.markInterestedInReminders(enableReminders)
         // Do not call the OS authorization API on onboarding finish (soft-ask owns that).
+        // NS-92 — climax exit never presents a hard paywall or friends gate.
+
+        if routeToDaily {
+            // Land on free 每日 (NS-32) with onboarding_wow source — not empty Home chrome.
+            navigation.selectedTab = .daily
+            AnalyticsService.shared.trackDailyOpen(source: OnboardingClimaxContent.dailySource)
+        }
 
         // Best-effort sync if reveal used offline content.
         if environment.chart == nil {
@@ -698,5 +746,6 @@ struct OnboardingView: View {
                 apiBaseURL: URL(string: "http://127.0.0.1:8000")!
             )
         )
+        .environmentObject(AppNavigationStore())
         .modelContainer(for: LocalUserProfile.self, inMemory: true)
 }

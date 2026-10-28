@@ -228,13 +228,15 @@ final class NotificationSoftAskTests: XCTestCase {
         let source = try String(contentsOf: path, encoding: .utf8)
         XCTAssertTrue(source.contains("markInterestedInReminders"))
         XCTAssertTrue(source.contains("soft-ask owns that"))
-        // completeAfterReveal must not invoke OS dialog.
-        let completeRange = source.range(of: "func completeAfterReveal")!
+        // finishOnboarding (NS-92 climax exit) must not invoke OS dialog.
+        let completeRange = source.range(of: "func finishOnboarding")!
         let after = source[completeRange.lowerBound...]
         let end = after.range(of: "\n    private func makeDraftProfile")?.lowerBound
             ?? after.endIndex
         let completeBody = String(after[..<end])
         XCTAssertFalse(completeBody.contains("DailyReminderScheduler.requestAuthorization"))
+        XCTAssertFalse(completeBody.contains("requestAuthorization"))
+        XCTAssertFalse(completeBody.contains("SoftPaywall"))
     }
 
     func testProfileSettingsRecoveryUsesOpenSettingsURL() throws {

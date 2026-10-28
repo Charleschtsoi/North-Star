@@ -387,7 +387,8 @@ struct DualChartRevealView: View {
         case .error:
             return "以離線繼續"
         case .summary:
-            return "進入北辰"
+            // NS-92 — reveal hands off to OnboardingClimaxView (今日指引), not Home/friends.
+            return "繼續"
         default:
             return "請稍候"
         }

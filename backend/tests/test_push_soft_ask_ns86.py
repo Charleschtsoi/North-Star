@@ -33,12 +33,13 @@ def test_onboarding_does_not_burn_os_dialog():
     onboarding = _read("ios/NorthStar/Views/OnboardingView.swift")
     assert "markInterestedInReminders" in onboarding
     assert "soft-ask owns that" in onboarding
-    # completeAfterReveal must not call the scheduler OS dialog API.
-    start = onboarding.index("func completeAfterReveal")
+    # finishOnboarding (NS-92 climax exit) must not call the scheduler OS dialog API.
+    start = onboarding.index("func finishOnboarding")
     end = onboarding.index("func makeDraftProfile", start)
     complete = onboarding[start:end]
     assert "DailyReminderScheduler.requestAuthorization" not in complete
     assert ".requestAuthorization" not in complete
+    assert "requestAuthorization" not in complete
 
 
 def test_north_star_app_does_not_request_auth_on_launch():

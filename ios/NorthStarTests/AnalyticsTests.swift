@@ -50,6 +50,26 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("hepan_lens_view"))
         XCTAssertTrue(all.contains("hepan_lens_switch"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
+        XCTAssertTrue(all.contains("onboarding_wow_shown"))
+        XCTAssertTrue(all.contains("onboarding_to_daily_tap"))
+        XCTAssertTrue(all.contains("onboarding_wow_skipped_secondary"))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingWowShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingToDailyTap))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingWowSkippedSecondary))
+    }
+
+    func testOnboardingWowAnalyticsHelpers() {
+        AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
+        AnalyticsService.shared.trackOnboardingToDailyTap()
+        AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
+        XCTAssertEqual(memory.count(of: .onboardingWowShown), 1)
+        XCTAssertEqual(memory.count(of: .onboardingToDailyTap), 1)
+        XCTAssertEqual(memory.count(of: .onboardingWowSkippedSecondary), 1)
+        XCTAssertEqual(memory.events[1].properties["destination"], "daily")
+        XCTAssertEqual(memory.events[1].properties["source"], "onboarding_wow")
+        // Identity string itself must not be logged as PII.
+        XCTAssertNil(memory.events[0].properties["identity"])
+        XCTAssertEqual(memory.events[0].properties["has_ming_gong"], "true")
     }
 
     func testEveningWindDownAnalyticsHelpers() {
