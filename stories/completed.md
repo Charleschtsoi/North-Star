@@ -494,3 +494,9 @@
 - Branch: feat/NS-91 → merged to main (PR #92)
 - Files: ios/NorthStar/Models/HepanRelationshipLens.swift, ios/NorthStar/Views/HepanRelationshipLensControl.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Models/HepanConversationPrompt.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanRelationshipLensTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_hepan_relationship_lens_ns91.py, stories/backlog.json, stories/sync.md
 - Notes: Segmented 友情/愛情/事業夥伴 lens; same-session switch retargets headline, factor emphasis, 「今日可聊」 without reload; ban 不合婚/大凶/不宜往來; analytics hepan_lens_view / hepan_lens_switch; per-friend lens memory. Synced NS-224–225. **5** NS-91 Linux smoke tests green (+4 NS-67 still green).
+
+## NS-93: Onboarding — defer friends & strip mid-flow OS permission
+- Completed: 2026-10-29
+- Branch: feat/NS-93 → merged to main
+- Files: OnboardingFriendsTeaser.swift, OnboardingFriendsTeaserSheet.swift, OnboardingView.swift, AnalyticsEvent/Service, OnboardingFriendsDeferTests.swift, test_onboarding_defer_friends_ns93.py, docs/onboarding/ns93-permission-deferral.md, NS-92/NS-34 companion test updates, stories/*
+- Notes: Optional friends teaser (「有空再邀請」); no mid-onboarding requestAuthorization; NS-34 timing superseded by NS-86; analytics onboarding_friends_skipped|started|os_permission_blocked; QA checklist for notDetermined. PR #94.
