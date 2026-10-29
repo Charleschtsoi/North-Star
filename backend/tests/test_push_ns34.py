@@ -4,7 +4,9 @@ Acceptance criteria:
   AC1: APNs integrated (device registration + send client)
   AC2: Default send ~08:00am local
   AC3: Copy merges 八字 + 紫微; Co-Star tone; no fear language
-  AC4: Opt-in during onboarding (preference flag on registration)
+  AC4: Opt-in preference recorded during onboarding (interest flag only).
+       Timing of the OS dialog is superseded by NS-86 / NS-93 —
+       never call requestAuthorization mid-onboarding; soft-ask after first 每日.
   AC5: Preference toggle in Profile (PATCH /push/preferences)
   AC6: Backend dispatch job after daily reading batch (Celery Beat ~08:00)
 """

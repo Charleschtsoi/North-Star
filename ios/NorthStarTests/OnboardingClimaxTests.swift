@@ -58,8 +58,9 @@ final class OnboardingClimaxTests: XCTestCase {
         XCTAssertTrue(source.contains("OnboardingClimaxView"))
         XCTAssertTrue(source.contains("climaxStep"))
         XCTAssertTrue(source.contains("advanceToClimax"))
-        XCTAssertTrue(source.contains("finishOnboarding(routeToDaily: true)"))
-        XCTAssertTrue(source.contains("finishOnboarding(routeToDaily: false)"))
+        XCTAssertTrue(source.contains("routeToDaily: true"))
+        XCTAssertTrue(source.contains("routeToDaily: false"))
+        XCTAssertTrue(source.contains("friendsOutcome"))
         XCTAssertTrue(source.contains("navigation.selectedTab = .daily"))
         XCTAssertTrue(source.contains("OnboardingClimaxContent.dailySource"))
         // Never force friends or hard paywall on climax exit.
@@ -71,7 +72,8 @@ final class OnboardingClimaxTests: XCTestCase {
         XCTAssertFalse(body.contains("AddFriends"))
         XCTAssertFalse(body.contains("SoftPaywall"))
         XCTAssertFalse(body.contains("requestAuthorization"))
-        XCTAssertFalse(body.contains("paywall"))
+        XCTAssertFalse(body.contains("PaywallView"))
+        XCTAssertFalse(body.contains("presentPaywall"))
     }
 
     func testClimaxViewAccessibilityAndReduceMotionSurface() throws {

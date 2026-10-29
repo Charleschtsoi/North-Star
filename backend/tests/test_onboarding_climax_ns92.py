@@ -45,8 +45,9 @@ def test_primary_cta_routes_to_daily_without_paywall_or_friends():
     assert "OnboardingClimaxView" in onboarding
     assert "climaxStep" in onboarding
     assert "advanceToClimax" in onboarding
-    assert "finishOnboarding(routeToDaily: true)" in onboarding
-    assert "finishOnboarding(routeToDaily: false)" in onboarding
+    assert "routeToDaily: true" in onboarding
+    assert "routeToDaily: false" in onboarding
+    assert "friendsOutcome" in onboarding
     assert "navigation.selectedTab = .daily" in onboarding
     assert "OnboardingClimaxContent.dailySource" in onboarding
 

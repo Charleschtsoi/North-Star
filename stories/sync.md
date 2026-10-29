@@ -1,3 +1,22 @@
+## 2026-10-29T16:05Z — Daily sync (NS-93 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-93](https://app.notion.com/p/3c07161f1261814b8b85f77faabfec79) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog `notion_spec_last_edited`)
+- **NS-93 page last edited:** 2026-08-18T16:02:22.921Z (unchanged)
+- **NS-93 AC vs backlog:** identical — no AC text updates required
+  - No `requestAuthorization` during onboarding (incl. post-reveal)
+  - NS-34 mid-onboarding OS ask timing superseded → NS-86 soft-ask
+  - Optional friends teaser; 「有空再邀請」; never FOMO 「朋友都在等你」
+  - Contacts never auto-requested in onboarding (align NS-90)
+  - In-app 「明天提醒我」 interest only (no OS dialog)
+  - Analytics: `onboarding_friends_skipped`, `onboarding_friends_started`, `onboarding_os_permission_blocked`
+  - QA checklist: cold install → complete onboarding → still `notDetermined`
+- **Dependencies:** NS-22/24/92/86/34/35/90/50 all ✅ in tracker
+- **New stories in Notion not in backlog:** none (NS-226…229 already present; Notion Story ID 230 = NS-229 name already synced)
+- **Current story:** NS-93
+- **Notion status:** NS-93 → In progress
+- **Inferred files:** OnboardingFriendsTeaser + sheet; OnboardingView optional teaser; analytics; NS-34 timing doc; XCTest + Linux smoke
+
 ## 2026-10-27T16:02Z — Daily sync (NS-91 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-91](https://app.notion.com/p/3bb7161f1261819a805ff981628ace5c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

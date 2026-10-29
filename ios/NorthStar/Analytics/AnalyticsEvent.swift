@@ -110,6 +110,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingToDailyTap = "onboarding_to_daily_tap"
     /// Secondary 「稍後再說」 on climax (NS-92).
     case onboardingWowSkippedSecondary = "onboarding_wow_skipped_secondary"
+    /// Optional friends teaser skipped / primary path never forced friends (NS-93).
+    case onboardingFriendsSkipped = "onboarding_friends_skipped"
+    /// User chose 「邀請好友」 on optional teaser — still no contacts auto-ask (NS-93).
+    case onboardingFriendsStarted = "onboarding_friends_started"
+    /// Onboarding finish kept notification status notDetermined (no OS dialog) (NS-93).
+    case onboardingOsPermissionBlocked = "onboarding_os_permission_blocked"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -182,6 +188,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingWowShown: return "顯示首次雙盤高潮"
         case .onboardingToDailyTap: return "從高潮前往今日指引"
         case .onboardingWowSkippedSecondary: return "稍後再說略過高潮"
+        case .onboardingFriendsSkipped: return "略過邀請好友"
+        case .onboardingFriendsStarted: return "開始邀請好友"
+        case .onboardingOsPermissionBlocked: return "導覽阻擋系統通知詢問"
         }
     }
 }
