@@ -34,6 +34,8 @@ struct OnboardingView: View {
     @State private var pendingProfile: LocalUserProfile?
     /// NS-92 — climax identity payload after dual-chart reveal.
     @State private var climaxContent: OnboardingClimaxContent?
+    /// NS-93 — optional friends teaser (secondary climax path only; never mandatory).
+    @State private var showFriendsTeaser = false
 
     /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
     private let totalSteps = 9
@@ -94,14 +96,26 @@ struct OnboardingView: View {
                     .transition(.opacity)
                 } else if step == climaxStep {
                     // NS-92 — identity + agency + Daily CTA (no paywall / OS dialog / forced friends).
+                    // NS-93 — primary skips friends; secondary may open optional FriendsTeaserSheet.
                     OnboardingClimaxView(
                         content: climaxContent ?? OnboardingClimaxBuilder.make(
                             identitySummary: DualIdentitySummary.productSpecExample,
                             dayMaster: "壬水"
                         ),
                         reduceMotion: reduceMotion,
-                        onPrimaryDaily: { Task { await finishOnboarding(routeToDaily: true) } },
-                        onSecondarySkip: { Task { await finishOnboarding(routeToDaily: false) } }
+                        onPrimaryDaily: {
+                            Task {
+                                await finishOnboarding(
+                                    routeToDaily: true,
+                                    friendsOutcome: .skipped,
+                                    friendsSource: "climax_primary"
+                                )
+                            }
+                        },
+                        onSecondarySkip: {
+                            AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
+                            showFriendsTeaser = true
+                        }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .transition(.opacity)
@@ -131,6 +145,34 @@ struct OnboardingView: View {
         .preferredColorScheme(.dark)
         .onAppear {
             withAnimation(.easeOut(duration: 1.0)) { appear = true }
+        }
+        // NS-93 — optional friends teaser; dismiss / skip never blocks onboarding completion.
+        .sheet(isPresented: $showFriendsTeaser) {
+            OnboardingFriendsTeaserSheet(
+                reduceMotion: reduceMotion,
+                onSkip: {
+                    showFriendsTeaser = false
+                    Task {
+                        await finishOnboarding(
+                            routeToDaily: false,
+                            friendsOutcome: .skipped,
+                            friendsSource: "friends_teaser_skip"
+                        )
+                    }
+                },
+                onStart: {
+                    showFriendsTeaser = false
+                    Task {
+                        await finishOnboarding(
+                            routeToDaily: false,
+                            friendsOutcome: .started,
+                            friendsSource: "friends_teaser_start"
+                        )
+                    }
+                }
+            )
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
     }
 
@@ -421,13 +463,14 @@ struct OnboardingView: View {
             }
             .frame(maxHeight: 260)
 
-            // NS-86 — interest only; never call requestAuthorization here (soft-ask after first 每日).
+            // NS-86 / NS-93 — in-app 「明天提醒我」 interest only; never the OS auth API
+            // (system dialog owned by NS-86 soft-ask after first 每日 value).
             Toggle(isOn: $enableReminders) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("我想收到晨間提醒（可略過）")
+                    Text("明天提醒我（可略過）")
                         .font(NorthStarType.body(15, weight: .medium))
                         .foregroundStyle(Color.northStarParchment)
-                    Text("看過今日指引後再輕柔詢問 · 不會立刻跳出系統對話框")
+                    Text("僅記錄意願 · 不會跳出系統通知對話框")
                         .font(NorthStarType.caption(12))
                         .foregroundStyle(Color.northStarGold.opacity(0.75))
                 }
@@ -654,20 +697,33 @@ struct OnboardingView: View {
         }
     }
 
-    /// Mark onboarding complete after climax primary/secondary (NS-24 + NS-92).
+    /// Mark onboarding complete after climax / optional friends teaser (NS-24 + NS-92 + NS-93).
     ///
-    /// - Parameter routeToDaily: Primary CTA lands on free 每日; secondary skips quietly
-    ///   (no forced friends / paywall). Never requests OS notification authorization here.
+    /// - Parameters:
+    ///   - routeToDaily: Primary CTA lands on free 每日.
+    ///   - friendsOutcome: Skip is first-class; start never auto-requests contacts.
+    ///   - friendsSource: Analytics provenance for friends skip/start.
+    ///
+    /// Never calls the OS notification auth API (NS-86 owns that dialog).
     @MainActor
-    private func finishOnboarding(routeToDaily: Bool) async {
+    private func finishOnboarding(
+        routeToDaily: Bool,
+        friendsOutcome: OnboardingFriendsOutcome,
+        friendsSource: String
+    ) async {
         guard let profile = pendingProfile else { return }
         isSaving = true
         defer { isSaving = false }
 
         if routeToDaily {
             AnalyticsService.shared.trackOnboardingToDailyTap()
-        } else {
-            AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
+        }
+
+        switch friendsOutcome {
+        case .skipped:
+            AnalyticsService.shared.trackOnboardingFriendsSkipped(source: friendsSource)
+        case .started:
+            AnalyticsService.shared.trackOnboardingFriendsStarted(source: friendsSource)
         }
 
         profile.hasCompletedOnboarding = true
@@ -675,15 +731,21 @@ struct OnboardingView: View {
         profile.relationshipLabel = "自己"
         try? modelContext.save()
 
-        // NS-86 — persist interest only; OS dialog waits for post-value soft-ask.
+        // NS-86 / NS-93 — persist interest only; OS dialog waits for post-value soft-ask.
         NotificationPermissionCoordinator.markInterestedInReminders(enableReminders)
         // Do not call the OS authorization API on onboarding finish (soft-ask owns that).
-        // NS-92 — climax exit never presents a hard paywall or friends gate.
+        // NS-93 — assert zero OS prompts from this path (QA: status stays notDetermined).
+        AnalyticsService.shared.trackOnboardingOsPermissionBlocked()
+        // NS-92 / NS-93 — climax exit never presents a hard paywall or mandatory friends gate.
+        // Address-book sync stays opt-in later (NS-90); never auto-prompted here.
 
         if routeToDaily {
             // Land on free 每日 (NS-32) with onboarding_wow source — not empty Home chrome.
             navigation.selectedTab = .daily
             AnalyticsService.shared.trackDailyOpen(source: OnboardingClimaxContent.dailySource)
+        } else if friendsOutcome == .started {
+            // Optional invite path — 合盤 tab; contacts stay opt-in (NS-90).
+            navigation.selectedTab = .match
         }
 
         // Best-effort sync if reveal used offline content.

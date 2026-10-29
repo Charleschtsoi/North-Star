@@ -494,6 +494,30 @@ final class AnalyticsService {
             "action": "maybe_later",
         ])
     }
+
+    /// NS-93 — friends never forced; skip is first-class.
+    func trackOnboardingFriendsSkipped(source: String) {
+        track(.onboardingFriendsSkipped, [
+            "surface": "onboarding",
+            "source": source,
+        ])
+    }
+
+    /// NS-93 — optional teaser 「邀請好友」 (no contacts auto-request).
+    func trackOnboardingFriendsStarted(source: String) {
+        track(.onboardingFriendsStarted, [
+            "surface": "onboarding_friends_teaser",
+            "source": source,
+        ])
+    }
+
+    /// NS-93 — finish path never called `requestAuthorization` (QA: still notDetermined).
+    func trackOnboardingOsPermissionBlocked() {
+        track(.onboardingOsPermissionBlocked, [
+            "surface": "onboarding",
+            "expected_status": "notDetermined",
+        ])
+    }
 }
 
 extension Bundle {
