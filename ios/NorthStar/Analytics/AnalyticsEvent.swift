@@ -116,6 +116,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingFriendsStarted = "onboarding_friends_started"
     /// Onboarding finish kept notification status notDetermined (no OS dialog) (NS-93).
     case onboardingOsPermissionBlocked = "onboarding_os_permission_blocked"
+    /// First Explore open while lessons_completed == 0 (NS-94).
+    case exploreFirstOpen = "explore_first_open"
+    /// Landing primary 「學這一小步」 tapped (NS-94).
+    case exploreLandingCta = "explore_landing_cta"
+    /// Landing secondary 「稍後再說」 dismiss (NS-94).
+    case exploreLandingDismiss = "explore_landing_dismiss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -191,6 +197,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingFriendsSkipped: return "略過邀請好友"
         case .onboardingFriendsStarted: return "開始邀請好友"
         case .onboardingOsPermissionBlocked: return "導覽阻擋系統通知詢問"
+        case .exploreFirstOpen: return "首次開啟探索"
+        case .exploreLandingCta: return "探索落地頁開始學習"
+        case .exploreLandingDismiss: return "稍後再說探索落地頁"
         }
     }
 }

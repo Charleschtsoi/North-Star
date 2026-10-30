@@ -3133,7 +3133,15 @@
         "NS-63",
         "NS-47"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ExploreLanding.swift",
+        "ios/NorthStar/Views/ExploreLandingView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ExploreLandingTests.swift",
+        "backend/tests/test_explore_landing_ns94.py"
+      ],
       "epic": "12-Design System",
       "phase": "Phase 2",
       "priority": "P1",
@@ -7344,6 +7352,138 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4077161f126181d19513ca3e3caa5ef1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-230",
+      "title": "\u5408\u76e4 \u2014 \u300c\u5148\u770b\u81ea\u5df1\u300d personal Daily primacy (social never cannibalizes self ritual)",
+      "description": "As someone who uses \u5317\u8fb0 for calm personal guidance and \u5408\u76e4 with friends, I want my own \u6bcf\u65e5 guidance to stay the first, finite ritual of a session \u2014 so social curiosity never crowds out the reason I reopen the app.",
+      "acceptance": [
+        "First-open / Home first viewport shows personal Daily Stage-A (or Home face that continues into it per NS-60/182/210) \u2014 not a friends ranking, unread social strip, or \"who to check\" carousel",
+        "\u5408\u76e4 tab and NS-188 doorway remain reachable without replacing or auto-navigating away from an incomplete personal Daily Stage-A on cold start",
+        "No friend \"most / least compatible\" ranking UI anywhere on Home or Daily (ban Maloof-style compatibility leaderboard engagement)",
+        "Session analytics: personal Daily Stage-A view remains a first-class success signal; social opens are secondary (hepan_*) \u2014 product copy and QA never optimize \"open \u5408\u76e4 before Daily\"",
+        "Soft invite (NS-104) and soft doorway (NS-188) still fire only after personal value gates already defined \u2014 this story does not move invites earlier",
+        "\u7e41\u4e2d primary chrome if any explanatory line is needed (e.g. optional Settings help: \u300c\u5408\u76e4\u662f\u540c\u884c\uff0c\u4e0d\u662f\u53d6\u4ee3\u6bcf\u65e5\u300d) \u2014 never guilt copy",
+        "Regression / UI test: Home snapshot fixture asserts absence of friend-rank strip in first viewport"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-33",
+        "NS-60",
+        "NS-104",
+        "NS-188",
+        "NS-40",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4087161f126181078796c2dd57e38c18",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-231",
+      "title": "\u5408\u76e4 \u2014 \u300c\u901a\u8a0a\u9304\u624b\u9078\u300d Contacts pick zero-default (no bulk blast)",
+      "description": "As someone inviting friends to \u5408\u76e4 via Contacts (when I choose that path), I want to manually pick people with zero pre-selected \u2014 and preview before anything sends \u2014 so inviting stays intentional, respectful, and something I'd do again.",
+      "acceptance": [
+        "Contacts path is optional beside QR / link / username \u2014 never required to use \u5408\u76e4",
+        "Permission sheet copy states: match/invite only contacts I select; no auto-invite; I can skip forever",
+        "Picker default = zero selected; Select All is absent or gated behind an explicit secondary confirm (prefer absent in MVP)",
+        "Sending N invites requires N intentional confirms (or one review list that still shows every recipient + exact invite copy via NS-175 rules) \u2014 never one-tap \"invite all\"",
+        "Non-selected contacts are not uploaded for server-side \"who's on \u5317\u8fb0\" matching in MVP (client-side filter of already-known usernames OK only if documented; default = no silent graph build)",
+        "User can dismiss picker with zero sends; no guilt empty-state (\"\u4f60\u9084\u6c92\u9080\u8acb\u4efb\u4f55\u4eba\")",
+        "Analytics: hepan_contacts_permission_result, hepan_contacts_picker_open, hepan_contacts_selected_count, hepan_contacts_invite_sent_count \u2014 success = intentional sends, not permission grant rate alone",
+        "\u7e41\u4e2d primary; English secondary optional"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-175",
+        "NS-35",
+        "NS-104",
+        "NS-40",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4087161f126181e1ba96dca57c29f931",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-232",
+      "title": "Explore \u2014 \u300c\u4e8b\u5be6\u8207\u8aaa\u6cd5\u300d chart-fact vs interpretation labels (literacy hygiene)",
+      "description": "As a beginner learning a \u516b\u5b57/\u7d2b\u5fae term on my own chart, I want every finite glossary / micro-lesson card to clearly separate \u76e4\u4e0a\u4e8b\u5be6 (what the engine placed) from \u4eca\u65e5\u8aaa\u6cd5 (plain-language guidance) \u2014 so I can check the chart myself and never confuse a placement with a fate claim.",
+      "acceptance": [
+        "Glossary / micro-lesson card schema adds optional structured fields: chartFactTemplate (binds to known engine keys) + plainSaying (copy)",
+        "UI renders two labeled sections \u2014 \u300c\u76e4\u4e0a\u4e8b\u5be6\u300d then \u300c\u4eca\u65e5\u8aaa\u6cd5\u300d (\u7e41\u4e2d primary / EN secondary e.g. \"On your chart\" / \"Plain take\") \u2014 visible without expanding jargon first (respects NS-134)",
+        "Fact lines are templated from deterministic chart JSON only (e.g. \u547d\u5bae\u4e3b\u661f\u3001\u67d0\u5bae\u5be6\u99d0\u3001\u56db\u5316\u6a19\u8a18\u3001\u65e5\u4e3b); LLM never invents fact lines",
+        "Saying copy uses agency / wellness language; bans medical/financial guarantees and fatalism (NS-40 / NS-51 / NS-176 for hard terms)",
+        "One-tap \u300c\u5728\u76e4\u4e0a\u6838\u5c0d\u300d routes via NS-69 handoff when a chart locus exists; otherwise omit the control",
+        "Distinct from NS-134 (when jargon appears), NS-176 (hard-term tone), NS-107 (guided locate exercise), NS-148 (dual-system theme bridge), NS-204 (why-this-lesson)",
+        "Analytics: explore_fact_saying_shown / explore_verify_on_chart_tap"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-68",
+        "NS-69",
+        "NS-134",
+        "NS-176",
+        "NS-149"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4097161f12618180937ffdcdda4d2113",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-233",
+      "title": "Explore \u2014 \u300c\u6211\u6703\u4e86\u300d kind skip on path modules (no shame \u00b7 no overdue)",
+      "description": "As someone on the Explore \u5faa\u5e8f path who already understands today's concept (or isn't curious right now), I want a calm \u300c\u6211\u6703\u4e86\u300d / \u300c\u5148\u7565\u904e\u300d control that lets me leave the bite without guilt, broken streaks, or a pile of overdue lessons \u2014 so literacy stays invitational under the Daily ritual.",
+      "acceptance": [
+        "Path module chrome exposes secondary control \u300c\u6211\u6703\u4e86\u300d (\u7e41\u4e2d) / \"I know this\" (EN) \u2014 not the primary CTA",
+        "Tap marks module skipped or acknowledged locally; unlocks next path gate the same as a gentle complete \u2014 no XP, hearts, or score",
+        "No red badge, no overdue list, no \"you fell behind\" copy; NS-163 revisit may later invite once kindly \u2014 never as catch-up debt",
+        "Skip does not consume NS-177 daily curiosity budget if the user never opened the lesson body; opening then skipping still counts as the day's bite if content was shown (document in code comment + test)",
+        "Distinct from NS-106 (resume mid-lesson), NS-149 (close after reading), NS-121 (adjacent nudge chooser), NS-163 (system revisit), NS-203 (\u5408\u76e4 talk-starter pass), NS-177 (budget cap)",
+        "Analytics: explore_skip_know / explore_skip_later (optional second label if both copy variants ship)"
+      ],
+      "depends_on": [
+        "NS-68",
+        "NS-149",
+        "NS-106",
+        "NS-177",
+        "NS-163"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4097161f126181dcbee5ea2618c44904",
       "status": "not_started"
     }
   ]
