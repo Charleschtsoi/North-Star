@@ -500,3 +500,10 @@
 - Branch: feat/NS-93 → merged to main
 - Files: OnboardingFriendsTeaser.swift, OnboardingFriendsTeaserSheet.swift, OnboardingView.swift, AnalyticsEvent/Service, OnboardingFriendsDeferTests.swift, test_onboarding_defer_friends_ns93.py, docs/onboarding/ns93-permission-deferral.md, NS-92/NS-34 companion test updates, stories/*
 - Notes: Optional friends teaser (「有空再邀請」); no mid-onboarding requestAuthorization; NS-34 timing superseded by NS-86; analytics onboarding_friends_skipped|started|os_permission_blocked; QA checklist for notDetermined. PR #94.
+
+## NS-94: Explore — first-open 「從你的盤開始」 anti-feed landing
+- Completed: 2026-10-30
+- Branch: feat/NS-94 → merged to main (PR #95)
+- Files: ios/NorthStar/Models/ExploreLanding.swift, ios/NorthStar/Views/ExploreLandingView.swift, ios/NorthStar/Views/ExploreHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/ExploreLandingTests.swift, backend/tests/test_explore_landing_ns94.py, stories/backlog.json, stories/sync.md
+- Notes: First-run Explore shows identity-grounded landing (日主·命宮 + 「從你的盤開始」 + 「學這一小步」 → NS-68). 「稍後再說」 → calm stub. After first complete → path progress. Analytics explore_first_open / explore_landing_cta / explore_landing_dismiss. Synced NS-230…233.
+
