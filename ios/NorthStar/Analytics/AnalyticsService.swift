@@ -518,6 +518,35 @@ final class AnalyticsService {
             "expected_status": "notDetermined",
         ])
     }
+
+    /// NS-94 — first Explore open on the anti-feed landing.
+    func trackExploreFirstOpen(identity: String) {
+        // Do not send raw 日主·命宮 PII — only whether 命宮 stars were present.
+        let hasMing = identity.contains("·") && !identity.contains("命宮")
+        track(.exploreFirstOpen, [
+            "surface": "explore_landing",
+            "has_ming_gong": hasMing ? "true" : "false",
+            "lessons_completed": "0",
+        ])
+    }
+
+    /// NS-94 — primary 「學這一小步」 into NS-68 suggested module.
+    func trackExploreLandingCTA(moduleId: String?) {
+        var props: [String: String] = [
+            "surface": "explore_landing",
+            "action": "start_step",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        track(.exploreLandingCta, props)
+    }
+
+    /// NS-94 — secondary 「稍後再說」 → calm stub (no streak guilt).
+    func trackExploreLandingDismiss() {
+        track(.exploreLandingDismiss, [
+            "surface": "explore_landing",
+            "action": "maybe_later",
+        ])
+    }
 }
 
 extension Bundle {

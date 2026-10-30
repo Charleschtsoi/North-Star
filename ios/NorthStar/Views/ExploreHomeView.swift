@@ -1,10 +1,11 @@
 import SwiftUI
 import SwiftData
 
-/// Explore tab — progressive 循序命理學堂 + 「問問你的盤」 + glossary (NS-68 / NS-44 / NS-47).
+/// Explore tab — first-open 「從你的盤開始」 landing + progressive path (NS-94 / NS-68).
 ///
-/// First viewport: brand, identity, today's path step, then ask / glossary.
-/// Phase 3 易經 stub (NS-52) stays a quiet secondary entry.
+/// First-run (`explore_lessons_completed == 0`): dedicated anti-feed landing.
+/// After dismiss: calm stub. After ≥1 complete: path progress + secondary ask/glossary.
+/// Phase 3 易經 stub (NS-52) stays a quiet secondary entry on the populated surface.
 struct ExploreHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
@@ -21,12 +22,15 @@ struct ExploreHomeView: View {
     @State private var showChat = false
     @State private var appear = false
     @State private var pathRows: [ExplorePathRow] = ExplorePathProgressStore.rows()
+    @State private var landingContent: ExploreLandingContent = ExploreLandingBuilder.make(identity: nil)
+    @State private var landingVariant: ExploreLandingVariant = .firstRun
     @State private var activeLesson: ExplorePathLesson?
     @State private var showLesson = false
     /// NS-69 — glossary learn surface opened from chart handoff.
     @State private var handoffEntryKey: String?
     @State private var handoffTitleHint: String = ""
     @State private var showHandoffEntry = false
+    @State private var didTrackFirstOpen = false
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -36,19 +40,41 @@ struct ExploreHomeView: View {
                 InkWashBackground(accent: .northStarGold)
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 28) {
-                        header
-                        identityLine
-                        ExplorePathCard(
-                            rows: pathRows,
-                            language: preferences.language,
-                            onOpen: openModule
-                        )
-                        .opacity(appear ? 1 : 0)
-                        .offset(y: appear ? 0 : 10)
-                        askCard
-                        academyCard
-                        // Secondary Phase 3 stub — below first-viewport composition.
-                        yiJingStubCard
+                        switch landingVariant {
+                        case .firstRun, .dismissedStub:
+                            ExploreLandingView(
+                                content: landingContent,
+                                language: preferences.language,
+                                onPrimary: {
+                                    AnalyticsService.shared.trackExploreLandingCTA(
+                                        moduleId: landingContent.suggestedModuleId?.rawValue
+                                    )
+                                    openSuggestedLandingStep()
+                                },
+                                onSecondaryDismiss: landingVariant == .firstRun
+                                    ? {
+                                        AnalyticsService.shared.trackExploreLandingDismiss()
+                                        ExploreLandingDismissStore.markDismissed()
+                                        refreshLandingState()
+                                    }
+                                    : nil
+                            )
+                            .opacity(appear ? 1 : 0)
+                        case .pathProgress:
+                            header
+                            identityLine
+                            ExplorePathCard(
+                                rows: pathRows,
+                                language: preferences.language,
+                                onOpen: openModule
+                            )
+                            .opacity(appear ? 1 : 0)
+                            .offset(y: appear ? 0 : 10)
+                            askCard
+                            academyCard
+                            // Secondary Phase 3 stub — below first-viewport composition.
+                            yiJingStubCard
+                        }
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 12)
@@ -78,6 +104,7 @@ struct ExploreHomeView: View {
                             _ = ExplorePathProgressStore.syncDailyUnlock(on: dayKey)
                             pathRows = ExplorePathProgressStore.rows(on: dayKey)
                             AnalyticsService.shared.trackExploreLessonComplete(moduleId: lesson.id.rawValue)
+                            refreshLandingState()
                         },
                         onSeeOnChart: {
                             // Prefer NS-69 restore when a chart bookmark exists.
@@ -124,6 +151,13 @@ struct ExploreHomeView: View {
                 )
                 let dayKey = ExplorePathProgressStore.dayKey()
                 pathRows = ExplorePathProgressStore.rows(on: dayKey)
+                refreshLandingState()
+                if landingVariant == .firstRun, !didTrackFirstOpen {
+                    didTrackFirstOpen = true
+                    AnalyticsService.shared.trackExploreFirstOpen(
+                        identity: landingContent.identityZh
+                    )
+                }
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 Task { await qaStore.refreshQuota() }
                 presentPendingHandoffIfNeeded()
@@ -133,6 +167,25 @@ struct ExploreHomeView: View {
             }
         }
         .accessibilityIdentifier("explore.home")
+    }
+
+    /// Recompute first-run / stub / path-progress from local progress (NS-94).
+    private func refreshLandingState() {
+        let dayKey = ExplorePathProgressStore.dayKey()
+        pathRows = ExplorePathProgressStore.rows(on: dayKey)
+        landingVariant = ExploreLandingBuilder.variant()
+        landingContent = ExploreLandingBuilder.make(
+            identity: resolvedIdentity,
+            language: preferences.language
+        )
+    }
+
+    /// Primary landing CTA → current NS-68 suggested module.
+    private func openSuggestedLandingStep() {
+        let id = landingContent.suggestedModuleId
+            ?? ExplorePathProgressStore.suggestedModule()
+            ?? .twelvePalaces
+        openModule(id)
     }
 
     /// NS-69 — consume chart→Explore learn request (no automatic multi-hop).

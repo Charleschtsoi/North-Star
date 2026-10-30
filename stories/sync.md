@@ -1,3 +1,23 @@
+## 2026-10-30T16:05Z — Daily sync (NS-94 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-94](https://app.notion.com/p/3c17161f12618116bda4f8bbcd1c141e) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-94 page last edited:** 2026-08-19T16:07:14.742Z (unchanged)
+- **NS-94 AC vs backlog:** identical — no AC text updates required
+  - First-run Explore (`explore_lessons_completed == 0`) dedicated landing — not glossary index / trending feed
+  - Identity 日主·命宮 + 「從你的盤開始」 + ≤1 sentence + CTA 「學這一小步」 → NS-68 suggested module
+  - Secondary 「稍後再說」 → calm stub; no streak/guilt
+  - Populated: one suggested next + completed list; max one unlock/day (NS-68)
+  - 繁中/EN · 水墨 · no casino progress rings as hero
+  - Analytics: `explore_first_open`, `explore_landing_cta`, `explore_landing_dismiss`
+  - Banned: infinite feed, FOMO others learned, leaderboards, superstition marketplace cards
+- **Dependencies:** NS-25 ✅, NS-68 ✅, NS-63 ✅, NS-47 ✅
+- **New stories in Notion not in backlog:** **NS-230**, **NS-231**, **NS-232**, **NS-233** appended
+- **Current story:** NS-94
+- **Notion status:** NS-94 → In progress
+- **Inferred files:** ExploreLanding model + ExploreLandingView; ExploreHomeView gate; analytics; XCTest + Linux smoke
+
+
 ## 2026-10-29T16:05Z — Daily sync (NS-93 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-93](https://app.notion.com/p/3c07161f1261814b8b85f77faabfec79) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
