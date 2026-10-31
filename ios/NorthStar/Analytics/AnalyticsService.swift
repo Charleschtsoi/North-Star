@@ -547,6 +547,36 @@ final class AnalyticsService {
             "action": "maybe_later",
         ])
     }
+
+    /// NS-95 — Daily insight jargon chip tap.
+    func trackDailyTermChipTap(glossaryKey: String, term: String) {
+        track(.dailyTermChipTap, [
+            "glossary_key": glossaryKey,
+            "term": term,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-95 — 「這是什麼」 sheet dismissed (no auto-open next).
+    func trackDailyTermSheetDismiss(glossaryKey: String, term: String) {
+        track(.dailyTermSheetDismiss, [
+            "glossary_key": glossaryKey,
+            "term": term,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-95 — secondary 「學多一點」 into Explore (NS-68 / NS-47 via NS-69 keys).
+    func trackDailyTermToExplore(glossaryKey: String, term: String, exploreModuleId: String?) {
+        var props: [String: String] = [
+            "glossary_key": glossaryKey,
+            "term": term,
+            "surface": "daily",
+            "destination": "explore",
+        ]
+        if let exploreModuleId { props["module_id"] = exploreModuleId }
+        track(.dailyTermToExplore, props)
+    }
 }
 
 extension Bundle {

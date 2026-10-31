@@ -122,6 +122,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreLandingCta = "explore_landing_cta"
     /// Landing secondary 「稍後再說」 dismiss (NS-94).
     case exploreLandingDismiss = "explore_landing_dismiss"
+    /// Daily jargon chip tapped → 「這是什麼」 sheet (NS-95).
+    case dailyTermChipTap = "daily_term_chip_tap"
+    /// Daily term explain sheet dismissed (NS-95).
+    case dailyTermSheetDismiss = "daily_term_sheet_dismiss"
+    /// Daily term sheet 「學多一點」 → Explore (NS-95).
+    case dailyTermToExplore = "daily_term_to_explore"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -200,6 +206,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreFirstOpen: return "首次開啟探索"
         case .exploreLandingCta: return "探索落地頁開始學習"
         case .exploreLandingDismiss: return "稍後再說探索落地頁"
+        case .dailyTermChipTap: return "點擊每日術語芯片"
+        case .dailyTermSheetDismiss: return "關閉每日術語說明"
+        case .dailyTermToExplore: return "從術語說明前往探索"
         }
     }
 }
