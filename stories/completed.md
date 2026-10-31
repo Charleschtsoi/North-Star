@@ -507,3 +507,9 @@
 - Files: ios/NorthStar/Models/ExploreLanding.swift, ios/NorthStar/Views/ExploreLandingView.swift, ios/NorthStar/Views/ExploreHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/ExploreLandingTests.swift, backend/tests/test_explore_landing_ns94.py, stories/backlog.json, stories/sync.md
 - Notes: First-run Explore shows identity-grounded landing (日主·命宮 + 「從你的盤開始」 + 「學這一小步」 → NS-68). 「稍後再說」 → calm stub. After first complete → path progress. Analytics explore_first_open / explore_landing_cta / explore_landing_dismiss. Synced NS-230…233.
 
+
+## NS-95: Daily — 「這是什麼」 term chips → finite Explore explain
+- Completed: 2026-10-31T16:12:54Z
+- Branch: feat/NS-95 → merged to main (PR #96)
+- Files: ios/NorthStar/Models/DailyTermChip.swift, Views/DailyTermChipRow.swift, DailyTermExplainSheet.swift, DailyHomeView.swift; AnalyticsEvent/Service; DailyTermChipTests.swift; backend/tests/test_daily_term_chips_ns95.py; stories sync/backlog
+- Notes: Cap-3 jargon chips under Daily insight; 「這是什麼」 sheet with ≤120字 agency explain + 「在你盤上」 grounding; calm stub 「之後會補上」; 「學多一點」 via NS-69 glossary_key → Explore; VoiceOver 「這是什麼：{term}」; analytics daily_term_*; no first-sheet paywall / auto-chain / unread badges. **10** Linux smoke tests green. Next → NS-96.
