@@ -19,6 +19,9 @@ struct DailyHomeView: View {
     @State private var showSoftAsk = false
     @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
     @State private var softAskMockBody = ""
+    /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
+    @State private var activeTermExplain: DailyTermExplain?
+    @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
@@ -129,6 +132,23 @@ struct DailyHomeView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+            .sheet(item: Binding(
+                get: { activeTermExplain.map(DailyTermExplainSheetItem.init) },
+                set: { newValue in
+                    if newValue == nil, activeTermExplain != nil {
+                        dismissTermExplainSheet()
+                    }
+                }
+            )) { item in
+                DailyTermExplainSheet(
+                    explain: item.explain,
+                    language: preferences.language,
+                    onDismiss: { dismissTermExplainSheet() },
+                    onLearnMore: {
+                        routeTermExplainToExplore(item.explain)
+                    }
+                )
+            }
         }
     }
 
@@ -219,7 +239,8 @@ struct DailyHomeView: View {
     }
 
     private func hero(_ guidance: DailyGuidance) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
+        let chips = DailyTermLibrary.chips(in: guidance)
+        return VStack(alignment: .leading, spacing: 18) {
             if let dm = guidance.dayMasterLabelZh, let dayPillar = guidance.dayPillarLabel {
                 Text("\(dm)  ·  流日\(dayPillar)")
                     .font(NorthStarType.caption(12))
@@ -228,12 +249,14 @@ struct DailyHomeView: View {
                     .opacity(appear ? 1 : 0)
             }
 
+            // Unmarked prose stays readable without taps (NS-95).
             Text(guidance.headline)
                 .font(NorthStarType.display(36))
                 .foregroundStyle(Color.northStarParchment)
                 .lineSpacing(6)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 16)
+                .accessibilityIdentifier("daily.insight.headline")
 
             Text(guidance.body)
                 .font(NorthStarType.body(17))
@@ -242,13 +265,74 @@ struct DailyHomeView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .opacity(appear ? 1 : 0)
                 .offset(y: appear ? 0 : 10)
+                .accessibilityIdentifier("daily.insight.body")
 
             Text("今日焦點  ·  \(guidance.focus)")
                 .font(NorthStarType.caption(12))
                 .foregroundStyle(Color.northStarCinnabar)
                 .tracking(1.5)
                 .opacity(appear ? 1 : 0)
+
+            // NS-95 — ≤3 jargon chips; no badge count chrome.
+            DailyTermChipRow(
+                chips: chips,
+                language: preferences.language,
+                onTap: { chip in openTermExplain(chip, guidance: guidance) }
+            )
+            .opacity(appear ? 1 : 0)
+            .accessibilityIdentifier("daily.insight.termChips")
         }
+    }
+
+    /// NS-95 — open finite explain sheet for a chip (never auto-chains).
+    private func openTermExplain(_ chip: DailyTermChip, guidance: DailyGuidance) {
+        let identity = profile.map { dualIdentity(for: $0) } ?? nil
+        let palace: String? = {
+            guard let chart = environment.chart, let dayPillar = guidance.dayPillarLabel else {
+                return nil
+            }
+            return liuriPalaceName(dayPillar: dayPillar, chart: chart)
+        }()
+        let explain = DailyTermLibrary.explain(
+            for: chip,
+            identity: identity,
+            dayMasterLabelZh: guidance.dayMasterLabelZh,
+            liuriPalaceName: palace
+        )
+        AnalyticsService.shared.trackDailyTermChipTap(
+            glossaryKey: chip.glossaryKey,
+            term: chip.display
+        )
+        activeTermExplain = explain
+    }
+
+    private func dismissTermExplainSheet() {
+        if let explain = activeTermExplain {
+            AnalyticsService.shared.trackDailyTermSheetDismiss(
+                glossaryKey: explain.glossaryKey,
+                term: explain.title
+            )
+        }
+        activeTermExplain = nil
+    }
+
+    /// Secondary 「學多一點」 → NS-68 / NS-47 via NS-69 routing table.
+    private func routeTermExplainToExplore(_ explain: DailyTermExplain) {
+        AnalyticsService.shared.trackDailyTermToExplore(
+            glossaryKey: explain.glossaryKey,
+            term: explain.title,
+            exploreModuleId: explain.exploreModuleId
+        )
+        let catalog = ChartExploreCatalog.term(forKey: explain.glossaryKey)
+        chartExploreHandoff.openExploreFromChart(
+            glossaryKey: explain.glossaryKey,
+            titleHint: explain.title,
+            chartSystem: catalog?.chartSystem ?? .ziwei,
+            highlight: catalog?.highlight ?? .generic(explain.title),
+            offersDualNudge: catalog?.offersDualNudge ?? false
+        )
+        activeTermExplain = nil
+        navigation.selectedTab = .explore
     }
 
     /// NS-64 — one curiosity-loop lesson tied to today's 干支 or 流日 star.
@@ -548,6 +632,12 @@ struct DailyHomeView: View {
             MorningRitualStore.markAnalyticsFired(dayKey: day)
         }
     }
+}
+
+/// Identifiable wrapper so ``DailyTermExplain`` can drive `.sheet(item:)` (NS-95).
+private struct DailyTermExplainSheetItem: Identifiable {
+    let explain: DailyTermExplain
+    var id: String { "\(explain.glossaryKey)|\(explain.title)" }
 }
 
 /// Holds ``ShareCardService`` so Daily can bind the live ``APIClient`` on appear.

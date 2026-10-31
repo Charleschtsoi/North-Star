@@ -1309,3 +1309,18 @@
 - **Notion status:** NS-92 → In progress
 - **Inferred files:** OnboardingClimax model + OnboardingClimaxView; OnboardingView climax step; DualChartReveal continue → climax; analytics; XCTest + Linux smoke
 
+## 2026-10-31T16:10Z — Daily sync (NS-95 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-95](https://app.notion.com/p/3c17161f1261811091a7ce03cce70fd5) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-95 page last edited:** 2026-08-19T16:07:14.742Z (unchanged)
+- **NS-95 AC vs backlog:** identical — no AC text updates required
+  - Daily insight ≤3 term chips; unmarked prose readable
+  - Chip → 「這是什麼」 sheet (≤120字 + 「在你盤上」 + optional 「學多一點」)
+  - Reuse NS-69 `glossary_key` / NS-68 module routing; calm stub 「之後會補上」
+  - No auto-chain / unread badges / first-sheet paywall; VoiceOver 「這是什麼：{term}」
+  - Analytics: `daily_term_chip_tap`, `daily_term_sheet_dismiss`, `daily_term_to_explore`
+- **New stories in Notion not in backlog:** none (max still NS-233)
+- **Current story:** NS-95 (deps NS-32/40/69/47/68/78/38 all ✅)
+- **Notion status:** NS-95 → In progress
+- **Inferred files:** DailyTermChip model + ChipRow + ExplainSheet; DailyHomeView wire; analytics; XCTest + Linux smoke
