@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-96",
-  "status": "in_progress",
+  "current_story": "NS-97",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -446,11 +446,16 @@
       "id": "NS-95",
       "completed_at": "2026-10-31T16:12:54Z",
       "branch": "feat/NS-95"
+    },
+    {
+      "id": "NS-96",
+      "completed_at": "2026-11-01T16:08:00Z",
+      "branch": "feat/NS-96"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-11-01T16:06:47Z",
-  "last_completed": "NS-94",
-  "note": "NS-96 in progress \u2014 soft widget-install education",
-  "updated_at": "2026-11-01T16:06:47Z"
+  "last_sync_at": "2026-11-01T16:08:00Z",
+  "last_completed": "NS-96",
+  "note": "NS-96 completed; next NS-97",
+  "updated_at": "2026-11-01T16:08:00Z"
 }

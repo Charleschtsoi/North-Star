@@ -513,3 +513,10 @@
 - Branch: feat/NS-95 → merged to main (PR #96)
 - Files: ios/NorthStar/Models/DailyTermChip.swift, Views/DailyTermChipRow.swift, DailyTermExplainSheet.swift, DailyHomeView.swift; AnalyticsEvent/Service; DailyTermChipTests.swift; backend/tests/test_daily_term_chips_ns95.py; stories sync/backlog
 - Notes: Cap-3 jargon chips under Daily insight; 「這是什麼」 sheet with ≤120字 agency explain + 「在你盤上」 grounding; calm stub 「之後會補上」; 「學多一點」 via NS-69 glossary_key → Explore; VoiceOver 「這是什麼：{term}」; analytics daily_term_*; no first-sheet paywall / auto-chain / unread badges. **10** Linux smoke tests green. Next → NS-96.
+
+
+## NS-96: Retention — soft widget-install education after first Daily value
+- Completed: 2026-11-01T16:07:37Z
+- Branch: feat/NS-96 → merged to main (PR #97)
+- Files: WidgetInstallEducation.swift, WidgetInstallEducationSheet.swift, DailyHomeView.swift, AnalyticsEvent/Service, WidgetInstallEducationTests.swift, backend/tests/test_widget_install_education_ns96.py, stories sync/backlog
+- Notes: One-time calm sheet after 「今日已讀」; skip Pause + active WidgetKit config; Lock/Home optional teaser; analytics widget_edu_* (+ optional widget_installed once). Synced NS-234/235. **6** Linux smoke tests green. Next → NS-97.
