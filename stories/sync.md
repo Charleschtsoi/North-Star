@@ -1324,3 +1324,18 @@
 - **Current story:** NS-95 (deps NS-32/40/69/47/68/78/38 all ✅)
 - **Notion status:** NS-95 → In progress
 - **Inferred files:** DailyTermChip model + ChipRow + ExplainSheet; DailyHomeView wire; analytics; XCTest + Linux smoke
+
+## 2026-11-01T16:06Z — Daily sync (NS-96 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-96](https://app.notion.com/p/3c37161f1261816bacb8ea75a60c19c0) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-96 page last edited:** 2026-08-21T16:04:33.881Z (unchanged)
+- **NS-96 AC vs backlog:** identical — no AC text updates required
+  - Soft education once after first Daily value (prefer 「今日已讀」); never cold-launch before value; skip if active widget / Pause
+  - Sheet: 日主·命宮 + 「把今日指引放在桌面」 + ≤2 steps + 「我知道了」/「稍後」
+  - Lock + Home optional; teaser depth only; no Live Activities / FOMO / streak
+  - Analytics: `widget_edu_shown`, `widget_edu_dismiss`, `widget_edu_done` (+ optional `widget_installed`)
+- **New stories in Notion not in backlog:** **NS-234**, **NS-235** appended
+- **Current story:** NS-96 (deps NS-62/78/63/70/50 all ✅)
+- **Notion status:** NS-96 → In progress
+- **Inferred files:** WidgetInstallEducation model + sheet; DailyHomeView wire after ritual; analytics; XCTest + Linux smoke

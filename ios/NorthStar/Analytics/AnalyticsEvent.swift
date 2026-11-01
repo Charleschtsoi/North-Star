@@ -128,6 +128,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyTermSheetDismiss = "daily_term_sheet_dismiss"
     /// Daily term sheet 「學多一點」 → Explore (NS-95).
     case dailyTermToExplore = "daily_term_to_explore"
+    /// Soft widget-install education sheet shown after first Daily value (NS-96).
+    case widgetEduShown = "widget_edu_shown"
+    /// Widget education secondary 「稍後」 (NS-96).
+    case widgetEduDismiss = "widget_edu_dismiss"
+    /// Widget education primary 「我知道了」 (NS-96).
+    case widgetEduDone = "widget_edu_done"
+    /// Optional later — WidgetKit reports an active 北辰 configuration (NS-96).
+    case widgetInstalled = "widget_installed"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -209,6 +217,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyTermChipTap: return "點擊每日術語芯片"
         case .dailyTermSheetDismiss: return "關閉每日術語說明"
         case .dailyTermToExplore: return "從術語說明前往探索"
+        case .widgetEduShown: return "顯示小組件安裝引導"
+        case .widgetEduDismiss: return "稍後小組件安裝引導"
+        case .widgetEduDone: return "完成小組件安裝引導"
+        case .widgetInstalled: return "已安裝小組件"
         }
     }
 }
