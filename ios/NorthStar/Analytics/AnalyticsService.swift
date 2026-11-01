@@ -577,6 +577,38 @@ final class AnalyticsService {
         if let exploreModuleId { props["module_id"] = exploreModuleId }
         track(.dailyTermToExplore, props)
     }
+
+    /// NS-96 — soft widget-install education sheet presented after Daily value.
+    func trackWidgetEduShown(trigger: String = "ritual_complete") {
+        track(.widgetEduShown, [
+            "surface": "daily",
+            "trigger": trigger,
+        ])
+    }
+
+    /// NS-96 — secondary 「稍後」 (still marks education completed; no guilt retry).
+    func trackWidgetEduDismiss() {
+        track(.widgetEduDismiss, [
+            "surface": "daily",
+            "action": "later",
+        ])
+    }
+
+    /// NS-96 — primary 「我知道了」.
+    func trackWidgetEduDone() {
+        track(.widgetEduDone, [
+            "surface": "daily",
+            "action": "got_it",
+        ])
+    }
+
+    /// NS-96 optional — WidgetKit reports an active 北辰 configuration.
+    func trackWidgetInstalled(kind: String = DailyGuidanceWidgetKind.id) {
+        track(.widgetInstalled, [
+            "kind": kind,
+            "surface": "widget",
+        ])
+    }
 }
 
 extension Bundle {

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-10-31T16:11:56Z",
+  "synced_at": "2026-11-01T16:06:39Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3216,7 +3216,15 @@
         "NS-70",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/WidgetInstallEducation.swift",
+        "ios/NorthStar/Views/WidgetInstallEducationSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/WidgetInstallEducationTests.swift",
+        "backend/tests/test_widget_install_education_ns96.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -3225,7 +3233,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c37161f1261816bacb8ea75a60c19c0",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-97",
@@ -7493,6 +7501,72 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4097161f126181dcbee5ea2618c44904",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-234",
+      "title": "Retention \u2014 Control Center \u300c\u4e00\u6ed1\u898b\u53e5\u300d (iOS 18 ControlWidget \u00b7 finite \u00b7 no Live Activity)",
+      "description": "As someone who already swipes into Control Center for flashlight / Focus, I want a \u5317\u8fb0 control that shows whether today\u2019s line is unread or \u300c\u5df2\u6536\u300d and one-tap opens or completes today\u2019s Stage-A \u2014 so I can keep the daily life-guidance ritual without hunting a Home widget or waiting for a push.",
+      "acceptance": [
+        "Add a ControlWidget (e.g. StaticControlConfiguration + ControlWidgetButton) to the existing WidgetKit extension / WidgetBundle",
+        "Value/title copy is \u7e41\u4e2d-primary \u300c\u4eca\u65e5\u4e00\u53e5\u300d / \u300c\u672a\u8b80\uff5c\u5df2\u6536\u300d; EN secondary allowed; no score integers, streak flames, or \u201cmissed\u201d counters",
+        "Tap uses an App Intent that either opens Daily Stage-A (NS-210 continuity) or returns a finite dialog with today\u2019s Stage-A sentence \u2014 never dumps into Explore / \u5408\u76e4 / infinite feed",
+        "Shared App Group day-bound payload + received flag (same source as widget / NS-138 / NS-220)",
+        "Free users always get the control; entitlement helper from NS-206 \u2014 no Pro-only glance bait",
+        "Does not start Live Activities, Dynamic Island timers, or schedule local/remote pushes",
+        "Reloads via ControlCenter.shared.reloadControls when Stage-A or \u5df2\u6536 changes in-app",
+        "Analytics: control_center_today_line (+ already_received) per NS-50 \u2014 no sentence body in events",
+        "Discoverability tip (optional, dismissible) may reuse NS-96 pattern once \u2014 never a nagging badge"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-138",
+        "NS-181",
+        "NS-210",
+        "NS-206",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40a7161f12618160b634cee7a6eb0b2a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-235",
+      "title": "Retention \u2014 Focus Filter \u300c\u5c08\u6ce8\u4e5f\u5b89\u975c\u300d (Sleep/DND \u00b7 sentence-only \u00b7 no guilt)",
+      "description": "As someone who turns on Sleep / Do Not Disturb / Personal Focus to protect attention, I want \u5317\u8fb0 to automatically quiet itself \u2014 sentence-only Daily, no score chrome, no \u5408\u76e4 badges \u2014 so the life-guidance habit respects the Focus I already chose, instead of competing with it.",
+      "acceptance": [
+        "Implement Apple Focus Filter intent / app filter so \u5317\u8fb0 can be added under Focus Filters (iOS 16+ Focus Filter API as applicable; document minimum OS)",
+        "When filter active: Daily / Home first content is Stage-A sentence; hide or collapse score strip and social badge chrome; no streak / miss copy",
+        "Sleep Focus (or user-mapped evening Focus) may prefer evening wind-down line if available \u2014 same string still obeys NS-210 when opening Daily",
+        "Exiting Focus restores prior chrome without a \u201ccatch up on N days\u201d wall",
+        "Does not schedule notifications, break Quiet Hours, or mark notifications Time Sensitive",
+        "Profile Settings can explain the filter in one short \u7e41\u4e2d paragraph + link path to iOS Settings \u2014 dismissible, no nag",
+        "Analytics: focus_filter_quiet_active boolean session trait per NS-50 \u2014 no content bodies",
+        "Unit/UI test: with filter flag on, score strip not visible on Daily first paint; with flag off, restored"
+      ],
+      "depends_on": [
+        "NS-66",
+        "NS-210",
+        "NS-70",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40a7161f1261810b9179f567bd8a8359",
       "status": "not_started"
     }
   ]

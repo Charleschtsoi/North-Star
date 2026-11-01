@@ -19,6 +19,9 @@ struct DailyHomeView: View {
     @State private var showSoftAsk = false
     @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
     @State private var softAskMockBody = ""
+    /// NS-96 — one-time Home / Lock Screen widget install education.
+    @State private var showWidgetEdu = false
+    @State private var widgetEduIdentity: String?
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
@@ -119,6 +122,10 @@ struct DailyHomeView: View {
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
                 Task { await considerSoftAskAfterFirstValue() }
+                // NS-96 — if 「今日已讀」 already done, maybe offer widget education once.
+                if ritualComplete {
+                    Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
+                }
             }
             .sheet(isPresented: $showSoftAsk) {
                 NotificationSoftAskSheet(
@@ -128,6 +135,17 @@ struct DailyHomeView: View {
                     reduceMotion: accessibilityReduceMotion,
                     onAllow: { Task { await handleSoftAskAllow() } },
                     onLater: { handleSoftAskLater() }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showWidgetEdu) {
+                WidgetInstallEducationSheet(
+                    identityLine: widgetEduIdentity,
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onDone: { handleWidgetEduDone() },
+                    onLater: { handleWidgetEduLater() }
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -201,13 +219,18 @@ struct DailyHomeView: View {
         // Soft-ask Allow is the only automatic path to the OS dialog.
         let granted = await NotificationPermissionCoordinator.requestOSAuthorizationFromSoftAsk()
         AnalyticsService.shared.trackOSPermissionResult(granted: granted)
-        guard granted, let profile else { return }
-        DailyReminderScheduler.isEnabled = true
-        await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
-        await PushNotificationService.enableRemotePush(
-            apiClient: environment.apiClient,
-            accessToken: environment.authSessionStore.bearerToken
-        )
+        if granted, let profile {
+            DailyReminderScheduler.isEnabled = true
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+            await PushNotificationService.enableRemotePush(
+                apiClient: environment.apiClient,
+                accessToken: environment.authSessionStore.bearerToken
+            )
+        }
+        // NS-96 — soft-ask may have blocked widget edu; retry after dismiss.
+        if ritualComplete {
+            Task { await considerWidgetInstallEducation(trigger: "after_soft_ask") }
+        }
     }
 
     @MainActor
@@ -216,6 +239,62 @@ struct DailyHomeView: View {
         NotificationPermissionCoordinator.recordDeferred()
         showSoftAsk = false
         // OS authorization stays notDetermined — never invoke the OS dialog from Later.
+        // NS-96 — soft-ask may have blocked widget edu; retry after dismiss.
+        if ritualComplete {
+            Task { await considerWidgetInstallEducation(trigger: "after_soft_ask") }
+        }
+    }
+
+    /// NS-96 — after first Daily value (prefer 「今日已讀」), maybe present widget education.
+    ///
+    /// Never on cold launch before value; never while Pause; never when WidgetKit
+    /// already lists an active 北辰 configuration. Skips while soft-ask is up.
+    @MainActor
+    private func considerWidgetInstallEducation(trigger: String) async {
+        guard !showSoftAsk, !showWidgetEdu else { return }
+        guard let profile else { return }
+        // Prefer NS-78 ritual complete as the Daily value moment.
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard ritualDone else { return }
+
+        // Brief pause so the sheet never races the first paint / soft-ask.
+        let delayNs: UInt64 = accessibilityReduceMotion ? 400_000_000 : 1_100_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk else { return }
+
+        let hasWidget = await WidgetInstallEducation.fetchHasActiveWidget()
+        // Optional later analytics — fire at most once when configuration detectable.
+        if hasWidget, WidgetInstallEducation.markInstalledTracked() {
+            AnalyticsService.shared.trackWidgetInstalled()
+        }
+        guard WidgetInstallEducation.evaluate(
+            ritualComplete: true,
+            isPaused: GuidancePauseSettings.isPaused,
+            hasActiveWidget: hasWidget
+        ) else { return }
+
+        widgetEduIdentity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        WidgetInstallEducation.markShown()
+        AnalyticsService.shared.trackWidgetEduShown(trigger: trigger)
+        showWidgetEdu = true
+    }
+
+    @MainActor
+    private func handleWidgetEduDone() {
+        AnalyticsService.shared.trackWidgetEduDone()
+        WidgetInstallEducation.markCompleted()
+        showWidgetEdu = false
+    }
+
+    @MainActor
+    private func handleWidgetEduLater() {
+        AnalyticsService.shared.trackWidgetEduDismiss()
+        WidgetInstallEducation.markCompleted()
+        showWidgetEdu = false
     }
 
     private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
@@ -631,6 +710,9 @@ struct DailyHomeView: View {
             )
             MorningRitualStore.markAnalyticsFired(dayKey: day)
         }
+
+        // NS-96 — soft widget education after first 「今日已讀」 value moment.
+        Task { await considerWidgetInstallEducation(trigger: "ritual_complete") }
     }
 }
 
