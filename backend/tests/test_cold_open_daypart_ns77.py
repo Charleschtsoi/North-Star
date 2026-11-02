@@ -32,7 +32,8 @@ def test_cold_open_policy_morning_window():
 def test_root_view_applies_cold_open_on_active():
     root = _read("ios/NorthStar/Views/RootView.swift")
     assert "applyColdOpenDaypartIfNeeded" in root
-    assert "ColdOpenDaypartPolicy.applyIfNeeded" in root
+    # NS-97 extended applyDetailed (still covers NS-77 morning land).
+    assert "ColdOpenDaypartPolicy.applyDetailed" in root
     assert "didApplyColdOpenThisActivation" in root
     assert "trackColdOpenLandedDaily" in root
     # Wired on both appear and scenePhase.active.
@@ -45,8 +46,10 @@ def test_root_view_applies_cold_open_on_active():
 
 def test_outside_morning_returns_nil_landing():
     policy = _read("ios/NorthStar/Models/ColdOpenDaypartPolicy.swift")
-    assert "guard isMorningWindow" in policy
+    assert "isMorningWindow" in policy
     assert "return nil" in policy
+    # Morning preference still required for morning land.
+    assert "preferDaily" in policy or "preferDailyOnMorningOpen" in policy
 
 
 # --- AC: deep link / widget / notification win ---

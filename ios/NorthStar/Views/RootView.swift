@@ -98,13 +98,20 @@ struct RootView: View {
         }
     }
 
-    /// NS-77 — icon open in morning window → 每日 (deep links win; setting default ON).
+    /// NS-77 / NS-97 — icon open lands on 每日 in morning or evening wind-down window.
+    /// Deep links / notification / widget destinations still win.
     private func applyColdOpenDaypartIfNeeded() {
         guard !didApplyColdOpenThisActivation else { return }
         didApplyColdOpenThisActivation = true
-        let landed = ColdOpenDaypartPolicy.applyIfNeeded(to: navigation)
-        if landed {
+        guard let kind = ColdOpenDaypartPolicy.applyDetailed(to: navigation) else { return }
+        switch kind {
+        case .morning:
             AnalyticsService.shared.trackColdOpenLandedDaily(
+                daypart: ColdOpenDaypartPolicy.daypartName(),
+                viaNotification: false
+            )
+        case .evening:
+            AnalyticsService.shared.trackEveningColdOpen(
                 daypart: ColdOpenDaypartPolicy.daypartName(),
                 viaNotification: false
             )

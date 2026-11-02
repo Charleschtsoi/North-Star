@@ -112,6 +112,26 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.coldOpenLandedDaily))
     }
 
+    func testEveningSoftEnableAnalyticsOutsideCoreFunnel() {
+        AnalyticsService.shared.trackEveningSoftEnableShown(trigger: "ritual_complete")
+        AnalyticsService.shared.trackEveningSoftEnableAccept(eveningHour: 20)
+        AnalyticsService.shared.trackEveningSoftEnableDecline()
+        AnalyticsService.shared.trackEveningColdOpen(daypart: "evening")
+
+        XCTAssertEqual(memory.count(of: .eveningSoftEnableShown), 1)
+        XCTAssertEqual(memory.count(of: .eveningSoftEnableAccept), 1)
+        XCTAssertEqual(memory.count(of: .eveningSoftEnableDecline), 1)
+        XCTAssertEqual(memory.count(of: .eveningColdOpen), 1)
+        XCTAssertEqual(AnalyticsEvent.eveningSoftEnableShown.rawValue, "evening_soft_enable_shown")
+        XCTAssertEqual(AnalyticsEvent.eveningSoftEnableAccept.rawValue, "evening_soft_enable_accept")
+        XCTAssertEqual(AnalyticsEvent.eveningSoftEnableDecline.rawValue, "evening_soft_enable_decline")
+        XCTAssertEqual(AnalyticsEvent.eveningColdOpen.rawValue, "evening_cold_open")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningSoftEnableShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningSoftEnableAccept))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningSoftEnableDecline))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningColdOpen))
+    }
+
     func testDailyLessonAnalyticsHelpers() {
         AnalyticsService.shared.trackDailyLessonOpen(
             lessonId: "stem.壬",

@@ -1,11 +1,12 @@
 import Foundation
 
-/// NS-77 — cold/warm open daypart landing: morning icon opens land on 每日.
+/// NS-77 / NS-97 — cold/warm open daypart landing on 每日.
 ///
 /// Morning window defaults to local 05:00–11:59 (aligned with
-/// ``IdentityGreetingDaypart`` morning + NS-61 quiet-hours end). Outside that
-/// window we never forcibly override the last-selected tab. Deep links /
-/// notification / widget destinations always win.
+/// ``IdentityGreetingDaypart`` morning + NS-61 quiet-hours end). Evening
+/// window (NS-97, default 19:00–21:59) lands on Daily when NS-66 wind-down is
+/// opted in, so the wind-down card is discoverable. Deep links / notification /
+/// widget destinations always win.
 @MainActor
 enum ColdOpenDaypartPolicy {
     /// Inclusive start hour for the morning land window (civil clock).
@@ -13,11 +14,24 @@ enum ColdOpenDaypartPolicy {
     /// Exclusive end hour — window is `[morningStartHour, morningEndHour)`.
     static let morningEndHour = 12
 
+    /// Inclusive start hour for evening wind-down land (NS-97; owner-tunable).
+    static let eveningStartHour = EveningSoftEnable.eveningColdOpenStartHour
+    /// Exclusive end hour — window is `[eveningStartHour, eveningEndHour)`.
+    static let eveningEndHour = EveningSoftEnable.eveningColdOpenEndHour
+
     /// UserDefaults key for 「早晨開啟時先看每日」 (default ON).
     static let preferDailyKey = "northstar.prefs.morningOpenDaily"
 
     /// Analytics event name (NS-50 companion; outside core funnel).
     static let analyticsEventName = "cold_open_landed_daily"
+    /// NS-97 evening cold-open analytics (outside core funnel).
+    static let eveningAnalyticsEventName = EveningSoftEnable.AnalyticsName.coldOpen
+
+    /// Why Daily was selected on cold/warm open.
+    enum LandingKind: String, Equatable, Sendable {
+        case morning
+        case evening
+    }
 
     /// Profile / settings copy — 繁中 primary.
     static let settingTitleZh = "早晨開啟時先看每日"
@@ -66,6 +80,21 @@ enum ColdOpenDaypartPolicy {
         return hour >= startHour && hour < endHour
     }
 
+    /// Whether `date` falls inside the evening wind-down land window (default 19–21).
+    static func isEveningWindow(
+        date: Date = Date(),
+        calendar: Calendar = .current,
+        startHour: Int = eveningStartHour,
+        endHour: Int = eveningEndHour
+    ) -> Bool {
+        EveningSoftEnable.isEveningColdOpenWindow(
+            date: date,
+            calendar: calendar,
+            startHour: startHour,
+            endHour: endHour
+        )
+    }
+
     /// Daypart string for analytics — reuses NS-63 buckets.
     static func daypartName(
         date: Date = Date(),
@@ -78,46 +107,74 @@ enum ColdOpenDaypartPolicy {
 
     /// Resolve whether this activation should force the Daily tab.
     ///
-    /// - Returns: `.daily` when morning + preference ON + no external destination;
+    /// Morning (NS-77) wins first when preference ON. Evening (NS-97) lands when
+    /// NS-66 wind-down is enabled and the clock is in the evening window.
+    /// Notification / widget / universal-link destinations always win.
+    ///
+    /// - Returns: `.daily` with a ``LandingKind`` when policy selects Daily;
     ///   `nil` when the last-selected tab should be kept.
     static func landingTab(
         date: Date = Date(),
         calendar: Calendar = .current,
         preferDaily: Bool? = nil,
+        eveningEnabled: Bool = PushCadenceSettings.eveningWindDownEnabled,
         hasExternalDestination: Bool
-    ) -> AppTab? {
+    ) -> (AppTab, LandingKind)? {
         // Notification / widget / universal-link destinations always win.
         if hasExternalDestination {
             return nil
         }
         let prefer = preferDaily ?? preferDailyOnMorningOpen
-        guard prefer else { return nil }
-        guard isMorningWindow(date: date, calendar: calendar) else {
-            return nil
+        if prefer, isMorningWindow(date: date, calendar: calendar) {
+            return (.daily, .morning)
         }
-        return .daily
+        // NS-97 — evening wind-down discoverability (opt-in only).
+        if eveningEnabled, isEveningWindow(date: date, calendar: calendar) {
+            return (.daily, .evening)
+        }
+        return nil
     }
 
-    /// Apply morning land onto `navigation` when eligible.
+    /// Apply morning / evening land onto `navigation` when eligible.
     ///
-    /// - Returns: `true` when Daily was selected by this policy (analytics should fire).
+    /// - Returns: `true` when Daily was selected by this policy (legacy Bool API).
     @discardableResult
     static func applyIfNeeded(
         to navigation: AppNavigationStore,
         date: Date = Date(),
         calendar: Calendar = .current,
-        preferDaily: Bool? = nil
+        preferDaily: Bool? = nil,
+        eveningEnabled: Bool = PushCadenceSettings.eveningWindDownEnabled
     ) -> Bool {
-        let external = navigation.consumeExternalDestinationSuppression()
-        guard let tab = landingTab(
+        applyDetailed(
+            to: navigation,
             date: date,
             calendar: calendar,
             preferDaily: preferDaily,
+            eveningEnabled: eveningEnabled
+        ) != nil
+    }
+
+    /// Apply daypart land and return which branch selected Daily (for analytics).
+    @discardableResult
+    static func applyDetailed(
+        to navigation: AppNavigationStore,
+        date: Date = Date(),
+        calendar: Calendar = .current,
+        preferDaily: Bool? = nil,
+        eveningEnabled: Bool = PushCadenceSettings.eveningWindDownEnabled
+    ) -> LandingKind? {
+        let external = navigation.consumeExternalDestinationSuppression()
+        guard let (tab, kind) = landingTab(
+            date: date,
+            calendar: calendar,
+            preferDaily: preferDaily,
+            eveningEnabled: eveningEnabled,
             hasExternalDestination: external
         ) else {
-            return false
+            return nil
         }
         navigation.selectedTab = tab
-        return tab == .daily
+        return kind
     }
 }
