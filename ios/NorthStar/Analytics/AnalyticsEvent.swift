@@ -136,6 +136,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case widgetEduDone = "widget_edu_done"
     /// Optional later — WidgetKit reports an active 北辰 configuration (NS-96).
     case widgetInstalled = "widget_installed"
+    /// Evening soft-enable sheet shown after 「今日已讀」 (NS-97).
+    case eveningSoftEnableShown = "evening_soft_enable_shown"
+    /// Evening soft-enable accepted → NS-66 toggle ON (NS-97).
+    case eveningSoftEnableAccept = "evening_soft_enable_accept"
+    /// Evening soft-enable declined / dismissed (NS-97).
+    case eveningSoftEnableDecline = "evening_soft_enable_decline"
+    /// Cold/warm open landed on Daily in evening wind-down window (NS-97).
+    case eveningColdOpen = "evening_cold_open"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -221,6 +229,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .widgetEduDismiss: return "稍後小組件安裝引導"
         case .widgetEduDone: return "完成小組件安裝引導"
         case .widgetInstalled: return "已安裝小組件"
+        case .eveningSoftEnableShown: return "顯示晚間收心軟開啟"
+        case .eveningSoftEnableAccept: return "接受晚間收心軟開啟"
+        case .eveningSoftEnableDecline: return "婉拒晚間收心軟開啟"
+        case .eveningColdOpen: return "晚間開啟落在每日"
         }
     }
 }

@@ -22,6 +22,9 @@ struct DailyHomeView: View {
     /// NS-96 — one-time Home / Lock Screen widget install education.
     @State private var showWidgetEdu = false
     @State private var widgetEduIdentity: String?
+    /// NS-97 — soft invite to enable NS-66 evening wind-down after 「今日已讀」.
+    @State private var showEveningSoftEnable = false
+    @State private var eveningSoftHour = PushCadenceSettings.eveningHour
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
@@ -122,7 +125,7 @@ struct DailyHomeView: View {
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
                 Task { await considerSoftAskAfterFirstValue() }
-                // NS-96 — if 「今日已讀」 already done, maybe offer widget education once.
+                // NS-96 / NS-97 — if 「今日已讀」 already done, maybe offer soft surfaces once.
                 if ritualComplete {
                     Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
                 }
@@ -146,6 +149,18 @@ struct DailyHomeView: View {
                     reduceMotion: accessibilityReduceMotion,
                     onDone: { handleWidgetEduDone() },
                     onLater: { handleWidgetEduLater() }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showEveningSoftEnable) {
+                EveningSoftEnableSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    allowedHours: EveningWindDownLibrary.allowedEveningHours,
+                    selectedHour: $eveningSoftHour,
+                    onAccept: { Task { await handleEveningSoftAccept() } },
+                    onDecline: { handleEveningSoftDecline() }
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -249,9 +264,10 @@ struct DailyHomeView: View {
     ///
     /// Never on cold launch before value; never while Pause; never when WidgetKit
     /// already lists an active 北辰 configuration. Skips while soft-ask is up.
+    /// After skip/dismiss, may chain NS-97 evening soft-enable.
     @MainActor
     private func considerWidgetInstallEducation(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu else { return }
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
         guard let profile else { return }
         // Prefer NS-78 ritual complete as the Daily value moment.
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
@@ -271,7 +287,11 @@ struct DailyHomeView: View {
             ritualComplete: true,
             isPaused: GuidancePauseSettings.isPaused,
             hasActiveWidget: hasWidget
-        ) else { return }
+        ) else {
+            // NS-97 — widget edu skipped; still may offer evening soft-enable.
+            await considerEveningSoftEnable(trigger: trigger)
+            return
+        }
 
         widgetEduIdentity = DualIdentitySummary.resolve(
             chart: environment.chart,
@@ -288,6 +308,8 @@ struct DailyHomeView: View {
         AnalyticsService.shared.trackWidgetEduDone()
         WidgetInstallEducation.markCompleted()
         showWidgetEdu = false
+        // NS-97 — after widget edu settles, maybe invite evening wind-down.
+        Task { await considerEveningSoftEnable(trigger: "after_widget_edu") }
     }
 
     @MainActor
@@ -295,6 +317,52 @@ struct DailyHomeView: View {
         AnalyticsService.shared.trackWidgetEduDismiss()
         WidgetInstallEducation.markCompleted()
         showWidgetEdu = false
+        Task { await considerEveningSoftEnable(trigger: "after_widget_edu") }
+    }
+
+    /// NS-97 — after 「今日已讀」, maybe invite enabling NS-66 evening wind-down.
+    ///
+    /// Never mid-read; never if evening already ON; never while soft-ask / widget
+    /// edu sheets are up. Does **not** call OS notification permission APIs.
+    @MainActor
+    private func considerEveningSoftEnable(trigger: String) async {
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard ritualDone else { return }
+        guard EveningSoftEnable.evaluate(ritualComplete: true) else { return }
+
+        let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk, !showWidgetEdu else { return }
+        guard EveningSoftEnable.evaluate(ritualComplete: true) else { return }
+
+        eveningSoftHour = PushCadenceSettings.eveningHour
+        EveningSoftEnable.recordPresented()
+        AnalyticsService.shared.trackEveningSoftEnableShown(trigger: trigger)
+        showEveningSoftEnable = true
+    }
+
+    @MainActor
+    private func handleEveningSoftAccept() async {
+        let hour = eveningSoftHour
+        EveningSoftEnable.accept(eveningHour: hour)
+        AnalyticsService.shared.trackEveningSoftEnableAccept(eveningHour: hour)
+        showEveningSoftEnable = false
+        // Sync cadence prefs only — never request OS authorization here (NS-86/NS-61).
+        await PushNotificationService.syncCadencePreferences(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken
+        )
+        if let profile, DailyReminderScheduler.isEnabled {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+    }
+
+    @MainActor
+    private func handleEveningSoftDecline() {
+        EveningSoftEnable.decline()
+        AnalyticsService.shared.trackEveningSoftEnableDecline()
+        showEveningSoftEnable = false
     }
 
     private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
@@ -711,7 +779,7 @@ struct DailyHomeView: View {
             MorningRitualStore.markAnalyticsFired(dayKey: day)
         }
 
-        // NS-96 — soft widget education after first 「今日已讀」 value moment.
+        // NS-96 / NS-97 — soft widget edu, then optional evening soft-enable.
         Task { await considerWidgetInstallEducation(trigger: "ritual_complete") }
     }
 }

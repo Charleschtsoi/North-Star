@@ -609,6 +609,40 @@ final class AnalyticsService {
             "surface": "widget",
         ])
     }
+
+    /// NS-97 — evening soft-enable sheet presented after 「今日已讀」.
+    func trackEveningSoftEnableShown(trigger: String = "ritual_complete") {
+        track(.eveningSoftEnableShown, [
+            "surface": "daily",
+            "trigger": trigger,
+        ])
+    }
+
+    /// NS-97 — accept → NS-66 evening toggle ON (no OS permission dialog).
+    func trackEveningSoftEnableAccept(eveningHour: Int) {
+        track(.eveningSoftEnableAccept, [
+            "surface": "daily",
+            "evening_hour": String(format: "%02d", eveningHour),
+            "action": "accept",
+        ])
+    }
+
+    /// NS-97 — decline / dismiss (Profile remains durable control).
+    func trackEveningSoftEnableDecline() {
+        track(.eveningSoftEnableDecline, [
+            "surface": "daily",
+            "action": "decline",
+        ])
+    }
+
+    /// NS-97 — evening daypart cold/warm open landed on Daily (wind-down discoverable).
+    func trackEveningColdOpen(daypart: String, viaNotification: Bool = false) {
+        track(.eveningColdOpen, [
+            "daypart": daypart,
+            "via_notification": viaNotification ? "true" : "false",
+            "surface": "cold_open",
+        ])
+    }
 }
 
 extension Bundle {

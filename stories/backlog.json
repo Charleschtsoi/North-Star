@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-01T16:06:39Z",
+  "synced_at": "2026-11-02T16:03:12Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB.",
   "stories": [
@@ -3256,7 +3256,21 @@
         "NS-77",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/EveningSoftEnable.swift",
+        "ios/NorthStar/Views/EveningSoftEnableSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Models/ColdOpenDaypartPolicy.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/EveningSoftEnableTests.swift",
+        "ios/NorthStarTests/ColdOpenDaypartTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_evening_soft_enable_ns97.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -3265,7 +3279,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c37161f126181508e0de60fa499eff8",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-98",
@@ -7567,6 +7581,71 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/40a7161f1261810b9179f567bd8a8359",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-236",
+      "title": "Onboarding \u2014 \u300c\u5148\u6392\u81ea\u5df1\u300d first chart is self (activation identity lock)",
+      "description": "As a new user starting birth capture, I want the first \u547d\u76e4 clearly framed as mine \u2014 so today\u2019s guidance, \u65e5\u4e3b\u00b7\u547d\u5bae greeting, and later pushes personalize the right life, not a celebrity, partner, or curiosity chart I entered by habit from other apps.",
+      "acceptance": [
+        "First birth-capture entry (post-Welcome) shows a single self-framing line, e.g. \u300c\u5148\u6392\u81ea\u5df1\u7684\u547d\u76e4\u300d / \u201cThis first chart is yours\u201d \u2014 \u7e41\u4e2d primary / EN secondary",
+        "No primary CTA to create someone else\u2019s chart during Splash \u2192 first Daily complete (activation funnel)",
+        "If UI offers \u300c\u5e6b\u89aa\u53cb\u300d, it is secondary, dismissible, and routes to a deferred path after first Daily (\u5408\u76e4 / Profile saved charts) \u2014 never replaces the self draft mid-activation",
+        "On finish, profile flags primaryChartSubject = self; Home/Daily/push identity bind to this chart",
+        "Distinct from NS-93 (friends teaser / OS permission deferral), NS-230 (returner Daily primacy vs social tab), NS-22 (field capture), NS-209 (\u547d\u76e4 doorway)",
+        "No shame copy if user later adds others; no FOMO \u300c\u670b\u53cb\u7684\u76e4\u66f4\u6e96\u300d",
+        "Analytics (NS-50): onboarding_self_frame_shown, onboarding_self_continue, onboarding_other_deferred",
+        "QA: VoiceOver reads self-frame; guest path; Reduce Motion OK; cold install cannot finish activation with subject=other"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-92",
+        "NS-93",
+        "NS-63",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40b7161f1261812d86a5e53db521ff71",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-237",
+      "title": "Onboarding \u2014 \u300c\u9023\u7dda\u518d\u6392\u300d pre-generate reachability honesty (draft kept \u00b7 no spin-fail)",
+      "description": "As a new user who finished birth fields but am offline or on a flaky network, I want a calm \u300c\u9023\u7dda\u5f8c\u518d\u6392\u76e4\u300d moment that keeps my draft \u2014 so I don\u2019t watch a doomed spinner, lose trust, or restart capture when I could still reach first wow once connected.",
+      "acceptance": [
+        "Before starting NS-150 wait UI, check reachability / failed lightweight health ping; if offline, show honesty sheet instead of decorative spinner",
+        "Copy (\u7e41\u4e2d primary / EN secondary) e.g. \u300c\u73fe\u5728\u96e2\u7dda \u2014 \u9023\u7dda\u5f8c\u518d\u6392\u76e4\uff0c\u4f60\u7684\u51fa\u751f\u7d00\u9304\u5df2\u66ab\u5b58\u300d \u2014 no \u300c\u904b\u52e2\u6e9c\u8d70\u300d guilt",
+        "Primary: Retry (re-check then enter NS-150); Secondary: Edit (return to NS-178/capture); draft remains (NS-122)",
+        "Distinct from NS-223 (failure after generate started), NS-150 (online happy wait), NS-225 (Morning offline Stage-A), NS-196 (cache SLA)",
+        "Never invent / randomize a chart; never StoreKit or OS permission on this sheet",
+        "When connectivity returns while sheet is visible, offer gentle auto-enable Retry (optional) \u2014 never force without tap if user is editing",
+        "Analytics (NS-50): onboarding_pregen_offline_shown, onboarding_pregen_retry, onboarding_pregen_edit, onboarding_pregen_success_after_retry",
+        "QA: Airplane Mode at submit \u2192 honesty sheet; go online \u2192 Retry \u2192 NS-150 \u2192 wow; VoiceOver; Reduce Motion"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-178",
+        "NS-122",
+        "NS-150",
+        "NS-223",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/40b7161f126181f48be5cf30e5179b99",
       "status": "not_started"
     }
   ]

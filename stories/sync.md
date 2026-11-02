@@ -1,3 +1,25 @@
+## 2026-11-02T16:05Z — Daily sync (NS-97 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-97](https://app.notion.com/p/3c37161f126181508e0de60fa499eff8) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-97 page last edited:** 2026-08-21T16:04:33.881Z (unchanged)
+- **NS-97 AC vs backlog:** identical — no AC text updates required
+  - Trigger once after first 「今日已讀」 while NS-66 evening OFF; never mid-read; skip if already enabled
+  - Calm sheet: 「今晚想輕輕回顧嗎？」 + ≤1 sentence + 「開啟今晚回顧」 / 「不用了」
+  - Accept → NS-66 ON + optional hour outside quiet hours; no OS permission dialog
+  - Decline → no guilt; at most one auto-retry ≥7 days later
+  - Evening cold-open (19–22) lands Daily/wind-down when enabled; deep links still win
+  - Evening notification stays NS-66 opt-in + NS-61 daily cap
+  - 繁中/EN reflective copy; ban sleep-anxiety / skip-guilt
+  - Analytics: `evening_soft_enable_shown`, `evening_soft_enable_accept`, `evening_soft_enable_decline`, `evening_cold_open`
+- **Dependencies:** NS-66 ✅, NS-78 ✅, NS-61 ✅, NS-77 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-236**, **NS-237** appended
+- **Current story:** NS-97
+- **Notion status:** NS-97 → In progress
+- **Inferred files:** EveningSoftEnable model + sheet; DailyHomeView post-ritual wire; ColdOpenDaypartPolicy evening branch; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+
 ## 2026-10-30T16:05Z — Daily sync (NS-94 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-94](https://app.notion.com/p/3c17161f12618116bda4f8bbcd1c141e) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

@@ -60,7 +60,7 @@ final class ColdOpenDaypartTests: XCTestCase {
         XCTAssertEqual(store.selectedTab, .daily)
     }
 
-    // MARK: - AC: outside morning do not override last tab
+    // MARK: - AC: outside morning do not override last tab (evening OFF)
 
     func testOutsideMorningKeepsLastSelectedTab() {
         let store = AppNavigationStore(defaults: defaults)
@@ -69,18 +69,76 @@ final class ColdOpenDaypartTests: XCTestCase {
         let landed = ColdOpenDaypartPolicy.applyIfNeeded(
             to: store,
             date: date(hour: 15),
-            preferDaily: true
+            preferDaily: true,
+            eveningEnabled: false
         )
         XCTAssertFalse(landed)
         XCTAssertEqual(store.selectedTab, .explore)
 
+        // Evening clock without NS-66 opt-in must not override last tab (NS-77).
         let evening = ColdOpenDaypartPolicy.applyIfNeeded(
             to: store,
             date: date(hour: 21),
-            preferDaily: true
+            preferDaily: true,
+            eveningEnabled: false
         )
         XCTAssertFalse(evening)
         XCTAssertEqual(store.selectedTab, .explore)
+    }
+
+    // MARK: - AC (NS-97): evening opt-in lands Daily; deep links still win
+
+    func testEveningWindowDefaultsNineteenToTwentyOne() {
+        XCTAssertEqual(ColdOpenDaypartPolicy.eveningStartHour, 19)
+        XCTAssertEqual(ColdOpenDaypartPolicy.eveningEndHour, 22)
+        XCTAssertTrue(ColdOpenDaypartPolicy.isEveningWindow(date: date(hour: 19)))
+        XCTAssertTrue(ColdOpenDaypartPolicy.isEveningWindow(date: date(hour: 21)))
+        XCTAssertFalse(ColdOpenDaypartPolicy.isEveningWindow(date: date(hour: 18)))
+        XCTAssertFalse(ColdOpenDaypartPolicy.isEveningWindow(date: date(hour: 22)))
+    }
+
+    func testEveningOpenLandsOnDailyWhenWindDownEnabled() {
+        let store = AppNavigationStore(defaults: defaults)
+        store.selectedTab = .explore
+
+        let kind = ColdOpenDaypartPolicy.applyDetailed(
+            to: store,
+            date: date(hour: 20),
+            preferDaily: true,
+            eveningEnabled: true
+        )
+        XCTAssertEqual(kind, .evening)
+        XCTAssertEqual(store.selectedTab, .daily)
+    }
+
+    func testExternalDestinationWinsOverEveningLand() {
+        let store = AppNavigationStore(defaults: defaults)
+        store.selectedTab = .charts
+        XCTAssertTrue(store.open(url: URL(string: "northstar://tab/profile")!))
+        XCTAssertEqual(store.selectedTab, .profile)
+
+        let kind = ColdOpenDaypartPolicy.applyDetailed(
+            to: store,
+            date: date(hour: 20),
+            preferDaily: true,
+            eveningEnabled: true
+        )
+        XCTAssertNil(kind, "Deep-link destination must win over evening daypart")
+        XCTAssertEqual(store.selectedTab, .profile)
+    }
+
+    func testMorningTakesPrecedenceOverEveningWhenBothEligible() {
+        // Hour 8 is morning-only; eveningEnabled should not change morning kind.
+        let store = AppNavigationStore(defaults: defaults)
+        store.selectedTab = .charts
+        let kind = ColdOpenDaypartPolicy.applyDetailed(
+            to: store,
+            date: date(hour: 8),
+            preferDaily: true,
+            eveningEnabled: true
+        )
+        XCTAssertEqual(kind, .morning)
+        XCTAssertEqual(store.selectedTab, .daily)
     }
 
     // MARK: - AC: deep link / widget / notification win
@@ -181,8 +239,9 @@ final class ColdOpenDaypartTests: XCTestCase {
             encoding: .utf8
         )
         XCTAssertTrue(rootView.contains("applyColdOpenDaypartIfNeeded"))
-        XCTAssertTrue(rootView.contains("ColdOpenDaypartPolicy.applyIfNeeded"))
+        XCTAssertTrue(rootView.contains("ColdOpenDaypartPolicy.applyDetailed"))
         XCTAssertTrue(rootView.contains("trackColdOpenLandedDaily"))
+        XCTAssertTrue(rootView.contains("trackEveningColdOpen"))
 
         let profile = try String(
             contentsOf: root.appendingPathComponent("NorthStar/Views/ProfileView.swift"),
@@ -193,18 +252,20 @@ final class ColdOpenDaypartTests: XCTestCase {
     }
 
     func testLandingTabDecisionTable() {
-        XCTAssertEqual(
-            ColdOpenDaypartPolicy.landingTab(
-                date: date(hour: 8),
-                preferDaily: true,
-                hasExternalDestination: false
-            ),
-            .daily
+        let morning = ColdOpenDaypartPolicy.landingTab(
+            date: date(hour: 8),
+            preferDaily: true,
+            eveningEnabled: false,
+            hasExternalDestination: false
         )
+        XCTAssertEqual(morning?.0, .daily)
+        XCTAssertEqual(morning?.1, .morning)
+
         XCTAssertNil(
             ColdOpenDaypartPolicy.landingTab(
                 date: date(hour: 8),
                 preferDaily: true,
+                eveningEnabled: false,
                 hasExternalDestination: true
             )
         )
@@ -212,6 +273,7 @@ final class ColdOpenDaypartTests: XCTestCase {
             ColdOpenDaypartPolicy.landingTab(
                 date: date(hour: 16),
                 preferDaily: true,
+                eveningEnabled: false,
                 hasExternalDestination: false
             )
         )
@@ -219,8 +281,29 @@ final class ColdOpenDaypartTests: XCTestCase {
             ColdOpenDaypartPolicy.landingTab(
                 date: date(hour: 8),
                 preferDaily: false,
+                eveningEnabled: false,
                 hasExternalDestination: false
             )
         )
+
+        let evening = ColdOpenDaypartPolicy.landingTab(
+            date: date(hour: 20),
+            preferDaily: false,
+            eveningEnabled: true,
+            hasExternalDestination: false
+        )
+        XCTAssertEqual(evening?.0, .daily)
+        XCTAssertEqual(evening?.1, .evening)
+    }
+
+    func testEveningColdOpenAnalytics() {
+        XCTAssertEqual(ColdOpenDaypartPolicy.eveningAnalyticsEventName, "evening_cold_open")
+        XCTAssertEqual(AnalyticsEvent.eveningColdOpen.rawValue, "evening_cold_open")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningColdOpen))
+
+        AnalyticsService.shared.trackEveningColdOpen(daypart: "evening", viaNotification: false)
+        XCTAssertEqual(memory.count(of: .eveningColdOpen), 1)
+        XCTAssertEqual(memory.events.first?.properties["daypart"], "evening")
+        XCTAssertEqual(memory.events.first?.properties["via_notification"], "false")
     }
 }
