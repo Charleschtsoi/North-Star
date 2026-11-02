@@ -520,3 +520,9 @@
 - Branch: feat/NS-96 → merged to main (PR #97)
 - Files: WidgetInstallEducation.swift, WidgetInstallEducationSheet.swift, DailyHomeView.swift, AnalyticsEvent/Service, WidgetInstallEducationTests.swift, backend/tests/test_widget_install_education_ns96.py, stories sync/backlog
 - Notes: One-time calm sheet after 「今日已讀」; skip Pause + active WidgetKit config; Lock/Home optional teaser; analytics widget_edu_* (+ optional widget_installed once). Synced NS-234/235. **6** Linux smoke tests green. Next → NS-97.
+
+## NS-97: Retention — evening soft-enable after 「今日已讀」
+- Completed: 2026-11-02T16:09:00Z
+- Branch: feat/NS-97 → merged to main (PR #98)
+- Files: EveningSoftEnable.swift, EveningSoftEnableSheet.swift, DailyHomeView.swift, ColdOpenDaypartPolicy.swift, RootView.swift, AnalyticsEvent/Service, EveningSoftEnableTests.swift, ColdOpenDaypartTests/AnalyticsTests updates, test_evening_soft_enable_ns97.py, test_cold_open_daypart_ns77.py, stories sync/backlog
+- Notes: Soft invite after 「今日已讀」 while NS-66 evening OFF; accept enables wind-down + hour picker (no OS permission); one retry ≥7d after decline; evening cold-open (19–22) lands Daily when opted in; analytics evening_soft_enable_* / evening_cold_open. Synced NS-236/237. **7** NS-97 Linux smoke tests green (+14 NS-77/96 still green). Next → NS-98.
