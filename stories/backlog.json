@@ -3304,7 +3304,16 @@
         "NS-50",
         "NS-62"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/SameDayReopenGlance.swift",
+        "ios/NorthStar/Views/SameDayReopenGlanceView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/SameDayReopenGlanceTests.swift",
+        "backend/tests/test_same_day_reopen_glance_ns98.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3313,7 +3322,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c47161f1261814d98d9d485a0cc1b8b",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-99",
@@ -7646,6 +7655,137 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/40b7161f126181f48be5cf30e5179b99",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-238",
+      "title": "Morning \u2014 \u300c\u7701\u96fb\u4e5f\u898b\u53e5\u300d Low Power Mode quiet first-open (cache-first \u00b7 no guilt)",
+      "description": "As someone who opens \u5317\u8fb0 on a low-battery morning with Low Power Mode on, I want today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d to appear immediately from cache/local path \u2014 without decorative ink delays, discretionary network waits, or \u201c\u96fb\u6c60\u4e0d\u5920\u770b\u904b\u52e2\u201d guilt \u2014 so the ritual still fits a tired, power-saving start.",
+      "acceptance": [
+        "When ProcessInfo.processInfo.isLowPowerModeEnabled == true, morning unread first paint skips ink-wash dissolve / \u592a\u6975 spinner / star shimmer that delay Stage-A (may share helper with NS-211; LPM is a separate trigger)",
+        "Stage-A sentence + identity remain visible per NS-99 / NS-196 \u2014 LPM must never block or postpone content availability",
+        "First-paint path priority under LPM: warm same-day cache \u2192 else NS-225 offline engine if no network / discretionary pause \u2192 else calm skeleton; do not spin waiting on discretionary dual-core AI polish before Stage-A",
+        "Optional soft background upgrade to full dual-core line only after Stage-A is on screen (or after LPM ends); if ritual already complete, do not reshuffle (NS-201)",
+        "Chart Home MorningRitualCTA ready state: static/cross-fade \u2264150ms under LPM",
+        "Ban copy/UX: \u300c\u96fb\u6c60\u4e0d\u8db3\u7121\u6cd5\u986f\u793a\u904b\u52e2\u300d, fear FOMO about cloud fate while LPM on, paywall before sentence, \u201cturn off Low Power for full fortune\u201d",
+        "Observe NSProcessInfoPowerStateDidChange / equivalent so leaving LPM can resume normal motion + deferred refresh without restarting Stage-A settle",
+        "Analytics: morning_low_power_quiet_open=true (NS-50); no content payloads",
+        "UI/unit test: LPM on + warm cache \u2192 Stage-A \u22643s with zero long-running decorative animation tokens"
+      ],
+      "depends_on": [
+        "NS-211",
+        "NS-196",
+        "NS-225",
+        "NS-99",
+        "NS-201",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40c7161f1261817caa6ade353b294a80",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-239",
+      "title": "Morning \u2014 \u300c\u9577\u6309\u898b\u4eca\u65e5\u300d Home Screen Quick Action \u2192 Daily Stage-A (pull \u00b7 finite)",
+      "description": "As someone who long-presses the \u5317\u8fb0 icon on the Home Screen before fully waking, I want a single Quick Action \u300c\u4eca\u65e5\u4e00\u53e5\u300d that opens straight to today\u2019s Stage-A \u2014 same sentence I would see from in-app Home \u2014 so the morning ritual starts from the OS Home without hunting tabs.",
+      "acceptance": [
+        "Ship one static Quick Action (\u7e41\u4e2d title \u300c\u4eca\u65e5\u4e00\u53e5\u300d, English secondary \u201cToday\u2019s line\u201d) \u2014 type stable e.g. com.beichen.northstar.todayLine",
+        "Cold launch: capture connectionOptions.shortcutItem and route after hydrate; warm launch: windowScene(_:performActionFor:) \u2014 both paths share one router",
+        "Success path opens Daily for today\u2019s day-key at Stage-A (unread) or NS-98 glance (complete) \u2014 never bare last-tab root when Daily exists",
+        "Stage-A string equals in-app Home/Daily for that day-key (align NS-210); no cliffhanger \u201c\u6253\u958b\u624d\u77e5\u9053\u2026\u201d",
+        "If natal/Daily not ready (pre-onboarding), route to existing onboarding/setup \u2014 never invent a fake fortune",
+        "Ban: Quick Action to \u5408\u76e4 / Explore feed / paywall; streak meters on the menu title; more than one engagement Quick Action in Phase 2 (keep the menu calm)",
+        "Analytics: morning_quick_action_open with launch = cold | warm (NS-50); no content payloads",
+        "UI test: shortcut type \u2192 asserted Daily Stage-A destination + day-key"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-77",
+        "NS-210",
+        "NS-98",
+        "NS-113"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40c7161f126181d49a58fac67f531ee5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-240",
+      "title": "Push \u2014 \u300c\u7cfb\u7d71\u53ef\u8abf\u63d0\u9192\u300d providesAppNotificationSettings \u2192 Profile Notifications (Instant Tuning \u00b7 kind)",
+      "description": "As someone managing \u5317\u8fb0 from iOS Instant Tuning or Settings \u2192 Notifications, I want \u300c\u5317\u8fb0\u901a\u77e5\u8a2d\u5b9a\u300d to open the in-app Profile \u2192 Notifications screen \u2014 so I can keep \u300c\u4eca\u65e5\u4e00\u53e5\u300d while adjusting \u6668\u9593/\u665a\u9593 / quiet hours, instead of muting the whole app.",
+      "acceptance": [
+        "Authorization requests include .providesAppNotificationSettings alongside alert/sound/badge (and provisional when NS-129 path applies) \u2014 no second cold OS dialog",
+        "UNUserNotificationCenterDelegate.userNotificationCenter(_:openSettingsFor:) routes to Profile \u2192 Notifications (exact screen that hosts NS-115 / quiet hours)",
+        "Works from Instant Tuning on a delivered ritual notification and from Settings \u2192 \u5317\u8fb0 \u2192 Notifications \u2192 App Notification Settings",
+        "Deep-link never opens soft-ask, StoreKit/paywall, friends invite, or cold OS Allow again",
+        "If Profile Notifications UI not ready yet, open Profile with a calm \u300c\u901a\u77e5\u300d anchor \u2014 never a blank Home",
+        "Analytics (NS-50): push_os_open_app_notification_settings (source: instant_tuning | system_settings); no PII",
+        "QA: \u7e41\u4e2d primary / EN secondary; VoiceOver lands on Notifications heading; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-37",
+        "NS-115",
+        "NS-61",
+        "NS-66",
+        "NS-86",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/40d7161f12618146bb17e133d6f8094e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-241",
+      "title": "Push \u2014 \u300c\u9396\u5c4f\u85cf\u53e5\u300d hiddenPreviewsBodyPlaceholder (When Unlocked privacy \u00b7 calm)",
+      "description": "As someone who keeps \u300c\u4eca\u65e5\u4e00\u53e5\u300d on but uses Show Previews \u2192 When Unlocked (or Never), I want the lock-screen placeholder to be a calm generic line \u2014 so bystanders don't see my \u65e5\u4e3b\u00b7\u547d\u5bae identity or personal guidance before I unlock.",
+      "acceptance": [
+        "Ritual notification category registers hiddenPreviewsBodyPlaceholder with approved \u7e41\u4e2d primary + EN secondary strings (product-owned constants)",
+        "Placeholder contains no \u65e5\u4e3b / \u547d\u5bae / Stage-A / scores / \u5b9c\u5fcc / friend names",
+        "Placeholder bans cliffhanger FOMO (\u300c\u6253\u958b\u624d\u77e5\u9053\u2026\u300d), fear, illness/death, financial guarantees, upsell",
+        "With Show Previews = Always, visible title/body still follow NS-185 + NS-101 (this story does not weaken unlocked continuity)",
+        "Same category used by NS-184 Done / NS-143 snooze inherits the placeholder \u2014 one category registration, no duplicate categories",
+        "Analytics optional: none required beyond existing push send; if added, no PII / no preview text logged",
+        "QA checklist: locked device + When Unlocked + Never + Always; Dynamic Type; VoiceOver reads placeholder when redacted"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-184",
+        "NS-143",
+        "NS-185",
+        "NS-101",
+        "NS-157"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40d7161f1261813da1c4ee81c83629f2",
       "status": "not_started"
     }
   ]

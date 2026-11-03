@@ -1361,3 +1361,20 @@
 - **Current story:** NS-96 (deps NS-62/78/63/70/50 all ✅)
 - **Notion status:** NS-96 → In progress
 - **Inferred files:** WidgetInstallEducation model + sheet; DailyHomeView wire after ritual; analytics; XCTest + Linux smoke
+
+## 2026-11-03T16:05Z — Daily sync (NS-98 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-98](https://app.notion.com/p/3c47161f1261814d98d9d485a0cc1b8b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-98 page last edited:** 2026-08-22T16:03:43.405Z (unchanged)
+- **NS-98 AC vs backlog:** identical — no AC text updates required
+  - Same-day re-open after `morning_ritual_complete` → 「已收到」 glance (not unread stack)
+  - Identity + one-line takeaway + soft copy; 「展開今日」 only; no auto-expand
+  - No streak / finish-guilt / missed badges / paywall
+  - Deep-link section still expands; after dismiss → glance if complete
+  - Midnight clears via NS-78 day key; analytics `same_day_reopen_glance` + `expanded`
+  - Offline cached takeaway when available
+- **New stories in Notion not in backlog:** **NS-238**, **NS-239**, **NS-240**, **NS-241** appended
+- **Current story:** NS-98 (deps NS-78/77/32/74/63/50/62 all ✅)
+- **Notion status:** NS-98 → In progress
+- **Inferred files:** SameDayReopenGlance model + view; DailyHomeView wire; AppNavigationStore section deep-link; analytics; XCTest + Linux smoke

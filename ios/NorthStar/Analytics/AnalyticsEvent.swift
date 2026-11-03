@@ -144,6 +144,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case eveningSoftEnableDecline = "evening_soft_enable_decline"
     /// Cold/warm open landed on Daily in evening wind-down window (NS-97).
     case eveningColdOpen = "evening_cold_open"
+    /// Same-day re-open 「已收到」 glance shown or expanded (NS-98).
+    case sameDayReopenGlance = "same_day_reopen_glance"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -233,6 +235,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .eveningSoftEnableAccept: return "接受晚間收心軟開啟"
         case .eveningSoftEnableDecline: return "婉拒晚間收心軟開啟"
         case .eveningColdOpen: return "晚間開啟落在每日"
+        case .sameDayReopenGlance: return "同日再開已收到一瞥"
         }
     }
 }
