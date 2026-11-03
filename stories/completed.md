@@ -526,3 +526,9 @@
 - Branch: feat/NS-97 → merged to main (PR #98)
 - Files: EveningSoftEnable.swift, EveningSoftEnableSheet.swift, DailyHomeView.swift, ColdOpenDaypartPolicy.swift, RootView.swift, AnalyticsEvent/Service, EveningSoftEnableTests.swift, ColdOpenDaypartTests/AnalyticsTests updates, test_evening_soft_enable_ns97.py, test_cold_open_daypart_ns77.py, stories sync/backlog
 - Notes: Soft invite after 「今日已讀」 while NS-66 evening OFF; accept enables wind-down + hour picker (no OS permission); one retry ≥7d after decline; evening cold-open (19–22) lands Daily when opted in; analytics evening_soft_enable_* / evening_cold_open. Synced NS-236/237. **7** NS-97 Linux smoke tests green (+14 NS-77/96 still green). Next → NS-98.
+
+## NS-98: Morning — same-day re-open 「已收到」 calm glance
+- Completed: 2026-11-03T16:10:41Z
+- Branch: feat/NS-98 → merged to main (PR #99)
+- Files: ios/NorthStar/Models/SameDayReopenGlance.swift, ios/NorthStar/Views/SameDayReopenGlanceView.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Navigation/AppNavigationStore.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/SameDayReopenGlanceTests.swift, backend/tests/test_same_day_reopen_glance_ns98.py, stories/backlog.json, stories/sync.md
+- Notes: After NS-78 「今日已讀」, same-local-day Daily opens show identity + takeaway 「已收到」 glance with 「展開今日」; section deep-links force expand; midnight day-key reset via NS-78; analytics `same_day_reopen_glance` + `expanded`; offline takeaway cache. Linux smoke 7 green (+ NS-77/96/97 still green). Synced NS-238…241.
