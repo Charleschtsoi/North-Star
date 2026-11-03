@@ -27,10 +27,25 @@ struct DailyHomeView: View {
     @State private var eveningSoftHour = PushCadenceSettings.eveningHour
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
+    /// NS-98 — user tapped 「展開今日」 (session); reset on fresh Daily open without section.
+    @State private var dailyExpandedFromGlance = false
+    /// NS-98 — deep-link / notification forced a specific Daily section (skip glance).
+    @State private var forcedSectionActive = false
+    /// NS-98 — fire glance analytics once per collapsed presentation.
+    @State private var glanceShownAnalyticsFired = false
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
+
+    /// NS-98 — prefer calm 「已收到」 glance when ritual is complete for local day.
+    private var prefersSameDayGlance: Bool {
+        SameDayReopenGlance.shouldPresent(
+            ritualComplete: ritualComplete,
+            userExpanded: dailyExpandedFromGlance,
+            forcedSectionDeepLink: forcedSectionActive
+        )
+    }
 
     var body: some View {
         NavigationStack {
@@ -41,48 +56,56 @@ struct DailyHomeView: View {
                         profile: profile,
                         cachedChart: environment.chart
                     )
-                    ScrollView(showsIndicators: false) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            topBar(profile, guidance: guidance)
-                            // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
-                            IdentityGreetingView(
-                                model: IdentityGreetingModel.resolve(
-                                    identity: dualIdentity(for: profile)
-                                ),
-                                animateOnAppear: false
-                            )
-                            .padding(.top, 18)
-                            .opacity(appear ? 1 : 0)
-                            .offset(y: appear ? 0 : 6)
-                            .accessibilityIdentifier("identityGreeting.surface.daily")
-                            .onAppear { identityVisible = true }
-                            hero(guidance)
-                                .padding(.top, 28)
-                                .onAppear { primaryInsightSeen = !guidance.headline.isEmpty }
-                            ziweiTransit(guidance)
-                                .padding(.top, 24)
-                            // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
-                            dailyLessonSection(guidance)
-                                .padding(.top, 28)
-                            // NS-66 — optional evening wind-down (Profile toggle, default OFF).
-                            if PushCadenceSettings.eveningWindDownEnabled {
-                                eveningWindDownSection(guidance, profile: profile)
+                    if prefersSameDayGlance {
+                        sameDayGlanceContent(profile: profile, guidance: guidance)
+                    } else {
+                        ScrollView(showsIndicators: false) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                if ritualComplete && (dailyExpandedFromGlance || forcedSectionActive) {
+                                    sameDayCollapseBar
+                                        .padding(.bottom, 8)
+                                }
+                                topBar(profile, guidance: guidance)
+                                // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
+                                IdentityGreetingView(
+                                    model: IdentityGreetingModel.resolve(
+                                        identity: dualIdentity(for: profile)
+                                    ),
+                                    animateOnAppear: false
+                                )
+                                .padding(.top, 18)
+                                .opacity(appear ? 1 : 0)
+                                .offset(y: appear ? 0 : 6)
+                                .accessibilityIdentifier("identityGreeting.surface.daily")
+                                .onAppear { identityVisible = true }
+                                hero(guidance)
                                     .padding(.top, 28)
+                                    .onAppear { primaryInsightSeen = !guidance.headline.isEmpty }
+                                ziweiTransit(guidance)
+                                    .padding(.top, 24)
+                                // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
+                                dailyLessonSection(guidance)
+                                    .padding(.top, 28)
+                                // NS-66 — optional evening wind-down (Profile toggle, default OFF).
+                                if PushCadenceSettings.eveningWindDownEnabled {
+                                    eveningWindDownSection(guidance, profile: profile)
+                                        .padding(.top, 28)
+                                }
+                                // NS-88 — scores as weather / agency (not casino meters).
+                                weatherScores(guidance)
+                                    .padding(.top, 36)
+                                yiJi(guidance)
+                                    .padding(.top, 32)
+                                shareSection(profile, guidance: guidance)
+                                    .padding(.top, 28)
+                                // NS-78 — finite 「今日已讀」 complete (replaces streak check-in chrome).
+                                morningRitualCompleteSection(guidance)
+                                    .padding(.top, 36)
+                                    .padding(.bottom, 48)
                             }
-                            // NS-88 — scores as weather / agency (not casino meters).
-                            weatherScores(guidance)
-                                .padding(.top, 36)
-                            yiJi(guidance)
-                                .padding(.top, 32)
-                            shareSection(profile, guidance: guidance)
-                                .padding(.top, 28)
-                            // NS-78 — finite 「今日已讀」 complete (replaces streak check-in chrome).
-                            morningRitualCompleteSection(guidance)
-                                .padding(.top, 36)
-                                .padding(.bottom, 48)
+                            .padding(.horizontal, 22)
+                            .padding(.top, 12)
                         }
-                        .padding(.horizontal, 22)
-                        .padding(.top, 12)
                     }
                 }
             }
@@ -102,6 +125,7 @@ struct DailyHomeView: View {
                 }
                 ritualComplete = MorningRitualStore.isComplete()
                 MorningRitualStore.markSessionStarted()
+                applySameDayReopenRouting()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
                 AnalyticsService.shared.trackDailyOpen(source: "tab")
                 // NS-65 — persist local day of daily_open for quiet-period detection.
@@ -116,6 +140,11 @@ struct DailyHomeView: View {
                         profile: profile,
                         cachedChart: environment.chart
                     )
+                    // Offline cache for NS-98 glance takeaway.
+                    SameDayReopenGlance.cacheTakeaway(
+                        guidance.headline,
+                        dayKey: SameDayReopenGlance.dayKey()
+                    )
                     WidgetDailyPublisher.publish(
                         guidance: guidance,
                         identity: identityChip(profile, guidance: guidance),
@@ -126,9 +155,15 @@ struct DailyHomeView: View {
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
                 Task { await considerSoftAskAfterFirstValue() }
                 // NS-96 / NS-97 — if 「今日已讀」 already done, maybe offer soft surfaces once.
-                if ritualComplete {
+                // Skip soft sheets while the NS-98 glance is the primary surface.
+                if ritualComplete, !prefersSameDayGlance {
                     Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
                 }
+            }
+            .onChange(of: navigation.selectedTab) { _, tab in
+                guard tab == .daily else { return }
+                ritualComplete = MorningRitualStore.isComplete()
+                applySameDayReopenRouting()
             }
             .sheet(isPresented: $showSoftAsk) {
                 NotificationSoftAskSheet(
@@ -749,6 +784,84 @@ struct DailyHomeView: View {
             natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
             profile: profile
         )
+    }
+
+    // MARK: - NS-98 same-day 「已收到」 glance
+
+    /// Compact glance when ritual is complete for the local day (no unread restart).
+    @ViewBuilder
+    private func sameDayGlanceContent(
+        profile: LocalUserProfile,
+        guidance: DailyGuidance
+    ) -> some View {
+        let day = SameDayReopenGlance.dayKey()
+        let takeaway = SameDayReopenGlance.resolveTakeaway(
+            liveHeadline: guidance.headline,
+            dayKey: day
+        )
+        let identity = dualIdentity(for: profile)?.summary
+        SameDayReopenGlanceView(
+            identityLine: identity,
+            takeaway: takeaway,
+            language: preferences.language,
+            reduceMotion: accessibilityReduceMotion,
+            onExpand: { expandSameDayGlance() }
+        )
+        .opacity(appear ? 1 : 0)
+        .onAppear { trackSameDayGlanceShownIfNeeded() }
+    }
+
+    /// Quiet return to glance after intentional expand or section deep-link.
+    private var sameDayCollapseBar: some View {
+        let copy = SameDayReopenGlanceCopy.resolve(language: preferences.language)
+        return Button(action: collapseSameDayGlance) {
+            Text(copy.collapseCTA)
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarGold.opacity(0.95))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("sameDayGlance.collapseCTA")
+        .accessibilityLabel(SameDayReopenGlanceCopy.collapseEn)
+    }
+
+    /// Consume section deep-link or reset to glance-first on fresh Daily open.
+    private func applySameDayReopenRouting() {
+        if let _ = navigation.consumePendingDailySection() {
+            forcedSectionActive = true
+            dailyExpandedFromGlance = true
+            glanceShownAnalyticsFired = false
+            return
+        }
+        // Cold/warm open without a forced section → glance first when complete.
+        forcedSectionActive = false
+        dailyExpandedFromGlance = false
+        glanceShownAnalyticsFired = false
+    }
+
+    private func trackSameDayGlanceShownIfNeeded() {
+        guard prefersSameDayGlance, !glanceShownAnalyticsFired else { return }
+        glanceShownAnalyticsFired = true
+        AnalyticsService.shared.trackSameDayReopenGlance(expanded: false)
+    }
+
+    private func expandSameDayGlance() {
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.35)) {
+            dailyExpandedFromGlance = true
+            forcedSectionActive = false
+        }
+        AnalyticsService.shared.trackSameDayReopenGlance(expanded: true)
+        // Soft surfaces may still run after intentional expand (not mid-glance).
+        Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
+    }
+
+    private func collapseSameDayGlance() {
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.3)) {
+            dailyExpandedFromGlance = false
+            forcedSectionActive = false
+            glanceShownAnalyticsFired = false
+        }
     }
 
     /// NS-78 — mark morning ritual complete via explicit 「今日已讀」 (or check-in path).

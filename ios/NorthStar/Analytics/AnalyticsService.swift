@@ -643,6 +643,14 @@ final class AnalyticsService {
             "surface": "cold_open",
         ])
     }
+
+    /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
+    func trackSameDayReopenGlance(expanded: Bool) {
+        track(.sameDayReopenGlance, [
+            "expanded": expanded ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {

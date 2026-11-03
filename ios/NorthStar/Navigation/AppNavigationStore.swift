@@ -12,6 +12,12 @@ final class AppNavigationStore: ObservableObject {
         }
     }
 
+    /// Optional Daily section slug from `?section=` (NS-98 deep-link expand).
+    ///
+    /// When set, Daily skips the same-day 「已收到」 glance and shows full content
+    /// so notification / section destinations still land correctly.
+    @Published var pendingDailySection: String?
+
     /// Seconds to suppress NS-77 morning land after a deep-link / widget / notification open.
     static let externalDestinationSuppressionSeconds: TimeInterval = 3
 
@@ -28,13 +34,37 @@ final class AppNavigationStore: ObservableObject {
     /// Apply a deep-link URL; returns `true` when a tab was selected.
     ///
     /// Marks an external destination so NS-77 morning daypart land does not fight
-    /// notification / widget / universal-link routing.
+    /// notification / widget / universal-link routing. When the URL targets Daily
+    /// with a `section` query, stashes it for NS-98 forced expand.
     @discardableResult
     func open(url: URL) -> Bool {
         guard let tab = AppTab.from(url: url) else { return false }
         selectedTab = tab
+        if tab == .daily, let section = Self.dailySection(from: url) {
+            pendingDailySection = section
+        }
         noteExternalDestination()
         return true
+    }
+
+    /// Parse `section` query from a Daily deep-link URL (e.g. `?section=lesson`).
+    static func dailySection(from url: URL) -> String? {
+        guard AppTab.from(url: url) == .daily else { return nil }
+        guard let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else {
+            return nil
+        }
+        let raw = items.first(where: { $0.name == "section" })?.value?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let raw, !raw.isEmpty else { return nil }
+        return raw
+    }
+
+    /// Consume a pending Daily section deep-link (one-shot).
+    @discardableResult
+    func consumePendingDailySection() -> String? {
+        let value = pendingDailySection
+        pendingDailySection = nil
+        return value
     }
 
     /// Record that this activation arrived via deep link / notification / widget.
