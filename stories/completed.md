@@ -532,3 +532,10 @@
 - Branch: feat/NS-98 → merged to main (PR #99)
 - Files: ios/NorthStar/Models/SameDayReopenGlance.swift, ios/NorthStar/Views/SameDayReopenGlanceView.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Navigation/AppNavigationStore.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/SameDayReopenGlanceTests.swift, backend/tests/test_same_day_reopen_glance_ns98.py, stories/backlog.json, stories/sync.md
 - Notes: After NS-78 「今日已讀」, same-local-day Daily opens show identity + takeaway 「已收到」 glance with 「展開今日」; section deep-links force expand; midnight day-key reset via NS-78; analytics `same_day_reopen_glance` + `expanded`; offline takeaway cache. Linux smoke 7 green (+ NS-77/96/97 still green). Synced NS-238…241.
+
+## NS-99: Morning — first-viewport 「今日一句」 skim hierarchy
+- Completed: 2026-11-04T16:25:00Z
+- Branch: feat/NS-99 → merged to main (PR #100)
+- Files: ios/NorthStar/Models/MorningLead.swift, Views/MorningLeadView.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, MorningLeadTests.swift, backend/tests/test_morning_lead_ns99.py, stories sync/backlog
+- Notes: Unread Daily first viewport = brand + 日主·命宮 + one dual-aware guidance sentence + ≤1-line support + 「八字 · 紫微」 peek + soft 「今日已讀」; scores/宜忌 below fold; calm skeleton; analytics daily_first_viewport_impression / dual_peek_tap / time_to_first_guidance_ms. **9** Linux smoke tests green (+ NS-77/78/95/98 still green). Next → NS-100.
+
