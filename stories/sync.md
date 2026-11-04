@@ -1,3 +1,24 @@
+## 2026-11-04T16:10Z — Daily sync (NS-99 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-99](https://app.notion.com/p/3c47161f126181bea70ecbaf19fb8a9a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-99 page last edited:** 2026-08-22T16:03:43.405Z (unchanged)
+- **NS-99 AC vs backlog:** identical — no AC text updates required
+  - Unread Daily first viewport: brand chrome + 日主·命宮 + one guidance sentence + ≤1-line support
+  - Scores (NS-88) / 宜忌 (NS-89) below first fold; no casino meters in hero
+  - Dual peek 「八字 · 紫微」 reveals two short clauses without leaving Daily
+  - Path to NS-78 「今日已讀」 obvious in skim
+  - Spec §4.2 agency tone; never 大凶/FOMO; never paywall-before-sentence
+  - Analytics: `daily_first_viewport_impression`, `dual_peek_tap`, `time_to_first_guidance_ms`
+  - Empty/loading: calm skeleton for identity + one line
+- **Dependencies:** NS-32 ✅, NS-74 ✅, NS-40 ✅, NS-75 ✅, NS-63 ✅, NS-88 ✅, NS-89 ✅, NS-78 ✅, NS-50 ✅, NS-95 ✅
+- **New stories in Notion not in backlog:** none (latest still NS-240/NS-241 from 2026-11-03)
+- **Current story:** NS-99
+- **Notion status:** NS-99 → In progress
+- **Inferred files:** MorningLead model + MorningLeadView; DailyHomeView hero skim + depthBelowFold; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+
 ## 2026-11-02T16:05Z — Daily sync (NS-97 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-97](https://app.notion.com/p/3c37161f126181508e0de60fa499eff8) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

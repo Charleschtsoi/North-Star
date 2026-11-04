@@ -651,6 +651,31 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-99 — unread Daily first-viewport skim painted (identity + 「今日一句」).
+    func trackDailyFirstViewportImpression(dualAware: Bool, isSkeleton: Bool) {
+        track(.dailyFirstViewportImpression, [
+            "dual_aware": dualAware ? "true" : "false",
+            "is_skeleton": isSkeleton ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-99 — quiet 「八字 · 紫微」 peek opened (counts toward dual engagement).
+    func trackDualPeekTap(source: String = "morning_lead") {
+        track(.dualPeekTap, [
+            "source": source,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-99 — time from Daily open until lead guidance is non-empty.
+    func trackTimeToFirstGuidanceMs(_ ms: Int) {
+        track(.timeToFirstGuidanceMs, [
+            "ms": String(max(0, ms)),
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {
