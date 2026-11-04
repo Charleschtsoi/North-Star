@@ -33,6 +33,10 @@ struct DailyHomeView: View {
     @State private var forcedSectionActive = false
     /// NS-98 — fire glance analytics once per collapsed presentation.
     @State private var glanceShownAnalyticsFired = false
+    /// NS-99 — fire first-viewport impression once per unread skim session.
+    @State private var firstViewportImpressionFired = false
+    /// NS-99 — wall-clock for `time_to_first_guidance_ms`.
+    @State private var dailyAppearAt: Date?
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
@@ -60,7 +64,9 @@ struct DailyHomeView: View {
                         sameDayGlanceContent(profile: profile, guidance: guidance)
                     } else {
                         ScrollView(showsIndicators: false) {
-                            VStack(alignment: .leading, spacing: 0) {
+                            // NS-99 — first viewport = brand + identity + 「今日一句」 skim;
+                            // scores / 宜忌 / depth start below the fold.
+                            LazyVStack(alignment: .leading, spacing: 0) {
                                 if ritualComplete && (dailyExpandedFromGlance || forcedSectionActive) {
                                     sameDayCollapseBar
                                         .padding(.bottom, 8)
@@ -78,30 +84,17 @@ struct DailyHomeView: View {
                                 .offset(y: appear ? 0 : 6)
                                 .accessibilityIdentifier("identityGreeting.surface.daily")
                                 .onAppear { identityVisible = true }
+
+                                // NS-99 — MorningLead owns unread first-viewport hierarchy
+                                // (`hero` keeps NS-77 first-paint ordering contract).
                                 hero(guidance)
                                     .padding(.top, 28)
-                                    .onAppear { primaryInsightSeen = !guidance.headline.isEmpty }
-                                ziweiTransit(guidance)
-                                    .padding(.top, 24)
-                                // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
-                                dailyLessonSection(guidance)
-                                    .padding(.top, 28)
-                                // NS-66 — optional evening wind-down (Profile toggle, default OFF).
-                                if PushCadenceSettings.eveningWindDownEnabled {
-                                    eveningWindDownSection(guidance, profile: profile)
-                                        .padding(.top, 28)
-                                }
-                                // NS-88 — scores as weather / agency (not casino meters).
-                                weatherScores(guidance)
-                                    .padding(.top, 36)
-                                yiJi(guidance)
-                                    .padding(.top, 32)
-                                shareSection(profile, guidance: guidance)
-                                    .padding(.top, 28)
-                                // NS-78 — finite 「今日已讀」 complete (replaces streak check-in chrome).
-                                morningRitualCompleteSection(guidance)
-                                    .padding(.top, 36)
-                                    .padding(.bottom, 48)
+                                    .onAppear {
+                                        primaryInsightSeen = !guidance.headline.isEmpty
+                                    }
+
+                                // —— Below first fold (optional depth) ——
+                                depthBelowFold(profile: profile, guidance: guidance)
                             }
                             .padding(.horizontal, 22)
                             .padding(.top, 12)
@@ -112,6 +105,8 @@ struct DailyHomeView: View {
             .navigationBarHidden(true)
             .onAppear {
                 shareServiceHolder.bind(apiClient: environment.apiClient)
+                dailyAppearAt = Date()
+                firstViewportImpressionFired = false
                 // Bridge same-day legacy check-in → NS-78 complete (no streak UI).
                 if DailyCheckInStore.hasCheckedIn(), !MorningRitualStore.isComplete() {
                     _ = MorningRitualStore.markComplete(
@@ -420,9 +415,91 @@ struct DailyHomeView: View {
         }
     }
 
+    /// NS-99 — first-viewport 「今日一句」 + dual peek + soft 「今日已讀」.
+    ///
+    /// Named `hero` so cold-open first-paint (NS-77) still finds identity above hero.
     private func hero(_ guidance: DailyGuidance) -> some View {
+        let ziwei = ziweiPeekLine(guidance)
+        let content = MorningLead.resolve(
+            guidance: guidance,
+            ziweiClause: ziwei,
+            language: preferences.language
+        )
+        let skimReady = identityVisible && !content.lead.isEmpty && !content.isSkeleton
+        return VStack(alignment: .leading, spacing: 16) {
+            // Unmarked prose stays readable without taps (NS-95); styles the skim lead.
+            if content.isSkeleton || guidance.headline.isEmpty {
+                EmptyView()
+            } else {
+                Text(guidance.headline)
+                    .font(NorthStarType.display(34))
+                    .foregroundStyle(Color.northStarParchment)
+                    .lineSpacing(5)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("daily.insight.headline")
+                    .accessibilityAddTraits(.isHeader)
+            }
+            MorningLeadView(
+                content: content,
+                language: preferences.language,
+                canMarkDone: skimReady || !guidance.headline.isEmpty,
+                ritualComplete: ritualComplete,
+                reduceMotion: accessibilityReduceMotion,
+                showsLead: false,
+                onDualPeek: {
+                    AnalyticsService.shared.trackDualPeekTap(source: "morning_lead")
+                },
+                onMarkDone: { performMorningRitualComplete(usedExplicitDone: true) },
+                onLeadAppeared: { _ in
+                    handleMorningLeadAppeared(content: content)
+                }
+            )
+        }
+        .accessibilityIdentifier("morningLead.hero")
+    }
+
+    /// Depth stack below first fold — body, chips, scores, 宜忌, ritual done banner.
+    @ViewBuilder
+    private func depthBelowFold(profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
+        // Longer body + focus + NS-95 chips (jargon depth, not hero).
+        insightDepth(guidance)
+            .padding(.top, 32)
+            .accessibilityIdentifier("morningLead.depthBelowFold")
+
+        ziweiTransit(guidance)
+            .padding(.top, 24)
+
+        // NS-64 — finite 「今日一識」 micro-lesson (干支 / 流日星).
+        dailyLessonSection(guidance)
+            .padding(.top, 28)
+
+        // NS-66 — optional evening wind-down (Profile toggle, default OFF).
+        if PushCadenceSettings.eveningWindDownEnabled {
+            eveningWindDownSection(guidance, profile: profile)
+                .padding(.top, 28)
+        }
+
+        // NS-88 — scores as weather / agency (not casino meters) — below fold.
+        weatherScores(guidance)
+            .padding(.top, 36)
+
+        // NS-89 — 宜忌 agency options — below fold.
+        yiJi(guidance)
+            .padding(.top, 32)
+
+        shareSection(profile, guidance: guidance)
+            .padding(.top, 28)
+
+        // NS-78 — done banner / scroll-path complete (lead owns unread CTA).
+        morningRitualCompleteSection(guidance)
+            .padding(.top, 36)
+            .padding(.bottom, 48)
+    }
+
+    /// Below-fold insight depth: full body, focus, term chips (NS-95 soft: expanded depth).
+    private func insightDepth(_ guidance: DailyGuidance) -> some View {
         let chips = DailyTermLibrary.chips(in: guidance)
-        return VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: 16) {
             if let dm = guidance.dayMasterLabelZh, let dayPillar = guidance.dayPillarLabel {
                 Text("\(dm)  ·  流日\(dayPillar)")
                     .font(NorthStarType.caption(12))
@@ -431,22 +508,12 @@ struct DailyHomeView: View {
                     .opacity(appear ? 1 : 0)
             }
 
-            // Unmarked prose stays readable without taps (NS-95).
-            Text(guidance.headline)
-                .font(NorthStarType.display(36))
-                .foregroundStyle(Color.northStarParchment)
-                .lineSpacing(6)
-                .opacity(appear ? 1 : 0)
-                .offset(y: appear ? 0 : 16)
-                .accessibilityIdentifier("daily.insight.headline")
-
             Text(guidance.body)
                 .font(NorthStarType.body(17))
                 .foregroundStyle(Color.northStarParchment.opacity(0.88))
                 .lineSpacing(6)
                 .fixedSize(horizontal: false, vertical: true)
                 .opacity(appear ? 1 : 0)
-                .offset(y: appear ? 0 : 10)
                 .accessibilityIdentifier("daily.insight.body")
 
             Text("今日焦點  ·  \(guidance.focus)")
@@ -455,7 +522,6 @@ struct DailyHomeView: View {
                 .tracking(1.5)
                 .opacity(appear ? 1 : 0)
 
-            // NS-95 — ≤3 jargon chips; no badge count chrome.
             DailyTermChipRow(
                 chips: chips,
                 language: preferences.language,
@@ -463,6 +529,34 @@ struct DailyHomeView: View {
             )
             .opacity(appear ? 1 : 0)
             .accessibilityIdentifier("daily.insight.termChips")
+        }
+    }
+
+    /// Short 紫微 clause for dual peek (reuses 流日 palace — no Chart navigation).
+    private func ziweiPeekLine(_ guidance: DailyGuidance) -> String? {
+        guard let chart = environment.chart,
+              let dayPillar = guidance.dayPillarLabel else {
+            return nil
+        }
+        let palace = liuriPalaceName(dayPillar: dayPillar, chart: chart)
+        return "今日流日入\(palace)"
+    }
+
+    /// NS-99 analytics when MorningLead paints on unread skim.
+    private func handleMorningLeadAppeared(content: MorningLead.Content) {
+        guard !prefersSameDayGlance else { return }
+        guard !firstViewportImpressionFired else { return }
+        firstViewportImpressionFired = true
+        AnalyticsService.shared.trackDailyFirstViewportImpression(
+            dualAware: content.isDualAware,
+            isSkeleton: content.isSkeleton
+        )
+        if !content.isSkeleton, !content.lead.isEmpty {
+            let ms: Int = {
+                guard let start = dailyAppearAt else { return 0 }
+                return max(0, Int(Date().timeIntervalSince(start) * 1000))
+            }()
+            AnalyticsService.shared.trackTimeToFirstGuidanceMs(ms)
         }
     }
 
@@ -732,6 +826,8 @@ struct DailyHomeView: View {
         }()
 
         return VStack(alignment: .leading, spacing: 12) {
+            // Unread CTA lives in MorningLead (NS-99 skim); footer keeps done banner
+            // + scroll-path mark-done for NS-78.
             MorningRitualCompleteFooter(
                 isComplete: ritualComplete,
                 canMarkDone: skimReady,
