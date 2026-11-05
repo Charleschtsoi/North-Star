@@ -1,5 +1,11 @@
 ## NS-89: Daily — 宜忌 as 「可選 / 緩一緩」 agency options
 
+## NS-100: Push — suppress morning nudge when Daily already done
+- Completed: 2026-11-05T16:08:24Z
+- Branch: feat/NS-100 → merged to main
+- Files: MorningPushSuppression.swift; DailyReminderScheduler; NorthStarApp willPresent; PushNotificationService + APIClient ritual-done; DailyHomeView wire; AnalyticsEvent/Service; push_cadence/dispatch/api/schemas; test_morning_push_suppress_ns100.py; MorningPushSuppressionTests.swift; stories sync/backlog
+- Notes: Ritual-done = daily_open OR 「今日已讀」. Cancel today's local morning only; POST /push/ritual-done for send-time skip; foreground banner suppress; evening independent; analytics push_morning_suppressed_already_done / foreground / sent. Synced NS-242–243. PR #101. **14** Linux smoke green (+ NS-34/61/70/87 still green). Notion NS-100 → Done. Next = NS-101.
+
 ## NS-92: Onboarding — first wow → 今日指引 handoff
 - Completed: 2026-10-28T16:09:54Z
 - Branch: feat/NS-92 → merged to main (PR #93)
