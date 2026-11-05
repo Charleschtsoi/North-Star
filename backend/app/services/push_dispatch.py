@@ -103,6 +103,9 @@ class PushTarget:
     morning_sent_on: str | None = None
     evening_sent_on: str | None = None
     opt_out_reason: str | None = None
+    # NS-100 — local civil day (yyyy-MM-dd) when ritual was reported done.
+    ritual_done_on: str | None = None
+    ritual_done_signal: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -157,6 +160,14 @@ class PushDeviceRepository(Protocol):
         self, device_id: UUID, local_day: str, *, slot: PushSlot = "morning"
     ) -> None: ...
 
+    def mark_ritual_done(
+        self,
+        *,
+        user_id: UUID,
+        day_key: str,
+        signal: str,
+    ) -> PushTarget | None: ...
+
 
 class MemoryPushDeviceRepository:
     """In-memory device store for unit tests / AUTH_PERSIST_DB=false."""
@@ -209,6 +220,8 @@ class MemoryPushDeviceRepository:
             morning_sent_on=existing.morning_sent_on if existing else None,
             evening_sent_on=existing.evening_sent_on if existing else None,
             opt_out_reason=existing.opt_out_reason if existing else None,
+            ritual_done_on=existing.ritual_done_on if existing else None,
+            ritual_done_signal=existing.ritual_done_signal if existing else None,
         )
         old_token = self._by_user.get(user_id)
         if old_token and old_token != apns_token:
@@ -313,6 +326,26 @@ class MemoryPushDeviceRepository:
                 self._by_token[token] = replace(target, **kwargs)
                 return
 
+    def mark_ritual_done(
+        self,
+        *,
+        user_id: UUID,
+        day_key: str,
+        signal: str,
+    ) -> PushTarget | None:
+        """Record ritual-done for ``day_key`` (NS-100 send-time eligibility)."""
+        token = self._by_user.get(user_id)
+        if not token:
+            return None
+        current = self._by_token[token]
+        updated = replace(
+            current,
+            ritual_done_on=day_key,
+            ritual_done_signal=signal,
+        )
+        self._by_token[token] = updated
+        return updated
+
 
 class ReadingLookup(Protocol):
     def get_reading(
@@ -383,6 +416,7 @@ def dispatch_timezone_pushes(
             quiet_start_hour=target.quiet_hours_start,
             quiet_end_hour=target.quiet_hours_end,
             morning_send_hour=target.morning_send_hour,
+            ritual_done_on=target.ritual_done_on,
         )
         # Hour filter: may_send_slot already checks per-user morning hour;
         # if caller passes a custom hour (NS-34 tests), also enforce it.
@@ -437,6 +471,12 @@ def dispatch_timezone_pushes(
         if result.ok:
             devices.mark_sent(target.device_id, day_key, slot=slot)
             sent += 1
+            if slot == "morning":
+                logger.info(
+                    "push_morning_sent user=%s date=%s",
+                    target.user_id,
+                    day_key,
+                )
         else:
             failed += 1
             errors.append(f"{target.device_id}:{result.detail}")

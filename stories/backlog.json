@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-04T16:25:00Z",
+  "synced_at": "2026-11-05T16:02:57Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3393,7 +3393,22 @@
         "NS-50",
         "NS-70"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningPushSuppression.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningPushSuppressionTests.swift",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/app/api/push.py",
+        "backend/app/schemas/push.py",
+        "backend/tests/test_morning_push_suppress_ns100.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3402,7 +3417,7 @@
         "SwiftUI"
       ],
       "notion_url": "https://app.notion.com/p/3c57161f126181c4869ed6673aa5eaa3",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-101",
@@ -7796,6 +7811,66 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/40d7161f1261813da1c4ee81c83629f2",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-242",
+      "title": "Daily \u2014 \u300c\u53bb\u5411\u5c0d\u53e5\u300d share sheet Copy=text \u00b7 image destinations keep card (UIActivityItemSource)",
+      "description": "As someone sharing today\u2019s guidance after skim, I want the system share sheet to give Copy / Messages / Mail the calm \u300c\u4eca\u65e5\u4e00\u53e5\u300d text contract, while image destinations (IG Stories, Save Image) still receive the Stories card \u2014 so I never paste a useless image blob when I meant to keep or send the words.",
+      "acceptance": [
+        "Share path uses a single UIActivityItemSource (or equivalent) wrapping today\u2019s payload \u2014 not a bare [UIImage] alone when text exists",
+        "activityType == .copyToPasteboard returns the exact NS-103 text contract (respect NS-228 identity toggle from preview)",
+        "Image / Stories destinations receive the rendered card (NS-46 / NS-131 / NS-214 geometry); text destinations do not receive score meters / \u5fcc lists",
+        "Messages / Mail get readable text (optional short subject / LPLinkMetadata title = first ~40 chars of sentence) \u2014 never empty when image fails",
+        "Cancel / incomplete share never mutates Daily; no \u201ccopy failed \u2014 try Instagram\u201d guilt",
+        "Ban list: no different fearbait copy for social vs private; no paywall URL in Copy text; no auto-hashtag spam",
+        "Analytics (NS-50): daily_share_dest_copy, daily_share_dest_image, daily_share_dest_other (no destination PII beyond activity-type bucket)",
+        "UI / unit tests: sheet with image+text \u2192 Copy pasteboard == text contract; image activity receives UIImage"
+      ],
+      "depends_on": [
+        "NS-103",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40e7161f1261818aadfedbbe1aa1acad",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-243",
+      "title": "Daily \u2014 \u300c\u5f80\u65e5\u4e00\u53e5\u300d optional On This Day soft glance (finite \u00b7 no streak guilt)",
+      "description": "As someone who finished today\u2019s finite Daily, I want an optional soft glance at one past \u300c\u4eca\u65e5\u4e00\u53e5\u300d from this calendar date (e.g. last week / last year) \u2014 so return visits feel like a calm life thread, not a streak counter or infinite archive feed.",
+      "acceptance": [
+        "Surface only after today\u2019s Stage-A is available and preferably after NS-172 terminus / \u300c\u4eca\u65e5\u5df2\u8b80\u300d \u2014 never replaces today\u2019s first-viewport lead (NS-99)",
+        "At most one past sentence per open; prefer same month-day prior year, else prior week same weekday \u2014 document priority; never a scrollable multi-year feed on Daily",
+        "Missing history: omit the module entirely (no \u201c\u958b\u59cb\u9023\u7e8c\u8a18\u9304\u624d\u770b\u5f97\u5230\u201d / streak tease)",
+        "Copy is reflective agency (past weather), never \u201c\u4f60\u90a3\u6642\u5931\u6557\u4e86\u201d / score deltas / \u5fcc fearbait",
+        "Dismiss / \u201c\u4eca\u65e5\u4e0d\u770b\u201d hides until next local day-key; no badge debt",
+        "Ban list: no streak restore, no \u201c\u88dc\u5beb\u6f0f\u6389\u7684\u65e5\u5b50\u201d, no infinite archive browser on Daily tab, no mid-ritual paywall to unlock history",
+        "Analytics (NS-50): daily_on_this_day_show, daily_on_this_day_dismiss, daily_on_this_day_open_past (optional deep-link to read-only past card); no PII in events",
+        "QA: \u7e41\u4e2d primary; VoiceOver reads date + sentence; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-172",
+        "NS-201",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40e7161f12618102ba10cd658f6ef4f7",
       "status": "not_started"
     }
   ]

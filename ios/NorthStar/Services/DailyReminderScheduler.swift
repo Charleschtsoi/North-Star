@@ -59,7 +59,16 @@ enum DailyReminderScheduler {
             PushNotificationService.registerForRemoteNotifications()
         }
 
-        let nextFire = nextMorning(hour: fireHour, minute: fireMinute)
+        // NS-100 — if ritual already done today, never re-queue today's morning;
+        // jump to tomorrow's morning while still allowing evening for today.
+        var nextFire = nextMorning(hour: fireHour, minute: fireMinute)
+        if MorningPushSuppression.isRitualDone(), dayKey(nextFire) == dayKey(.now) {
+            // Skip today's morning silently here; `cancelTodaysMorningIfRitualDone`
+            // owns the suppressed_already_done analytics when a pending existed.
+            if let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: nextFire) {
+                nextFire = tomorrow
+            }
+        }
         if !PushCadenceSettings.inQuietHours(date: nextFire) {
             let content = UNMutableNotificationContent()
             content.title = "\(Brand.appName) · 今天這一句"
@@ -83,8 +92,10 @@ enum DailyReminderScheduler {
             }
         }
 
+        // Evening is independent of morning suppress (NS-100) — still bookend today.
         if PushCadenceSettings.eveningWindDownEnabled {
-            await scheduleEveningWindDown(profile: profile, relativeTo: nextFire)
+            let eveningAnchor = Calendar.current.startOfDay(for: .now)
+            await scheduleEveningWindDown(profile: profile, relativeTo: eveningAnchor)
         }
     }
 
@@ -131,7 +142,111 @@ enum DailyReminderScheduler {
     /// requiring an app reinstall.
     static func refreshIfNeeded(profile: LocalUserProfile) async {
         guard isEnabled else { return }
+        // NS-100 — if ritual already done today, cancel today's morning only
+        // before a full refresh would re-schedule it.
+        let cancelled = await cancelTodaysMorningIfRitualDone(profile: profile)
+        if cancelled { return }
         await scheduleMorningReminder(profile: profile)
+    }
+
+    /// NS-100 — when ritual-done before today's pending morning fire, cancel
+    /// **only** that day's morning request (leave evening + future days).
+    ///
+    /// Returns `true` when today's morning pending was cancelled (and tomorrow
+    /// morning was re-queued when reminders remain enabled).
+    @discardableResult
+    static func cancelTodaysMorningIfRitualDone(
+        profile: LocalUserProfile,
+        now: Date = .now,
+        defaults: UserDefaults = .standard,
+        calendar: Calendar = .current
+    ) async -> Bool {
+        guard MorningPushSuppression.isRitualDone(
+            on: now,
+            defaults: defaults,
+            calendar: calendar
+        ) else { return false }
+
+        let today = dayKey(now)
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        guard let morning = pending.first(where: { $0.identifier == notificationID }) else {
+            return false
+        }
+        let pendingDay = (morning.content.userInfo["northstar_day"] as? String) ?? ""
+        guard pendingDay == today else {
+            // Pending is already for a future day — leave it alone.
+            return false
+        }
+
+        // Cancel morning only — do **not** remove eveningNotificationID.
+        center.removePendingNotificationRequests(withIdentifiers: [notificationID])
+
+        await MainActor.run {
+            AnalyticsService.shared.trackPushMorningSuppressedAlreadyDone(dayKey: today)
+        }
+
+        // Re-queue tomorrow's morning without touching evening.
+        guard isEnabled, !PushCadenceSettings.isMuted, !GuidancePauseSettings.isPaused else {
+            return true
+        }
+        await scheduleTomorrowMorningOnly(profile: profile, relativeTo: now)
+        return true
+    }
+
+    /// Schedule the next calendar day's morning nudge (NS-100 reschedule path).
+    private static func scheduleTomorrowMorningOnly(
+        profile: LocalUserProfile,
+        relativeTo now: Date
+    ) async {
+        let sendHour = PushCadenceSettings.morningSendHour
+        let sendMinute = PushCadenceSettings.morningSendMinute
+        let clamped = PushCadenceSettings.clampMorningMinutes(sendHour * 60 + sendMinute)
+        let fireHour = clamped.minutes / 60
+        let fireMinute = clamped.minutes % 60
+
+        let cal = Calendar.current
+        var comps = cal.dateComponents([.year, .month, .day], from: now)
+        comps.hour = fireHour
+        comps.minute = fireMinute
+        comps.second = 0
+        guard let todayFire = cal.date(from: comps),
+              let tomorrowFire = cal.date(byAdding: .day, value: 1, to: todayFire)
+        else { return }
+
+        if PushCadenceSettings.inQuietHours(date: tomorrowFire) { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = "\(Brand.appName) · 今天這一句"
+        content.body = DailyGuidanceLibrary.notificationBody(
+            for: tomorrowFire,
+            profile: profile,
+            record: true
+        )
+        content.sound = .default
+        content.categoryIdentifier = PushCadenceSettings.categoryId
+        content.userInfo = ["northstar_day": dayKey(tomorrowFire), "slot": "morning"]
+
+        let triggerComps = cal.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: tomorrowFire
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: notificationID,
+            content: content,
+            trigger: trigger
+        )
+        try? await UNUserNotificationCenter.current().add(request)
+
+        await MainActor.run {
+            AnalyticsService.shared.trackPushScheduledAt(
+                hour: fireHour,
+                minute: fireMinute,
+                dayKey: dayKey(tomorrowFire),
+                slot: "morning"
+            )
+        }
     }
 
     private static func nextMorning(hour: Int, minute: Int, from date: Date = .now) -> Date {
