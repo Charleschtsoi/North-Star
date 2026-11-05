@@ -18,6 +18,8 @@ from app.schemas.push import (
     PausePushResponse,
     PushPreferencesRequest,
     PushPreferencesResponse,
+    RitualDoneRequest,
+    RitualDoneResponse,
 )
 from app.services.push_cadence import (
     DEFAULT_QUIET_END_HOUR,
@@ -278,3 +280,39 @@ def resume_pause(
         pause_until=None,
         daily_push_enabled=target.daily_push_enabled,
     )
+
+
+@router.post(
+    "/ritual-done",
+    response_model=RitualDoneResponse,
+    summary="Report ritual-done for morning push suppress (NS-100)",
+)
+def report_ritual_done(
+    body: RitualDoneRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryPushDeviceRepository, Depends(get_push_device_repo)],
+) -> RitualDoneResponse:
+    """Mark today's ritual done so remote morning dispatch skips at send time.
+
+    Silent — no shame / streak / FOMO substitute push is queued.
+    Evening wind-down remains independent of this signal.
+    """
+    day_key = body.day_key.strip()
+    target = repo.mark_ritual_done(
+        user_id=user.id,
+        day_key=day_key,
+        signal=body.signal,
+    )
+    if target is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No APNs device registered — call PUT /push/device first",
+        )
+    logger.info(
+        "push_morning_suppressed_already_done user=%s day=%s signal=%s tz=%s",
+        user.id,
+        day_key,
+        body.signal,
+        body.timezone,
+    )
+    return RitualDoneResponse(ritual_done_on=day_key, signal=body.signal)

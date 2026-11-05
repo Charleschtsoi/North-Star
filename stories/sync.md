@@ -1,3 +1,25 @@
+## 2026-11-05T16:05Z — Daily sync (NS-100 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-100](https://app.notion.com/p/3c57161f126181c4869ed6673aa5eaa3) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-100 page last edited:** 2026-08-23T16:04:22.795Z (unchanged)
+- **NS-100 AC vs backlog:** identical — no AC text updates required
+  - Ritual-done = `daily_open` today OR 「今日已讀」(NS-78)
+  - Cancel today's pending local morning only (not future days / not evening)
+  - Remote morning re-checks eligibility at send; skip if ritual-done in user TZ
+  - Foreground at fire → suppress redundant morning banner
+  - Silent suppress — no shame / streak / FOMO substitute
+  - Evening wind-down independent
+  - Analytics: `push_morning_suppressed_already_done`, `push_morning_suppressed_foreground`, `push_morning_sent`
+  - Precedence: Pause → mute → quiet hours → already-done → send
+- **Dependencies:** NS-34 ✅, NS-75 ✅, NS-61 ✅, NS-87 ✅, NS-78 ✅, NS-50 ✅, NS-70 ✅
+- **New stories in Notion not in backlog:** **NS-242**, **NS-243** appended
+- **Current story:** NS-100
+- **Notion status:** NS-100 → In progress
+- **Inferred files:** MorningPushSuppression + DailyReminderScheduler cancel; willPresent foreground suppress; POST /push/ritual-done; push_cadence already_done; analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-04T16:10Z — Daily sync (NS-99 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-99](https://app.notion.com/p/3c47161f126181bea70ecbaf19fb8a9a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

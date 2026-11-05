@@ -401,6 +401,31 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-100 — pending morning cancelled because Daily ritual already done.
+    func trackPushMorningSuppressedAlreadyDone(dayKey: String) {
+        track(.pushMorningSuppressedAlreadyDone, [
+            "day_key": dayKey,
+            "timezone": TimeZone.current.identifier,
+        ])
+    }
+
+    /// NS-100 — morning banner suppressed while app is foreground.
+    func trackPushMorningSuppressedForeground(dayKey: String) {
+        track(.pushMorningSuppressedForeground, [
+            "day_key": dayKey,
+            "timezone": TimeZone.current.identifier,
+        ])
+    }
+
+    /// NS-100 — morning Daily nudge actually delivered / presented.
+    func trackPushMorningSent(dayKey: String, channel: String = "local") {
+        track(.pushMorningSent, [
+            "day_key": dayKey,
+            "channel": channel,
+            "timezone": TimeZone.current.identifier,
+        ])
+    }
+
     /// NS-88 — user tapped a readable weather domain for the why-line.
     func trackDailyScoreTap(domainId: String, band: String, isFocus: Bool) {
         track(.dailyScoreTap, [

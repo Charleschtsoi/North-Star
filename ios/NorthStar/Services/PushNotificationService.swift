@@ -222,6 +222,28 @@ enum PushNotificationService {
             NSLog("POST /push/pause/resume failed: \(error.localizedDescription)")
         }
     }
+
+    /// NS-100 — tell the server ritual is done for today's local day so remote
+    /// morning dispatch skips at send time (do not trust enrollment snapshot alone).
+    static func reportRitualDone(
+        apiClient: APIClient,
+        accessToken: String?,
+        signal: String,
+        dayKey: String = MorningPushSuppression.dayKey(),
+        timezone: String = TimeZone.current.identifier
+    ) async {
+        guard let accessToken else { return }
+        do {
+            _ = try await apiClient.reportPushRitualDone(
+                accessToken: accessToken,
+                dayKey: dayKey,
+                signal: signal,
+                timezone: timezone
+            )
+        } catch {
+            NSLog("POST /push/ritual-done failed: \(error.localizedDescription)")
+        }
+    }
 }
 
 // MARK: - API payloads (NS-34 / NS-61)
@@ -360,5 +382,28 @@ struct MutePushResponse: Decodable, Equatable, Sendable {
         case muteUntil = "mute_until"
         case duration
         case dailyPushEnabled = "daily_push_enabled"
+    }
+}
+
+/// NS-100 — client reports ritual-done for remote morning eligibility.
+struct RitualDoneRequest: Encodable, Sendable {
+    let dayKey: String
+    let signal: String
+    let timezone: String
+
+    enum CodingKeys: String, CodingKey {
+        case dayKey = "day_key"
+        case signal
+        case timezone
+    }
+}
+
+struct RitualDoneResponse: Decodable, Equatable, Sendable {
+    let ritualDoneOn: String
+    let signal: String
+
+    enum CodingKeys: String, CodingKey {
+        case ritualDoneOn = "ritual_done_on"
+        case signal
     }
 }

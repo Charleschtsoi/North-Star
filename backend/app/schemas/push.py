@@ -98,3 +98,28 @@ class PausePushRequest(BaseModel):
 class PausePushResponse(BaseModel):
     pause_until: str | None = None
     daily_push_enabled: bool = True
+
+
+class RitualDoneRequest(BaseModel):
+    """NS-100 — client reports ritual-done for today's local civil day."""
+
+    day_key: str = Field(
+        ...,
+        min_length=8,
+        max_length=16,
+        description="Local civil day yyyy-MM-dd in the user's timezone.",
+    )
+    signal: Literal["daily_open", "ritual_complete"] = Field(
+        ...,
+        description="Which ritual-done event fired (daily_open or 「今日已讀」).",
+    )
+    timezone: str | None = Field(
+        default=None,
+        max_length=64,
+        description="Optional IANA timezone hint (device TZ).",
+    )
+
+
+class RitualDoneResponse(BaseModel):
+    ritual_done_on: str
+    signal: str

@@ -263,6 +263,30 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// NS-100 — report ritual-done so remote morning skip re-checks at send time.
+    func reportPushRitualDone(
+        accessToken: String,
+        dayKey: String,
+        signal: String,
+        timezone: String
+    ) async throws -> RitualDoneResponse {
+        let url = baseURL.appending(path: "push/ritual-done")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(
+            RitualDoneRequest(dayKey: dayKey, signal: signal, timezone: timezone)
+        )
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(RitualDoneResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - 命理學堂 glossary (NS-47)
 
     func fetchGlossaryCatalog() async throws -> GlossaryCatalogDTO {

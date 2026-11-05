@@ -152,6 +152,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dualPeekTap = "dual_peek_tap"
     /// Milliseconds until first guidance lead is ready (NS-99).
     case timeToFirstGuidanceMs = "time_to_first_guidance_ms"
+    /// Morning nudge cancelled because ritual already done today (NS-100).
+    case pushMorningSuppressedAlreadyDone = "push_morning_suppressed_already_done"
+    /// Morning nudge banner suppressed while app is foreground (NS-100).
+    case pushMorningSuppressedForeground = "push_morning_suppressed_foreground"
+    /// Morning Daily nudge actually sent / presented (NS-100).
+    case pushMorningSent = "push_morning_sent"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -245,6 +251,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyFirstViewportImpression: return "每日首屏一句印象"
         case .dualPeekTap: return "點擊八字紫微雙句"
         case .timeToFirstGuidanceMs: return "首句指引就緒毫秒"
+        case .pushMorningSuppressedAlreadyDone: return "晨間推播因已讀略過"
+        case .pushMorningSuppressedForeground: return "前景略過晨間推播"
+        case .pushMorningSent: return "晨間推播已送出"
         }
     }
 }

@@ -278,8 +278,13 @@ def may_send_slot(
     quiet_end_hour: int = DEFAULT_QUIET_END_HOUR,
     pause_until: str | None = None,
     morning_send_hour: int = MORNING_HOUR,
+    ritual_done_on: str | None = None,
 ) -> tuple[bool, str]:
-    """Decide whether a slot may fire. Returns (allowed, skip_reason)."""
+    """Decide whether a slot may fire. Returns (allowed, skip_reason).
+
+    Precedence (NS-100): Pause → mute → quiet hours → already-done → send.
+    Evening wind-down is independent of morning ritual-done.
+    """
     if not daily_push_enabled:
         return False, "opted_out"
     if is_paused(pause_until, when):
@@ -289,6 +294,9 @@ def may_send_slot(
     quiet = QuietHours(start_hour=quiet_start_hour, end_hour=quiet_end_hour)
     if in_quiet_hours(timezone_name, when, quiet=quiet):
         return False, "quiet_hours"
+    # NS-100 — re-check ritual-done at send time (do not trust enrollment alone).
+    if slot == "morning" and ritual_done_on == day_key:
+        return False, "already_done"
     expected_hour = (
         morning_send_hour if slot == "morning" else slot_hour(slot)
     )

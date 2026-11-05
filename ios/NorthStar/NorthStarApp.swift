@@ -50,6 +50,41 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             completionHandler()
         }
     }
+
+    /// NS-100 — suppress redundant morning Daily banner while the app is foreground.
+    ///
+    /// Unrelated critical system alerts are none in MVP; evening wind-down still presents.
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        let content = notification.request.content
+        let suppress = MorningPushSuppression.shouldSuppressForegroundBanner(
+            userInfo: content.userInfo,
+            categoryIdentifier: content.categoryIdentifier
+        )
+        let day = (content.userInfo["northstar_day"] as? String)
+            ?? (content.userInfo["reading_date"] as? String)
+            ?? MorningPushSuppression.dayKey()
+        if suppress {
+            AnalyticsService.shared.trackPushMorningSuppressedForeground(dayKey: day)
+            completionHandler([])
+            return
+        }
+        // Morning delivered while foreground (rare — only if not classified as suppress).
+        if MorningPushSuppression.isMorningDailyNudge(
+            userInfo: content.userInfo,
+            categoryIdentifier: content.categoryIdentifier
+        ) {
+            AnalyticsService.shared.trackPushMorningSent(dayKey: day, channel: "foreground_present")
+        }
+        if #available(iOS 14.0, *) {
+            completionHandler([.banner, .sound])
+        } else {
+            completionHandler([.alert, .sound])
+        }
+    }
 }
 
 @main

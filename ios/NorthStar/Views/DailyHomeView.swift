@@ -125,6 +125,17 @@ struct DailyHomeView: View {
                 AnalyticsService.shared.trackDailyOpen(source: "tab")
                 // NS-65 — persist local day of daily_open for quiet-period detection.
                 WelcomeBackPolicy.recordDailyOpen()
+                // NS-100 — ritual-done (daily_open) cancels today's pending morning nudge.
+                if let profile {
+                    Task {
+                        await DailyReminderScheduler.cancelTodaysMorningIfRitualDone(profile: profile)
+                        await PushNotificationService.reportRitualDone(
+                            apiClient: environment.apiClient,
+                            accessToken: environment.authSessionStore.bearerToken,
+                            signal: "daily_open"
+                        )
+                    }
+                }
                 if let profile, profile.cachedNatalJSON == nil,
                    let natal = NatalBaZiCaster.cast(from: profile) {
                     NatalBaZiCaster.persist(natal, onto: profile)
@@ -986,6 +997,18 @@ struct DailyHomeView: View {
                 usedExplicitDone: usedExplicitDone
             )
             MorningRitualStore.markAnalyticsFired(dayKey: day)
+        }
+
+        // NS-100 — 「今日已讀」 is a stronger ritual-done signal; cancel morning + sync.
+        if let profile {
+            Task {
+                await DailyReminderScheduler.cancelTodaysMorningIfRitualDone(profile: profile)
+                await PushNotificationService.reportRitualDone(
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken,
+                    signal: "ritual_complete"
+                )
+            }
         }
 
         // NS-96 / NS-97 — soft widget edu, then optional evening soft-enable.
