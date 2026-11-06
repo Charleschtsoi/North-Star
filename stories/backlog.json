@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-05T16:08:24Z",
+  "synced_at": "2026-11-06T16:10:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3441,7 +3441,23 @@
         "NS-51",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "backend/app/services/push_payload.py",
+        "backend/app/services/push_copy.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/app/ai/data/approved_daily_lines.json",
+        "backend/tests/test_push_payload_ns101.py",
+        "ios/NorthStar/Services/PushPayloadBuilder.swift",
+        "ios/NorthStar/Services/DailyGuidanceLibrary.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/PushPayloadTests.swift",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3452,7 +3468,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c57161f126181e68140f1ab4b6160c8",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-102",
@@ -7871,6 +7887,71 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/40e7161f12618102ba10cd658f6ef4f7",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-244",
+      "title": "\u5408\u76e4 \u2014 \u300c\u7576\u9762\u6383\u78bc\u300d QR-first invite composition (in-person ritual \u00b7 Contacts secondary)",
+      "description": "As someone inviting a friend to \u5408\u76e4, I want the default invite path to be a calm in-person QR I can show them face-to-face \u2014 with link/Contacts as secondary choices \u2014 so inviting feels like a shared ritual, not a contact blast.",
+      "acceptance": [
+        "Primary invite composition after CTA = large QR encoding existing opaque invite deep link (NS-90) \u2014 not Contacts permission sheet first",
+        "First-viewport copy (\u7e41\u4e2d primary): one short agency line that invitee accepts before any \u5408\u76e4 score \u2014 no FOMO (\u201c\u932f\u904e\u7de3\u5206\u201d)",
+        "Secondary actions clearly ranked: share link via system sheet; then Contacts (NS-231); username if offered \u2014 never required",
+        "QR payload contains no birth date/time/place/chart JSON (reuse NS-90 token)",
+        "User can dismiss without inviting; empty-state never guilt-copies for skipping Contacts",
+        "Analytics: hepan_invite_sheet_open, hepan_invite_qr_shown, hepan_invite_link_share_tap, hepan_invite_contacts_path_tap \u2014 success favors intentional accepts, not Contacts-permission rate",
+        "UI/snapshot test: invite sheet first viewport asserts QR presence and absence of Contacts picker as hero",
+        "English secondary optional on secondary chrome only"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-35",
+        "NS-40",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40f7161f12618142bc7cf829fa446c81",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-245",
+      "title": "\u5408\u76e4 \u2014 \u300c\u751f\u8fb0\u53ea\u7d66\u81ea\u5df1\u300d raw birth fields never friend-visible (even full-chart opt-in)",
+      "description": "As someone in an accepted \u5408\u76e4 friendship (even after mutual full-\u547d\u76e4 opt-in), I want my exact birth date, time, and place to stay visible only to me \u2014 so sharing charts feels safe enough to keep inviting friends.",
+      "acceptance": [
+        "Friend-facing APIs and UI omit raw birthDate / birthTime / birthPlace (and equivalents) in all scopes \u2014 summary and mutual full-chart opt-in",
+        "Full-chart peek (NS-119) shows derived \u516b\u5b57/\u7d2b\u5fae only; no \u201c\u51fa\u751f\u65bc\u2026\u201d metadata row for the friend",
+        "Client redacts if a legacy payload still contains raw fields; server stops emitting them on friend endpoints (delete obsolete leak paths \u2014 no dual \u201ccompat\u201d field)",
+        "Invite / accept / visibility help copy may include one calm line: \u300c\u751f\u8fb0\u8cc7\u6599\u53ea\u7d66\u81ea\u5df1\u770b\u300d \u2014 never fear copy",
+        "Regression tests: fixture friendship payloads assert absence of raw birth keys; UI snapshot of friend chart has no birth-string labels",
+        "Analytics: no logging of friend-visible raw birth; hepan_birth_redaction_ok on friend chart open",
+        "\u7e41\u4e2d primary; English secondary optional"
+      ],
+      "depends_on": [
+        "NS-119",
+        "NS-90",
+        "NS-35",
+        "NS-40",
+        "NS-51",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/40f7161f126181e5b84bf143d75c7bb3",
       "status": "not_started"
     }
   ]

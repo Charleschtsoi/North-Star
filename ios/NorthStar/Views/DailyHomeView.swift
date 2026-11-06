@@ -122,7 +122,15 @@ struct DailyHomeView: View {
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
-                AnalyticsService.shared.trackDailyOpen(source: "tab")
+                // NS-101 — when arriving from push, attach payload_source=jin_yi_ju.
+                if let pushSource = PushPayloadBuilder.PendingOpen.consumePayloadSource() {
+                    AnalyticsService.shared.trackDailyOpen(
+                        source: "push",
+                        payloadSource: pushSource
+                    )
+                } else {
+                    AnalyticsService.shared.trackDailyOpen(source: "tab")
+                }
                 // NS-65 — persist local day of daily_open for quiet-period detection.
                 WelcomeBackPolicy.recordDailyOpen()
                 // NS-100 — ritual-done (daily_open) cancels today's pending morning nudge.

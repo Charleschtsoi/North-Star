@@ -158,6 +158,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushMorningSuppressedForeground = "push_morning_suppressed_foreground"
     /// Morning Daily nudge actually sent / presented (NS-100).
     case pushMorningSent = "push_morning_sent"
+    /// User tapped a morning / evening ritual push (NS-101).
+    case pushTapped = "push_tapped"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -254,6 +256,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushMorningSuppressedAlreadyDone: return "晨間推播因已讀略過"
         case .pushMorningSuppressedForeground: return "前景略過晨間推播"
         case .pushMorningSent: return "晨間推播已送出"
+        case .pushTapped: return "點擊推播"
         }
     }
 }

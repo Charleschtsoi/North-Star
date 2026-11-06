@@ -448,6 +448,7 @@ def dispatch_timezone_pushes(
         copy = build_morning_push_copy(
             transit_data=transit_data,
             reading_text=reading_text,
+            day_key=day_key,
         )
         push_type = "daily_morning" if slot == "morning" else "daily_evening"
         result = client.send(
@@ -463,6 +464,9 @@ def dispatch_timezone_pushes(
                     "ziwei": copy.ziwei_fragment,
                     "category": PUSH_CATEGORY_ID,
                     "actions": ["MUTE_24H", "MUTE_7D"],
+                    # NS-101 — 「今日一句」 contract + Daily deep link (no paywall).
+                    "payload_source": copy.payload_source,
+                    "deep_link": copy.deep_link,
                 },
                 environment=target.environment,
                 category=PUSH_CATEGORY_ID,
