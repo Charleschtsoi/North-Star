@@ -70,12 +70,18 @@ enum DailyReminderScheduler {
             }
         }
         if !PushCadenceSettings.inQuietHours(date: nextFire) {
+            // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
+            let payload = DailyGuidanceLibrary.morningPushPayload(
+                for: nextFire,
+                profile: profile,
+                record: true
+            )
             let content = UNMutableNotificationContent()
-            content.title = "\(Brand.appName) · 今天這一句"
-            content.body = DailyGuidanceLibrary.notificationBody(for: nextFire, profile: profile, record: true)
+            content.title = payload.title
+            content.body = payload.body
             content.sound = .default
             content.categoryIdentifier = PushCadenceSettings.categoryId
-            content.userInfo = ["northstar_day": dayKey(nextFire), "slot": "morning"]
+            content.userInfo = payload.userInfo
 
             let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
@@ -216,16 +222,17 @@ enum DailyReminderScheduler {
 
         if PushCadenceSettings.inQuietHours(date: tomorrowFire) { return }
 
-        let content = UNMutableNotificationContent()
-        content.title = "\(Brand.appName) · 今天這一句"
-        content.body = DailyGuidanceLibrary.notificationBody(
+        let payload = DailyGuidanceLibrary.morningPushPayload(
             for: tomorrowFire,
             profile: profile,
             record: true
         )
+        let content = UNMutableNotificationContent()
+        content.title = payload.title
+        content.body = payload.body
         content.sound = .default
         content.categoryIdentifier = PushCadenceSettings.categoryId
-        content.userInfo = ["northstar_day": dayKey(tomorrowFire), "slot": "morning"]
+        content.userInfo = payload.userInfo
 
         let triggerComps = cal.dateComponents(
             [.year, .month, .day, .hour, .minute],

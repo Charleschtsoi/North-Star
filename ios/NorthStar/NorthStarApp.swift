@@ -34,12 +34,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     /// NS-61 — mute 24h / 7d from notification actions.
+    /// NS-101 — default tap opens 每日 with 「今日一句」 payload_source (never paywall).
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let action = response.actionIdentifier
+        let userInfo = response.notification.request.content.userInfo
         Task { @MainActor in
             let env = AppEnvironment.bootstrap()
             await PushNotificationService.handleNotificationAction(
@@ -47,6 +49,26 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 apiClient: env.apiClient,
                 accessToken: env.authSessionStore.bearerToken
             )
+            // Default tap (or any non-mute action) → Daily with jin_yi_ju contract.
+            let isMute = action == PushCadenceSettings.mute24hActionId
+                || action == PushCadenceSettings.mute7dActionId
+            if !isMute {
+                let day = (userInfo["northstar_day"] as? String)
+                    ?? (userInfo["reading_date"] as? String)
+                let source = (userInfo["payload_source"] as? String)
+                    ?? PushPayloadBuilder.payloadSource
+                let slot = (userInfo["slot"] as? String) ?? "morning"
+                PushPayloadBuilder.PendingOpen.store(payloadSource: source, day: day)
+                AnalyticsService.shared.trackPushTapped(
+                    dayKey: day,
+                    slot: slot,
+                    payloadSource: source
+                )
+                NotificationCenter.default.post(
+                    name: PushPayloadBuilder.openDailyNotification,
+                    object: PushPayloadBuilder.deepLinkURL(dayKey: day)
+                )
+            }
             completionHandler()
         }
     }
@@ -133,8 +155,20 @@ struct NorthStarApp: App {
                     if WidgetDeepLink.isWidgetSource(url) {
                         AnalyticsService.shared.trackWidgetTap()
                     }
+                    // NS-101 — push deep link carries payload_source=jin_yi_ju.
+                    if PushPayloadBuilder.isPushSource(url) {
+                        let source = PushPayloadBuilder.payloadSource(from: url)
+                            ?? PushPayloadBuilder.payloadSource
+                        PushPayloadBuilder.PendingOpen.store(payloadSource: source, day: nil)
+                    }
                     // NS-77 — `open` marks external destination so morning daypart
                     // land yields to notification / widget / universal-link routes.
+                    _ = navigation.open(url: url)
+                }
+                .onReceive(
+                    NotificationCenter.default.publisher(for: PushPayloadBuilder.openDailyNotification)
+                ) { note in
+                    let url = (note.object as? URL) ?? PushPayloadBuilder.deepLinkURL()
                     _ = navigation.open(url: url)
                 }
         }

@@ -58,12 +58,18 @@ _SAFE_FALLBACK = "今天先把力氣留給自己。八字與紫微都在提醒�
 
 @dataclass(frozen=True, slots=True)
 class MorningPushCopy:
-    """APNs payload strings for the daily morning habit push."""
+    """APNs payload strings for the daily morning habit push.
+
+    NS-101: ``body`` is the canonical 「今日一句」 (same lead as NS-99), not a
+    bait composite. Dual-system fragments remain for metadata / analytics.
+    """
 
     title: str
     body: str
     bazi_fragment: str
     ziwei_fragment: str
+    payload_source: str = "jin_yi_ju"
+    deep_link: str = "northstar://tab/daily?from=push&payload_source=jin_yi_ju"
 
 
 def contains_fear_language(text: str) -> bool:
@@ -78,7 +84,9 @@ def sanitize_push_text(text: str) -> str:
     cleaned = text
     for term in FEAR_TERMS:
         cleaned = re.sub(re.escape(term), "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" ·。．")
+    # Keep sentence-final 「。」 so 「今日一句」 meaning stays intact (NS-101).
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" ·")
+    cleaned = cleaned.strip("．")  # western lookalike only
     if not cleaned or contains_fear_language(cleaned):
         return _SAFE_FALLBACK
     return cleaned
@@ -114,35 +122,28 @@ def build_morning_push_copy(
     transit_data: Mapping[str, Any] | None,
     reading_text: str | None,
     app_name: str = "北辰",
+    day_key: str | None = None,
 ) -> MorningPushCopy:
-    """Build dual-system morning push copy from a daily reading row.
+    """Build morning push from the canonical 「今日一句」 (NS-101).
 
-    Merges 八字流日 (日主 / 流日干支 / 十神) with 紫微流日宮, using the
-    cached ``reading_text`` one-liner when it already passes the fear filter.
+    ``reading_text`` is the server-side lead line (same role as NS-99
+    ``guidance.headline``). Dual-system cues live in fragments — the lock-screen
+    body is never an upsell / FOMO teaser composite.
     """
-    bazi_fragment, ziwei_fragment = _transit_fragments(transit_data)
-    raw = (reading_text or "").strip()
-    if raw and not contains_fear_language(raw):
-        # Prefer engine one-liner when it already merges both systems.
-        if "紫微" in raw or "入" in raw:
-            body = sanitize_push_text(raw)
-        else:
-            body = sanitize_push_text(f"{raw} {ziwei_fragment}。".strip())
-    else:
-        body = sanitize_push_text(
-            f"{bazi_fragment} · {ziwei_fragment}。順著這股氣走，不必用力。"
-        )
+    # Local import avoids circular import at module load (push_payload → push_copy).
+    from app.services.push_payload import build_jin_yi_ju_payload
 
-    # Guarantee both systems are named in the body (AC: merges 八字 + 紫微).
-    if "紫微" not in body and ziwei_fragment:
-        body = sanitize_push_text(f"{body} {ziwei_fragment}")
-    if not any(token in body for token in ("流日", "日主", "八字")) and bazi_fragment:
-        body = sanitize_push_text(f"{bazi_fragment} · {body}")
-
-    title = f"{app_name} · 今天這一句"
+    payload = build_jin_yi_ju_payload(
+        jin_yi_ju=(reading_text or "").strip(),
+        transit_data=transit_data,
+        app_name=app_name,
+        day_key=day_key,
+    )
     return MorningPushCopy(
-        title=title,
-        body=body,
-        bazi_fragment=bazi_fragment,
-        ziwei_fragment=ziwei_fragment,
+        title=payload.title,
+        body=payload.body,
+        bazi_fragment=payload.bazi_fragment,
+        ziwei_fragment=payload.ziwei_fragment,
+        payload_source=payload.payload_source,
+        deep_link=payload.deep_link,
     )

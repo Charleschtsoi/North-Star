@@ -3,20 +3,23 @@ import XCTest
 
 /// NS-34 — APNs morning push acceptance coverage (copy + registration encoding).
 final class PushNotificationTests: XCTestCase {
-    func testPushCopyMergesBaziAndZiwei() {
+    func testPushCopyUsesJinYiJuContract() {
+        // NS-101 supersedes dual bait composite: body == guidance.headline (今日一句).
         let profile = sampleWoodProfile()
         let day = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 5))!
         let defaults = UserDefaults(suiteName: "northstar.tests.push.\(UUID().uuidString)")!
+        let guidance = DailyGuidanceLibrary.guidance(for: day, profile: profile)
         let body = DailyGuidanceLibrary.notificationBody(
             for: day,
             profile: profile,
             record: false,
             defaults: defaults
         )
-        XCTAssertTrue(body.contains("流日"), body)
-        XCTAssertTrue(body.contains("紫微"), body)
-        for fear in ["大凶", "血光", "家破人亡"] {
-            XCTAssertFalse(body.contains(fear), body)
+        let expected = PushPayloadBuilder.sanitizeAndTruncate(guidance.headline)
+        XCTAssertEqual(body, expected, body)
+        XCTAssertFalse(body.contains("紫微入"), body)
+        for fear in ["大凶", "血光", "家破人亡", "unlock", "升級"] {
+            XCTAssertFalse(body.localizedCaseInsensitiveContains(fear), body)
         }
     }
 

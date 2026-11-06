@@ -63,7 +63,10 @@ enum DailyGuidanceLibrary {
         return seedFallback(for: date, profile: profile)
     }
 
-    /// Morning push body. Prefers unused copy for this natal within 30 days.
+    /// Morning push body — canonical 「今日一句」 (NS-101 / NS-99 lead).
+    ///
+    /// Same string as `guidance.headline` (after PushPayloadBuilder sanitize /
+    /// ≤50 truncate). Dual-system bait composites are intentionally removed.
     /// - Parameter record: when true, persist the chosen body (call from scheduler only).
     static func notificationBody(
         for date: Date = .now,
@@ -72,39 +75,20 @@ enum DailyGuidanceLibrary {
         record: Bool = false,
         defaults: UserDefaults = .standard
     ) -> String {
-        if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: cachedChart) {
-            let fingerprint = NotificationCopyStore.fingerprint(natal: natal)
-            if let existing = NotificationCopyStore.entry(
-                fingerprint: fingerprint,
-                on: date,
-                defaults: defaults
-            ) {
-                return existing.body
-            }
-            let recentLines = NotificationCopyStore.recentLineKeys(
-                fingerprint: fingerprint,
-                relativeTo: date,
-                defaults: defaults
-            )
-            let candidates = BaZiDailyEngine.notificationCandidates(natal: natal, on: date)
-            let chosen = candidates.first { !recentLines.contains($0.lineKey) }
-                ?? candidates.first
-            let rawBody = chosen?.body ?? seedPushPool(for: date, profile: profile)[0]
-            let body = mergingZiwei(into: rawBody, chart: cachedChart)
-            let lineKey = chosen?.lineKey ?? body
-            if record {
-                NotificationCopyStore.record(
-                    fingerprint: fingerprint,
-                    day: date,
-                    body: body,
-                    lineKey: lineKey,
-                    defaults: defaults
-                )
-            }
-            return body
-        }
+        let g = guidance(for: date, profile: profile, cachedChart: cachedChart)
+        let payload = PushPayloadBuilder.buildMorning(
+            jinYiJu: g.headline,
+            dayMaster: g.dayMasterLabelZh,
+            dayKey: Self.dayKey(date)
+        )
+        let body = payload.body
 
-        let fingerprint = "seed|\(profile.birthYear)-\(profile.birthMonth)-\(profile.birthDay)"
+        let fingerprint: String
+        if let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: cachedChart) {
+            fingerprint = NotificationCopyStore.fingerprint(natal: natal)
+        } else {
+            fingerprint = "seed|\(profile.birthYear)-\(profile.birthMonth)-\(profile.birthDay)"
+        }
         if let existing = NotificationCopyStore.entry(
             fingerprint: fingerprint,
             on: date,
@@ -112,24 +96,57 @@ enum DailyGuidanceLibrary {
         ) {
             return existing.body
         }
-        let recentLines = NotificationCopyStore.recentLineKeys(
-            fingerprint: fingerprint,
-            relativeTo: date,
-            defaults: defaults
-        )
-        let pool = seedPushCandidates(for: date, profile: profile)
-        let chosen = pool.first { !recentLines.contains($0.lineKey) } ?? pool[0]
-        let body = mergingZiwei(into: chosen.body, chart: cachedChart)
         if record {
             NotificationCopyStore.record(
                 fingerprint: fingerprint,
                 day: date,
                 body: body,
-                lineKey: chosen.lineKey,
+                lineKey: g.headline,
                 defaults: defaults
             )
         }
         return body
+    }
+
+    /// Morning push title/body/userInfo via NS-101 contract.
+    static func morningPushPayload(
+        for date: Date = .now,
+        profile: LocalUserProfile,
+        cachedChart: DualChartResponse? = nil,
+        record: Bool = false,
+        defaults: UserDefaults = .standard
+    ) -> PushPayloadBuilder.Payload {
+        let g = guidance(for: date, profile: profile, cachedChart: cachedChart)
+        let body = notificationBody(
+            for: date,
+            profile: profile,
+            cachedChart: cachedChart,
+            record: record,
+            defaults: defaults
+        )
+        let day = Self.dayKey(date)
+        var payload = PushPayloadBuilder.buildMorning(
+            jinYiJu: g.headline,
+            dayMaster: g.dayMasterLabelZh,
+            dayKey: day
+        )
+        // Prefer the recorded/stable body (same-day idempotency).
+        payload = PushPayloadBuilder.Payload(
+            title: payload.title,
+            body: body,
+            userInfo: payload.userInfo,
+            payloadSource: payload.payloadSource
+        )
+        return payload
+    }
+
+    private static func dayKey(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone.current
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
     }
 
     // MARK: - Seed fallback (pre-natal / cast failure only)

@@ -54,47 +54,47 @@ final class DailyGuidanceTests: XCTestCase {
         XCTAssertNotEqual(g1.body, g2.body)
     }
 
-    func testNotificationBodyIncludesDayMasterAndTransit() {
+    func testNotificationBodyMatchesJinYiJuHeadline() {
+        // NS-101 — push body is the same 「今日一句」 as in-app MorningLead lead.
         let profile = sampleWoodProfile()
         let day = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 9))!
+        let guidance = DailyGuidanceLibrary.guidance(for: day, profile: profile)
         let body = DailyGuidanceLibrary.notificationBody(
             for: day,
             profile: profile,
             defaults: defaults
         )
-        XCTAssertTrue(body.contains("乙木"), body)
-        XCTAssertTrue(body.contains("流日"), body)
-        XCTAssertTrue(body.contains("乙卯"), body)
+        let expected = PushPayloadBuilder.sanitizeAndTruncate(guidance.headline)
+        XCTAssertEqual(body, expected, body)
+        XCTAssertFalse(body.isEmpty)
+        XCTAssertFalse(PushPayloadBuilder.containsBanned(body))
     }
 
-    func testNotificationBodiesAvoidDuplicatesAcross30Days() {
+    func testNotificationBodyStableAndAgencyAcrossDays() {
+        // Variety gate across consecutive days is NS-171; here we assert the
+        // NS-101 contract holds for a sample window (same-day stable, no bans).
         let profile = sampleWoodProfile()
-        var seenBodies = Set<String>()
-        var seenLines = Set<String>()
         let start = Calendar.current.date(from: DateComponents(year: 2026, month: 8, day: 1))!
 
-        for offset in 0..<30 {
+        for offset in 0..<14 {
             let day = Calendar.current.date(byAdding: .day, value: offset, to: start)!
+            let guidance = DailyGuidanceLibrary.guidance(for: day, profile: profile)
             let body = DailyGuidanceLibrary.notificationBody(
                 for: day,
                 profile: profile,
                 record: true,
                 defaults: defaults
             )
-            let lineKey = body.split(separator: " · ").last.map(String.init) ?? body
-            XCTAssertFalse(
-                seenBodies.contains(body),
-                "Duplicate full push on day +\(offset): \(body)"
+            XCTAssertEqual(body, PushPayloadBuilder.sanitizeAndTruncate(guidance.headline))
+            XCTAssertFalse(PushPayloadBuilder.containsBanned(body), body)
+            let again = DailyGuidanceLibrary.notificationBody(
+                for: day,
+                profile: profile,
+                record: true,
+                defaults: defaults
             )
-            XCTAssertFalse(
-                seenLines.contains(lineKey),
-                "Duplicate practice line on day +\(offset): \(lineKey)"
-            )
-            seenBodies.insert(body)
-            seenLines.insert(lineKey)
+            XCTAssertEqual(body, again)
         }
-        XCTAssertEqual(seenBodies.count, 30)
-        XCTAssertEqual(seenLines.count, 30)
     }
 
     func testNotificationBodyStableWhenAlreadyRecordedForDay() {

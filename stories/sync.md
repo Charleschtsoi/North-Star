@@ -1,3 +1,24 @@
+## 2026-11-06T16:10Z — Daily sync (NS-101 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-101](https://app.notion.com/p/3c57161f126181e68140f1ab4b6160c8) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-101 page last edited:** 2026-08-23T16:04:22.795Z (unchanged)
+- **NS-101 AC vs backlog:** identical — no AC text updates required
+  - Single content source: push body = 「今日一句」 (NS-99 lead) or ≤50-char faithful truncate
+  - Title/subtitle: brand or soft 日主 identity — not a second claim
+  - Hard bans: paywall / trial / 升級 / unlock / open to see / streak guilt / medical-financial / 大凶
+  - Deep-link opens 每日; respects NS-98 glance; never paywall-before-daily
+  - Remote (NS-34) + local (NS-75) share PushPayloadBuilder / push_payload contract
+  - Extend NS-61 sample library ≥10 push-ready agency lines; CI fails on banned phrases
+  - Analytics: `push_tapped` → `daily_open` with `payload_source=jin_yi_ju`
+- **Dependencies:** NS-61 ✅, NS-75 ✅, NS-34 ✅, NS-99 ✅, NS-40 ✅, NS-51 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-244**, **NS-245** appended
+- **Current story:** NS-101
+- **Notion status:** NS-101 → In progress
+- **Inferred files:** push_payload.py + PushPayloadBuilder; DailyGuidanceLibrary/scheduler wire; AppDelegate tap → Daily; analytics; approved_daily_lines +10; XCTest + Linux smoke
+
+---
+
 ## 2026-11-05T16:05Z — Daily sync (NS-100 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-100](https://app.notion.com/p/3c57161f126181c4869ed6673aa5eaa3) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

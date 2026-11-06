@@ -81,16 +81,18 @@ def _sample_transit() -> dict:
 
 class TestPushCopy:
     def test_merges_bazi_and_ziwei(self):
-        """AC3: copy merges 八字 + 紫微."""
+        """AC3 (NS-101): dual-system context in fragments; body is 「今日一句」."""
         transit = _sample_transit()
         copy = build_morning_push_copy(
             transit_data=transit,
             reading_text=transit["one_liner"],
         )
-        assert "紫微" in copy.body or "遷移" in copy.body
-        assert any(token in copy.body for token in ("流日", "甲木", "食神", "八字"))
+        # Lock-screen body = canonical reading one-liner (今日一句), not bait composite.
+        assert copy.body == transit["one_liner"] or copy.body.startswith("今日甲木")
+        assert copy.payload_source == "jin_yi_ju"
         assert copy.bazi_fragment
         assert "紫微" in copy.ziwei_fragment
+        assert any(token in copy.bazi_fragment for token in ("流日", "甲木", "食神", "八字"))
 
     def test_rejects_fear_language(self):
         """AC3: no fear-based language."""
@@ -153,7 +155,10 @@ class TestPushDispatch:
         assert result.failed == 0
         assert len(_isolate_push_state.sent) == 1
         msg = _isolate_push_state.sent[0]
-        assert "紫微" in msg.body or "遷移" in msg.body
+        # NS-101 — body is 「今日一句」; dual system retained in payload fragments.
+        assert msg.body == transit["one_liner"] or "甲木" in msg.body
+        assert msg.payload.get("payload_source") == "jin_yi_ju"
+        assert "紫微" in (msg.payload.get("ziwei") or "")
         assert not contains_fear_language(msg.body)
 
     def test_idempotent_same_day(self, _isolate_push_state: MemoryAPNsClient):

@@ -84,8 +84,31 @@ final class AnalyticsService {
         }
     }
 
-    func trackDailyOpen(source: String = "tab") {
-        track(.dailyOpen, ["source": source])
+    func trackDailyOpen(source: String = "tab", payloadSource: String? = nil) {
+        var props: [String: String] = ["source": source]
+        // NS-101 — push → daily_open carries payload_source=jin_yi_ju.
+        if let payloadSource, !payloadSource.isEmpty {
+            props["payload_source"] = payloadSource
+        }
+        track(.dailyOpen, props)
+    }
+
+    /// NS-101 — lock-screen / notification tap before Daily opens.
+    func trackPushTapped(
+        dayKey: String?,
+        slot: String = "morning",
+        payloadSource: String = PushPayloadBuilder.payloadSource
+    ) {
+        var props: [String: String] = [
+            "slot": slot,
+            "payload_source": payloadSource,
+            "destination": "daily",
+            "timezone": TimeZone.current.identifier,
+        ]
+        if let dayKey, !dayKey.isEmpty {
+            props["day_key"] = dayKey
+        }
+        track(.pushTapped, props)
     }
 
     func trackPushOptIn(granted: Bool) {
