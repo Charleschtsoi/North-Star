@@ -1,3 +1,9 @@
+## NS-101: Push — 「今日一句」 payload contract (no upsell / no FOMO teaser)
+- Completed: 2026-11-06T16:13:58Z
+- Branch: feat/NS-101 → merged to main
+- Files: push_payload.py; push_copy/dispatch; PushPayloadBuilder.swift; DailyGuidanceLibrary; DailyReminderScheduler; NorthStarApp tap→Daily; AnalyticsEvent/Service; approved_daily_lines +10; test_push_payload_ns101.py; PushPayloadTests.swift; stories sync/backlog
+- Notes: Body = NS-99 lead (≤50 truncate); hard bans for paywall/unlock/streak/大凶; remote+local share contract; analytics push_tapped → daily_open payload_source=jin_yi_ju. Synced NS-244–245. PR #102. **20** NS-101 Linux smoke green (+ NS-34/61/100 still green). Notion NS-101 → Done. Next = NS-102.
+
 ## NS-89: Daily — 宜忌 as 「可選 / 緩一緩」 agency options
 
 ## NS-100: Push — suppress morning nudge when Daily already done
