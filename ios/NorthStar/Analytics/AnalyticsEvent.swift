@@ -160,6 +160,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushMorningSent = "push_morning_sent"
     /// User tapped a morning / evening ritual push (NS-101).
     case pushTapped = "push_tapped"
+    /// Daily 「何以如此」 provenance disclosure opened (NS-102).
+    case dailyProvenanceOpen = "daily_provenance_open"
+    /// 八字 grounding line visible inside provenance (NS-102).
+    case dailyProvenanceBaziView = "daily_provenance_bazi_view"
+    /// 紫微 grounding line visible inside provenance (NS-102).
+    case dailyProvenanceZiweiView = "daily_provenance_ziwei_view"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -257,6 +263,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushMorningSuppressedForeground: return "前景略過晨間推播"
         case .pushMorningSent: return "晨間推播已送出"
         case .pushTapped: return "點擊推播"
+        case .dailyProvenanceOpen: return "開啟何以如此"
+        case .dailyProvenanceBaziView: return "查看八字依據"
+        case .dailyProvenanceZiweiView: return "查看紫微依據"
         }
     }
 }

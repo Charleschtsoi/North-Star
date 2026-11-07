@@ -477,13 +477,17 @@ struct DailyHomeView: View {
         .accessibilityIdentifier("morningLead.hero")
     }
 
-    /// Depth stack below first fold — body, chips, scores, 宜忌, ritual done banner.
+    /// Depth stack below first fold — provenance, body, chips, scores, 宜忌, ritual done banner.
     @ViewBuilder
     private func depthBelowFold(profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
+        // NS-102 — 「何以如此」 dual provenance (collapsed; preserves NS-99 skim).
+        provenanceSection(guidance)
+            .padding(.top, 28)
+            .accessibilityIdentifier("morningLead.depthBelowFold")
+
         // Longer body + focus + NS-95 chips (jargon depth, not hero).
         insightDepth(guidance)
             .padding(.top, 32)
-            .accessibilityIdentifier("morningLead.depthBelowFold")
 
         ziweiTransit(guidance)
             .padding(.top, 24)
@@ -513,6 +517,42 @@ struct DailyHomeView: View {
         morningRitualCompleteSection(guidance)
             .padding(.top, 36)
             .padding(.bottom, 48)
+    }
+
+    /// NS-102 — calm 「何以如此」 under the lead fold (never auto-expands).
+    @ViewBuilder
+    private func provenanceSection(_ guidance: DailyGuidance) -> some View {
+        let content = DailyProvenance.resolve(
+            guidance: guidance,
+            ziweiPalaceCue: ziweiPeekLine(guidance),
+            language: preferences.language
+        )
+        if content.isEmpty {
+            EmptyView()
+        } else {
+            DailyProvenanceView(
+                content: content,
+                language: preferences.language,
+                reduceMotion: accessibilityReduceMotion,
+                onOpenChart: {
+                    navigation.selectedTab = .charts
+                },
+                onOpen: {
+                    AnalyticsService.shared.trackDailyProvenanceOpen(
+                        hasBazi: content.hasBazi,
+                        hasZiwei: content.hasZiwei
+                    )
+                },
+                onBaziView: {
+                    AnalyticsService.shared.trackDailyProvenanceBaziView()
+                },
+                onZiweiView: {
+                    AnalyticsService.shared.trackDailyProvenanceZiweiView()
+                }
+            )
+            .opacity(appear ? 1 : 0)
+            .accessibilityIdentifier("daily.provenance")
+        }
     }
 
     /// Below-fold insight depth: full body, focus, term chips (NS-95 soft: expanded depth).

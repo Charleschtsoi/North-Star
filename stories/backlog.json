@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-06T16:13:58Z",
+  "synced_at": "2026-11-07T16:03:26Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB.",
   "stories": [
@@ -3494,7 +3494,17 @@
         "NS-95",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyProvenance.swift",
+        "ios/NorthStar/Views/DailyProvenanceView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyProvenanceTests.swift",
+        "backend/tests/test_daily_provenance_ns102.py",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3503,7 +3513,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c77161f12618174ac60f8b5db416972",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-103",
@@ -7952,6 +7962,74 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/40f7161f126181e5b84bf143d75c7bb3",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-246",
+      "title": "Explore \u2014 \u300c\u767d\u8a71\uff0f\u5b78\u7fd2\u300d reading-mode switch (jargon density \u00b7 chart-sourced when on)",
+      "description": "As a beginner who wants calm life guidance without drowning in \u547d\u7406 jargon, I want a single \u300c\u767d\u8a71\uff0f\u5b78\u7fd2\u300d reading-mode preference that controls how dense Explore glossary / micro-lesson cards (and chart educational overlays) feel \u2014 so I can stay in plain language, or opt into terms that always show where they live on my chart.",
+      "acceptance": [
+        "Preference exploreReadingMode: plain | learn stored in Profile (default plain for first install)",
+        "Explore hub + glossary / micro-lesson / path cards re-render from the same content model under both modes (no duplicate CMS articles)",
+        "plain: body copy and chips contain zero school jargon tokens from an allowlist (\u5929\u5e72\u5730\u652f identity names like \u65e5\u4e3b may appear only as the user\u2019s already-shown identity string from Daily/\u547d\u76e4)",
+        "learn: any jargon chip requires either a bound chart-fact line (NS-232) or a finite system definition; no orphan doom labels",
+        "Mode switcher reachable from Explore hub overflow + Profile; one tap, no paywall, no streak",
+        "Distinct from NS-134 (in-card progressive expand timing), NS-232 (fact/saying sections), NS-176 (hard-term wellness copy), NS-94 (anti-feed landing), NS-218 (duration label)",
+        "Analytics: explore_reading_mode_set / explore_reading_mode_plain_view / explore_reading_mode_learn_view"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-68",
+        "NS-134",
+        "NS-232",
+        "NS-69",
+        "NS-149"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4107161f12618104bdbbf2a020b6d684",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-247",
+      "title": "Explore \u2014 \u300c\u6613\u6df7\u4e00\u5c0d\u300d gentle misconception pair cards (finite \u00b7 no quiz shame)",
+      "description": "As a curious beginner who keeps mixing similar \u547d\u7406 words (\u547d\u5bae vs \u8eab\u5bae, \u5316\u5fcc vs \u715e\u661f, \u5341\u795e vs \u661f\u66dc), I want finite \u300c\u6613\u6df7\u4e00\u5c0d\u300d cards that calmly contrast two look-alike ideas with one line each on my life \u2014 so I reopen Explore to clear confusion, not to take a graded test.",
+      "acceptance": [
+        "CMS type misconceptionPair: termA, termB, plainContrast, optional chartLocusA / chartLocusB templates, relatedLessonIds",
+        "UI shows both terms side-by-side (or stacked on small phones) with equal visual weight \u2014 never a red \u300c\u932f\u300d badge on either side",
+        "Copy bans fear FOMO, medical/financial guarantees, and \u300c\u7b54\u932f\u6703\u6709\u707d\u300d framing; \u5316\u5fcc/\u715e\u661f pairs must inherit NS-176 wellness rules",
+        "Card is finite: primary CTA \u300c\u61c2\u4e86\u300d / \u300c\u9019\u4e00\u9801\u5920\u4e86\u300d (NS-149); secondary optional pin (NS-219) and \u300c\u5728\u76e4\u4e0a\u6838\u5c0d\u300d (NS-69) when loci exist",
+        "No quiz scoring, XP, hearts, or overdue homework; optional soft \u300c\u7528\u4f60\u7684\u8a71\u8aaa\u300d may link NS-162 but must stay skippable",
+        "Distinct from NS-148 (\u516b\u5b57\u00d7\u7d2b\u5fae same life-theme bridge), NS-176 (single hard-term tone), NS-121 (adjacent next-lesson nudge), NS-205 (type-to-find), NS-232 (fact/saying layout), NS-233 (path skip)",
+        "Analytics: explore_pair_shown / explore_pair_closed / explore_pair_verify_tap (no grade events)"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-149",
+        "NS-176",
+        "NS-177",
+        "NS-205",
+        "NS-219",
+        "NS-69",
+        "NS-232"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4107161f12618192b2d9e048bc120e46",
       "status": "not_started"
     }
   ]
