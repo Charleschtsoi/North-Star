@@ -1,3 +1,9 @@
+## NS-102: Daily — 「何以如此」 dual provenance (八字×紫微 grounding)
+- Completed: 2026-11-07T16:06:27Z
+- Branch: feat/NS-102 → merged to main
+- Files: DailyProvenance.swift; DailyProvenanceView.swift; DailyHomeView; AnalyticsEvent/Service; DailyProvenanceTests.swift; test_daily_provenance_ns102.py; stories sync/backlog
+- Notes: Collapsed 「何以如此」 below NS-99 skim; ≤2 plain-language lines from 日主×流日 + 紫微 palace cue; free-tier readable; analytics daily_provenance_*. Synced NS-246–247. PR #103. **7** Linux smoke green (+ NS-99 still green). Notion NS-102 → Done. Next = NS-103.
+
 ## NS-101: Push — 「今日一句」 payload contract (no upsell / no FOMO teaser)
 - Completed: 2026-11-06T16:13:58Z
 - Branch: feat/NS-101 → merged to main
