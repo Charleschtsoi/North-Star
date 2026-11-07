@@ -1,3 +1,25 @@
+## 2026-11-07T16:05Z — Daily sync (NS-102 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-102](https://app.notion.com/p/3c77161f12618174ac60f8b5db416972) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-102 page last edited:** 2026-08-25T16:06:13.257Z (unchanged)
+- **NS-102 AC vs backlog:** identical — no AC text updates required
+  - Control label 「何以如此」 (never 「揭開命運」 / fear cliffhangers)
+  - Expand ≤2 grounding lines: 日主×今日干支 + 命宮/流日 palace cue; each ≤1–2 sentences
+  - Reuse NS-73/74/32 fields — no new engine; missing field → hide line
+  - No 四柱 / 十二宮 jargon dump; optional Chart hop secondary
+  - Ban list: 大凶 / medical-financial / “再不看會…” / paywall-before-provenance
+  - Free tier: provenance readable (no blur teaser)
+  - Analytics: `daily_provenance_open`, `daily_provenance_bazi_view`, `daily_provenance_ziwei_view`
+  - Collapsed by default (preserves NS-99 skim)
+- **Dependencies:** NS-32 ✅, NS-74 ✅, NS-40 ✅, NS-75 ✅, NS-99 ✅, NS-63 ✅, NS-95 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-246**, **NS-247** appended
+- **Current story:** NS-102
+- **Notion status:** NS-102 → In progress
+- **Inferred files:** DailyProvenance + DailyProvenanceView; DailyHomeView below-fold wire; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+
 ## 2026-11-06T16:10Z — Daily sync (NS-101 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-101](https://app.notion.com/p/3c57161f126181e68140f1ab4b6160c8) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

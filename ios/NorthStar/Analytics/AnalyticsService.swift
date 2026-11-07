@@ -724,6 +724,29 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-102 — user expands 「何以如此」 dual provenance (dual awareness without 命盤).
+    func trackDailyProvenanceOpen(hasBazi: Bool, hasZiwei: Bool) {
+        track(.dailyProvenanceOpen, [
+            "has_bazi": hasBazi ? "true" : "false",
+            "has_ziwei": hasZiwei ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-102 — 八字 grounding line painted inside provenance.
+    func trackDailyProvenanceBaziView() {
+        track(.dailyProvenanceBaziView, [
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-102 — 紫微 grounding line painted inside provenance.
+    func trackDailyProvenanceZiweiView() {
+        track(.dailyProvenanceZiweiView, [
+            "surface": "daily",
+        ])
+    }
 }
 
 extension Bundle {
