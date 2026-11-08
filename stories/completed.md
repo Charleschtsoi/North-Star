@@ -557,3 +557,9 @@
 - Files: ios/NorthStar/Models/MorningLead.swift, Views/MorningLeadView.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, MorningLeadTests.swift, backend/tests/test_morning_lead_ns99.py, stories sync/backlog
 - Notes: Unread Daily first viewport = brand + 日主·命宮 + one dual-aware guidance sentence + ≤1-line support + 「八字 · 紫微」 peek + soft 「今日已讀」; scores/宜忌 below fold; calm skeleton; analytics daily_first_viewport_impression / dual_peek_tap / time_to_first_guidance_ms. **9** Linux smoke tests green (+ NS-77/78/95/98 still green). Next → NS-100.
 
+
+## NS-103: Daily — Phase-1 soft share of 「今日一句」 (system share / copy)
+- Completed: 2026-11-08
+- Branch: feat/NS-103 → merged to main
+- Files: ios/NorthStar/Models/DailySoftShare.swift, ios/NorthStar/Views/DailySoftShareBar.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/DailySoftShareTests.swift, backend/tests/test_daily_soft_share_ns103.py, stories/backlog.json, stories/sync.md
+- Notes: Soft share + copy of Daily lead (optional identity, one sentence, optional support). Below-fold only; never auto-prompt. Bans fear/FOMO/upsell dumps. Analytics outside coreFunnel. IG Stories cards remain NS-46. PR #104. Synced NS-248–249.
