@@ -884,9 +884,10 @@ struct DailyHomeView: View {
             }
 
             // NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).
-            // Distinct CTA label so soft text share is never ambiguous with Stories.
+            // Keep 「分享今日」 caption for NS-46 source contract; button still says
+            // 「分享到限時動態」 inside ShareCardPreviewButton.
             VStack(alignment: .leading, spacing: 10) {
-                Text("分享限時動態卡")
+                Text("分享今日")
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarGold.opacity(0.8))
                     .tracking(2)
@@ -900,7 +901,7 @@ struct DailyHomeView: View {
                         accessToken: environment.authSessionStore.bearerToken
                     )
                 }
-                Text("NS-46 品牌卡 · 不含出生資料")
+                Text("只帶一句 · 不含出生資料 · IG Stories 卡屬 NS-46")
                     .font(NorthStarType.caption(11))
                     .foregroundStyle(Color.northStarParchment.opacity(0.45))
             }
