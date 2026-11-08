@@ -1464,3 +1464,25 @@
 - **Current story:** NS-98 (deps NS-78/77/32/74/63/50/62 all ✅)
 - **Notion status:** NS-98 → In progress
 - **Inferred files:** SameDayReopenGlance model + view; DailyHomeView wire; AppNavigationStore section deep-link; analytics; XCTest + Linux smoke
+## 2026-11-08T16:10Z — Daily sync (NS-103 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-103](https://app.notion.com/p/3c77161f126181baa010e6d8458f0cfe) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-103 page last edited:** 2026-08-25T16:06:13.257Z (unchanged)
+- **NS-103 AC vs backlog:** identical — no AC text updates required
+  - Affordance: 「分享今日一句」 / 「複製」 with clear 繁中 labels
+  - Actions: system share sheet + copy; same text contract
+  - Payload: optional identity + one guidance sentence (± one support line); exclude meters / 宜忌 / provenance / Premium URLs
+  - Placement: Daily when lead loaded; never blocks NS-99 skim; never auto-prompt on open / 「今日已讀」
+  - Ban list: 大凶/FOMO, medical-financial, “你再不…”, superstition marketplace links
+  - No share-to-unlock; no punitive “haven’t shared” UI
+  - Analytics: `daily_soft_share_tap`, `daily_soft_share_copy`, `daily_soft_share_complete`
+  - Handoff: IG Stories / branded card = NS-46 only
+- **Dependencies:** NS-32 ✅, NS-74 ✅, NS-99 ✅, NS-78 ✅, NS-46 ✅, NS-101 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-248**, **NS-249** appended
+- **Current story:** NS-103
+- **Notion status:** NS-103 → In progress
+- **Inferred files:** DailySoftShare + DailySoftShareBar; DailyHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+

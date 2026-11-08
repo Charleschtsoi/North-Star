@@ -836,34 +836,77 @@ struct DailyHomeView: View {
         .accessibilityIdentifier("dailyAgency.surface.daily")
     }
 
-    /// NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).
+    /// NS-103 soft share (plain text) + NS-46 Stories card (branded PNG).
+    ///
+    /// Soft share sits below the fold so it never blocks NS-99 first-open skim
+    /// and never auto-presents on open / 「今日已讀」. IG Stories templates stay
+    /// on NS-46 only — see `DailySoftShare.storiesHandoffNote`.
     private func shareSection(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
         let identity: String = {
-            if let chart = environment.chart {
+            if let dual = dualIdentity(for: profile)?.summary, !dual.isEmpty {
+                return dual
+            }
+            if let chart = environment.chart, !chart.identity.summary.isEmpty {
                 return chart.identity.summary
             }
             return guidance.dayMasterLabelZh ?? ""
         }()
-        return VStack(alignment: .leading, spacing: 10) {
-            Text("分享今日")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold.opacity(0.8))
-                .tracking(2)
-            if let service = shareServiceHolder.service {
-                ShareCardPreviewButton(
-                    service: service,
-                    displayName: profile.displayName,
-                    headline: guidance.headline,
-                    bodyText: guidance.body,
-                    identityLine: identity,
-                    accessToken: environment.authSessionStore.bearerToken
+        let softPayload = DailySoftShare.resolve(
+            headline: guidance.headline,
+            body: guidance.body,
+            identityLine: identity.isEmpty ? nil : identity,
+            language: preferences.language
+        )
+
+        return VStack(alignment: .leading, spacing: 18) {
+            if let payload = softPayload {
+                DailySoftShareBar(
+                    payload: payload,
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onShareTap: {
+                        AnalyticsService.shared.trackDailySoftShareTap(
+                            hasIdentity: payload.identityLine != nil
+                        )
+                    },
+                    onCopy: {
+                        AnalyticsService.shared.trackDailySoftShareCopy(
+                            hasIdentity: payload.identityLine != nil
+                        )
+                    },
+                    onShareComplete: {
+                        AnalyticsService.shared.trackDailySoftShareComplete(
+                            hasIdentity: payload.identityLine != nil
+                        )
+                    }
                 )
+                .accessibilityIdentifier("dailySoftShare.surface.daily")
             }
-            Text("只帶一句 · 不含出生資料")
-                .font(NorthStarType.caption(11))
-                .foregroundStyle(Color.northStarParchment.opacity(0.45))
+
+            // NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).
+            // Distinct CTA label so soft text share is never ambiguous with Stories.
+            VStack(alignment: .leading, spacing: 10) {
+                Text("分享限時動態卡")
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold.opacity(0.8))
+                    .tracking(2)
+                if let service = shareServiceHolder.service {
+                    ShareCardPreviewButton(
+                        service: service,
+                        displayName: profile.displayName,
+                        headline: guidance.headline,
+                        bodyText: guidance.body,
+                        identityLine: identity,
+                        accessToken: environment.authSessionStore.bearerToken
+                    )
+                }
+                Text("NS-46 品牌卡 · 不含出生資料")
+                    .font(NorthStarType.caption(11))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.45))
+            }
         }
         .opacity(appear ? 1 : 0)
+        .accessibilityIdentifier("daily.shareSection")
     }
 
     /// NS-78 — 「今日已讀」 control → soft ink-fade done banner (no streak / day-X).
