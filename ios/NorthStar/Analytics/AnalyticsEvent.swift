@@ -166,6 +166,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyProvenanceBaziView = "daily_provenance_bazi_view"
     /// 紫微 grounding line visible inside provenance (NS-102).
     case dailyProvenanceZiweiView = "daily_provenance_ziwei_view"
+    /// Soft share of 「今日一句」 tapped — opens system sheet (NS-103).
+    case dailySoftShareTap = "daily_soft_share_tap"
+    /// Soft share copied to clipboard (NS-103).
+    case dailySoftShareCopy = "daily_soft_share_copy"
+    /// Soft share sheet completed (NS-103).
+    case dailySoftShareComplete = "daily_soft_share_complete"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -266,6 +272,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyProvenanceOpen: return "開啟何以如此"
         case .dailyProvenanceBaziView: return "查看八字依據"
         case .dailyProvenanceZiweiView: return "查看紫微依據"
+        case .dailySoftShareTap: return "分享今日一句"
+        case .dailySoftShareCopy: return "複製今日一句"
+        case .dailySoftShareComplete: return "完成分享今日一句"
         }
     }
 }

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-07T16:03:26Z",
+  "synced_at": "2026-11-08T16:05:27Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -8030,6 +8030,72 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/4107161f12618192b2d9e048bc120e46",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-248",
+      "title": "Retention \u2014 Smart Stack \u300c\u8a72\u770b\u6642\u624d\u51fa\u73fe\u300d TimelineEntryRelevance (unread elevate \u00b7 \u5df2\u6536 demote)",
+      "description": "As someone who keeps \u5317\u8fb0 in a Home Screen Smart Stack (or Watch Smart Stack later), I want today\u2019s glance to surface when the morning/evening ritual window is open and unread \u2014 and quietly stop rotating after I\u2019ve already received today\u2019s line \u2014 so the stack feels like calm timing, not a billboard that won\u2019t leave.",
+      "acceptance": [
+        "Home Screen widget TimelineEntry implementations set relevance using a documented local scale (e.g. unread-in-window \u2248 1.0; quiet filler \u2248 0.1; spent/empty = 0.0) \u2014 scores only compared within this widget\u2019s own timelines",
+        "Unread elevate only during local morning and evening ritual windows (reuse day-bound / quiet-hours helpers; never after Quiet Hours / Pause mute)",
+        "After NS-138 \u300c\u4eca\u65e5\u5df2\u6536\u300d for the local day-key, all remaining entries for that day use score 0 (or no relevance) until next local day",
+        "Relevance duration matches the remaining window (or a short post-generate cap \u226430\u201360 min) \u2014 never all-day FOMO elevation",
+        "Does not change visible chrome: still sentence-only on small/Lock contracts; no streak integers, unread badges, or paywall teasers driven by relevance",
+        "Distinct from NS-110 (day-bound payload/deep-link), NS-166 (OS-starved calm face), NS-213 (Notification Summary), NS-234 (ControlWidget)",
+        "Unit/snapshot tests: unread-in-window \u2192 positive score; post-received \u2192 0; Pause active \u2192 0",
+        "Analytics: widget_relevance_elevate / widget_relevance_demote (booleans + window label only; never sentence body) per NS-50"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-110",
+        "NS-138",
+        "NS-166",
+        "NS-206",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4117161f126181849d87ebc9322cab4c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-249",
+      "title": "Retention \u2014 \u300c\u7cfb\u7d71\u5efa\u8b70\u5c0f\u5de5\u5177\u300d Widget Suggestion donation after Stage-A (OS offer \u00b7 no nag)",
+      "description": "As someone who just found today\u2019s Stage-A useful but never opened the Add Widget gallery, I want iOS to be allowed to gently suggest the \u5317\u8fb0 glance widget at system-relevant moments \u2014 so I can install the habit surface without an in-app guilt prompt or badge.",
+      "acceptance": [
+        "On Stage-A view and/or \u300c\u4eca\u65e5\u5df2\u6536\u300d, donate the widget\u2019s configuration intent / App Intent interaction (modern App Intents equivalent of the WWDC donation pattern) \u2014 once per local day max",
+        "Donation payload identifies the free glance widget configuration (sentence face), never a Pro-only score strip as the suggested face",
+        "No additional in-app modal beyond any already-shipped NS-96 tip; never re-fire NS-96 because a donation occurred",
+        "Does not set app icon badge; does not schedule local/remote pushes; does not start Live Activities",
+        "Respects Pause / notification mute: if Pause active, skip donation that day",
+        "Distinct from NS-96 (in-app TipKit/edu), NS-248 (TimelineEntryRelevance when already stacked), NS-234 (ControlWidget), NS-220 (Siri pull), NS-239 (Home Quick Action)",
+        "Analytics: widget_suggestion_donate (+ already_installed bool) \u2014 no sentence body",
+        "Manual QA note: verify on a device with Smart Stack / Widget Suggestions enabled; document if OS suppresses suggestions (acceptable \u2014 system-controlled)"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-96",
+        "NS-138",
+        "NS-192",
+        "NS-248",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4117161f126181118640c59769c570f8",
       "status": "not_started"
     }
   ]

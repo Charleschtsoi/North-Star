@@ -747,6 +747,33 @@ final class AnalyticsService {
             "surface": "daily",
         ])
     }
+
+    /// NS-103 — soft share affordance tapped (system share sheet).
+    func trackDailySoftShareTap(hasIdentity: Bool) {
+        track(.dailySoftShareTap, [
+            "has_identity": hasIdentity ? "true" : "false",
+            "surface": "daily",
+            "channel": "system_share",
+        ])
+    }
+
+    /// NS-103 — soft share copied to clipboard (same text contract as share).
+    func trackDailySoftShareCopy(hasIdentity: Bool) {
+        track(.dailySoftShareCopy, [
+            "has_identity": hasIdentity ? "true" : "false",
+            "surface": "daily",
+            "channel": "clipboard",
+        ])
+    }
+
+    /// NS-103 — system share sheet completed / dismissed after share.
+    func trackDailySoftShareComplete(hasIdentity: Bool) {
+        track(.dailySoftShareComplete, [
+            "has_identity": hasIdentity ? "true" : "false",
+            "surface": "daily",
+            "channel": "system_share",
+        ])
+    }
 }
 
 extension Bundle {
