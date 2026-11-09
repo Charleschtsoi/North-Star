@@ -9,6 +9,7 @@ import CoreImage.CIFilterBuiltins
 struct MatchHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var preferences: AppPreferencesStore
+    @EnvironmentObject private var navigation: AppNavigationStore
 
     @State private var usernameDraft = ""
     @State private var addUsername = ""
@@ -33,6 +34,8 @@ struct MatchHomeView: View {
     @State private var conversationBundle: HepanConversationPromptBundle?
     /// Tracks whether `hepan_lens_view` already fired for the current compare session.
     @State private var didTrackLensView = false
+    /// NS-104 — consume soft-invite → auto-mint composer once per pending flag.
+    @State private var didConsumeSoftInviteComposer = false
 
     var body: some View {
         NavigationStack {
@@ -75,9 +78,25 @@ struct MatchHomeView: View {
                 }
             }
             .navigationBarHidden(true)
-            .task { await refresh() }
+            .task {
+                await refresh()
+                await consumePendingSoftInviteComposerIfNeeded()
+            }
             .onAppear {
+                // NS-104 — only seal when 合盤 is the selected tab (avoid TabView preload).
+                if navigation.selectedTab == .match {
+                    HepanSoftInvite.markManualMatchVisit()
+                }
                 withAnimation(.easeOut(duration: 0.8)) { appear = true }
+            }
+            .onChange(of: navigation.selectedTab) { _, tab in
+                guard tab == .match else { return }
+                HepanSoftInvite.markManualMatchVisit()
+                Task { await consumePendingSoftInviteComposerIfNeeded() }
+            }
+            .onChange(of: navigation.pendingHepanInviteComposer) { _, pending in
+                guard pending else { return }
+                Task { await consumePendingSoftInviteComposerIfNeeded() }
             }
             .sheet(isPresented: $showPaywall) {
                 SoftPaywallView(highlight: .unlimitedFriends)
@@ -505,13 +524,27 @@ struct MatchHomeView: View {
         }
     }
 
+    /// NS-104 — soft invite handoff opens NS-90 invite (QR / link), never Contacts.
     @MainActor
-    private func createInvite() async {
+    private func consumePendingSoftInviteComposerIfNeeded() async {
+        guard !didConsumeSoftInviteComposer else { return }
+        guard navigation.consumePendingHepanInviteComposer() else { return }
+        didConsumeSoftInviteComposer = true
+        HepanSoftInvite.markManualMatchVisit()
+        await createInvite(fromSoftInvite: true)
+    }
+
+    @MainActor
+    private func createInvite(fromSoftInvite: Bool = false) async {
         guard let token = environment.authSessionStore.bearerToken else { return }
         if !environment.entitlementStore.allows(.unlimitedFriends) {
             let accepted = bundle?.friends.count ?? 0
             if accepted >= environment.entitlementStore.snapshot.freeFriendLimit {
-                showPaywall = true
+                // Soft-invite path never presents a paywall gate on the sheet itself;
+                // Match empty CTA may still surface SoftPaywall when over limit.
+                if !fromSoftInvite {
+                    showPaywall = true
+                }
                 errorMessage = "免費版可合一位朋友。升級星命方案可解鎖更多合盤。"
                 return
             }
@@ -526,9 +559,14 @@ struct MatchHomeView: View {
             AnalyticsService.shared.trackHepanInviteSent(tokenPrefix: String(invite.token.prefix(6)))
             await refresh()
             errorMessage = nil
+            // Soft-invite accept path: surface the share sheet immediately (QR / link).
+            if fromSoftInvite {
+                showShareInvite = true
+            }
         } catch {
             errorMessage = error.localizedDescription
-            if error.localizedDescription.localizedCaseInsensitiveContains("limit")
+            if !fromSoftInvite,
+               error.localizedDescription.localizedCaseInsensitiveContains("limit")
                 || error.localizedDescription.contains("免費")
             {
                 showPaywall = true

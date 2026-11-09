@@ -18,6 +18,12 @@ final class AppNavigationStore: ObservableObject {
     /// so notification / section destinations still land correctly.
     @Published var pendingDailySection: String?
 
+    /// NS-104 — soft invite accepted; Match tab should open the NS-90 invite composer.
+    ///
+    /// One-shot: MatchHomeView consumes this and mints a QR / share-link invite
+    /// without requesting Contacts permission.
+    @Published var pendingHepanInviteComposer: Bool = false
+
     /// Seconds to suppress NS-77 morning land after a deep-link / widget / notification open.
     static let externalDestinationSuppressionSeconds: TimeInterval = 3
 
@@ -64,6 +70,21 @@ final class AppNavigationStore: ObservableObject {
     func consumePendingDailySection() -> String? {
         let value = pendingDailySection
         pendingDailySection = nil
+        return value
+    }
+
+    /// Request Match tab + NS-90 invite composer (NS-104 soft-invite accept).
+    func openHepanInviteComposer() {
+        pendingHepanInviteComposer = true
+        selectedTab = .match
+        noteExternalDestination()
+    }
+
+    /// Consume pending invite-composer request (one-shot).
+    @discardableResult
+    func consumePendingHepanInviteComposer() -> Bool {
+        let value = pendingHepanInviteComposer
+        pendingHepanInviteComposer = false
         return value
     }
 

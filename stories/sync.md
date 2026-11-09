@@ -1,3 +1,24 @@
+## 2026-11-09T16:05Z — Daily sync (NS-104 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-104](https://app.notion.com/p/3c87161f1261819dae2ada5cc7f898dd) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-104 page last edited:** 2026-08-26T16:03:37.878Z (unchanged)
+- **NS-104 AC vs backlog:** identical — no AC text updates required
+  - Trigger after first Daily value (`daily_open` / 「今日已讀」); never mid-onboarding
+  - Sheet: one headline + one sentence + 邀請 / 稍後 (繁中 primary)
+  - 「稍後」→ no re-show ≥7 days; max 2 soft invites before manual 合盤 visit
+  - 「邀請」→ NS-90 invite (QR/link); never Contacts permission
+  - ≥1 accepted friendship → never show
+  - Ban ranking teaser / fear / paywall gate
+  - Analytics: `hepan_soft_invite_shown`, `hepan_soft_invite_accept`, `hepan_soft_invite_dismiss`
+- **Dependencies:** NS-93 ✅, NS-32 ✅, NS-78 ✅, NS-74 ✅, NS-90 ✅, NS-35 ✅
+- **New stories in Notion not in backlog:** **NS-250**, **NS-251** appended
+- **Current story:** NS-104
+- **Notion status:** NS-104 → In progress
+- **Inferred files:** HepanSoftInvite + HepanSoftInviteSheet; DailyHomeView chain after soft surfaces; MatchHomeView pending invite composer; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+
 ## 2026-11-07T16:05Z — Daily sync (NS-102 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-102](https://app.notion.com/p/3c77161f12618174ac60f8b5db416972) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

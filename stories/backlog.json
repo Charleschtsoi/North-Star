@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-08T16:05:27Z",
+  "synced_at": "2026-11-09T16:03:17Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3570,7 +3570,17 @@
         "NS-90",
         "NS-35"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanSoftInvite.swift",
+        "ios/NorthStar/Views/HepanSoftInviteSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanSoftInviteTests.swift",
+        "backend/tests/test_hepan_soft_invite_ns104.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3579,7 +3589,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3c87161f1261819dae2ada5cc7f898dd",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-105",
@@ -8096,6 +8106,69 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4117161f126181118640c59769c570f8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-250",
+      "title": "Onboarding \u2014 \u300c\u9019\u5c31\u662f\u6211\u300d identity claim after first wow (\u65e5\u4e3b\u00b7\u547d\u5bae ownership)",
+      "description": "As a new user who just saw my dual-chart reveal, I want one calm moment to claim \u300c\u9019\u5c31\u662f\u6211\u300d for my \u65e5\u4e3b\u00b7\u547d\u5bae \u2014 so the first wow becomes my identity, not a slideshow I skim past before Daily.",
+      "acceptance": [
+        "After first-wow identity line is visible (post NS-24; after NS-136 if shown), present one finite claim surface with \u65e5\u4e3b\u00b7\u547d\u5bae as hero text",
+        "Primary CTA: \u300c\u9019\u5c31\u662f\u6211\u300d / \"This is me\" \u2014 continues to NS-92 Daily handoff; sets local identityClaimedAt / equivalent once",
+        "Secondary: \u300c\u8cc7\u6599\u6709\u8aa4\u300d / calm edit \u2192 NS-179 path (or pre-wow birth edit if claim is before Daily); never punitive \"wrong destiny\" copy",
+        "Claim is skippable only via secondary edit or an explicit soft \u300c\u5148\u770b\u770b\u4eca\u65e5\u300d that still lands Daily \u2014 never auto-timeout skip that hides the identity",
+        "Distinct from NS-63 (reusable greeting), NS-136 (dual-lens education), NS-178 (pre-generate birth review), NS-92 (route ownership), NS-236 (self vs other subject)",
+        "No OS notification, Sign in with Apple, friends, paywall, or Explore quiz on this beat",
+        "Analytics (NS-50): onboarding_identity_claim_shown, onboarding_identity_claimed, onboarding_identity_claim_edit, onboarding_identity_claim_continue_daily",
+        "QA: \u7e41\u4e2d primary / EN secondary; VoiceOver reads identity + CTAs; Reduce Motion keeps claim readable; guest path OK"
+      ],
+      "depends_on": [
+        "NS-24",
+        "NS-26",
+        "NS-92",
+        "NS-179",
+        "NS-63",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4127161f126181038aecfac00317a888",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-251",
+      "title": "Onboarding \u2014 \u300c\u63d0\u9192\u7a0d\u5f8c\u518d\u554f\u300d soft expectation bridge (wow\u2192Daily \u00b7 protect soft-ask)",
+      "description": "As a new user leaving first wow toward \u4eca\u65e5\u6307\u5f15, I want a one-line calm note that \u6668\u9593\u63d0\u9192 will be offered after I taste today\u2019s guidance \u2014 so I am not surprised by a missing Spec-shaped permission step, and the later soft-ask (NS-86) feels promised, not ambushed.",
+      "acceptance": [
+        "Exactly one calm expectation line appears once on the first-session path from first wow \u2192 first Daily open (prefer NS-92 continue chrome or claim/dual-lens footer \u2014 not a blocking modal)",
+        "Copy \u7e41\u4e2d primary / EN secondary: states when (after \u4eca\u65e5\u4e00\u53e5 / first guidance) and what (gentle morning reminder) \u2014 never fear FOMO, streak, or paywall",
+        "Must not call requestAuthorization / provisional request on this beat (NS-93 / NS-86 / NS-129 remain owners)",
+        "Soft-ask (NS-86) still only after first Daily value; this bridge never counts as the soft-ask show or as an NS-192 secondary-ask spend",
+        "Distinct from NS-86 (soft-ask UI), NS-156 (post-Allow confirm), NS-199 (Later re-trigger rules), NS-192 (ask budget), NS-212 (soft-ask mock payload), NS-222 (Welcome duration honesty)",
+        "Analytics (NS-50): onboarding_reminder_expect_shown, onboarding_reminder_expect_continued",
+        "QA: VoiceOver reads the line; Reduce Motion OK; if soft-ask already granted earlier (edge), hide the bridge"
+      ],
+      "depends_on": [
+        "NS-92",
+        "NS-86",
+        "NS-93",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4127161f12618107adf9f7e0e366e772",
       "status": "not_started"
     }
   ]

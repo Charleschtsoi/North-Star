@@ -172,6 +172,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailySoftShareCopy = "daily_soft_share_copy"
     /// Soft share sheet completed (NS-103).
     case dailySoftShareComplete = "daily_soft_share_complete"
+    /// 合盤 soft invite sheet shown after first Daily value (NS-104).
+    case hepanSoftInviteShown = "hepan_soft_invite_shown"
+    /// Soft invite 「邀請」 → NS-90 invite composer (NS-104).
+    case hepanSoftInviteAccept = "hepan_soft_invite_accept"
+    /// Soft invite 「稍後」 / dismiss (NS-104).
+    case hepanSoftInviteDismiss = "hepan_soft_invite_dismiss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -275,6 +281,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailySoftShareTap: return "分享今日一句"
         case .dailySoftShareCopy: return "複製今日一句"
         case .dailySoftShareComplete: return "完成分享今日一句"
+        case .hepanSoftInviteShown: return "顯示合盤軟邀請"
+        case .hepanSoftInviteAccept: return "接受合盤軟邀請"
+        case .hepanSoftInviteDismiss: return "稍後合盤軟邀請"
         }
     }
 }
