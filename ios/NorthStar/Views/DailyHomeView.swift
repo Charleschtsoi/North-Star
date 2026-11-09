@@ -25,6 +25,8 @@ struct DailyHomeView: View {
     /// NS-97 — soft invite to enable NS-66 evening wind-down after 「今日已讀」.
     @State private var showEveningSoftEnable = false
     @State private var eveningSoftHour = PushCadenceSettings.eveningHour
+    /// NS-104 — soft invite to try 合盤 after first Daily value (post-defer).
+    @State private var showHepanSoftInvite = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
     /// NS-98 — user tapped 「展開今日」 (session); reset on fresh Daily open without section.
@@ -202,6 +204,16 @@ struct DailyHomeView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+            .sheet(isPresented: $showHepanSoftInvite) {
+                HepanSoftInviteSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onAccept: { handleHepanSoftInviteAccept() },
+                    onDismiss: { handleHepanSoftInviteDismiss() }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
             .sheet(isPresented: $showEveningSoftEnable) {
                 EveningSoftEnableSheet(
                     language: preferences.language,
@@ -316,7 +328,7 @@ struct DailyHomeView: View {
     /// After skip/dismiss, may chain NS-97 evening soft-enable.
     @MainActor
     private func considerWidgetInstallEducation(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         guard let profile else { return }
         // Prefer NS-78 ritual complete as the Daily value moment.
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
@@ -373,17 +385,24 @@ struct DailyHomeView: View {
     ///
     /// Never mid-read; never if evening already ON; never while soft-ask / widget
     /// edu sheets are up. Does **not** call OS notification permission APIs.
+    /// When skipped / settled, may chain NS-104 合盤 soft invite.
     @MainActor
     private func considerEveningSoftEnable(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
         guard ritualDone else { return }
-        guard EveningSoftEnable.evaluate(ritualComplete: true) else { return }
+        guard EveningSoftEnable.evaluate(ritualComplete: true) else {
+            await considerHepanSoftInvite(trigger: trigger)
+            return
+        }
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showWidgetEdu else { return }
-        guard EveningSoftEnable.evaluate(ritualComplete: true) else { return }
+        guard !showSoftAsk, !showWidgetEdu, !showHepanSoftInvite else { return }
+        guard EveningSoftEnable.evaluate(ritualComplete: true) else {
+            await considerHepanSoftInvite(trigger: trigger)
+            return
+        }
 
         eveningSoftHour = PushCadenceSettings.eveningHour
         EveningSoftEnable.recordPresented()
@@ -405,6 +424,8 @@ struct DailyHomeView: View {
         if let profile, DailyReminderScheduler.isEnabled {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
+        // NS-104 — after evening soft settles, maybe offer 合盤 soft invite.
+        Task { await considerHepanSoftInvite(trigger: "after_evening_soft") }
     }
 
     @MainActor
@@ -412,6 +433,65 @@ struct DailyHomeView: View {
         EveningSoftEnable.decline()
         AnalyticsService.shared.trackEveningSoftEnableDecline()
         showEveningSoftEnable = false
+        Task { await considerHepanSoftInvite(trigger: "after_evening_soft") }
+    }
+
+    /// NS-104 — after first Daily value (prefer 「今日已讀」), maybe invite 合盤.
+    ///
+    /// Never mid-onboarding / mid-read; never if ≥1 accepted friendship; never
+    /// while other soft sheets are up. 「邀請」 opens NS-90 composer — never
+    /// Contacts permission.
+    @MainActor
+    private func considerHepanSoftInvite(trigger: String) async {
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard ritualDone else { return }
+
+        let acceptedCount = await fetchAcceptedFriendshipCount()
+        guard HepanSoftInvite.evaluate(
+            ritualComplete: true,
+            acceptedFriendshipCount: acceptedCount
+        ) else { return }
+
+        let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        guard HepanSoftInvite.evaluate(
+            ritualComplete: true,
+            acceptedFriendshipCount: acceptedCount
+        ) else { return }
+
+        HepanSoftInvite.recordPresented()
+        AnalyticsService.shared.trackHepanSoftInviteShown(trigger: trigger)
+        showHepanSoftInvite = true
+    }
+
+    @MainActor
+    private func handleHepanSoftInviteAccept() {
+        HepanSoftInvite.accept()
+        AnalyticsService.shared.trackHepanSoftInviteAccept()
+        showHepanSoftInvite = false
+        // Hand off to NS-90 invite composer on 合盤 tab — no Contacts ask.
+        navigation.openHepanInviteComposer()
+    }
+
+    @MainActor
+    private func handleHepanSoftInviteDismiss() {
+        HepanSoftInvite.dismiss()
+        AnalyticsService.shared.trackHepanSoftInviteDismiss()
+        showHepanSoftInvite = false
+    }
+
+    /// Lightweight friendship count for NS-104 gating (0 on guest / error).
+    @MainActor
+    private func fetchAcceptedFriendshipCount() async -> Int {
+        guard let token = environment.authSessionStore.bearerToken else { return 0 }
+        do {
+            let bundle = try await environment.apiClient.fetchFriends(accessToken: token)
+            return bundle.friends.count
+        } catch {
+            return 0
+        }
     }
 
     private func topBar(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {

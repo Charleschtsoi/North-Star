@@ -774,6 +774,30 @@ final class AnalyticsService {
             "channel": "system_share",
         ])
     }
+
+    /// NS-104 — 合盤 soft invite presented after first Daily value.
+    func trackHepanSoftInviteShown(trigger: String = "ritual_complete") {
+        track(.hepanSoftInviteShown, [
+            "surface": "daily",
+            "trigger": trigger,
+        ])
+    }
+
+    /// NS-104 — 「邀請」 opens NS-90 invite composer (no Contacts permission).
+    func trackHepanSoftInviteAccept() {
+        track(.hepanSoftInviteAccept, [
+            "surface": "daily",
+            "action": "accept",
+        ])
+    }
+
+    /// NS-104 — 「稍後」 / dismiss (quiet ≥7 days; max 2 automatic shows).
+    func trackHepanSoftInviteDismiss() {
+        track(.hepanSoftInviteDismiss, [
+            "surface": "daily",
+            "action": "dismiss",
+        ])
+    }
 }
 
 extension Bundle {
