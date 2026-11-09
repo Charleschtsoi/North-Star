@@ -563,3 +563,10 @@
 - Branch: feat/NS-103 → merged to main
 - Files: ios/NorthStar/Models/DailySoftShare.swift, ios/NorthStar/Views/DailySoftShareBar.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/DailySoftShareTests.swift, backend/tests/test_daily_soft_share_ns103.py, stories/backlog.json, stories/sync.md
 - Notes: Soft share + copy of Daily lead (optional identity, one sentence, optional support). Below-fold only; never auto-prompt. Bans fear/FOMO/upsell dumps. Analytics outside coreFunnel. IG Stories cards remain NS-46. PR #104. Synced NS-248–249.
+
+## NS-104: 合盤 — soft invite after first Daily value (post-defer)
+- Completed: 2026-11-09
+- Branch: feat/NS-104 → merged to main
+- Files: HepanSoftInvite.swift, HepanSoftInviteSheet.swift, DailyHomeView.swift, MatchHomeView.swift, AppNavigationStore.swift, AnalyticsEvent.swift, AnalyticsService.swift, HepanSoftInviteTests.swift, test_hepan_soft_invite_ns104.py, stories/backlog.json, stories/sync.md
+- Notes: Post-value soft sheet after 「今日已讀」; 邀請 → NS-90 invite composer (no Contacts); 稍後 ≥7d quiet + max 2 shows; skip if ≥1 friendship or manual 合盤 visit; analytics hepan_soft_invite_*; Linux smoke 7 green; PR #106.
+

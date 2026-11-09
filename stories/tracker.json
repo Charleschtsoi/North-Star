@@ -1,5 +1,5 @@
 {
-  "current_story": "NS-104",
+  "current_story": "NS-105",
   "status": "not_started",
   "completed_stories": [
     {
@@ -486,11 +486,16 @@
       "id": "NS-103",
       "completed_at": "2026-11-08T16:08:59Z",
       "branch": "feat/NS-103"
+    },
+    {
+      "id": "NS-104",
+      "completed_at": "2026-11-09T16:07:09Z",
+      "branch": "feat/NS-104"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-11-08T16:08:59Z",
-  "last_completed": "NS-103",
-  "note": "NS-103 completed; next NS-104",
-  "updated_at": "2026-11-08T16:08:59Z"
+  "last_sync_at": "2026-11-09T16:07:09Z",
+  "last_completed": "NS-104",
+  "note": "NS-104 completed; next NS-105",
+  "updated_at": "2026-11-09T16:07:09Z"
 }
