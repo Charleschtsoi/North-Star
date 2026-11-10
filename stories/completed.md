@@ -570,3 +570,10 @@
 - Files: HepanSoftInvite.swift, HepanSoftInviteSheet.swift, DailyHomeView.swift, MatchHomeView.swift, AppNavigationStore.swift, AnalyticsEvent.swift, AnalyticsService.swift, HepanSoftInviteTests.swift, test_hepan_soft_invite_ns104.py, stories/backlog.json, stories/sync.md
 - Notes: Post-value soft sheet after 「今日已讀」; 邀請 → NS-90 invite composer (no Contacts); 稍後 ≥7d quiet + max 2 shows; skip if ≥1 friendship or manual 合盤 visit; analytics hepan_soft_invite_*; Linux smoke 7 green; PR #106.
 
+
+## NS-105: 合盤 — dual scores as 相處節奏 weather (not fate %)
+- Completed: 2026-11-10T16:06:50Z
+- Branch: feat/NS-105 → merged to main
+- Files: ios/NorthStar/Models/HepanRhythmScore.swift, ios/NorthStar/Views/HepanRhythmScoreView.swift, ios/NorthStar/Models/HepanRelationshipLens.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanRhythmScoreTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_hepan_rhythm_score_ns105.py, stories/backlog.json, stories/sync.md
+- Notes: Dual 八字/紫微 soft weather bars (順暢·留意·可練習); numerics demoted behind 「細節」; no friend ranking by overall; free MVP full dual; analytics hepan_score_view / hepan_score_detail_expand. PR #107. Linux smoke **6** green (+ NS-91/67/104 still green). Synced NS-252–253. Next → NS-106.
+
