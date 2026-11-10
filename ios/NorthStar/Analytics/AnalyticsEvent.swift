@@ -178,6 +178,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanSoftInviteAccept = "hepan_soft_invite_accept"
     /// Soft invite 「稍後」 / dismiss (NS-104).
     case hepanSoftInviteDismiss = "hepan_soft_invite_dismiss"
+    /// 合盤 dual rhythm weather presentation viewed (NS-105).
+    case hepanScoreView = "hepan_score_view"
+    /// User expanded demoted numeric 「細節」 on 合盤 rhythm (NS-105).
+    case hepanScoreDetailExpand = "hepan_score_detail_expand"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///

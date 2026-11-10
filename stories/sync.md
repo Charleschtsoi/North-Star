@@ -1507,3 +1507,23 @@
 
 ---
 
+## 2026-11-10T16:05Z — Daily sync (NS-105 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-105](https://app.notion.com/p/3c87161f1261818dba6deba44fe38ed8) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-105 page last edited:** 2026-08-26T16:03:37.878Z (unchanged)
+- **NS-105 AC vs backlog:** identical — no AC text updates required
+  - Primary UI: dual non-casino soft bars / weather labels 順暢·留意·可練習 for 八字 + 紫微 — not a giant 0–100 fate ring hero
+  - Headline + 2–4 factor bullets as 「相處節奏 / 可練習的溝通」; never 「不合婚 / 大凶 / 不宜往來」
+  - Numeric overall demoted behind 「細節」; never sort/rank friends on Home or push
+  - Lens switch (NS-91) reweights without pass/fail verdict
+  - Free 1-friend MVP shows full dual presentation (no paywall hiding “bad news”)
+  - Analytics: `hepan_score_view`, `hepan_score_detail_expand`
+  - 繁中 primary; English secondary optional
+- **Dependencies:** NS-36 ✅, NS-35 ✅, NS-91 ✅, NS-67 ✅, NS-40 ✅
+- **New stories in Notion not in backlog:** **NS-252**, **NS-253** appended
+- **Current story:** NS-105
+- **Notion status:** NS-105 → In progress
+- **Inferred files:** HepanRhythmScore + HepanRhythmScoreView; HepanRelationshipLens copy soften; MatchHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---

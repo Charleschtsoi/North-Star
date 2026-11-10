@@ -798,6 +798,24 @@ final class AnalyticsService {
             "action": "dismiss",
         ])
     }
+
+    /// NS-105 — dual 相處節奏 weather rows shown on accepted 合盤 detail.
+    func trackHepanScoreView(lens: String, friendId: String) {
+        track(.hepanScoreView, [
+            "lens": lens,
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-105 — demoted numeric 「細節」 expanded (never the hero fate ring).
+    func trackHepanScoreDetailExpand(lens: String, friendId: String) {
+        track(.hepanScoreDetailExpand, [
+            "lens": lens,
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
 }
 
 extension Bundle {
