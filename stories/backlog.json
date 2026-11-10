@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-09T16:07:09Z",
+  "synced_at": "2026-11-10T16:03:43Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB.",
   "stories": [
@@ -3611,7 +3611,17 @@
         "NS-67",
         "NS-40"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanRhythmScore.swift",
+        "ios/NorthStar/Views/HepanRhythmScoreView.swift",
+        "ios/NorthStar/Models/HepanRelationshipLens.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanRhythmScoreTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_hepan_rhythm_score_ns105.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3621,7 +3631,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3c87161f1261818dba6deba44fe38ed8",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-106",
@@ -8169,6 +8179,74 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4127161f12618107adf9f7e0e366e772",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-252",
+      "title": "Morning \u2014 \u300c\u591c\u88e1\u5148\u5099\u53e5\u300d BGAppRefresh Stage-A prefetch (best-effort \u00b7 no push)",
+      "description": "As someone who opens \u5317\u8fb0 half-awake most mornings, I want today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d already warmed into local cache overnight when the OS allows \u2014 so first paint is calm and immediate, without needing a push or a spinner.",
+      "acceptance": [
+        "Register one BGAppRefreshTask identifier in Info.plist + SwiftUI .backgroundTask(.appRefresh) (or equivalent) for Stage-A hydrate only",
+        "Handler: always reschedule next request first; fetch/hydrate Stage-A for the upcoming local dayKey (align NS-113); write NS-196 cache; call setTaskCompleted promptly; cancel on expiration",
+        "Prefetch is silent: does not schedule a notification, badge, or Live Activity as a side effect of the refresh",
+        "If Background App Refresh / Low Power / Low Data causes the OS to skip the task, no in-app \u201c\u932f\u904e\u591c\u88e1\u66f4\u65b0\u201d chrome; morning open uses existing cache/offline paths",
+        "Never overwrite a same-day Stage-A the user already completed with a reshuffled sentence (align soft NS-201)",
+        "Ban: fear FOMO \u201c\u4f60\u7684\u904b\u52e2\u5df2\u5099\u597d\u5feb\u4f86\u770b\u201d, punitive streak if prefetch missed, Time Sensitive abuse, paywall in background path",
+        "Analytics: morning_bg_refresh_attempt, morning_bg_refresh_success, morning_stage_a_cache_prewarmed (NS-50); no content payloads / PII",
+        "Unit test: handler writes day-key cache and completes; expiration cancels work"
+      ],
+      "depends_on": [
+        "NS-196",
+        "NS-113",
+        "NS-73",
+        "NS-225",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4137161f1261819fa8bcdd4bcc8532be",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-253",
+      "title": "Morning \u2014 \u300c\u65c1\u767d\u5148\u8b80\u53e5\u300d VoiceOver Stage-A first-open contract (focus \u00b7 labels)",
+      "description": "As someone who opens \u5317\u8fb0 with VoiceOver (or depends on clear spoken structure half-awake), I want the first focus to land on today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d with concise labels and decorative ink ignored \u2014 so the morning ritual is usable without sighted help or a maze of chrome.",
+      "acceptance": [
+        "Morning unread Stage-A exposes a single primary accessibility element whose label is the spoken sentence (or short \u300c\u4eca\u65e5\u4e00\u53e5\uff1a\u2026\u300d prefix + sentence) \u2014 concise, makes sense out of context",
+        "Cold-open / deep-link: VoiceOver focus moves to Stage-A within the first meaningful screen settle (no trapping on splash/ink for >1 swipe)",
+        "Decorative \u6c34\u58a8 / shimmer / non-informative glyphs are accessibilityHidden / ignored",
+        "Primary ritual controls (e.g. \u300c\u4eca\u65e5\u5df2\u8b80\u300d / early close) have distinct labels; no duplicate bare \u300c\u6309\u9215\u300d/\u300c\u4e86\u89e3\u66f4\u591a\u300d",
+        "Scores / \u5b9c\u5fcc / secondary rows come after Stage-A in accessibility order (align visual hierarchy NS-99)",
+        "Agency language only \u2014 ban grade/fail/doom labels in accessibility strings (align NS-88 tone)",
+        "Soft: Dynamic Type AX sizes still wrap (NS-215 owns visual; this story must not regress spoken completeness)",
+        "Ban: VoiceOver-only shortcuts that reveal fear FOMO or paywall before Stage-A; ban requiring sighted assistance for \u300c\u4eca\u65e5\u5df2\u8b80\u300d",
+        "Accessibility audit note or UI test with VoiceOver rotor/order snapshot for Daily Stage-A",
+        "Analytics optional: morning_voiceover_stage_a_focused only if already instrumenting a11y safely (NS-50); no content payloads"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-215",
+        "NS-77",
+        "NS-210",
+        "NS-78",
+        "NS-88"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4137161f126181d2bf50cf1ea98ac360",
       "status": "not_started"
     }
   ]

@@ -163,21 +163,26 @@ struct HepanLensPresentation: Equatable, Sendable {
         bazi: Int,
         ziwei: Int
     ) -> (String, String) {
+        // NS-105 — keep agency headlines free of casino % / fate-ring framing.
+        // Numeric leanings stay demoted behind 「細節」 in HepanRhythmScoreView.
+        _ = lensScore
+        _ = bazi
+        _ = ziwei
         switch lens {
         case .friendship:
             return (
-                "與 @\(friendUsername) 的友情鏡頭：相處節奏偏溫和（友情取向 \(lensScore)）",
-                "Friendship lens with @\(friendUsername): a gentle shared rhythm (friendship leaning \(lensScore))"
+                "與 @\(friendUsername) 的友情鏡頭：相處節奏偏溫和",
+                "Friendship lens with @\(friendUsername): a gentle shared rhythm"
             )
         case .love:
             return (
-                "愛情鏡頭：可練習的溝通比分數更重要（感情取向 \(lensScore)）",
-                "Love lens: practicable talk matters more than a score (affection leaning \(lensScore))"
+                "愛情鏡頭：可練習的溝通比分數更重要",
+                "Love lens: practicable talk matters more than a score"
             )
         case .career:
             return (
-                "事業夥伴鏡頭：看助力與協作節奏（事業取向 \(lensScore)）",
-                "Career-partner lens: mutual support and work rhythm (career leaning \(lensScore))"
+                "事業夥伴鏡頭：看助力與協作節奏",
+                "Career-partner lens: mutual support and work rhythm"
             )
         }
     }
@@ -188,31 +193,30 @@ struct HepanLensPresentation: Equatable, Sendable {
         ziwei: Int,
         lensScore: Int
     ) -> [(String, String)] {
-        let dual: (String, String) = (
-            "八字 \(bazi) · 紫微 \(ziwei) — 雙盤重疊，不是合婚門檻",
-            "BaZi \(bazi) · Zi Wei \(ziwei) — dual overlap, not a marriage gate"
-        )
+        // Dual numerics demoted to HepanRhythm 「細節」 (NS-105) — factors stay talkable.
+        _ = bazi
+        _ = ziwei
+        _ = lensScore
         switch lens {
         case .friendship:
             return [
-                dual,
+                ("雙盤重疊是談資，不是合婚門檻", "Dual overlap is talkable — not a marriage gate"),
                 ("強調：交友／福德 — 聊聊共享節奏，不必排名", "Focus: friends / virtue — share rhythm, never rank"),
-                ("友情取向 \(lensScore)：把差異當成可練習的溝通", "Friendship leaning \(lensScore): treat difference as practicable talk"),
+                ("把差異當成可練習的溝通", "Treat difference as practicable talk"),
             ]
         case .love:
             return [
-                dual,
+                ("契合與張力可以一起看見，不必宣判", "See fit and tension together — no verdict"),
                 ("強調：夫妻宮／感情 — 問感受，不宣判合不合", "Focus: spouse palace / affection — ask feelings, don’t judge fit"),
-                ("感情取向 \(lensScore)：可練習的溝通勝過注定論", "Affection leaning \(lensScore): practicable talk beats fatalism"),
+                ("可練習的溝通勝過注定論", "Practicable talk beats fatalism"),
             ]
         case .career:
             return [
-                dual,
+                ("協作節奏優先於勝負排名", "Collaboration rhythm before win/lose ranks"),
                 ("強調：官祿／財帛／助力 — 協作節奏優先", "Focus: career / wealth / support — collaboration first"),
-                ("事業取向 \(lensScore)：找彼此能補上的一角", "Career leaning \(lensScore): find the corner each can cover"),
+                ("找彼此能補上的一角", "Find the corner each can cover"),
             ]
         }
-    }
 
     private func scrubbed() -> HepanLensPresentation {
         let zhOk = !HepanRelationshipLensCopy.containsBannedJudgment(headlineZh)

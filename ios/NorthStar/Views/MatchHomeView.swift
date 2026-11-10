@@ -34,6 +34,10 @@ struct MatchHomeView: View {
     @State private var conversationBundle: HepanConversationPromptBundle?
     /// Tracks whether `hepan_lens_view` already fired for the current compare session.
     @State private var didTrackLensView = false
+    /// NS-105 — tracks whether `hepan_score_view` already fired for the current compare.
+    @State private var didTrackRhythmView = false
+    /// NS-105 — calm dual weather presentation (not a fate ring).
+    @State private var rhythmPresentation: HepanRhythmPresentation?
     /// NS-104 — consume soft-invite → auto-mint composer once per pending flag.
     @State private var didConsumeSoftInviteComposer = false
 
@@ -339,21 +343,25 @@ struct MatchHomeView: View {
     @ViewBuilder
     private var friendsSection: some View {
         if let friends = bundle?.friends {
+            // NS-105 — never sort/rank friends by overall dual score on Home.
+            let listed = HepanRhythmScoreMapper.friendsWithoutScoreRanking(friends)
             VStack(alignment: .leading, spacing: 10) {
                 Text("已合盤朋友")
                     .font(NorthStarType.display(20))
                     .foregroundStyle(Color.northStarParchment)
-                if friends.isEmpty {
+                if listed.isEmpty {
                     EmptyView()
                 } else {
-                    ForEach(friends) { friend in
+                    ForEach(listed) { friend in
                         HStack {
                             Button {
                                 selectedFriend = friend
                                 compareResult = nil
                                 conversationBundle = nil
                                 lensPresentation = nil
+                                rhythmPresentation = nil
                                 didTrackLensView = false
+                                didTrackRhythmView = false
                                 // NS-91 — restore last lens for this pair (default 友情).
                                 selectedLens = HepanLensPreferenceStore.shared.lens(for: friend.userId)
                             } label: {
@@ -429,30 +437,27 @@ struct MatchHomeView: View {
             .background(Color.northStarCinnabar)
             .disabled(busy)
 
-            if let compareResult, let lensPresentation {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(lensPresentation.headline(language: preferences.language))
-                        .font(NorthStarType.display(20))
-                        .foregroundStyle(Color.northStarParchment)
-                        .accessibilityIdentifier("hepan.lens.headline")
-                    Text("八字 \(compareResult.baziScore) · 紫微 \(compareResult.ziweiScore)")
-                        .font(NorthStarType.body(15))
-                        .foregroundStyle(Color.northStarGold)
-                    ForEach(
-                        Array(lensPresentation.factorLines(language: preferences.language).enumerated()),
-                        id: \.offset
-                    ) { _, line in
-                        Text(line)
-                            .font(NorthStarType.body(14))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.8))
+            // NS-105 — dual weather rhythm (八字 / 紫微) as primary; numerics behind 「細節」.
+            // Never SoftPaywall-tease “bad news”; free 1-friend still sees full dual rows.
+            if compareResult != nil, let rhythmPresentation {
+                HepanRhythmScoreView(
+                    presentation: rhythmPresentation,
+                    language: preferences.language,
+                    onView: {
+                        guard !didTrackRhythmView else { return }
+                        didTrackRhythmView = true
+                        AnalyticsService.shared.trackHepanScoreView(
+                            lens: selectedLens.analyticsValue,
+                            friendId: friend.userId
+                        )
+                    },
+                    onDetailExpand: {
+                        AnalyticsService.shared.trackHepanScoreDetailExpand(
+                            lens: selectedLens.analyticsValue,
+                            friendId: friend.userId
+                        )
                     }
-                    // Active lens score only — never a romance-ranked friend list.
-                    Text("\(selectedLens.labelZh)取向 \(lensPresentation.lensScore)")
-                        .font(NorthStarType.caption(12))
-                        .foregroundStyle(Color.northStarGold.opacity(0.85))
-                        .accessibilityIdentifier("hepan.lens.score")
-                }
-                .padding(.top, 8)
+                )
                 .accessibilityIdentifier("hepan.lens.detail")
 
                 // NS-67 — 「今日可聊」 conversation starters (lens-retargeted).
@@ -634,7 +639,9 @@ struct MatchHomeView: View {
                 compareResult = nil
                 conversationBundle = nil
                 lensPresentation = nil
+                rhythmPresentation = nil
                 didTrackLensView = false
+                didTrackRhythmView = false
             }
             await refresh()
         } catch {
@@ -769,6 +776,7 @@ struct MatchHomeView: View {
         HepanLensPreferenceStore.shared.setLens(lens, for: friend.userId)
         guard let compareResult else {
             lensPresentation = nil
+            rhythmPresentation = nil
             conversationBundle = nil
             return
         }
@@ -776,6 +784,13 @@ struct MatchHomeView: View {
             compare: compareResult,
             lens: lens,
             friendUsername: friend.username
+        )
+        // NS-105 — reweight weather emphasis without a pass/fail verdict flip.
+        rhythmPresentation = HepanRhythmPresentation.make(
+            compare: compareResult,
+            lens: lens,
+            friendUsername: friend.username,
+            isPremium: environment.entitlementStore.allows(.unlimitedFriends)
         )
         conversationBundle = HepanConversationPromptLibrary.resolve(
             compare: compareResult,
