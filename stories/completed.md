@@ -577,3 +577,9 @@
 - Files: ios/NorthStar/Models/HepanRhythmScore.swift, ios/NorthStar/Views/HepanRhythmScoreView.swift, ios/NorthStar/Models/HepanRelationshipLens.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanRhythmScoreTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_hepan_rhythm_score_ns105.py, stories/backlog.json, stories/sync.md
 - Notes: Dual 八字/紫微 soft weather bars (順暢·留意·可練習); numerics demoted behind 「細節」; no friend ranking by overall; free MVP full dual; analytics hepan_score_view / hepan_score_detail_expand. PR #107. Linux smoke **6** green (+ NS-91/67/104 still green). Synced NS-252–253. Next → NS-106.
 
+
+## NS-106: Explore — mid-lesson 「接著上次」 one-tap resume
+- Completed: 2026-11-11T16:10:17Z
+- Branch: feat/NS-106 → merged to main
+- Files: ios/NorthStar/Models/ExploreLessonResume.swift, ios/NorthStar/Models/ExploreLanding.swift, ios/NorthStar/Views/ExploreLessonView.swift, ios/NorthStar/Views/ExploreLandingView.swift, ios/NorthStar/Views/ExploreHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/ExploreLessonResumeTests.swift, ios/NorthStarTests/AnalyticsTests.swift, ios/NorthStarTests/ExploreLandingTests.swift, backend/tests/test_explore_lesson_resume_ns106.py, stories/backlog.json, stories/sync.md
+- Notes: Single in-progress resume cursor (module + step + scroll); Explore prefers 「接著上次」 / 「從頭再看」 / 「不繼續了」; clears on 「學完了」; analytics explore_resume_shown|tap + explore_restart_tap outside coreFunnel. Synced NS-254–255. PR #108.
