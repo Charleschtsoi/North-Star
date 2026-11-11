@@ -816,6 +816,34 @@ final class AnalyticsService {
             "surface": "hepan",
         ])
     }
+
+    /// NS-106 — mid-lesson 「接著上次」 surface shown (no unfinished-queue count).
+    func trackExploreResumeShown(moduleId: String?, stepIndex: Int?) {
+        var props: [String: String] = ["surface": "explore"]
+        if let moduleId { props["module_id"] = moduleId }
+        if let stepIndex { props["step_index"] = String(stepIndex) }
+        track(.exploreResumeShown, props)
+    }
+
+    /// NS-106 — primary 「接著上次」 into saved step.
+    func trackExploreResumeTap(moduleId: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "resume",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        track(.exploreResumeTap, props)
+    }
+
+    /// NS-106 — secondary 「從頭再看」 resets step to 0 for that module.
+    func trackExploreRestartTap(moduleId: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "restart",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        track(.exploreRestartTap, props)
+    }
 }
 
 extension Bundle {

@@ -1,39 +1,56 @@
 import SwiftUI
 
-/// Finite Explore path lesson detail (NS-68).
+/// Finite Explore path lesson detail (NS-68 / NS-106 resume).
 ///
 /// Opens with my-chart grounding, ends at 「學完了」— no autoplay of the next module.
+/// Mid-leave persists step index (+ optional scroll) for 「接著上次」.
 struct ExploreLessonView: View {
     let lesson: ExplorePathLesson
     let language: AppPreferencesStore.Language
     let initiallyCompleted: Bool
+    /// NS-106 — restore to this step when resuming.
+    let initialStepIndex: Int
+    /// NS-106 — optional scroll offset within the restored step.
+    let initialScrollOffset: Double
     let onOpen: () -> Void
     let onComplete: () -> Void
     let onSeeOnChart: () -> Void
+    /// NS-106 — persist progress when leaving before 「學完了」.
+    let onProgress: (Int, Double) -> Void
     /// When true, CTA reads 「回到我的盤」 (NS-69 restore path).
     var prefersReturnCopy: Bool = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var completed: Bool
     @State private var didTrackOpen = false
+    @State private var currentStepIndex: Int
+    @State private var scrollOffset: Double
 
     init(
         lesson: ExplorePathLesson,
         language: AppPreferencesStore.Language = .zhHant,
         initiallyCompleted: Bool = false,
+        initialStepIndex: Int = 0,
+        initialScrollOffset: Double = 0,
         prefersReturnCopy: Bool = false,
         onOpen: @escaping () -> Void,
         onComplete: @escaping () -> Void,
-        onSeeOnChart: @escaping () -> Void
+        onSeeOnChart: @escaping () -> Void,
+        onProgress: @escaping (Int, Double) -> Void = { _, _ in }
     ) {
         self.lesson = lesson
         self.language = language
         self.initiallyCompleted = initiallyCompleted
+        self.initialStepIndex = ExploreLessonStep.clamped(initialStepIndex)
+        self.initialScrollOffset = max(initialScrollOffset, 0)
         self.prefersReturnCopy = prefersReturnCopy
         self.onOpen = onOpen
         self.onComplete = onComplete
         self.onSeeOnChart = onSeeOnChart
+        self.onProgress = onProgress
         _completed = State(initialValue: initiallyCompleted)
+        _currentStepIndex = State(initialValue: ExploreLessonStep.clamped(initialStepIndex))
+        _scrollOffset = State(initialValue: max(initialScrollOffset, 0))
     }
 
     private var returnLabel: String {
@@ -46,64 +63,87 @@ struct ExploreLessonView: View {
     var body: some View {
         ZStack {
             InkWashBackground(accent: .northStarGold)
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text(language == .en ? lesson.titleEn : lesson.titleZh)
-                        .font(NorthStarType.display(28))
-                        .foregroundStyle(Color.northStarParchment)
-                        .accessibilityIdentifier("exploreLesson.title")
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text(language == .en ? lesson.titleEn : lesson.titleZh)
+                            .font(NorthStarType.display(28))
+                            .foregroundStyle(Color.northStarParchment)
+                            .accessibilityIdentifier("exploreLesson.title")
 
-                    Text(ExplorePathL10n.string(ExplorePathKeys.sessionHint, language: language))
-                        .font(NorthStarType.caption(12))
-                        .foregroundStyle(Color.northStarGold.opacity(0.85))
-                        .tracking(1)
+                        Text(ExplorePathL10n.string(ExplorePathKeys.sessionHint, language: language))
+                            .font(NorthStarType.caption(12))
+                            .foregroundStyle(Color.northStarGold.opacity(0.85))
+                            .tracking(1)
 
-                    Text(lesson.grounding(language: language))
-                        .font(NorthStarType.body(16))
-                        .foregroundStyle(Color.northStarParchment.opacity(0.9))
-                        .lineSpacing(5)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("exploreLesson.grounding")
+                        Text(lesson.grounding(language: language))
+                            .font(NorthStarType.body(16))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
+                            .lineSpacing(5)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("exploreLesson.grounding")
+                            .id(ExploreLessonStep.grounding.anchorId)
+                            .onAppear { markStep(.grounding) }
 
-                    Text(lesson.body(language: language))
-                        .font(NorthStarType.body(15))
-                        .foregroundStyle(Color.northStarParchment.opacity(0.85))
-                        .lineSpacing(6)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("exploreLesson.body")
+                        Text(lesson.body(language: language))
+                            .font(NorthStarType.body(15))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.85))
+                            .lineSpacing(6)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("exploreLesson.body")
+                            .id(ExploreLessonStep.body.anchorId)
+                            .onAppear { markStep(.body) }
 
-                    Text(lesson.close(language: language))
-                        .font(NorthStarType.caption(13))
-                        .foregroundStyle(Color.northStarParchment.opacity(0.55))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("exploreLesson.close")
-
-                    // Primary finite end — no autoplay next lesson.
-                    Button(action: handleDone) {
-                        Text(
-                            ExplorePathL10n.string(
-                                completed ? ExplorePathKeys.doneState : ExplorePathKeys.doneCTA,
-                                language: language
-                            )
-                        )
-                    }
-                    .buttonStyle(NorthStarPrimaryButtonStyle())
-                    .disabled(completed)
-                    .accessibilityIdentifier("exploreLesson.doneCTA")
-
-                    // Optional peek / return to 命盤 — secondary, user-initiated (NS-68 / NS-69).
-                    Button(action: handleSeeOnChart) {
-                        Text(returnLabel)
+                        Text(lesson.close(language: language))
                             .font(NorthStarType.caption(13))
-                            .foregroundStyle(Color.northStarGold.opacity(0.9))
-                            .underline()
+                            .foregroundStyle(Color.northStarParchment.opacity(0.55))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("exploreLesson.close")
+                            .id(ExploreLessonStep.close.anchorId)
+                            .onAppear { markStep(.close) }
+
+                        // Primary finite end — no autoplay next lesson.
+                        Button(action: handleDone) {
+                            Text(
+                                ExplorePathL10n.string(
+                                    completed ? ExplorePathKeys.doneState : ExplorePathKeys.doneCTA,
+                                    language: language
+                                )
+                            )
+                        }
+                        .buttonStyle(NorthStarPrimaryButtonStyle())
+                        .disabled(completed)
+                        .accessibilityIdentifier("exploreLesson.doneCTA")
+
+                        // Optional peek / return to 命盤 — secondary, user-initiated (NS-68 / NS-69).
+                        Button(action: handleSeeOnChart) {
+                            Text(returnLabel)
+                                .font(NorthStarType.caption(13))
+                                .foregroundStyle(Color.northStarGold.opacity(0.9))
+                                .underline()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier(prefersReturnCopy ? "explore.handoff.returnToChart" : "exploreLesson.seeOnChart")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier(prefersReturnCopy ? "explore.handoff.returnToChart" : "exploreLesson.seeOnChart")
+                    .padding(.horizontal, 22)
+                    .padding(.top, 16)
+                    .padding(.bottom, 48)
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(
+                                key: ExploreLessonScrollOffsetKey.self,
+                                value: Double(-geo.frame(in: .named("exploreLessonScroll")).minY)
+                            )
+                        }
+                    )
                 }
-                .padding(.horizontal, 22)
-                .padding(.top, 16)
-                .padding(.bottom, 48)
+                .coordinateSpace(name: "exploreLessonScroll")
+                .onPreferenceChange(ExploreLessonScrollOffsetKey.self) { value in
+                    scrollOffset = max(value, 0)
+                }
+                .onAppear {
+                    restoreScroll(using: proxy)
+                }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -113,6 +153,34 @@ struct ExploreLessonView: View {
             didTrackOpen = true
             onOpen()
         }
+        .onDisappear {
+            persistIfNeeded()
+        }
+    }
+
+    private func markStep(_ step: ExploreLessonStep) {
+        // Only advance (never shrink) so leaving mid-body keeps body as resume point.
+        if step.rawValue > currentStepIndex {
+            currentStepIndex = step.rawValue
+        }
+    }
+
+    private func restoreScroll(using proxy: ScrollViewProxy) {
+        let step = ExploreLessonStep(rawValue: currentStepIndex) ?? .grounding
+        // Defer one run-loop so ScrollViewReader has laid out anchors.
+        DispatchQueue.main.async {
+            withAnimation(.easeOut(duration: 0.25)) {
+                proxy.scrollTo(step.anchorId, anchor: .top)
+            }
+        }
+        // initialScrollOffset is recorded for persistence contracts; anchor restore
+        // covers the primary resume path without fighting preference updates.
+        _ = initialScrollOffset
+    }
+
+    private func persistIfNeeded() {
+        guard !completed else { return }
+        onProgress(currentStepIndex, scrollOffset)
     }
 
     private func handleDone() {
@@ -123,7 +191,16 @@ struct ExploreLessonView: View {
     }
 
     private func handleSeeOnChart() {
+        persistIfNeeded()
         onSeeOnChart()
         dismiss()
+    }
+}
+
+/// Preference key for vertical scroll offset inside Explore lesson (NS-106).
+private struct ExploreLessonScrollOffsetKey: PreferenceKey {
+    static var defaultValue: Double = 0
+    static func reduce(value: inout Double, nextValue: () -> Double) {
+        value = nextValue()
     }
 }
