@@ -1527,3 +1527,25 @@
 - **Inferred files:** HepanRhythmScore + HepanRhythmScoreView; HepanRelationshipLens copy soften; MatchHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke
 
 ---
+
+---
+
+## 2026-11-11T16:05:49Z — Daily sync (NS-106 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-106](https://app.notion.com/p/3c97161f12618142aa5bd15baadde7cb) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-106 page last edited:** 2026-08-27T16:04:11.301Z
+- **NS-106 AC vs backlog:** identical — no AC text updates required
+  - Persist `in_progress_lesson_id` + `step_index` (+ optional scroll offset) before 「學完了」
+  - Explore open / NS-94 path-progress: primary 「接著上次」; secondary 「從頭再看」 resets step 0 for that module
+  - Cleared on 「學完了」 or explicit 「不繼續了」 (never FOMO auto-expire)
+  - Max one in-progress pointer — no unfinished queue / red-dot badge count
+  - 繁中 primary / EN secondary; 水墨; no XP / streak / leaderboard
+  - Analytics: `explore_resume_shown`, `explore_resume_tap`, `explore_restart_tap`
+  - Banned: unfinished guilt, unread red dots, punitive missed-day, paywall before resume
+- **Dependencies:** NS-68 ✅, NS-94 ✅, NS-25 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-254**, **NS-255** appended
+- **Current story:** NS-106
+- **Notion status:** NS-106 → In progress
+- **Inferred files:** ExploreLessonResume; ExploreLessonView/Landing/Home wire; AnalyticsEvent/Service; XCTest + Linux smoke
+

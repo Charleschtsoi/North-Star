@@ -26,11 +26,15 @@ struct ExploreHomeView: View {
     @State private var landingVariant: ExploreLandingVariant = .firstRun
     @State private var activeLesson: ExplorePathLesson?
     @State private var showLesson = false
+    /// NS-106 — step / scroll restore when opening via 「接著上次」 or mid-leave.
+    @State private var lessonResumeStep: Int = 0
+    @State private var lessonResumeScroll: Double = 0
     /// NS-69 — glossary learn surface opened from chart handoff.
     @State private var handoffEntryKey: String?
     @State private var handoffTitleHint: String = ""
     @State private var showHandoffEntry = false
     @State private var didTrackFirstOpen = false
+    @State private var didTrackResumeShown = false
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -40,40 +44,67 @@ struct ExploreHomeView: View {
                 InkWashBackground(accent: .northStarGold)
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 28) {
-                        switch landingVariant {
-                        case .firstRun, .dismissedStub:
+                        // NS-106 — mid-lesson resume prefers one 「接著上次」 composition
+                        // over suggested unlock / path list as the first job.
+                        if landingContent.showsResume {
                             ExploreLandingView(
                                 content: landingContent,
                                 language: preferences.language,
                                 onPrimary: {
-                                    AnalyticsService.shared.trackExploreLandingCTA(
-                                        moduleId: landingContent.suggestedModuleId?.rawValue
+                                    AnalyticsService.shared.trackExploreResumeTap(
+                                        moduleId: landingContent.resumeCursor?.lessonId
                                     )
-                                    openSuggestedLandingStep()
+                                    openResumeStep()
                                 },
-                                onSecondaryDismiss: landingVariant == .firstRun
-                                    ? {
-                                        AnalyticsService.shared.trackExploreLandingDismiss()
-                                        ExploreLandingDismissStore.markDismissed()
-                                        refreshLandingState()
-                                    }
-                                    : nil
+                                onSecondaryDismiss: {
+                                    AnalyticsService.shared.trackExploreRestartTap(
+                                        moduleId: landingContent.resumeCursor?.lessonId
+                                    )
+                                    openRestartFromZero()
+                                },
+                                onDiscardResume: {
+                                    ExploreLessonResumeStore.discard()
+                                    didTrackResumeShown = false
+                                    refreshLandingState()
+                                }
                             )
                             .opacity(appear ? 1 : 0)
-                        case .pathProgress:
-                            header
-                            identityLine
-                            ExplorePathCard(
-                                rows: pathRows,
-                                language: preferences.language,
-                                onOpen: openModule
-                            )
-                            .opacity(appear ? 1 : 0)
-                            .offset(y: appear ? 0 : 10)
-                            askCard
-                            academyCard
-                            // Secondary Phase 3 stub — below first-viewport composition.
-                            yiJingStubCard
+                        } else {
+                            switch landingVariant {
+                            case .firstRun, .dismissedStub:
+                                ExploreLandingView(
+                                    content: landingContent,
+                                    language: preferences.language,
+                                    onPrimary: {
+                                        AnalyticsService.shared.trackExploreLandingCTA(
+                                            moduleId: landingContent.suggestedModuleId?.rawValue
+                                        )
+                                        openSuggestedLandingStep()
+                                    },
+                                    onSecondaryDismiss: landingVariant == .firstRun
+                                        ? {
+                                            AnalyticsService.shared.trackExploreLandingDismiss()
+                                            ExploreLandingDismissStore.markDismissed()
+                                            refreshLandingState()
+                                        }
+                                        : nil
+                                )
+                                .opacity(appear ? 1 : 0)
+                            case .pathProgress:
+                                header
+                                identityLine
+                                ExplorePathCard(
+                                    rows: pathRows,
+                                    language: preferences.language,
+                                    onOpen: openModule
+                                )
+                                .opacity(appear ? 1 : 0)
+                                .offset(y: appear ? 0 : 10)
+                                askCard
+                                academyCard
+                                // Secondary Phase 3 stub — below first-viewport composition.
+                                yiJingStubCard
+                            }
                         }
                     }
                     .padding(.horizontal, 22)
@@ -94,6 +125,8 @@ struct ExploreHomeView: View {
                         lesson: lesson,
                         language: preferences.language,
                         initiallyCompleted: ExplorePathProgressStore.isCompleted(lesson.id),
+                        initialStepIndex: lessonResumeStep,
+                        initialScrollOffset: lessonResumeScroll,
                         prefersReturnCopy: handoff.pendingChartReturn != nil,
                         onOpen: {
                             AnalyticsService.shared.trackExploreLessonOpen(moduleId: lesson.id.rawValue)
@@ -103,6 +136,8 @@ struct ExploreHomeView: View {
                             ExplorePathProgressStore.markCompleted(lesson.id)
                             _ = ExplorePathProgressStore.syncDailyUnlock(on: dayKey)
                             pathRows = ExplorePathProgressStore.rows(on: dayKey)
+                            ExploreLessonResumeStore.clear()
+                            didTrackResumeShown = false
                             AnalyticsService.shared.trackExploreLessonComplete(moduleId: lesson.id.rawValue)
                             refreshLandingState()
                         },
@@ -118,6 +153,13 @@ struct ExploreHomeView: View {
                                 chartSystems.select(term.chartSystem)
                             }
                             navigation.selectedTab = .charts
+                        },
+                        onProgress: { step, offset in
+                            ExploreLessonResumeStore.save(
+                                moduleId: lesson.id,
+                                stepIndex: step,
+                                scrollOffset: offset
+                            )
                         }
                     )
                 }
@@ -152,10 +194,17 @@ struct ExploreHomeView: View {
                 let dayKey = ExplorePathProgressStore.dayKey()
                 pathRows = ExplorePathProgressStore.rows(on: dayKey)
                 refreshLandingState()
-                if landingVariant == .firstRun, !didTrackFirstOpen {
+                if landingVariant == .firstRun, !didTrackFirstOpen, !landingContent.showsResume {
                     didTrackFirstOpen = true
                     AnalyticsService.shared.trackExploreFirstOpen(
                         identity: landingContent.identityZh
+                    )
+                }
+                if landingContent.showsResume, !didTrackResumeShown {
+                    didTrackResumeShown = true
+                    AnalyticsService.shared.trackExploreResumeShown(
+                        moduleId: landingContent.resumeCursor?.lessonId,
+                        stepIndex: landingContent.resumeCursor?.stepIndex
                     )
                 }
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
@@ -188,6 +237,29 @@ struct ExploreHomeView: View {
         openModule(id)
     }
 
+    /// NS-106 — 「接著上次」 opens the saved step (and optional scroll).
+    private func openResumeStep() {
+        guard let cursor = landingContent.resumeCursor else {
+            openSuggestedLandingStep()
+            return
+        }
+        let id = cursor.moduleId
+            ?? landingContent.suggestedModuleId
+            ?? ExplorePathProgressStore.suggestedModule()
+            ?? .twelvePalaces
+        openModule(id, stepIndex: cursor.stepIndex, scrollOffset: cursor.scrollOffset)
+    }
+
+    /// NS-106 — 「從頭再看」 resets step to 0 for that module only, then opens.
+    private func openRestartFromZero() {
+        let id = landingContent.resumeCursor?.moduleId
+            ?? landingContent.suggestedModuleId
+            ?? ExplorePathProgressStore.suggestedModule()
+            ?? .twelvePalaces
+        ExploreLessonResumeStore.resetStepToStart(moduleId: id)
+        openModule(id, stepIndex: 0, scrollOffset: 0)
+    }
+
     /// NS-69 — consume chart→Explore learn request (no automatic multi-hop).
     private func presentPendingHandoffIfNeeded() {
         guard let request = handoff.consumePendingLearn() else { return }
@@ -195,6 +267,8 @@ struct ExploreHomeView: View {
         if let moduleId = ChartExploreCatalog.term(forKey: request.glossaryKey)?.exploreModuleId,
            let pathId = ExplorePathModuleId(rawValue: moduleId) {
             let facts = ExploreChartFacts.from(identity: resolvedIdentity)
+            lessonResumeStep = 0
+            lessonResumeScroll = 0
             activeLesson = ExplorePathLibrary.lesson(for: pathId, facts: facts)
             showLesson = true
             return
@@ -204,8 +278,14 @@ struct ExploreHomeView: View {
         showHandoffEntry = true
     }
 
-    private func openModule(_ id: ExplorePathModuleId) {
+    private func openModule(
+        _ id: ExplorePathModuleId,
+        stepIndex: Int = 0,
+        scrollOffset: Double = 0
+    ) {
         let facts = ExploreChartFacts.from(identity: resolvedIdentity)
+        lessonResumeStep = ExploreLessonStep.clamped(stepIndex)
+        lessonResumeScroll = max(scrollOffset, 0)
         activeLesson = ExplorePathLibrary.lesson(for: id, facts: facts)
         showLesson = true
     }

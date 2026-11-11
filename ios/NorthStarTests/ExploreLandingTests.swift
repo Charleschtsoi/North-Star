@@ -14,11 +14,13 @@ final class ExploreLandingTests: XCTestCase {
         defaults = UserDefaults(suiteName: "northstar.tests.exploreLanding.\(UUID().uuidString)")!
         ExplorePathProgressStore.reset(defaults: defaults)
         ExploreLandingDismissStore.reset(defaults: defaults)
+        ExploreLessonResumeStore.reset(defaults: defaults)
     }
 
     override func tearDown() async throws {
         ExplorePathProgressStore.reset(defaults: defaults)
         ExploreLandingDismissStore.reset(defaults: defaults)
+        ExploreLessonResumeStore.reset(defaults: defaults)
         AnalyticsService.install(NoOpAnalyticsClient())
         memory = nil
         defaults = nil

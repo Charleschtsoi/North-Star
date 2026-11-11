@@ -182,6 +182,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanScoreView = "hepan_score_view"
     /// User expanded demoted numeric 「細節」 on 合盤 rhythm (NS-105).
     case hepanScoreDetailExpand = "hepan_score_detail_expand"
+    /// Explore mid-lesson resume CTA surfaced (NS-106).
+    case exploreResumeShown = "explore_resume_shown"
+    /// Explore 「接著上次」 tapped (NS-106).
+    case exploreResumeTap = "explore_resume_tap"
+    /// Explore 「從頭再看」 tapped (NS-106).
+    case exploreRestartTap = "explore_restart_tap"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -288,6 +294,11 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanSoftInviteShown: return "顯示合盤軟邀請"
         case .hepanSoftInviteAccept: return "接受合盤軟邀請"
         case .hepanSoftInviteDismiss: return "稍後合盤軟邀請"
+        case .hepanScoreView: return "查看合盤節奏"
+        case .hepanScoreDetailExpand: return "展開合盤節奏細節"
+        case .exploreResumeShown: return "顯示探索接著上次"
+        case .exploreResumeTap: return "點擊探索接著上次"
+        case .exploreRestartTap: return "點擊探索從頭再看"
         }
     }
 }

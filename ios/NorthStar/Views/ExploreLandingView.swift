@@ -3,13 +3,16 @@ import SwiftUI
 /// Explore first-open 「從你的盤開始」 anti-feed landing (NS-94).
 ///
 /// One composition: brand/identity · headline · one sentence · one primary CTA.
-/// Secondary dismiss → calm stub. No casino progress rings, feeds, or FOMO.
+/// Secondary dismiss → calm stub. Optional tertiary 「不繼續了」 for NS-106 resume.
+/// No casino progress rings, feeds, or FOMO.
 struct ExploreLandingView: View {
     let content: ExploreLandingContent
     let language: AppPreferencesStore.Language
     var reduceMotion: Bool = false
     let onPrimary: () -> Void
     let onSecondaryDismiss: (() -> Void)?
+    /// NS-106 — explicit discard of mid-lesson resume (never FOMO auto-expire).
+    var onDiscardResume: (() -> Void)? = nil
 
     @State private var appear = false
 
@@ -70,7 +73,9 @@ struct ExploreLandingView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
-            .accessibilityIdentifier("explore.landing.primary")
+            .accessibilityIdentifier(
+                content.showsResume ? "explore.resume.primary" : "explore.landing.primary"
+            )
             .accessibilityLabel(
                 "\(content.primaryCTAZh), \(content.primaryCTAEn)"
             )
@@ -85,18 +90,35 @@ struct ExploreLandingView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                 }
-                .accessibilityIdentifier("explore.landing.secondary")
+                .accessibilityIdentifier(
+                    content.showsResume ? "explore.resume.restart" : "explore.landing.secondary"
+                )
                 .accessibilityLabel(
                     "\(content.secondaryCTAZh ?? secondary), \(content.secondaryCTAEn ?? secondary)"
                 )
                 .opacity(appear ? 1 : 0)
                 .padding(.top, 4)
             }
+
+            if let discard = ExploreLandingBuilder.discardCTA(for: content, language: language),
+               let onDiscardResume {
+                Button(action: onDiscardResume) {
+                    Text(discard)
+                        .font(NorthStarType.caption(13))
+                        .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                        .underline()
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("explore.resume.discard")
+                .opacity(appear ? 1 : 0)
+            }
         }
         .padding(.horizontal, 4)
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("explore.landing")
+        .accessibilityIdentifier(content.showsResume ? "explore.resume" : "explore.landing")
         .onAppear {
             if reduceMotion {
                 appear = true

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-10T16:03:43Z",
+  "synced_at": "2026-11-11T16:05:49Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB.",
   "stories": [
@@ -3652,7 +3652,18 @@
         "NS-25",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ExploreLessonResume.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Views/ExploreLandingView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Models/ExploreLanding.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ExploreLessonResumeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_explore_lesson_resume_ns106.py"
+      ],
       "epic": "8-Profile & Settings",
       "phase": "Phase 2",
       "priority": "P1",
@@ -8247,6 +8258,78 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4137161f126181d2bf50cf1ea98ac360",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-254",
+      "title": "Push \u2014 \u300c\u6388\u6b0a\u537b\u6536\u4e0d\u5230\u300d delivery-surface honesty (authorized \u00b7 channels off \u00b7 kind tip)",
+      "description": "As someone who Allowed \u5317\u8fb0 notifications but later turned off Lock Screen / Notification Center / Banners in system Settings, I want a calm honesty tip when I open Profile \u2192 \u901a\u77e5 \u2014 so I understand why \u300c\u4eca\u65e5\u4e00\u53e5\u300d never appears, and can restore a surface without guilt or another soft-ask.",
+      "acceptance": [
+        "On Profile \u2192 Notifications appear, call getNotificationSettings and compute deliverySurfacesOff = authorizationStatus in {authorized, provisional} AND lockScreenSetting == disabled AND notificationCenterSetting == disabled AND (alertSetting == disabled OR alertStyle == none)",
+        "Do not treat scheduledDeliverySetting == enabled alone as deliverySurfacesOff (NS-213 owns Summary education)",
+        "Do not treat Passive interruption / Deliver Quietly as broken when at least one surface (lock / NC / banner) remains enabled \u2014 NS-142 Passive is intentional calm",
+        "When deliverySurfacesOff, show one non-modal tip row (ink-wash, not red alert) + CTA \u300c\u6253\u958b\u7cfb\u7d71\u901a\u77e5\u8a2d\u5b9a\u300d \u2192 open Settings or NS-240 openSettingsFor destination; never soft-ask / StoreKit / friends",
+        "Tip copy: agency + honesty only; ban \u300c\u95dc\u6389\u5c31\u932f\u904e\u547d\u904b\u300d / \u300c\u4f60\u628a\u6211\u5011\u975c\u97f3\u4e86\u300d / FOMO countdown",
+        "Frequency cap: tip may show at most once per 14 local days unless user toggles a surface and later turns all off again; never toast-spam on every Home open",
+        "Analytics (NS-50): push_delivery_surfaces_off_seen, push_delivery_surfaces_off_open_settings; no PII",
+        "QA: \u7e41\u4e2d / EN; VoiceOver; Reduce Motion; provisional path included; denied status still uses NS-86/198 only"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-37",
+        "NS-115",
+        "NS-198",
+        "NS-240",
+        "NS-50",
+        "NS-142"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/4147161f1261816fb5e2d50d29b02613",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-255",
+      "title": "Push \u2014 \u300c\u4e00\u5929\u53ea\u53ee\u4e00\u6b21\u300d local+remote same-day coalesce (one ritual \u00b7 no double ping)",
+      "description": "As someone who enabled morning \u300c\u4eca\u65e5\u4e00\u53e5\u300d, I want at most one ritual nudge per local day-key \u2014 whether it arrived via local schedule (NS-75) or remote APNs (NS-34) \u2014 so reliability never becomes double-ding fatigue.",
+      "acceptance": [
+        "Define stable ritual id: ritual.morning.YYYY-MM-DD (user local day-key / NS-128 travel day-key) used as local UNNotificationRequest.identifier AND remote apns-collapse-id (\u226464 bytes)",
+        "When scheduling/updating local morning (NS-75), always use that id so reschedule replaces pending rather than stacking",
+        "Remote morning dispatch includes the same apns-collapse-id; server/batch job never sends a second distinct collapse id for the same day-key morning category",
+        "On remote receipt (or tap) for that day-key: cancel pending local with the same id if still pending; on local fire: if remote already delivered for day-key, do not schedule another local",
+        "Already-done (NS-100) still cancels/skips both paths; complete (NS-184/227) clears the single delivered item",
+        "Never double badge; never two simultaneous banner interruptions for the same day-key morning ritual",
+        "Analytics: push_ritual_coalesce with source=local|remote|replaced; no PII / no body text",
+        "QA: airplane local-only; online remote-only; both paths same morning; TZ travel day-key (NS-128); \u7e41\u4e2d body still one Stage-A (NS-101/185)"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-75",
+        "NS-61",
+        "NS-87",
+        "NS-100",
+        "NS-128",
+        "NS-170",
+        "NS-226",
+        "NS-227",
+        "NS-101"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/4147161f12618110a9dce8a4c3097a4b",
       "status": "not_started"
     }
   ]

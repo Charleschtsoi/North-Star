@@ -67,7 +67,7 @@ enum ExploreLandingL10n {
     }
 }
 
-/// Presentation model for Explore anti-feed landing (NS-94).
+/// Presentation model for Explore anti-feed landing (NS-94 / NS-106 resume).
 struct ExploreLandingContent: Equatable, Sendable {
     let variant: ExploreLandingVariant
     /// 日主·命宮 identity line (NS-63 / DualIdentitySummary).
@@ -82,6 +82,45 @@ struct ExploreLandingContent: Equatable, Sendable {
     let secondaryCTAEn: String?
     /// Suggested NS-68 module for the primary CTA (nil when path exhausted).
     let suggestedModuleId: ExplorePathModuleId?
+    /// Mid-lesson resume cursor when 「接著上次」 should lead (NS-106).
+    let resumeCursor: ExploreLessonResumeCursor?
+    /// Optional 「不繼續了」 discard label when resume is active (NS-106).
+    let discardCTAZh: String?
+    let discardCTAEn: String?
+
+    var showsResume: Bool { resumeCursor != nil }
+
+    init(
+        variant: ExploreLandingVariant,
+        identityZh: String,
+        headlineZh: String,
+        headlineEn: String,
+        supportingZh: String,
+        supportingEn: String,
+        primaryCTAZh: String,
+        primaryCTAEn: String,
+        secondaryCTAZh: String?,
+        secondaryCTAEn: String?,
+        suggestedModuleId: ExplorePathModuleId?,
+        resumeCursor: ExploreLessonResumeCursor? = nil,
+        discardCTAZh: String? = nil,
+        discardCTAEn: String? = nil
+    ) {
+        self.variant = variant
+        self.identityZh = identityZh
+        self.headlineZh = headlineZh
+        self.headlineEn = headlineEn
+        self.supportingZh = supportingZh
+        self.supportingEn = supportingEn
+        self.primaryCTAZh = primaryCTAZh
+        self.primaryCTAEn = primaryCTAEn
+        self.secondaryCTAZh = secondaryCTAZh
+        self.secondaryCTAEn = secondaryCTAEn
+        self.suggestedModuleId = suggestedModuleId
+        self.resumeCursor = resumeCursor
+        self.discardCTAZh = discardCTAZh
+        self.discardCTAEn = discardCTAEn
+    }
 }
 
 /// Builds landing copy + resolves which Explore surface to show (NS-94).
@@ -94,6 +133,7 @@ enum ExploreLandingBuilder {
         "連續打卡",
         "錯過就沒了",
         "未讀課程",
+        "你還有 3 課未完成",
         "大凶",
         "算命師",
         "加購",
@@ -137,12 +177,24 @@ enum ExploreLandingBuilder {
     }
 
     /// Build presentation content for the active variant.
+    ///
+    /// When a mid-lesson resume cursor exists (NS-106), prefer 「接著上次」 over
+    /// the suggested unlock CTA — one composition, no unfinished queue.
     static func make(
         identity: DualIdentitySummary?,
         language: AppPreferencesStore.Language = .zhHant,
         defaults: UserDefaults = .standard
     ) -> ExploreLandingContent {
         let v = variant(defaults: defaults)
+        if let cursor = ExploreLessonResumeStore.cursor(defaults: defaults),
+           cursor.moduleId != nil {
+            return ExploreLessonResumeBuilder.makeLandingContent(
+                identity: identity,
+                baseVariant: v,
+                cursor: cursor,
+                language: language
+            )
+        }
         let identityLine = identity?.summary
             ?? DualIdentitySummary.productSpecExample
         let suggested = ExplorePathProgressStore.suggestedModule(defaults: defaults)
@@ -191,6 +243,12 @@ enum ExploreLandingBuilder {
                 suggestedModuleId: suggested
             )
         }
+    }
+
+    /// Localized discard CTA when resume is active (NS-106).
+    static func discardCTA(for content: ExploreLandingContent, language: AppPreferencesStore.Language) -> String? {
+        guard let zh = content.discardCTAZh else { return nil }
+        return language == .en ? (content.discardCTAEn ?? zh) : zh
     }
 
     /// Localized headline for a given language preference.
