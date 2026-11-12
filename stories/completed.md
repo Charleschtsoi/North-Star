@@ -583,3 +583,10 @@
 - Branch: feat/NS-106 → merged to main
 - Files: ios/NorthStar/Models/ExploreLessonResume.swift, ios/NorthStar/Models/ExploreLanding.swift, ios/NorthStar/Views/ExploreLessonView.swift, ios/NorthStar/Views/ExploreLandingView.swift, ios/NorthStar/Views/ExploreHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/ExploreLessonResumeTests.swift, ios/NorthStarTests/AnalyticsTests.swift, ios/NorthStarTests/ExploreLandingTests.swift, backend/tests/test_explore_lesson_resume_ns106.py, stories/backlog.json, stories/sync.md
 - Notes: Single in-progress resume cursor (module + step + scroll); Explore prefers 「接著上次」 / 「從頭再看」 / 「不繼續了」; clears on 「學完了」; analytics explore_resume_shown|tap + explore_restart_tap outside coreFunnel. Synced NS-254–255. PR #108.
+
+## NS-107: Explore — in-lesson 「找找你的盤」 guided locate practice
+- Completed: 2026-11-12T16:09:55Z
+- Branch: feat/NS-107 → merged to main (PR #109)
+- Files: ios/NorthStar/Models/ExploreLocatePractice.swift, Views/ExploreLocatePracticeView.swift, ExplorePathModule.swift, ExploreLessonResume.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExploreLocatePracticeTests.swift, AnalyticsTests.swift, backend/app/content/explore_path/modules.json, backend/tests/test_explore_locate_practice_ns107.py, stories sync/backlog
+- Notes: Optional locate schema on NS-68 lessons; mini-chart one highlight + 「找到了」/「先略過」; dual peek ≤60s when 七殺 dual mapping; analytics explore_locate_*; no XP/shame. Linux smoke **8** green (+ NS-68/106 still green). Synced NS-256–257. Next → NS-108.
+
