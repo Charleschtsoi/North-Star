@@ -1,16 +1,18 @@
 import Foundation
 
-/// Mid-lesson step anchors for Explore path lessons (NS-106).
+/// Mid-lesson step anchors for Explore path lessons (NS-106 / NS-107).
 ///
 /// Maps to the finite sections already shown in ``ExploreLessonView``:
-/// grounding → body → close. Index 0 is the start of a lesson.
+/// grounding → body → close → optional locate. Index 0 is the start of a lesson.
 enum ExploreLessonStep: Int, CaseIterable, Equatable, Sendable {
     case grounding = 0
     case body = 1
     case close = 2
+    /// Optional 「找找你的盤」 practice before 「學完了」 (NS-107).
+    case locate = 3
 
     /// Highest valid step index for a path lesson.
-    static var maxIndex: Int { ExploreLessonStep.close.rawValue }
+    static var maxIndex: Int { ExploreLessonStep.locate.rawValue }
 
     /// Clamp an arbitrary index into the legal step range.
     static func clamped(_ index: Int) -> Int {

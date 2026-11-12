@@ -75,7 +75,7 @@ struct ExploreChartFacts: Equatable, Sendable {
     }
 }
 
-/// One finite Explore path lesson (NS-68).
+/// One finite Explore path lesson (NS-68 / NS-107 locate).
 struct ExplorePathLesson: Equatable, Identifiable, Sendable {
     let id: ExplorePathModuleId
     let titleZh: String
@@ -91,6 +91,8 @@ struct ExplorePathLesson: Equatable, Identifiable, Sendable {
     let closeZh: String
     let closeEn: String?
     let glossaryKey: String
+    /// Optional in-lesson 「找找你的盤」 locate before 「學完了」 (NS-107).
+    let locate: ExploreLocateStep?
 
     var title: String { titleZh }
 
@@ -230,7 +232,8 @@ enum ExplorePathLibrary {
                 """,
                 closeZh: "地圖認一層就好。下一層是主星性格，不必今天硬學完。",
                 closeEn: "One map layer is enough. Major-star temperament can wait for another day.",
-                glossaryKey: moduleId.glossaryKey
+                glossaryKey: moduleId.glossaryKey,
+                locate: ExploreLocateBuilder.locateStep(for: .twelvePalaces, facts: facts)
             )
 
         case .fourteenStars:
@@ -251,7 +254,8 @@ enum ExplorePathLibrary {
                 """,
                 closeZh: "認得音色，就先停。星曜百科可以之後再翻。",
                 closeEn: "Recognize the tone, then stop. The encyclopedia can wait.",
-                glossaryKey: moduleId.glossaryKey
+                glossaryKey: moduleId.glossaryKey,
+                locate: ExploreLocateBuilder.locateStep(for: .fourteenStars, facts: facts)
             )
 
         case .dayMasterWuxing:
@@ -272,7 +276,8 @@ enum ExplorePathLibrary {
                 """,
                 closeZh: "認得日主就夠了。喜用神細節留給之後，不必一次背完。",
                 closeEn: "Knowing your Day Master is enough. Favorable-element detail can wait.",
-                glossaryKey: moduleId.glossaryKey
+                glossaryKey: moduleId.glossaryKey,
+                locate: ExploreLocateBuilder.locateStep(for: .dayMasterWuxing, facts: facts)
             )
 
         case .sihuaIntro:
@@ -293,7 +298,8 @@ enum ExplorePathLibrary {
                 """,
                 closeZh: "四化入門到此。想對照詞彙可進命理學堂；想回盤上驗證就點下面。",
                 closeEn: "Sihua intro ends here. Glossary or chart peek are optional — your call.",
-                glossaryKey: moduleId.glossaryKey
+                glossaryKey: moduleId.glossaryKey,
+                locate: ExploreLocateBuilder.locateStep(for: .sihuaIntro, facts: facts)
             )
         }
     }

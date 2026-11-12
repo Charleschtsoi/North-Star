@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Finite Explore path lesson detail (NS-68 / NS-106 resume).
+/// Finite Explore path lesson detail (NS-68 / NS-106 resume / NS-107 locate).
 ///
-/// Opens with my-chart grounding, ends at 「學完了」— no autoplay of the next module.
-/// Mid-leave persists step index (+ optional scroll) for 「接著上次」.
+/// Opens with my-chart grounding, optional locate practice, ends at 「學完了」—
+/// no autoplay of the next module. Mid-leave persists step index (+ optional scroll)
+/// for 「接著上次」.
 struct ExploreLessonView: View {
     let lesson: ExplorePathLesson
+    let facts: ExploreChartFacts
     let language: AppPreferencesStore.Language
     let initiallyCompleted: Bool
     /// NS-106 — restore to this step when resuming.
@@ -28,6 +30,7 @@ struct ExploreLessonView: View {
 
     init(
         lesson: ExplorePathLesson,
+        facts: ExploreChartFacts = ExploreChartFacts(dayMaster: "", mingGongStars: []),
         language: AppPreferencesStore.Language = .zhHant,
         initiallyCompleted: Bool = false,
         initialStepIndex: Int = 0,
@@ -39,6 +42,7 @@ struct ExploreLessonView: View {
         onProgress: @escaping (Int, Double) -> Void = { _, _ in }
     ) {
         self.lesson = lesson
+        self.facts = facts
         self.language = language
         self.initiallyCompleted = initiallyCompleted
         self.initialStepIndex = ExploreLessonStep.clamped(initialStepIndex)
@@ -102,7 +106,47 @@ struct ExploreLessonView: View {
                             .id(ExploreLessonStep.close.anchorId)
                             .onAppear { markStep(.close) }
 
+                        // NS-107 — optional guided locate before 「學完了」 (skippable).
+                        if let locate = lesson.locate {
+                            ExploreLocatePracticeView(
+                                step: locate,
+                                facts: facts,
+                                language: language,
+                                onShown: {
+                                    markStep(.locate)
+                                    AnalyticsService.shared.trackExploreLocateShown(
+                                        moduleId: lesson.id.rawValue,
+                                        system: locate.system.rawValue,
+                                        targetKey: locate.targetKey
+                                    )
+                                },
+                                onSuccess: {
+                                    markStep(.locate)
+                                    AnalyticsService.shared.trackExploreLocateSuccess(
+                                        moduleId: lesson.id.rawValue,
+                                        targetKey: locate.targetKey
+                                    )
+                                },
+                                onSkip: {
+                                    markStep(.locate)
+                                    AnalyticsService.shared.trackExploreLocateSkip(
+                                        moduleId: lesson.id.rawValue,
+                                        targetKey: locate.targetKey
+                                    )
+                                },
+                                onDualPeek: {
+                                    AnalyticsService.shared.trackExploreLocateDualPeek(
+                                        moduleId: lesson.id.rawValue,
+                                        dualKey: locate.dualGlossaryKey
+                                    )
+                                }
+                            )
+                            .id(ExploreLessonStep.locate.anchorId)
+                            .onAppear { markStep(.locate) }
+                        }
+
                         // Primary finite end — no autoplay next lesson.
+                        // Always available even if locate was skipped (NS-107).
                         Button(action: handleDone) {
                             Text(
                                 ExplorePathL10n.string(

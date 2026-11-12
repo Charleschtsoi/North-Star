@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "story": "NS-68",
-  "note": "Stub modules for Explore progressive path. Swift ExplorePathLibrary mirrors this until CMS owns long-form copy. Does not replace NS-47 glossary encyclopedia.",
+  "note": "Stub modules for Explore progressive path. Swift ExplorePathLibrary mirrors this until CMS owns long-form copy. Does not replace NS-47 glossary encyclopedia. NS-107 adds optional locate practice schema.",
   "session_minutes_target": 3,
   "order": [
     "palace_roles",
@@ -16,7 +16,13 @@
       "title_en": "Twelve palaces",
       "glossary_key": "ziwei.twelve_palaces",
       "grounding_template_zh": "你的命宮主星是「{ming_gong}」——十二宮像人生房間，命宮是你坐下的那一間。",
-      "tone": "agency_map_not_verdict"
+      "tone": "agency_map_not_verdict",
+      "locate": {
+        "system": "ziwei",
+        "target_key": "ming_gong",
+        "hint_zh": "試試找「命宮」——你坐下的那一間。",
+        "hint_en": "Try 命宮 — the room you sit in."
+      }
     },
     {
       "id": "major_stars",
@@ -24,7 +30,15 @@
       "title_en": "Fourteen major stars",
       "glossary_key": "ziwei.fourteen_stars",
       "grounding_template_zh": "命宮見「{ming_gong}」——十四主星像性格音色，同一顆星在不同宮會換表達。",
-      "tone": "temperament_not_doom"
+      "tone": "temperament_not_doom",
+      "locate": {
+        "system": "ziwei",
+        "target_key": "ming_gong_star",
+        "hint_zh": "看看命宮那一顆主星音色——輕輕點一下就好。",
+        "hint_en": "Tap the major star coloring your 命宮 — one gentle tap.",
+        "dual_glossary_key_when": "ming_gong_contains:七殺",
+        "dual_glossary_key": "bazi.shishen"
+      }
     },
     {
       "id": "day_master_wuxing",
@@ -32,7 +46,13 @@
       "title_en": "Day Master & five elements",
       "glossary_key": "bazi.wuxing",
       "grounding_template_zh": "你的日主是「{day_master}」——八字以日干為我，五行是節奏不是成績單。",
-      "tone": "identity_coordinates"
+      "tone": "identity_coordinates",
+      "locate": {
+        "system": "bazi",
+        "target_key": "day_master",
+        "hint_zh": "日柱那一干，就是「我」——日主在那裡。",
+        "hint_en": "The day stem is “me” — your Day Master lives there."
+      }
     },
     {
       "id": "sihua_intro",
@@ -40,7 +60,13 @@
       "title_en": "Sihua introduction",
       "glossary_key": "ziwei.sihua",
       "grounding_template_zh": "日主「{day_master}」· 命宮「{ming_gong}」——四化是飛動的標註，不是威脅信。",
-      "tone": "labels_not_threats"
+      "tone": "labels_not_threats",
+      "locate": {
+        "system": "ziwei",
+        "target_key": "sihua",
+        "hint_zh": "四化是飛動標註——先認出「化」這個字就好。",
+        "hint_en": "四化 are flying notes — spotting the 化 mark is enough."
+      }
     }
   ],
   "banned_fragments": [
@@ -55,12 +81,25 @@
     "斷簽",
     "連續打卡",
     "錯過就沒了",
-    "你不學會"
+    "你不學會",
+    "別人找到了",
+    "答錯扣分",
+    "XP",
+    "leaderboard",
+    "streak"
   ],
   "unlock_policy": {
     "max_new_unlocks_per_calendar_day": 1,
     "reread_completed_allowed": true,
     "autoplay_next": false,
     "end_cta_zh": "學完了"
+  },
+  "locate_policy": {
+    "story": "NS-107",
+    "skip_always_visible": true,
+    "skip_still_allows_done": true,
+    "dual_peek_at_most_once_per_lesson": true,
+    "dual_peek_budget_seconds": 60,
+    "no_xp_timed_races_leaderboards": true
   }
 }

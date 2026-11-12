@@ -3694,7 +3694,21 @@
         "NS-29",
         "NS-69"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ExploreLocatePractice.swift",
+        "ios/NorthStar/Views/ExploreLocatePracticeView.swift",
+        "ios/NorthStar/Models/ExplorePathModule.swift",
+        "ios/NorthStar/Models/ExploreLessonResume.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ExploreLocatePracticeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/content/explore_path/modules.json",
+        "backend/tests/test_explore_locate_practice_ns107.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "5-Chart UI",
       "phase": "Phase 2",
       "priority": "P1",
@@ -8330,6 +8344,68 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/4147161f12618110a9dce8a4c3097a4b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-256",
+      "title": "Daily \u2014 \u300c\u62ac\u982d\u5373\u898b\u53e5\u300d share-sheet LPLinkMetadata (instant header \u00b7 Messages continuity)",
+      "description": "As someone confirming share after \u300c\u5206\u4eab\u524d\u5148\u770b\u300d, I want the system share sheet header (and Messages preview) to instantly show today\u2019s calm sentence + \u5317\u8fb0 mark \u2014 so I know exactly what I\u2019m sending without a blank/loading header or a network fetch that might reshuffle tone.",
+      "acceptance": [
+        "DailyShareItemSource (or successor of NS-242) implements activityViewControllerLinkMetadata(_:) returning non-nil LPLinkMetadata whenever a share sheet is presented for Daily",
+        "Metadata title = truncated Stage-A sentence (\u7e41\u4e2d); optional identity only if NS-228 toggle is on; never meters / \u7de9\u4e00\u7de9 / \u5fcc / birth datetime / paywall URL",
+        "iconProvider and/or imageProvider use local assets (brand mark and/or already-rendered card thumb) \u2014 ban remote LPMetadataProvider fetch for Daily ritual share",
+        "Messages destination receives the same metadata continuity (no blank bubble then late rewrite)",
+        "Works for text-only Phase-1 path (NS-103) and image path (NS-46) without duplicating ItemSource classes",
+        "Cancel / incomplete share never mutates Daily; no \u201cpreview failed \u2014 try again\u201d guilt",
+        "Ban list: no hashtag spam in title; no fearbait social-variant title; no screenshot-triggered auto-sheet",
+        "Analytics (NS-50): daily_share_linkmeta_present, daily_share_linkmeta_missing (debug-quality; no PII)",
+        "UI/unit tests: metadata title matches payload; providers non-nil; no network stub required"
+      ],
+      "depends_on": [
+        "NS-242",
+        "NS-186",
+        "NS-103",
+        "NS-228",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4157161f126181729198c36a1aae0299",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-257",
+      "title": "Daily \u2014 \u300c\u5217\u8868\u504f\u77ed\u300d sparse \u5b9c\u5fcc honesty (empty \u2260 broken \u00b7 calm leave-blank)",
+      "description": "As someone scrolling past \u300c\u4eca\u65e5\u6c23\u8c61\u300d into \u300c\u4eca\u65e5\u53ef\u9078 / \u4eca\u65e5\u7de9\u4e00\u7de9\u300d, I want a calm one-line honesty when a column is empty or intentionally sparse \u2014 so I trust the ritual is complete, not that the app failed to load more rules.",
+      "acceptance": [
+        "Empty \u300c\u4eca\u65e5\u53ef\u9078\u300d and/or \u300c\u4eca\u65e5\u7de9\u4e00\u7de9\u300d render a single calm honesty line (\u7e41\u4e2d primary); English secondary OK",
+        "Honesty copy never implies failure, incomplete sync, or \u201cmore locked behind Premium\u201d",
+        "No placeholder ghost rows; no \u201c\u8f09\u5165\u4e2d\u201d after Stage-A payload is committed (respect NS-201 stability)",
+        "Sparse (1-item) columns do not auto-pad to 2 with generic filler verbs",
+        "Ban list: no \u5927\u51f6 empty-state, no \u201c\u4eca\u5929\u5fcc\u4ec0\u9ebc\u81ea\u5df1\u60f3\u201d, no medical/financial invent, no superstition marketplace upsell on empty",
+        "VoiceOver announces empty honesty as informational, not an error",
+        "Analytics (NS-50): daily_agency_empty_shown with column bucket only (ke / huan / both) \u2014 no content PII",
+        "Snapshot / UI tests: 0/0, 1/0, 0/1, 2/2 fixtures"
+      ],
+      "depends_on": [
+        "NS-89",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4157161f1261815696edf7873a0d7154",
       "status": "not_started"
     }
   ]

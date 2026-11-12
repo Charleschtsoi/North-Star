@@ -1549,3 +1549,21 @@
 - **Notion status:** NS-106 → In progress
 - **Inferred files:** ExploreLessonResume; ExploreLessonView/Landing/Home wire; AnalyticsEvent/Service; XCTest + Linux smoke
 
+## 2026-11-12T16:05:00Z — Daily sync (NS-107 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-107](https://app.notion.com/p/3c97161f12618130a366fda5b055f510) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-107 page last edited:** 2026-08-27T16:04:11.301Z (unchanged)
+- **NS-107 AC vs backlog:** identical — no AC text updates required
+  - Optional locate schema `{ system, target_key, hint_zh, hint_en }`
+  - Mini chart one highlight; wrong tap gentle hint; 「找到了」 / 「先略過」; skip still allows 「學完了」
+  - Optional 「另一盤怎麼說」 ≤1 / lesson when dual mapping exists; finite ≤60s peek
+  - No XP / timed races / leaderboards / score-as-grade
+  - Analytics: `explore_locate_shown`, `explore_locate_success`, `explore_locate_skip`, `explore_locate_dual_peek`
+  - Banned: force both systems, paywall before locate, FOMO “others found it,” casino streak
+- **Dependencies:** NS-68 ✅, NS-28 ✅, NS-29 ✅, NS-69 ✅
+- **New stories in Notion not in backlog:** **NS-256**, **NS-257** appended
+- **Current story:** NS-107
+- **Notion status:** NS-107 → In progress
+- **Inferred files:** ExploreLocatePractice + View; ExplorePathModule/LessonResume/LessonView wire; AnalyticsEvent/Service; modules.json; XCTest + Linux smoke
+
