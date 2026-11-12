@@ -844,6 +844,48 @@ final class AnalyticsService {
         if let moduleId { props["module_id"] = moduleId }
         track(.exploreRestartTap, props)
     }
+
+    /// NS-107 — in-lesson 「找找你的盤」 surface shown (no XP / streak props).
+    func trackExploreLocateShown(moduleId: String?, system: String?, targetKey: String?) {
+        var props: [String: String] = ["surface": "explore"]
+        if let moduleId { props["module_id"] = moduleId }
+        if let system { props["system"] = system }
+        if let targetKey { props["target_key"] = targetKey }
+        track(.exploreLocateShown, props)
+    }
+
+    /// NS-107 — correct tap or 「找到了」 (never a score).
+    func trackExploreLocateSuccess(moduleId: String?, targetKey: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "success",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        if let targetKey { props["target_key"] = targetKey }
+        track(.exploreLocateSuccess, props)
+    }
+
+    /// NS-107 — 「先略過」; still allows 「學完了」.
+    func trackExploreLocateSkip(moduleId: String?, targetKey: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "skip",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        if let targetKey { props["target_key"] = targetKey }
+        track(.exploreLocateSkip, props)
+    }
+
+    /// NS-107 — optional 「另一盤怎麼說」 finite peek (at most once / lesson).
+    func trackExploreLocateDualPeek(moduleId: String?, dualKey: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "dual_peek",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        if let dualKey { props["dual_key"] = dualKey }
+        track(.exploreLocateDualPeek, props)
+    }
 }
 
 extension Bundle {

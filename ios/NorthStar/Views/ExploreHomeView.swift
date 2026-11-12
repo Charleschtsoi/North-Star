@@ -123,6 +123,7 @@ struct ExploreHomeView: View {
                 if let lesson = activeLesson {
                     ExploreLessonView(
                         lesson: lesson,
+                        facts: ExploreChartFacts.from(identity: resolvedIdentity),
                         language: preferences.language,
                         initiallyCompleted: ExplorePathProgressStore.isCompleted(lesson.id),
                         initialStepIndex: lessonResumeStep,

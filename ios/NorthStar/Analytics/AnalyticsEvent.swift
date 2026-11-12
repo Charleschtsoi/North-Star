@@ -188,6 +188,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreResumeTap = "explore_resume_tap"
     /// Explore 「從頭再看」 tapped (NS-106).
     case exploreRestartTap = "explore_restart_tap"
+    /// Explore in-lesson locate practice shown (NS-107).
+    case exploreLocateShown = "explore_locate_shown"
+    /// Explore locate correct tap / 「找到了」 (NS-107).
+    case exploreLocateSuccess = "explore_locate_success"
+    /// Explore locate 「先略過」 (NS-107).
+    case exploreLocateSkip = "explore_locate_skip"
+    /// Explore locate optional 「另一盤怎麼說」 peek (NS-107).
+    case exploreLocateDualPeek = "explore_locate_dual_peek"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -299,6 +307,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreResumeShown: return "顯示探索接著上次"
         case .exploreResumeTap: return "點擊探索接著上次"
         case .exploreRestartTap: return "點擊探索從頭再看"
+        case .exploreLocateShown: return "顯示探索找盤練習"
+        case .exploreLocateSuccess: return "完成探索找盤練習"
+        case .exploreLocateSkip: return "略過探索找盤練習"
+        case .exploreLocateDualPeek: return "探索找盤另一盤一瞥"
         }
     }
 }
