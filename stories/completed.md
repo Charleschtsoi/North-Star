@@ -1,3 +1,9 @@
+## NS-108: Onboarding — 「時辰不確定」 honesty path (no silent fake precision)
+- Completed: 2026-11-13T16:09:43Z
+- Branch: feat/NS-108 → merged to main
+- Files: BirthTimeHonesty.swift; BirthTimeConfidenceBanner.swift; OnboardingView; OnboardingClimax(+View); DualChartRevealModel/View; DualIdentitySummary; Shichen; DailyHomeView; ChartHomeView; AnalyticsEvent/Service; BirthTimeHonestyTests; test_birth_time_honesty_ns108.py; stories sync/backlog
+- Notes: Three-way 確切/時辰/不詳; unknown skips 定盤, suppresses confident 命宮, honesty chip + soft Profile refine; Daily/Chart confidence banners; analytics onboarding_time_precision_*; NS-93 notDetermined intact. Synced NS-258–259. PR #110. **30** Linux smoke green (+ NS-22/92/93). Notion NS-108 → Done. Next = NS-109.
+
 ## NS-102: Daily — 「何以如此」 dual provenance (八字×紫微 grounding)
 - Completed: 2026-11-07T16:06:27Z
 - Branch: feat/NS-102 → merged to main
