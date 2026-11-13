@@ -28,10 +28,11 @@ def test_splash_welcome_birth_data_screens() -> None:
     assert "birthTimeStep" in text
     assert "cityStep" in text
     assert "dingpanStep" in text
-    # NS-24 adds dual-chart reveal after 定盤 (Splash…定盤 + reveal = 8).
-    assert "totalSteps = 8" in text
+    # NS-24 dual-chart reveal + NS-92 climax (Splash…定盤 + reveal + climax = 9).
+    assert "totalSteps = 9" in text
     assert "DualChartRevealView" in text
     assert "revealStep" in text
+    assert "climaxStep" in text
 
 
 def test_app_icon_is_1024_rgb_png() -> None:
@@ -64,8 +65,10 @@ def test_shichen_visual_selector_exact_optional() -> None:
     shichen = _read(SHICHEN)
     assert "Shichen.all" in onboarding
     assert 'branchZh: "子"' in shichen
-    assert "useExactTime" in onboarding
-    assert "我知道確切時間" in onboarding
+    # NS-108 — three-way precision control still includes optional exact clock.
+    assert "timePrecision" in onboarding
+    assert "BirthTimePrecisionKind" in onboarding
+    assert "確切" in shichen or "確切" in onboarding
     assert "LazyVGrid" in onboarding
 
 

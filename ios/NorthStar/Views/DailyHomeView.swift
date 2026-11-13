@@ -87,6 +87,24 @@ struct DailyHomeView: View {
                                 .accessibilityIdentifier("identityGreeting.surface.daily")
                                 .onAppear { identityVisible = true }
 
+                                // NS-108 — confidence note when 時辰不詳 (日主-led day guidance still shown).
+                                if let honesty = BirthTimeConfidenceBannerModel.from(
+                                    precisionRaw: profile.birthTimePrecision,
+                                    showsRefineCTA: true
+                                ) {
+                                    BirthTimeConfidenceBanner(
+                                        model: honesty,
+                                        onSoftRefine: {
+                                            AnalyticsService.shared.trackOnboardingDingpanInviteTap(
+                                                source: "daily"
+                                            )
+                                            navigation.selectedTab = .profile
+                                        }
+                                    )
+                                    .padding(.top, 14)
+                                    .accessibilityIdentifier("daily.birthTime.confidence")
+                                }
+
                                 // NS-99 — MorningLead owns unread first-viewport hierarchy
                                 // (`hero` keeps NS-77 first-paint ordering contract).
                                 hero(guidance)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-11T16:05:49Z",
+  "synced_at": "2026-11-13T16:03:31Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB.",
   "stories": [
@@ -3742,7 +3742,27 @@
         "NS-32",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/BirthTimeHonesty.swift",
+        "ios/NorthStar/Views/BirthTimeConfidenceBanner.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/OnboardingClimaxView.swift",
+        "ios/NorthStar/Models/OnboardingClimax.swift",
+        "ios/NorthStar/Models/DualIdentitySummary.swift",
+        "ios/NorthStar/Onboarding/Shichen.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/BirthTimeHonestyTests.swift",
+        "ios/NorthStarTests/OnboardingClimaxTests.swift",
+        "ios/NorthStarTests/OnboardingTests.swift",
+        "backend/tests/test_birth_time_honesty_ns108.py",
+        "backend/tests/test_onboarding_ns22.py",
+        "ios/NorthStar/Onboarding/DualChartRevealModel.swift",
+        "ios/NorthStar/Views/DualChartRevealView.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3752,7 +3772,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3ca7161f12618153bb75ece7697fa517",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-109",
@@ -8406,6 +8426,81 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4157161f1261815696edf7873a0d7154",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-258",
+      "title": "\u5408\u76e4 \u2014 \u300c\u5404\u904e\u5404\u7684\u4eca\u5929\u300d per-viewer local day-key for \u4eca\u65e5\u76f8\u8655 (async \u00b7 no cross-TZ FOMO)",
+      "description": "As someone with an accepted \u5408\u76e4 friendship across cities or timezones, I want \u300c\u4eca\u65e5\u76f8\u8655\u300d to follow my local calendar day \u2014 without waiting on my friend\u2019s clock or seeing \u201cthey haven\u2019t opened yet\u201d \u2014 so the social ritual stays useful and calm wherever I am.",
+      "acceptance": [
+        "hepanTodayDayKey (and any \u300c\u4eca\u65e5\u5df2\u6536\u300d flag) is computed per viewer with TimeZone.current local YYYY-MM-DD \u2014 not a single shared pair UTC day, not the friend\u2019s home city",
+        "UI never shows the other person\u2019s open/read status, \u201cwaiting for them,\u201d partner local clocks, visit countdowns, or cross-TZ miss guilt",
+        "Same friendship can show \u300c\u4eca\u65e5\u76f8\u8655\u300d unread for me while the friend is already \u300c\u5df2\u6536\u300d on their local day (and vice versa) without chrome that ranks or shames either side",
+        "List \u201ctoday\u201d highlight (NS-118 \u22641) uses my unread/day-key only \u2014 never \u201c3 friends ahead of you\u201d FOMO",
+        "Soft: on my TZ change, reuse NS-195 kindness once; do not invent \u201cmissed \u5408\u76e4\u201d for the friend",
+        "Analytics: hepan_today_day_key (viewer-local string), hepan_today_view, hepan_today_complete \u2014 no friend_opened / waiting_on_peer events",
+        "Unit tests: viewer A UTC+8 vs friend B UTC-5 across midnight \u2014 A\u2019s day-key rolls independently; no false shared stale/unread",
+        "\u7e41\u4e2d primary copy stays agency (e.g. \u300c\u9019\u662f\u4f60\u9019\u908a\u7684\u4eca\u5929\u300d only if a one-line honesty tip is needed) \u2014 never countdown guilt"
+      ],
+      "depends_on": [
+        "NS-118",
+        "NS-195",
+        "NS-113",
+        "NS-174",
+        "NS-105",
+        "NS-91",
+        "NS-35",
+        "NS-50",
+        "NS-51",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4167161f1261811a9851e4836ace436d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-259",
+      "title": "\u5408\u76e4 \u2014 \u300c\u9080\u8acb\u5df2\u904e\u300d invitee expired/revoked terminal land (calm \u00b7 ask-for-new \u00b7 no countdown guilt)",
+      "description": "As someone who opens an old \u5408\u76e4 invite link or QR (expired or withdrawn), I want a calm terminal screen that explains the invite ended and how to continue kindly \u2014 without pressure, guilt, or a broken Accept path \u2014 so I still trust \u5317\u8fb0 enough to ask for a fresh invite later.",
+      "acceptance": [
+        "Invitee deep link resolves token state: valid \u2192 NS-132 path; expired / withdrawn / already_accepted \u2192 dedicated terminal lands (not a blank error)",
+        "Expired copy (\u7e41\u4e2d primary): calm factual end + \u300c\u8acb\u5c0d\u65b9\u91cd\u65b0\u9080\u8acb\u300d \u2014 no FOMO countdown, no fate/soulmate language, no Contacts scrape",
+        "Withdrawn/revoked copy: distinct from expire when server knows sender withdraw (NS-202) \u2014 e.g. \u300c\u9080\u8acb\u5df2\u7d50\u675f\u300d \u2014 never \u201cthey rejected you\u201d push theater",
+        "Already-accepted: soft handoff into the friendship detail (or \u5408\u76e4 list) \u2014 no second Accept that recomputes",
+        "Terminal screens expose no birth date/time/place/chart JSON and minimal inviter PII (display name OK if already on token metadata)",
+        "No auto-regenerate of the same token from invitee side; recovery = ask inviter / inviter resend (NS-90 quiet resend)",
+        "Analytics: hepan_invitee_expired_land, hepan_invitee_withdrawn_land, hepan_invitee_already_accepted_land \u2014 success \u2260 forced accept rate",
+        "Snapshot/UI test: expired token first viewport asserts terminal copy and absence of Accept primary CTA",
+        "English secondary optional on secondary chrome only"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-132",
+        "NS-202",
+        "NS-160",
+        "NS-35",
+        "NS-50",
+        "NS-51",
+        "NS-40"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4167161f126181c0b906cb067ac7578c",
       "status": "not_started"
     }
   ]

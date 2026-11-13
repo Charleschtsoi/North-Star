@@ -312,6 +312,10 @@ struct DualChartRevealView: View {
     }
 
     private func mingGongLine(_ content: DualChartRevealContent) -> String {
+        // NS-108 — never claim 命宮主星 when identity is day-master / unknown-time led.
+        if content.identitySummary.contains("時辰待確認") || content.identitySummary.contains("時辰不詳") {
+            return BirthTimeHonestyCopy.chipZh
+        }
         if content.mingGongStars.isEmpty {
             return "命宮主星：待同步紫微後補上"
         }

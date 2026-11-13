@@ -46,18 +46,34 @@ struct DualIdentitySummary: Equatable, Sendable {
     }
 
     /// Prefer dual-chart identity; fall back to offline 日主 with 命宮 placeholder.
+    ///
+    /// NS-108 — when `birthTimePrecision` is ``unknown``, never present a confident
+    /// 「命宮主星」 claim; return day-master-led summary only.
     static func resolve(
         chart: DualChartResponse?,
         natal: NatalBaZi?,
         profile: LocalUserProfile?
     ) -> DualIdentitySummary? {
         let fingerprint = profile.map { birthFingerprint(for: $0) }
+        let unknownTime = profile.map {
+            BirthTimeHonestyPolicy.requiresHonesty(BirthTimeHonestyPolicy.kind(from: $0.birthTimePrecision))
+        } ?? false
+
         if let chart {
             let stars = chart.identity.mingGongStars
             let dayMaster = chart.identity.dayMaster.isEmpty
                 ? (natal?.dayMasterLabelZh ?? "")
                 : chart.identity.dayMaster
             guard !dayMaster.isEmpty else { return nil }
+            if unknownTime {
+                return DualIdentitySummary(
+                    dayMaster: dayMaster,
+                    mingGongStars: [],
+                    summary: BirthTimeHonestyCopy.climaxIdentityZh(dayMaster: dayMaster),
+                    hasMingGongStars: false,
+                    birthFingerprint: fingerprint
+                )
+            }
             let summary = chart.identity.summary.isEmpty
                 ? format(dayMaster: dayMaster, mingGongStars: stars)
                 : chart.identity.summary
@@ -70,6 +86,15 @@ struct DualIdentitySummary: Equatable, Sendable {
             )
         }
         guard let natal else { return nil }
+        if unknownTime {
+            return DualIdentitySummary(
+                dayMaster: natal.dayMasterLabelZh,
+                mingGongStars: [],
+                summary: BirthTimeHonestyCopy.climaxIdentityZh(dayMaster: natal.dayMasterLabelZh),
+                hasMingGongStars: false,
+                birthFingerprint: fingerprint
+            )
+        }
         return DualIdentitySummary(
             dayMaster: natal.dayMasterLabelZh,
             mingGongStars: [],

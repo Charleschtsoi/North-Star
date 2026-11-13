@@ -40,37 +40,46 @@ struct DualChartRevealContent: Equatable, Sendable {
         DualChartRevealTiming.radialBuildOrder(palaces: palaces)
     }
 
+    /// - Parameter precision: NS-108 — when ``unknown``, suppress confident 命宮主星 claims.
     static func from(
         chart: DualChartResponse?,
-        natal: NatalBaZi?
+        natal: NatalBaZi?,
+        precision: BirthTimePrecisionKind = .shichen
     ) -> DualChartRevealContent? {
+        let unknownTime = BirthTimeHonestyPolicy.requiresHonesty(precision)
         if let chart {
             let pillars = [
                 Pillar(title: "年", label: chart.bazi.labels.year),
                 Pillar(title: "月", label: chart.bazi.labels.month),
                 Pillar(title: "日", label: chart.bazi.labels.day),
-                Pillar(title: "時", label: chart.bazi.labels.hour),
+                Pillar(title: "時", label: unknownTime
+                    ? BirthTimeHonestyPolicy.unknownTimeLabelZh
+                    : chart.bazi.labels.hour),
             ]
             let ratios = chart.bazi.elementStrength?.fiveElements?.ratiosZh
                 ?? (natal.map { ChartPatternEngine.snapshot(for: $0).strength.fiveElements.ratios } ?? [:])
             let dayMaster = chart.identity.dayMaster.isEmpty
                 ? (natal?.dayMasterLabelZh ?? chart.bazi.dayMaster.labelZh)
                 : chart.identity.dayMaster
-            let stars = chart.identity.mingGongStars.isEmpty
-                ? chart.ziwei.mingGongStars
-                : chart.identity.mingGongStars
-            let summary = chart.identity.summary.isEmpty
-                ? DualIdentitySummary.format(dayMaster: dayMaster, mingGongStars: stars)
-                : chart.identity.summary
+            let stars = unknownTime
+                ? []
+                : (chart.identity.mingGongStars.isEmpty
+                    ? chart.ziwei.mingGongStars
+                    : chart.identity.mingGongStars)
+            let summary = unknownTime
+                ? BirthTimeHonestyCopy.climaxIdentityZh(dayMaster: dayMaster)
+                : (chart.identity.summary.isEmpty
+                    ? DualIdentitySummary.format(dayMaster: dayMaster, mingGongStars: stars)
+                    : chart.identity.summary)
             return DualChartRevealContent(
                 pillars: pillars,
                 fiveElementRatios: ratios,
                 dayMaster: dayMaster,
                 mingGongStars: stars,
                 identitySummary: summary,
-                palaces: chart.ziwei.palaces,
-                wuxingJuZh: chart.ziwei.wuxingJu?.nameZh ?? chart.identity.wuxingJu,
-                hasZiWei: !chart.ziwei.palaces.isEmpty
+                palaces: unknownTime ? [] : chart.ziwei.palaces,
+                wuxingJuZh: unknownTime ? nil : (chart.ziwei.wuxingJu?.nameZh ?? chart.identity.wuxingJu),
+                hasZiWei: unknownTime ? false : !chart.ziwei.palaces.isEmpty
             )
         }
         guard let natal else { return nil }
@@ -80,15 +89,19 @@ struct DualChartRevealContent: Equatable, Sendable {
                 Pillar(title: "年", label: natal.yearLabel),
                 Pillar(title: "月", label: natal.monthLabel),
                 Pillar(title: "日", label: natal.dayLabel),
-                Pillar(title: "時", label: natal.hourLabel),
+                Pillar(title: "時", label: unknownTime
+                    ? BirthTimeHonestyPolicy.unknownTimeLabelZh
+                    : natal.hourLabel),
             ],
             fiveElementRatios: ratios,
             dayMaster: natal.dayMasterLabelZh,
             mingGongStars: [],
-            identitySummary: DualIdentitySummary.format(
-                dayMaster: natal.dayMasterLabelZh,
-                mingGongStars: []
-            ),
+            identitySummary: unknownTime
+                ? BirthTimeHonestyCopy.climaxIdentityZh(dayMaster: natal.dayMasterLabelZh)
+                : DualIdentitySummary.format(
+                    dayMaster: natal.dayMasterLabelZh,
+                    mingGongStars: []
+                ),
             palaces: [],
             wuxingJuZh: nil,
             hasZiWei: false

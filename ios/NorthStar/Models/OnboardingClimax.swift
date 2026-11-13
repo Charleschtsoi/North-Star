@@ -5,6 +5,7 @@ import Foundation
 /// Keeps Spec §3.1 exit focused on today's guidance instead of friends / OS permission / paywall.
 struct OnboardingClimaxContent: Equatable, Sendable {
     /// 日主·命宮 one-liner, e.g. 「壬水 · 紫微天府」.
+    /// When birth-time precision is unknown, day-master-led only (NS-108).
     let identityZh: String
     /// Short agency sentence (繁體中文 primary).
     let agencySentenceZh: String
@@ -18,6 +19,13 @@ struct OnboardingClimaxContent: Equatable, Sendable {
     let secondaryCTAZh: String
     /// Quieter secondary skip label (EN).
     let secondaryCTAEn: String
+    /// NS-108 honesty chip when precision is unknown (`nil` otherwise).
+    let honestyChipZh: String?
+    /// English secondary honesty chip.
+    let honestyChipEn: String?
+    /// Soft 「稍後用定盤確認」 CTA (Profile / NS-23); `nil` when not unknown.
+    let softRefineCTAZh: String?
+    let softRefineCTAEn: String?
 
     /// Deep-link / analytics source when landing on 每日.
     static let dailySource = "onboarding_wow"
@@ -26,6 +34,8 @@ struct OnboardingClimaxContent: Equatable, Sendable {
     static let primaryCTAEnDefault = "See today's guidance"
     static let secondaryCTAZhDefault = "稍後再說"
     static let secondaryCTAEnDefault = "Maybe later"
+
+    var showsHonesty: Bool { honestyChipZh != nil }
 }
 
 /// Builds climax copy from dual-chart / offline identity (testable without SwiftUI).
@@ -48,22 +58,43 @@ enum OnboardingClimaxBuilder {
     ]
 
     /// Resolve climax content from reveal identity summary.
+    ///
+    /// - Parameter precision: When ``unknown``, suppress confident 命宮主星 claims
+    ///   and attach the NS-108 honesty chip + soft 定盤 refine CTA.
     static func make(
         identitySummary: String,
         dayMaster: String = "",
+        precision: BirthTimePrecisionKind = .shichen,
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> OnboardingClimaxContent {
-        let identity = identitySummary.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rawIdentity = identitySummary.trimmingCharacters(in: .whitespacesAndNewlines)
+        let unknown = BirthTimeHonestyPolicy.requiresHonesty(precision)
+        let identity: String
+        if unknown {
+            identity = BirthTimeHonestyCopy.climaxIdentityZh(dayMaster: dayMaster)
+        } else {
+            identity = rawIdentity.isEmpty ? DualIdentitySummary.productSpecExample : rawIdentity
+        }
         let line = agencyLine(dayMaster: dayMaster, identity: identity, now: now, calendar: calendar)
+        assertCopyIsSafe(line.zh)
+        assertCopyIsSafe(line.en)
+        if unknown {
+            assertCopyIsSafe(BirthTimeHonestyCopy.chipZh)
+            assertCopyIsSafe(BirthTimeHonestyCopy.softRefineCTAZh)
+        }
         return OnboardingClimaxContent(
-            identityZh: identity.isEmpty ? DualIdentitySummary.productSpecExample : identity,
+            identityZh: identity,
             agencySentenceZh: line.zh,
             agencySentenceEn: line.en,
             primaryCTAZh: OnboardingClimaxContent.primaryCTAZhDefault,
             primaryCTAEn: OnboardingClimaxContent.primaryCTAEnDefault,
             secondaryCTAZh: OnboardingClimaxContent.secondaryCTAZhDefault,
-            secondaryCTAEn: OnboardingClimaxContent.secondaryCTAEnDefault
+            secondaryCTAEn: OnboardingClimaxContent.secondaryCTAEnDefault,
+            honestyChipZh: unknown ? BirthTimeHonestyCopy.chipZh : nil,
+            honestyChipEn: unknown ? BirthTimeHonestyCopy.chipEn : nil,
+            softRefineCTAZh: unknown ? BirthTimeHonestyCopy.softRefineCTAZh : nil,
+            softRefineCTAEn: unknown ? BirthTimeHonestyCopy.softRefineCTAEn : nil
         )
     }
 
