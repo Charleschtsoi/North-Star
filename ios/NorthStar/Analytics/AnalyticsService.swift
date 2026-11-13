@@ -535,6 +535,31 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-108 — user selected 「時辰不詳 / 不確定」 on the birth-time step.
+    func trackOnboardingTimePrecisionUnknown() {
+        track(.onboardingTimePrecisionUnknown, [
+            "surface": "onboarding_birth_time",
+            "precision": BirthTimePrecisionKind.unknown.rawValue,
+        ])
+    }
+
+    /// NS-108 — unknown-time path completed into free 每日.
+    func trackOnboardingUnknownToDaily() {
+        track(.onboardingUnknownToDaily, [
+            "destination": "daily",
+            "source": OnboardingClimaxContent.dailySource,
+            "precision": BirthTimePrecisionKind.unknown.rawValue,
+        ])
+    }
+
+    /// NS-108 — soft 「稍後用定盤確認」 tapped (Profile / NS-23).
+    func trackOnboardingDingpanInviteTap(source: String) {
+        track(.onboardingDingpanInviteTap, [
+            "surface": source,
+            "destination": "profile",
+        ])
+    }
+
     /// NS-92 — secondary 「稍後再說」 (skips friends; no forced Daily).
     func trackOnboardingWowSkippedSecondary() {
         track(.onboardingWowSkippedSecondary, [

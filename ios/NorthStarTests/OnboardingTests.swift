@@ -46,7 +46,11 @@ final class OnboardingTests: XCTestCase {
     func testExactTimeOptionalPrecisionKinds() {
         XCTAssertEqual(BirthTimePrecisionKind.exact.rawValue, "exact")
         XCTAssertEqual(BirthTimePrecisionKind.shichen.rawValue, "shichen")
+        XCTAssertEqual(BirthTimePrecisionKind.unknown.rawValue, "unknown")
         XCTAssertEqual(BirthTimePrecisionKind.shichen.labelZh, "時辰")
+        XCTAssertEqual(BirthTimePrecisionKind.exact.labelZh, "確切")
+        XCTAssertEqual(BirthTimePrecisionKind.unknown.labelZh, "不詳")
+        XCTAssertEqual(BirthTimePrecisionKind.allCases.count, 3)
     }
 
     func testBirthCitySearchByZhAndEn() {

@@ -18,7 +18,8 @@ struct OnboardingView: View {
     @State private var lunarDay = 15
     @State private var isLeapMonth = false
     @State private var selectedShichen = Shichen.containing(hour: 12)
-    @State private var useExactTime = false
+    /// NS-108 — three-way precision: 確切 / 時辰 / 不詳 (replaces exact-only toggle).
+    @State private var timePrecision: BirthTimePrecisionKind = .shichen
     @State private var birthHour = 12
     @State private var birthMinute = 0
     @State private var city = BirthCity.default
@@ -58,15 +59,19 @@ struct OnboardingView: View {
 
     private var draftGenerateRequest: ChartGenerateRequest {
         let ymd = draftBirthYMD()
-        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
-        let minute = useExactTime ? birthMinute : 0
+        let clock = BirthTimeHonestyPolicy.engineClock(
+            precision: timePrecision,
+            exactHour: birthHour,
+            exactMinute: birthMinute,
+            shichen: selectedShichen
+        )
         return ChartGenerateRequest(
             calendar: calendarKind.rawValue,
             year: ymd.year,
             month: ymd.month,
             day: ymd.day,
-            hour: hour,
-            minute: minute,
+            hour: clock.hour,
+            minute: clock.minute,
             gender: gender.isEmpty ? "female" : gender,
             latitude: city.latitude,
             longitude: city.longitude,
@@ -100,7 +105,8 @@ struct OnboardingView: View {
                     OnboardingClimaxView(
                         content: climaxContent ?? OnboardingClimaxBuilder.make(
                             identitySummary: DualIdentitySummary.productSpecExample,
-                            dayMaster: "壬水"
+                            dayMaster: "壬水",
+                            precision: timePrecision
                         ),
                         reduceMotion: reduceMotion,
                         onPrimaryDaily: {
@@ -115,6 +121,16 @@ struct OnboardingView: View {
                         onSecondarySkip: {
                             AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
                             showFriendsTeaser = true
+                        },
+                        onSoftRefine: {
+                            Task {
+                                await finishOnboarding(
+                                    routeToDaily: false,
+                                    friendsOutcome: .skipped,
+                                    friendsSource: "climax_soft_refine",
+                                    routeToProfileDingpan: true
+                                )
+                            }
                         }
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -329,52 +345,22 @@ struct OnboardingView: View {
 
     private var birthTimeStep: some View {
         VStack(alignment: .leading, spacing: 18) {
-            stepTitle("出生時辰", subtitle: "先選十二時辰；確切鐘點可選。")
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 10)], spacing: 10) {
-                ForEach(Shichen.all) { item in
-                    Button {
-                        selectedShichen = item
-                        if !useExactTime {
-                            birthHour = item.representativeHour
-                            birthMinute = 0
-                        }
-                    } label: {
-                        VStack(spacing: 4) {
-                            Text(item.branchZh)
-                                .font(NorthStarType.display(22, weight: .medium))
-                            Text(item.hourRangeLabelZh)
-                                .font(NorthStarType.caption(10))
-                                .opacity(0.7)
-                        }
-                        .foregroundStyle(
-                            selectedShichen.id == item.id
-                                ? Color.northStarParchment
-                                : Color.northStarParchment.opacity(0.45)
-                        )
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .stroke(
-                                    selectedShichen.id == item.id
-                                        ? Color.northStarCinnabar
-                                        : Color.northStarParchment.opacity(0.15),
-                                    lineWidth: selectedShichen.id == item.id ? 1.5 : 1
-                                )
-                        )
-                    }
-                    .accessibilityLabel("\(item.branchZh)時 \(item.hourRangeLabelZh)")
+            stepTitle("出生時辰", subtitle: "確切、時辰，或不詳——不詳也能看今日指引。")
+
+            // NS-108 — explicit three-way control (exact / 時辰 / 不詳).
+            Picker("時辰精度", selection: $timePrecision) {
+                ForEach(BirthTimePrecisionKind.allCases, id: \.self) { kind in
+                    Text(kind.labelZh).tag(kind)
                 }
             }
-
-            Toggle(isOn: $useExactTime) {
-                Text("我知道確切時間（時／分）")
-                    .font(NorthStarType.body(15, weight: .medium))
-                    .foregroundStyle(Color.northStarParchment)
-            }
-            .tint(Color.northStarCinnabar)
-            .onChange(of: useExactTime) { _, on in
-                if on {
+            .pickerStyle(.segmented)
+            .colorScheme(.dark)
+            .accessibilityIdentifier("onboarding.timePrecision")
+            .accessibilityLabel("出生時辰精度")
+            .onChange(of: timePrecision) { _, kind in
+                if kind == .unknown {
+                    AnalyticsService.shared.trackOnboardingTimePrecisionUnknown()
+                } else if kind == .exact {
                     birthHour = selectedShichen.representativeHour
                 } else {
                     birthHour = selectedShichen.representativeHour
@@ -382,7 +368,56 @@ struct OnboardingView: View {
                 }
             }
 
-            if useExactTime {
+            if timePrecision == .unknown {
+                Text(BirthTimeHonestyPolicy.unknownTimeLabelZh)
+                    .font(NorthStarType.display(28, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment)
+                    .accessibilityIdentifier("onboarding.timeUnknownLabel")
+                    .accessibilityLabel("時辰不詳")
+                Text("不會用正午或某個時辰假裝你選過。今日以日主為主；之後可用定盤再確認。")
+                    .font(NorthStarType.caption(13))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.65))
+                    .lineSpacing(4)
+                    .accessibilityIdentifier("onboarding.timeUnknownHonesty")
+            } else if timePrecision == .shichen {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 10)], spacing: 10) {
+                    ForEach(Shichen.all) { item in
+                        Button {
+                            selectedShichen = item
+                            birthHour = item.representativeHour
+                            birthMinute = 0
+                        } label: {
+                            VStack(spacing: 4) {
+                                Text(item.branchZh)
+                                    .font(NorthStarType.display(22, weight: .medium))
+                                Text(item.hourRangeLabelZh)
+                                    .font(NorthStarType.caption(10))
+                                    .opacity(0.7)
+                            }
+                            .foregroundStyle(
+                                selectedShichen.id == item.id
+                                    ? Color.northStarParchment
+                                    : Color.northStarParchment.opacity(0.45)
+                            )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                    .stroke(
+                                        selectedShichen.id == item.id
+                                            ? Color.northStarCinnabar
+                                            : Color.northStarParchment.opacity(0.15),
+                                        lineWidth: selectedShichen.id == item.id ? 1.5 : 1
+                                    )
+                            )
+                        }
+                        .accessibilityLabel("\(item.branchZh)時 \(item.hourRangeLabelZh)")
+                    }
+                }
+                Text("已選 \(selectedShichen.branchZh)時（\(selectedShichen.hourRangeLabelZh)）")
+                    .font(NorthStarType.caption(13))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.65))
+            } else {
                 HStack {
                     Picker("時", selection: $birthHour) {
                         ForEach(0..<24, id: \.self) { Text("\($0)").tag($0) }
@@ -400,10 +435,6 @@ struct OnboardingView: View {
                 }
                 .frame(height: 120)
                 .colorScheme(.dark)
-            } else {
-                Text("已選 \(selectedShichen.branchZh)時（\(selectedShichen.hourRangeLabelZh)）· 以時辰中點入盤")
-                    .font(NorthStarType.caption(13))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.65))
             }
             Spacer(minLength: 0)
         }
@@ -492,14 +523,14 @@ struct OnboardingView: View {
         DingpanAssistView(
             request: dingpanRequest ?? draftGenerateRequest,
             initialShichen: selectedShichen,
-            initialHour: useExactTime ? birthHour : selectedShichen.representativeHour,
-            initialMinute: useExactTime ? birthMinute : 0,
+            initialHour: timePrecision == .exact ? birthHour : selectedShichen.representativeHour,
+            initialMinute: timePrecision == .exact ? birthMinute : 0,
             showsConfirmButton: false,
             onSelect: { hour, minute, shichen in
                 selectedShichen = shichen
                 birthHour = hour
                 birthMinute = minute
-                useExactTime = minute != 0
+                timePrecision = minute != 0 ? .exact : .shichen
             },
             onConfirm: { _, _, _ in }
         )
@@ -610,6 +641,12 @@ struct OnboardingView: View {
             Task { await beginReveal() }
             return
         }
+        // NS-108 — unknown time skips 定盤 (soft refine later via Profile).
+        if step == 5, BirthTimeHonestyPolicy.shouldSkipOnboardingDingpan(timePrecision) {
+            validationHint = nil
+            Task { await beginReveal() }
+            return
+        }
         if step < revealStep - 1 {
             validationHint = nil
             if step + 1 == revealStep - 1 {
@@ -646,9 +683,7 @@ struct OnboardingView: View {
         // NS-50 — birth data submitted before dual-chart reveal.
         AnalyticsService.shared.trackBirthSubmit(
             calendarKind: calendarKind.rawValue,
-            precision: useExactTime
-                ? BirthTimePrecisionKind.exact.rawValue
-                : BirthTimePrecisionKind.shichen.rawValue
+            precision: timePrecision.rawValue
         )
 
         withAnimation(.easeInOut(duration: 0.28)) { step = revealStep }
@@ -668,7 +703,11 @@ struct OnboardingView: View {
         let natal = NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart)
             ?? NatalBaZiCaster.cast(from: profile)
 
-        if let content = DualChartRevealContent.from(chart: environment.chart, natal: natal) {
+        if let content = DualChartRevealContent.from(
+            chart: environment.chart,
+            natal: natal,
+            precision: timePrecision
+        ) {
             revealController.present(content: content)
             return
         }
@@ -676,7 +715,11 @@ struct OnboardingView: View {
         let message = environment.chartError
             ?? (ok ? "無法解析命盤" : "網路或伺服器暫時無法排盤")
         // Offline natal still lets the user finish onboarding.
-        if let natal, let offline = DualChartRevealContent.from(chart: nil, natal: natal) {
+        if let natal, let offline = DualChartRevealContent.from(
+            chart: nil,
+            natal: natal,
+            precision: timePrecision
+        ) {
             revealController.present(content: offline)
             return
         }
@@ -690,7 +733,8 @@ struct OnboardingView: View {
         climaxContent = OnboardingClimaxBuilder.make(
             identitySummary: reveal?.identitySummary
                 ?? DualIdentitySummary.productSpecExample,
-            dayMaster: reveal?.dayMaster ?? ""
+            dayMaster: reveal?.dayMaster ?? "",
+            precision: timePrecision
         )
         withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
             step = climaxStep
@@ -703,20 +747,29 @@ struct OnboardingView: View {
     ///   - routeToDaily: Primary CTA lands on free 每日.
     ///   - friendsOutcome: Skip is first-class; start never auto-requests contacts.
     ///   - friendsSource: Analytics provenance for friends skip/start.
+    ///   - routeToProfileDingpan: Soft NS-108 refine CTA → Profile (NS-23 entry).
     ///
     /// Never calls the OS notification auth API (NS-86 owns that dialog).
     @MainActor
     private func finishOnboarding(
         routeToDaily: Bool,
         friendsOutcome: OnboardingFriendsOutcome,
-        friendsSource: String
+        friendsSource: String,
+        routeToProfileDingpan: Bool = false
     ) async {
         guard let profile = pendingProfile else { return }
         isSaving = true
         defer { isSaving = false }
 
+        if routeToProfileDingpan {
+            AnalyticsService.shared.trackOnboardingDingpanInviteTap(source: "onboarding_climax")
+        }
+
         if routeToDaily {
             AnalyticsService.shared.trackOnboardingToDailyTap()
+            if timePrecision == .unknown {
+                AnalyticsService.shared.trackOnboardingUnknownToDaily()
+            }
         }
 
         switch friendsOutcome {
@@ -739,7 +792,10 @@ struct OnboardingView: View {
         // NS-92 / NS-93 — climax exit never presents a hard paywall or mandatory friends gate.
         // Address-book sync stays opt-in later (NS-90); never auto-prompted here.
 
-        if routeToDaily {
+        if routeToProfileDingpan {
+            // Soft refine — Profile hosts 定盤 (NS-23); invitational, not a gate.
+            navigation.selectedTab = .profile
+        } else if routeToDaily {
             // Land on free 每日 (NS-32) with onboarding_wow source — not empty Home chrome.
             navigation.selectedTab = .daily
             AnalyticsService.shared.trackDailyOpen(source: OnboardingClimaxContent.dailySource)
@@ -756,11 +812,12 @@ struct OnboardingView: View {
 
     private func makeDraftProfile(markComplete: Bool) -> LocalUserProfile {
         let ymd = draftBirthYMD()
-        let hour = useExactTime ? birthHour : selectedShichen.representativeHour
-        let minute = useExactTime ? birthMinute : 0
-        let precision = useExactTime
-            ? BirthTimePrecisionKind.exact.rawValue
-            : BirthTimePrecisionKind.shichen.rawValue
+        let clock = BirthTimeHonestyPolicy.engineClock(
+            precision: timePrecision,
+            exactHour: birthHour,
+            exactMinute: birthMinute,
+            shichen: selectedShichen
+        )
 
         let profile = LocalUserProfile(
             displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -768,11 +825,11 @@ struct OnboardingView: View {
             birthYear: ymd.year,
             birthMonth: ymd.month,
             birthDay: ymd.day,
-            birthHour: hour,
-            birthMinute: minute,
+            birthHour: clock.hour,
+            birthMinute: clock.minute,
             calendarKind: calendarKind.rawValue,
             isLeapMonth: calendarKind == .lunar && isLeapMonth,
-            birthTimePrecision: precision
+            birthTimePrecision: timePrecision.rawValue
         )
         profile.apply(city: city)
         profile.hasCompletedOnboarding = markComplete

@@ -68,11 +68,21 @@ enum BirthTimePrecisionKind: String, CaseIterable, Sendable {
     case shichen = "shichen"
     case unknown = "unknown"
 
+    /// Short segmented-control label (NS-108 three-way: 確切 / 時辰 / 不詳).
     var labelZh: String {
+        switch self {
+        case .exact: return "確切"
+        case .shichen: return "時辰"
+        case .unknown: return "不詳"
+        }
+    }
+
+    /// Longer accessibility / detail label.
+    var detailLabelZh: String {
         switch self {
         case .exact: return "確切時間"
         case .shichen: return "時辰"
-        case .unknown: return "不詳"
+        case .unknown: return "時辰不詳 / 不確定"
         }
     }
 }

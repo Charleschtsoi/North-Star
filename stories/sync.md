@@ -1,3 +1,24 @@
+## 2026-11-13T16:05Z — Daily sync (NS-108 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-108](https://app.notion.com/p/3ca7161f12618153bb75ece7697fa517) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-108 page last edited:** 2026-08-28T16:10:25.186Z (unchanged)
+- **NS-108 AC vs backlog:** identical — no AC text updates required
+  - Explicit 「時辰不詳 / 不確定」 → `birthTimePrecision = unknown`
+  - No silent noon / mid-時辰 presented as chosen time
+  - Climax honesty chip; no confident 命宮主星 when unknown
+  - Still reaches free 每日; soft 「稍後用定盤確認」 → Profile / NS-23
+  - Daily / chart confidence notes; 日主-led guidance remains
+  - Analytics: `onboarding_time_precision_unknown`, `onboarding_unknown_to_daily`, `onboarding_dingpan_invite_tap`
+  - QA: NS-93 notDetermined intact; VoiceOver announces honesty chip
+- **Dependencies:** NS-22 ✅, NS-23 ✅, NS-24 ✅, NS-92 ✅, NS-72 ✅, NS-32 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-258**, **NS-259** appended
+- **Current story:** NS-108
+- **Notion status:** NS-108 → In progress
+- **Inferred files:** BirthTimeHonesty + BirthTimeConfidenceBanner; OnboardingView/Climax; DualIdentitySummary; DailyHomeView; ChartHomeView; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
+
 ## 2026-11-09T16:05Z — Daily sync (NS-104 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-104](https://app.notion.com/p/3c87161f1261819dae2ada5cc7f898dd) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

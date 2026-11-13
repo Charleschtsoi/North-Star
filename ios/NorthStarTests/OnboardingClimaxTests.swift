@@ -17,7 +17,24 @@ final class OnboardingClimaxTests: XCTestCase {
         XCTAssertEqual(content.primaryCTAEn, "See today's guidance")
         XCTAssertEqual(content.secondaryCTAZh, "稍後再說")
         XCTAssertEqual(content.secondaryCTAEn, "Maybe later")
+        XCTAssertNil(content.honestyChipZh)
         XCTAssertEqual(OnboardingClimaxContent.dailySource, "onboarding_wow")
+    }
+
+    /// NS-108 — unknown precision never claims confident 命宮主星.
+    func testUnknownPrecisionShowsHonestyChipNotMingGongClaim() {
+        let content = OnboardingClimaxBuilder.make(
+            identitySummary: "壬水 · 紫微天府",
+            dayMaster: "壬水",
+            precision: .unknown
+        )
+        XCTAssertEqual(content.identityZh, "壬水 · 時辰待確認")
+        XCTAssertEqual(content.honestyChipZh, BirthTimeHonestyCopy.chipZh)
+        XCTAssertEqual(content.softRefineCTAZh, BirthTimeHonestyCopy.softRefineCTAZh)
+        XCTAssertTrue(content.showsHonesty)
+        XCTAssertFalse(content.identityZh.contains("紫微天府"))
+        XCTAssertTrue(BirthTimeHonestyCopy.isCopySafe(content.honestyChipZh ?? ""))
+        XCTAssertFalse(BirthTimeHonestyCopy.isCopySafe("不確認會算錯一生"))
     }
 
     func testAgencyCopyBansFearAndMarketplaceUpsells() {

@@ -67,6 +67,22 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreLocateSuccess))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreLocateSkip))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreLocateDualPeek))
+        // NS-108 — unknown-time honesty analytics stay outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingTimePrecisionUnknown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingUnknownToDaily))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDingpanInviteTap))
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingTimePrecisionUnknown.rawValue,
+            "onboarding_time_precision_unknown"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingUnknownToDaily.rawValue,
+            "onboarding_unknown_to_daily"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingDingpanInviteTap.rawValue,
+            "onboarding_dingpan_invite_tap"
+        )
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

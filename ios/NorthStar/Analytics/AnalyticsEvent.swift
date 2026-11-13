@@ -196,6 +196,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreLocateSkip = "explore_locate_skip"
     /// Explore locate optional 「另一盤怎麼說」 peek (NS-107).
     case exploreLocateDualPeek = "explore_locate_dual_peek"
+    /// Onboarding birth-time step chose 「時辰不詳 / 不確定」 (NS-108).
+    case onboardingTimePrecisionUnknown = "onboarding_time_precision_unknown"
+    /// Unknown-time path reached free 每日 via climax primary CTA (NS-108).
+    case onboardingUnknownToDaily = "onboarding_unknown_to_daily"
+    /// Soft 「稍後用定盤確認」 invite tapped (NS-108).
+    case onboardingDingpanInviteTap = "onboarding_dingpan_invite_tap"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -311,6 +317,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreLocateSuccess: return "完成探索找盤練習"
         case .exploreLocateSkip: return "略過探索找盤練習"
         case .exploreLocateDualPeek: return "探索找盤另一盤一瞥"
+        case .onboardingTimePrecisionUnknown: return "導覽選擇時辰不詳"
+        case .onboardingUnknownToDaily: return "不詳時辰前往今日指引"
+        case .onboardingDingpanInviteTap: return "點擊稍後定盤確認"
         }
     }
 }

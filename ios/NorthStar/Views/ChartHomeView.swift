@@ -69,6 +69,23 @@ struct ChartHomeView: View {
                         // Spec §3.3 — 雙盤 Summary Card always visible at top.
                         if let dualIdentity {
                             DualIdentityCard(identity: dualIdentity, appear: appear)
+                            // NS-108 — palace-sensitive 命盤 surfaces note unknown 時辰.
+                            if let honesty = BirthTimeConfidenceBannerModel.from(
+                                precisionRaw: profile?.birthTimePrecision,
+                                showsRefineCTA: true
+                            ) {
+                                BirthTimeConfidenceBanner(
+                                    model: honesty,
+                                    onSoftRefine: {
+                                        AnalyticsService.shared.trackOnboardingDingpanInviteTap(
+                                            source: "chart"
+                                        )
+                                        navigation.selectedTab = .profile
+                                    }
+                                )
+                                .padding(.top, 8)
+                                .accessibilityIdentifier("chart.birthTime.confidence")
+                            }
                             crossAnalysisEntry(identity: dualIdentity)
                         }
                         if let restoredHighlight {
