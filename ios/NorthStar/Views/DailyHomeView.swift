@@ -19,6 +19,9 @@ struct DailyHomeView: View {
     @State private var showSoftAsk = false
     @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
     @State private var softAskMockBody = ""
+    /// NS-109 — soft Sign in with Apple after first Daily value (try-before-account).
+    @State private var showAuthSoftAsk = false
+    @StateObject private var appleSignIn = AppleSignInCoordinator()
     /// NS-96 — one-time Home / Lock Screen widget install education.
     @State private var showWidgetEdu = false
     @State private var widgetEduIdentity: String?
@@ -188,10 +191,10 @@ struct DailyHomeView: View {
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
                 Task { await considerSoftAskAfterFirstValue() }
-                // NS-96 / NS-97 — if 「今日已讀」 already done, maybe offer soft surfaces once.
+                // NS-109 → NS-96 / NS-97 — if 「今日已讀」 already done, maybe offer soft surfaces once.
                 // Skip soft sheets while the NS-98 glance is the primary surface.
                 if ritualComplete, !prefersSameDayGlance {
-                    Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
+                    Task { await considerAuthSoftAsk(trigger: "ritual_already_complete") }
                 }
             }
             .onChange(of: navigation.selectedTab) { _, tab in
@@ -210,6 +213,18 @@ struct DailyHomeView: View {
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showAuthSoftAsk) {
+                AuthSoftAskSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    isSigningIn: appleSignIn.isSigningIn || environment.isAuthenticating,
+                    onAccept: { Task { await handleAuthSoftAskAccept() } },
+                    onLater: { handleAuthSoftAskLater() }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+                .interactiveDismissDisabled(appleSignIn.isSigningIn || environment.isAuthenticating)
             }
             .sheet(isPresented: $showWidgetEdu) {
                 WidgetInstallEducationSheet(
@@ -321,9 +336,9 @@ struct DailyHomeView: View {
                 accessToken: environment.authSessionStore.bearerToken
             )
         }
-        // NS-96 — soft-ask may have blocked widget edu; retry after dismiss.
+        // NS-109 → NS-96 — after push soft-ask settles, maybe invite Apple sync.
         if ritualComplete {
-            Task { await considerWidgetInstallEducation(trigger: "after_soft_ask") }
+            Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
         }
     }
 
@@ -333,10 +348,80 @@ struct DailyHomeView: View {
         NotificationPermissionCoordinator.recordDeferred()
         showSoftAsk = false
         // OS authorization stays notDetermined — never invoke the OS dialog from Later.
-        // NS-96 — soft-ask may have blocked widget edu; retry after dismiss.
+        // NS-109 → NS-96 — after push soft-ask settles, maybe invite Apple sync.
         if ritualComplete {
-            Task { await considerWidgetInstallEducation(trigger: "after_soft_ask") }
+            Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
         }
+    }
+
+    /// NS-109 — after 「今日已讀」, maybe present soft Sign in with Apple.
+    ///
+    /// Never mid-onboarding / mid-read; never if already signed in; never while
+    /// other soft sheets are up. 「稍後」 sets `appleSoftAskDeferred` (no nag timer).
+    /// Stagger: after NS-86, before NS-96 / NS-97 / NS-104.
+    @MainActor
+    private func considerAuthSoftAsk(trigger: String) async {
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
+            return
+        }
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard ritualDone else { return }
+        guard AuthSoftAsk.evaluate(
+            ritualComplete: true,
+            isSignedIn: environment.authSessionStore.isSignedIn
+        ) else {
+            await considerWidgetInstallEducation(trigger: trigger)
+            return
+        }
+
+        let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
+            return
+        }
+        guard AuthSoftAsk.evaluate(
+            ritualComplete: true,
+            isSignedIn: environment.authSessionStore.isSignedIn
+        ) else {
+            await considerWidgetInstallEducation(trigger: trigger)
+            return
+        }
+
+        AuthSoftAsk.recordPresented()
+        AnalyticsService.shared.trackAuthSoftAskShown(trigger: trigger)
+        showAuthSoftAsk = true
+    }
+
+    @MainActor
+    private func handleAuthSoftAskAccept() async {
+        AnalyticsService.shared.trackAuthSoftAskAccepted()
+        do {
+            let result = try await appleSignIn.signIn()
+            let ok = await environment.signInWithApple(result)
+            if ok {
+                AuthSoftAsk.accept()
+                showAuthSoftAsk = false
+                if let profile {
+                    await environment.syncChartIfPossible(for: profile)
+                }
+            } else {
+                // Stay on sheet so guest can retry or tap 「稍後」 — never block Daily.
+                return
+            }
+        } catch {
+            // Cancel / failure: leave sheet up; user can 「稍後」 without blocking Home.
+            return
+        }
+        Task { await considerWidgetInstallEducation(trigger: "after_auth_soft_ask") }
+    }
+
+    @MainActor
+    private func handleAuthSoftAskLater() {
+        AnalyticsService.shared.trackAuthSoftAskDeferred()
+        AuthSoftAsk.deferAsk()
+        showAuthSoftAsk = false
+        // Never invoke OS notification dialog from this sheet.
+        Task { await considerWidgetInstallEducation(trigger: "after_auth_soft_ask") }
     }
 
     /// NS-96 — after first Daily value (prefer 「今日已讀」), maybe present widget education.
@@ -346,7 +431,7 @@ struct DailyHomeView: View {
     /// After skip/dismiss, may chain NS-97 evening soft-enable.
     @MainActor
     private func considerWidgetInstallEducation(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         guard let profile else { return }
         // Prefer NS-78 ritual complete as the Daily value moment.
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
@@ -355,7 +440,7 @@ struct DailyHomeView: View {
         // Brief pause so the sheet never races the first paint / soft-ask.
         let delayNs: UInt64 = accessibilityReduceMotion ? 400_000_000 : 1_100_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk else { return }
+        guard !showSoftAsk, !showAuthSoftAsk else { return }
 
         let hasWidget = await WidgetInstallEducation.fetchHasActiveWidget()
         // Optional later analytics — fire at most once when configuration detectable.
@@ -406,7 +491,7 @@ struct DailyHomeView: View {
     /// When skipped / settled, may chain NS-104 合盤 soft invite.
     @MainActor
     private func considerEveningSoftEnable(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
         guard ritualDone else { return }
         guard EveningSoftEnable.evaluate(ritualComplete: true) else {
@@ -416,7 +501,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showWidgetEdu, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showHepanSoftInvite else { return }
         guard EveningSoftEnable.evaluate(ritualComplete: true) else {
             await considerHepanSoftInvite(trigger: trigger)
             return
@@ -461,7 +546,7 @@ struct DailyHomeView: View {
     /// Contacts permission.
     @MainActor
     private func considerHepanSoftInvite(trigger: String) async {
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
         guard ritualDone else { return }
 
@@ -473,7 +558,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
         guard HepanSoftInvite.evaluate(
             ritualComplete: true,
             acceptedFriendshipCount: acceptedCount
@@ -1201,8 +1286,8 @@ struct DailyHomeView: View {
             }
         }
 
-        // NS-96 / NS-97 — soft widget edu, then optional evening soft-enable.
-        Task { await considerWidgetInstallEducation(trigger: "ritual_complete") }
+        // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤.
+        Task { await considerAuthSoftAsk(trigger: "ritual_complete") }
     }
 }
 

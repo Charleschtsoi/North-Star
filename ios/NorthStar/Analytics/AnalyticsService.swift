@@ -800,6 +800,30 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-109 — soft Sign in with Apple sheet after first Daily value.
+    func trackAuthSoftAskShown(trigger: String = "ritual_complete") {
+        track(.authSoftAskShown, [
+            "surface": "daily",
+            "trigger": trigger,
+        ])
+    }
+
+    /// NS-109 — 「使用 Apple 登入」 → NS-04 coordinator.
+    func trackAuthSoftAskAccepted() {
+        track(.authSoftAskAccepted, [
+            "surface": "daily",
+            "action": "accept",
+        ])
+    }
+
+    /// NS-109 — 「稍後」 sets `appleSoftAskDeferred` (no calendar nag).
+    func trackAuthSoftAskDeferred() {
+        track(.authSoftAskDeferred, [
+            "surface": "daily",
+            "action": "defer",
+        ])
+    }
+
     /// NS-104 — 合盤 soft invite presented after first Daily value.
     func trackHepanSoftInviteShown(trigger: String = "ritual_complete") {
         track(.hepanSoftInviteShown, [

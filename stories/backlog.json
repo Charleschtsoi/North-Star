@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-13T16:09:43Z",
+  "synced_at": "2026-11-14T16:03:42Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3797,7 +3797,18 @@
         "NS-76",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/AuthSoftAsk.swift",
+        "ios/NorthStar/Views/AuthSoftAskSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/AuthSoftAskTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_auth_soft_ask_ns109.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -8501,6 +8512,72 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4167161f126181c0b906cb067ac7578c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-260",
+      "title": "Explore \u2014 \u300c\u5728\u4f60\u76e4\uff0f\u4e0d\u5728\u4f60\u76e4\u300d natal-presence honesty (personal vs generic \u00b7 no fake your)",
+      "description": "As someone learning \u516b\u5b57 / \u7d2b\u5fae through my own life, I want every glossary or micro-lesson card to say clearly whether the term is on my natal chart (with a locus) or only a general explanation \u2014 so I never feel a fake \u201c\u4f60\u7684\u2026\u201d personalization when the placement is not mine.",
+      "acceptance": [
+        "Explain / glossary / path bite cards compute natalPresence: present | absent from local chart JSON (\u516b\u5b57 pillar/\u5341\u795e/\u795e\u715e or \u7d2b\u5fae palace/star) \u2014 no LLM invents presence",
+        "present: chip \u300c\u5728\u4f60\u76e4\u300d + finite locus string; optional NS-69 handoff to highlight the locus",
+        "absent: chip \u300c\u901a\u7528\u8aaa\u660e\u300d; copy uses neutral framing; ban \u300c\u4f60\u7f3a\u5c11\u300d\u300c\u904b\u52e2\u56e0\u6b64\u8f03\u5dee\u300d and any scarcity upsell",
+        "Opening from Daily transit context may add a separate optional \u300c\u4eca\u65e5\u76f8\u95dc\u300d flag without conflating it with natal presence",
+        "Distinct from NS-107 (guided locate when present), NS-232 (fact vs interpretation sections), NS-204 (why this lesson was suggested), NS-191 (\u4eca\u65e5\u76e4\u8a9e doorway), NS-246 (jargon density mode), NS-247 (look-alike pairs)",
+        "Analytics: explore_presence_present_view / explore_presence_absent_view / explore_presence_handoff_tap",
+        "Snapshot tests: one present \u7d2b\u5fae star, one absent \u7d2b\u5fae star, one present \u516b\u5b57 \u5341\u795e"
+      ],
+      "depends_on": [
+        "NS-47",
+        "NS-69",
+        "NS-107",
+        "NS-232",
+        "NS-246"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4177161f12618145a323c27e5c5aef29",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-261",
+      "title": "Explore \u2014 \u300c\u5148\u7559\u610f\u300d noticing scaffold (hand the question \u00b7 before glossary dump)",
+      "description": "As a beginner who opens \u63a2\u7d22 and does not yet know what to tap, I want a finite \u300c\u5148\u7559\u610f\u300d noticing prompt that names one observable thing on my chart \u2014 so glossary lookup becomes an answer to a real question, not a wall of terms.",
+      "acceptance": [
+        "Hub renders at most one \u300c\u5148\u7559\u610f\u300d prompt per local calendar day (or until dismissed), generated from chart snapshot + curated prompt templates \u2014 not an infinite feed",
+        "Prompt text is plain-first; optional jargon only if exploreReadingMode=learn (NS-246)",
+        "Primary CTA opens either NS-69 chart handoff highlight or a finite explain card for the named locus \u2014 never a multi-lesson dump",
+        "\u300c\u5148\u4e0d\u8981\u300d dismisses without guilt copy, overdue badges, or push follow-up",
+        "Distinct from NS-94 (landing composition), NS-191 (Daily-tied term doorway), NS-107 (in-lesson locate practice), NS-204 (why-this-lesson disclosure on an already-chosen bite), NS-205 (type-to-find), NS-121 (post-lesson adjacent nudge), NS-247 (misconception pairs)",
+        "Analytics: explore_notice_shown / explore_notice_open / explore_notice_dismiss",
+        "UI test: present \u547d\u5bae\u4e3b\u661f prompt \u2192 CTA lands on highlight; dismiss hides until next local day"
+      ],
+      "depends_on": [
+        "NS-94",
+        "NS-68",
+        "NS-69",
+        "NS-107",
+        "NS-177",
+        "NS-246",
+        "NS-205"
+      ],
+      "files": [],
+      "epic": "8-Profile & Settings",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4177161f126181589645c828e6ccfe0e",
       "status": "not_started"
     }
   ]
