@@ -1588,3 +1588,21 @@
 - **Notion status:** NS-107 → In progress
 - **Inferred files:** ExploreLocatePractice + View; ExplorePathModule/LessonResume/LessonView wire; AnalyticsEvent/Service; modules.json; XCTest + Linux smoke
 
+
+## 2026-11-14T16:03:42Z — Daily sync (NS-109 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-109](https://app.notion.com/p/3ca7161f12618181abd9eb2087325ed2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-109 page last edited:** 2026-08-28T16:10:25.186Z (unchanged)
+- **NS-109 AC vs backlog:** identical — no AC text updates required
+  - Guest onboarding / first Daily never requires Sign in with Apple
+  - Soft sheet once after first Daily value (「今日已讀」); stagger after NS-86 before NS-96/104
+  - Benefit copy 「登入以同步與備份你的命盤」; 繁中 primary; no FOMO / paywall / OS notification dialog
+  - 「使用 Apple 登入」 → NS-04 coordinator; 「稍後」 → `appleSoftAskDeferred = true`
+  - Skip when valid Apple session; re-ask only via intentional Profile Sign In
+  - Analytics: `auth_soft_ask_shown`, `auth_soft_ask_accepted`, `auth_soft_ask_deferred`
+- **Dependencies:** NS-04 ✅, NS-22 ✅, NS-92 ✅, NS-32 ✅, NS-78 ✅, NS-76 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-260**, **NS-261** appended
+- **Current story:** NS-109
+- **Notion status:** NS-109 → In progress
+- **Inferred files:** AuthSoftAsk + AuthSoftAskSheet; DailyHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke

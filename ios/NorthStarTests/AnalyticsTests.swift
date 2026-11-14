@@ -83,6 +83,16 @@ final class AnalyticsTests: XCTestCase {
             AnalyticsEvent.onboardingDingpanInviteTap.rawValue,
             "onboarding_dingpan_invite_tap"
         )
+        // NS-109 — auth soft-ask analytics stay outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.authSoftAskShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.authSoftAskAccepted))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.authSoftAskDeferred))
+        XCTAssertEqual(AnalyticsEvent.authSoftAskShown.rawValue, "auth_soft_ask_shown")
+        XCTAssertEqual(AnalyticsEvent.authSoftAskAccepted.rawValue, "auth_soft_ask_accepted")
+        XCTAssertEqual(AnalyticsEvent.authSoftAskDeferred.rawValue, "auth_soft_ask_deferred")
+        XCTAssertTrue(all.contains("auth_soft_ask_shown"))
+        XCTAssertTrue(all.contains("auth_soft_ask_accepted"))
+        XCTAssertTrue(all.contains("auth_soft_ask_deferred"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))
