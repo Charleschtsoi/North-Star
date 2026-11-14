@@ -596,3 +596,9 @@
 - Files: ios/NorthStar/Models/ExploreLocatePractice.swift, Views/ExploreLocatePracticeView.swift, ExplorePathModule.swift, ExploreLessonResume.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExploreLocatePracticeTests.swift, AnalyticsTests.swift, backend/app/content/explore_path/modules.json, backend/tests/test_explore_locate_practice_ns107.py, stories sync/backlog
 - Notes: Optional locate schema on NS-68 lessons; mini-chart one highlight + 「找到了」/「先略過」; dual peek ≤60s when 七殺 dual mapping; analytics explore_locate_*; no XP/shame. Linux smoke **8** green (+ NS-68/106 still green). Synced NS-256–257. Next → NS-108.
 
+
+## NS-109: Onboarding — soft Sign in with Apple after first Daily (try-before-account)
+- Completed: 2026-11-14
+- Branch: feat/NS-109 → merged to main (PR #111)
+- Files: ios/NorthStar/Models/AuthSoftAsk.swift, ios/NorthStar/Views/AuthSoftAskSheet.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/AuthSoftAskTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_auth_soft_ask_ns109.py, stories/*
+- Notes: Soft sheet after 「今日已讀」; 「使用 Apple 登入」 → NS-04; 「稍後」 → appleSoftAskDeferred; skip if signed in; stagger NS-86→109→96/104; analytics auth_soft_ask_*; Synced NS-260–261. Linux smoke **8** green (+ NS-86/104 still green). Notion NS-109 → Done. Next = NS-110.
