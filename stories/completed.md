@@ -602,3 +602,10 @@
 - Branch: feat/NS-109 → merged to main (PR #111)
 - Files: ios/NorthStar/Models/AuthSoftAsk.swift, ios/NorthStar/Views/AuthSoftAskSheet.swift, ios/NorthStar/Views/DailyHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/AuthSoftAskTests.swift, ios/NorthStarTests/AnalyticsTests.swift, backend/tests/test_auth_soft_ask_ns109.py, stories/*
 - Notes: Soft sheet after 「今日已讀」; 「使用 Apple 登入」 → NS-04; 「稍後」 → appleSoftAskDeferred; skip if signed in; stagger NS-86→109→96/104; analytics auth_soft_ask_*; Synced NS-260–261. Linux smoke **8** green (+ NS-86/104 still green). Notion NS-109 → Done. Next = NS-110.
+
+
+## NS-110: Retention — widget day-bound freshness & deep-link contract
+- Completed: 2026-11-15T16:10:10Z
+- Branch: feat/NS-110 → merged to main (PR #112)
+- Files: ios/NorthStar/Widgets/WidgetDailyBridge.swift, WidgetDailyPayload/Publisher/DeepLink.swift, DailyGuidanceWidget.swift, AppNavigationStore.swift, NorthStarApp.swift, DailyHomeView.swift, ProfileView.swift, AnalyticsEvent/Service, WidgetDailyTests.swift, AnalyticsTests.swift, backend/tests/test_widget_day_bound_ns110.py (+ NS-62/NS-70 smoke updates), stories/*
+- Notes: Day-bound App Group contract; waiting 「今日指引準備中」; midnight timeline + reload after Daily/已讀; deep link day=YYYY-MM-DD; analytics widget_freshness_ok|stale_waiting|tap|deeplink_miss. Linux smoke **9** NS-110 + **20** NS-62 green. Synced NS-262–263. Next → NS-111.
