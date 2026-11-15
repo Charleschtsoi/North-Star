@@ -636,7 +636,8 @@ struct ProfileView: View {
         WidgetDailyPublisher.publish(
             guidance: guidance,
             identity: identity,
-            isPremium: environment.entitlementStore.isPremium
+            isPremium: environment.entitlementStore.isPremium,
+            isRead: MorningRitualStore.isComplete()
         )
     }
 

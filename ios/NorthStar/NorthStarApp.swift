@@ -151,7 +151,7 @@ struct NorthStarApp: App {
                     AnalyticsService.bootstrap(stage: appEnvironment.stage.rawValue)
                 }
                 .onOpenURL { url in
-                    // NS-62 — widget tap analytics before routing to Daily.
+                    // NS-62 / NS-110 — widget tap analytics before routing to Daily.
                     if WidgetDeepLink.isWidgetSource(url) {
                         AnalyticsService.shared.trackWidgetTap()
                     }
@@ -163,7 +163,14 @@ struct NorthStarApp: App {
                     }
                     // NS-77 — `open` marks external destination so morning daypart
                     // land yields to notification / widget / universal-link routes.
-                    _ = navigation.open(url: url)
+                    let opened = navigation.open(url: url)
+                    // NS-110 — fallthrough to non-Daily is a contract miss.
+                    if WidgetDeepLink.isWidgetSource(url),
+                       (!opened || navigation.selectedTab != .daily) {
+                        AnalyticsService.shared.trackWidgetDeeplinkMiss(
+                            reason: opened ? "non_daily_tab" : "unresolved_url"
+                        )
+                    }
                 }
                 .onReceive(
                     NotificationCenter.default.publisher(for: PushPayloadBuilder.openDailyNotification)

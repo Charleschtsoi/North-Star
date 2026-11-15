@@ -171,6 +171,32 @@ final class AnalyticsService {
         track(.widgetTap, props)
     }
 
+    /// NS-110 — today's widget face is fresh / read / paused (day-bound OK).
+    func trackWidgetFreshnessOk(calendarDay: String, face: String) {
+        track(.widgetFreshnessOk, [
+            "calendar_day": calendarDay,
+            "face": face,
+            "surface": "widget",
+        ])
+    }
+
+    /// NS-110 — widget waiting face (no fresh today teaser).
+    func trackWidgetStaleWaiting(calendarDay: String) {
+        track(.widgetStaleWaiting, [
+            "calendar_day": calendarDay,
+            "surface": "widget",
+        ])
+    }
+
+    /// NS-110 — widget open failed to land on Daily.
+    func trackWidgetDeeplinkMiss(reason: String) {
+        track(.widgetDeeplinkMiss, [
+            "reason": reason,
+            "source": WidgetDeepLink.sourceQueryValue,
+            "surface": "widget",
+        ])
+    }
+
     /// NS-64 — 「今日一識」 card surfaced / opened on Daily.
     func trackDailyLessonOpen(lessonId: String, kind: String, term: String) {
         track(.dailyLessonOpen, [

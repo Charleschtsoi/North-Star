@@ -220,7 +220,8 @@ def test_widget_paused_state():
     assert "pausedOneLinerZh" in publisher
 
     widget = _read("ios/NorthStarWidget/DailyGuidanceWidget.swift")
-    assert "isPaused" in widget
+    # NS-110 — paused face via WidgetDailyBridge.FaceKind.paused (still calm badge).
+    assert ".paused" in widget
     assert "pausedBadgeZh" in widget
 
 

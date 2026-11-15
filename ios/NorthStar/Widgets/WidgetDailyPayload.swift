@@ -1,10 +1,13 @@
 import Foundation
 
-/// App Group–shared daily glance payload for WidgetKit (NS-62).
+/// App Group–shared daily glance payload for WidgetKit (NS-62 / NS-110).
 ///
-/// Written by the host app after the daily batch / Daily open; read by the
-/// `NorthStarWidget` extension. Keep this type Foundation-only so both targets
-/// can compile it without SwiftUI / WidgetKit coupling.
+/// Written by the host app after the daily batch / Daily open / 「今日已讀」;
+/// read by the `NorthStarWidget` extension. Keep this type Foundation-only so
+/// both targets can compile it without SwiftUI / WidgetKit coupling.
+///
+/// Day-bound contract (NS-110): `calendarDay` is the local `YYYY-MM-DD` gate;
+/// TimelineProvider must ignore non-today cache for the “today” guidance line.
 struct WidgetDailyPayload: Codable, Equatable, Sendable {
     /// Local calendar day key `YYYY-MM-DD` the payload was published for.
     var calendarDay: String
@@ -22,10 +25,12 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
     var publishedAt: String
     /// NS-70 — intentional Pause: show calm paused state (never guilt countdown).
     var isPaused: Bool
+    /// NS-110 / NS-78 — 「今日已讀」 flag for optional calm complete face.
+    var isRead: Bool
 
     enum CodingKeys: String, CodingKey {
         case calendarDay, identity, oneLiner, yiJiHeadline
-        case scoreCategories, isPremium, publishedAt, isPaused
+        case scoreCategories, isPremium, publishedAt, isPaused, isRead
     }
 
     init(
@@ -36,7 +41,8 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         scoreCategories: [WidgetScoreCategory],
         isPremium: Bool,
         publishedAt: String,
-        isPaused: Bool = false
+        isPaused: Bool = false,
+        isRead: Bool = false
     ) {
         self.calendarDay = calendarDay
         self.identity = identity
@@ -46,6 +52,7 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         self.isPremium = isPremium
         self.publishedAt = publishedAt
         self.isPaused = isPaused
+        self.isRead = isRead
     }
 
     init(from decoder: Decoder) throws {
@@ -58,6 +65,7 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         isPremium = try c.decode(Bool.self, forKey: .isPremium)
         publishedAt = try c.decode(String.self, forKey: .publishedAt)
         isPaused = try c.decodeIfPresent(Bool.self, forKey: .isPaused) ?? false
+        isRead = try c.decodeIfPresent(Bool.self, forKey: .isRead) ?? false
     }
 
     /// Resolve the glance line: prefer AI one-liner, else 宜忌 headline, else calm placeholder.
@@ -87,15 +95,25 @@ enum WidgetDailyCopy {
     static let brandZh = "北辰"
     static let placeholderOneLinerZh = "打開查看今日指引"
     static let placeholderOneLinerEn = "Open for today's guidance"
-    static let staleTitleZh = "資料稍歇"
-    static let staleTitleEn = "Taking a quiet pause"
-    static let staleBodyZh = "輕觸更新今日指引"
-    static let staleBodyEn = "Tap to refresh today's guidance"
+    /// NS-110 — calm waiting when no fresh today payload (not yesterday's line).
+    static let waitingTitleZh = "今日指引準備中"
+    static let waitingTitleEn = "Today's guidance is preparing"
+    static let waitingBodyZh = "輕觸打開今日"
+    static let waitingBodyEn = "Tap to open today's Daily"
+    /// Legacy NS-62 aliases — map to waiting copy (day-bound supersedes).
+    static let staleTitleZh = waitingTitleZh
+    static let staleTitleEn = waitingTitleEn
+    static let staleBodyZh = waitingBodyZh
+    static let staleBodyEn = waitingBodyEn
     static let emptyIdentityZh = "北辰"
     /// NS-70 — non-alarming paused widget state (no countdown guilt).
     static let pausedOneLinerZh = "暫停中 · 需要時再回來"
     static let pausedOneLinerEn = "Paused — return when you are ready"
     static let pausedBadgeZh = "暫停中"
+    /// NS-110 — after 「今日已讀」; still deep-links to finished Daily glance.
+    static let readCompleteOneLinerZh = "已收到 · 明日再候"
+    static let readCompleteOneLinerEn = "Received — see you tomorrow"
+    static let readCompleteBadgeZh = "已讀"
 }
 
 /// Widget kind string shared by host publisher + WidgetKit extension (NS-62).

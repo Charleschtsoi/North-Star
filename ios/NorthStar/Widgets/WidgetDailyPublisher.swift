@@ -3,12 +3,15 @@ import Foundation
 import WidgetKit
 #endif
 
-/// Host-app publisher that writes the App Group payload and reloads timelines (NS-62).
+/// Host-app publisher that writes the App Group payload and reloads timelines (NS-62 / NS-110).
 enum WidgetDailyPublisher {
     /// Analytics event name for widget taps (NS-50 companion).
     static let analyticsEventName = "widget_tap"
 
     /// Build + persist a payload from Daily guidance + identity + entitlement.
+    ///
+    /// Call after Daily generation and again after 「今日已讀」 (`isRead: true`)
+    /// so WidgetKit reloads without waiting for midnight.
     @discardableResult
     static func publish(
         guidance: DailyGuidance,
@@ -17,7 +20,9 @@ enum WidgetDailyPublisher {
         date: Date = .now,
         store: WidgetDailyStore = WidgetDailyStore(),
         calendar: Calendar = .current,
-        isPaused: Bool = GuidancePauseSettings.isPaused
+        isPaused: Bool = GuidancePauseSettings.isPaused,
+        isRead: Bool = false,
+        trackAnalytics: Bool = true
     ) -> WidgetDailyPayload {
         let day = WidgetDailyStore.calendarDay(for: date, calendar: calendar)
         let yiHeadline: String? = {
@@ -52,8 +57,43 @@ enum WidgetDailyPublisher {
             scoreCategories: isPaused ? [] : categories,
             isPremium: isPremium,
             publishedAt: formatter.string(from: date),
-            isPaused: isPaused
+            isPaused: isPaused,
+            isRead: isPaused ? false : isRead
         )
+        _ = store.save(payload)
+        reloadTimelines()
+        if trackAnalytics {
+            let face = WidgetDailyBridge.resolveFace(payload: payload, on: date, calendar: calendar)
+            switch face.kind {
+            case .fresh, .readComplete, .paused:
+                AnalyticsService.shared.trackWidgetFreshnessOk(
+                    calendarDay: day,
+                    face: face.kind.rawValue
+                )
+            case .waiting:
+                AnalyticsService.shared.trackWidgetStaleWaiting(calendarDay: day)
+            }
+        }
+        return payload
+    }
+
+    /// Flip 「已讀」 on today's cached payload (or no-op) and reload timelines (NS-110).
+    @discardableResult
+    static func markRead(
+        date: Date = .now,
+        store: WidgetDailyStore = WidgetDailyStore(),
+        calendar: Calendar = .current
+    ) -> WidgetDailyPayload? {
+        guard var payload = store.load() else {
+            reloadTimelines()
+            return nil
+        }
+        let today = WidgetDailyStore.calendarDay(for: date, calendar: calendar)
+        guard payload.calendarDay == today else {
+            reloadTimelines()
+            return payload
+        }
+        payload.isRead = true
         _ = store.save(payload)
         reloadTimelines()
         return payload
