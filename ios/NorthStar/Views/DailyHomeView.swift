@@ -182,11 +182,15 @@ struct DailyHomeView: View {
                         guidance.headline,
                         dayKey: SameDayReopenGlance.dayKey()
                     )
+                    // NS-110 — day-bound publish; `isRead` mirrors 「今日已讀」.
                     WidgetDailyPublisher.publish(
                         guidance: guidance,
                         identity: identityChip(profile, guidance: guidance),
-                        isPremium: environment.entitlementStore.isPremium
+                        isPremium: environment.entitlementStore.isPremium,
+                        isRead: MorningRitualStore.isComplete() || ritualComplete
                     )
+                    // Consume widget `?day=` so cold/warm opens stay on Daily (NS-110).
+                    _ = navigation.consumePendingDailyDay()
                 }
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
@@ -1272,6 +1276,22 @@ struct DailyHomeView: View {
                 usedExplicitDone: usedExplicitDone
             )
             MorningRitualStore.markAnalyticsFired(dayKey: day)
+        }
+
+        // NS-110 — republish App Group with 「已讀」 + reloadTimelines (no app reopen needed).
+        if let profile {
+            let guidance = DailyGuidanceLibrary.guidance(
+                profile: profile,
+                cachedChart: environment.chart
+            )
+            WidgetDailyPublisher.publish(
+                guidance: guidance,
+                identity: identityChip(profile, guidance: guidance),
+                isPremium: environment.entitlementStore.isPremium,
+                isRead: true
+            )
+        } else {
+            _ = WidgetDailyPublisher.markRead()
         }
 
         // NS-100 — 「今日已讀」 is a stronger ritual-done signal; cancel morning + sync.

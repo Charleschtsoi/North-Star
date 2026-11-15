@@ -1,3 +1,23 @@
+## 2026-11-15T16:08Z — Daily sync (NS-110 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-110](https://app.notion.com/p/3cb7161f12618141b1dcf9aa73632b2f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-110 page last edited:** 2026-08-29T16:06:12.223Z (unchanged)
+- **NS-110 AC vs backlog:** identical — no AC text updates required
+  - App Group payload: `calendar_day` + identity + teaser + optional 「已讀」; TimelineProvider ignores non-today cache
+  - Timeline: midnight entry + `reloadTimelines` after Daily / 「今日已讀」
+  - Waiting: 「今日指引準備中」 — not yesterday’s line / fear / paywall
+  - `widgetURL` + cold/warm open → Daily for that calendar day
+  - Pause face calm; optional 「已收到 · 明日再候」 after 已讀
+  - Analytics: `widget_freshness_ok`, `widget_stale_waiting`, `widget_tap`, `widget_deeplink_miss`
+- **Dependencies:** NS-62 ✅, NS-96 ✅, NS-70 ✅, NS-78 ✅, NS-99 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-262**, **NS-263** appended
+- **Current story:** NS-110
+- **Notion status:** NS-110 → In progress
+- **Inferred files:** WidgetDailyBridge + Payload/Publisher/DeepLink; DailyGuidanceWidget timeline; AppNavigationStore day; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-13T16:05Z — Daily sync (NS-108 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-108](https://app.notion.com/p/3ca7161f12618153bb75ece7697fa517) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

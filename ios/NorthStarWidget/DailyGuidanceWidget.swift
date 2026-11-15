@@ -1,9 +1,11 @@
 import SwiftUI
 import WidgetKit
 
-/// Home / Lock Screen daily glance — identity + one-liner (NS-62).
+/// Home / Lock Screen daily glance — identity + one-liner (NS-62 / NS-110).
 ///
 /// Families: `systemSmall` (Home + Lock) and `systemMedium` (score strip when premium).
+/// Day-bound: TimelineProvider ignores non-today cache for the “today” face;
+/// waiting / paused / 「已讀」 variants stay calm (no fear FOMO).
 struct DailyGuidanceWidget: Widget {
     let kind: String = DailyGuidanceWidgetKind.id
 
@@ -25,31 +27,30 @@ struct DailyGuidanceWidget: Widget {
 
 struct DailyGuidanceEntry: TimelineEntry {
     let date: Date
-    let payload: WidgetDailyPayload?
-    let isStale: Bool
+    let face: WidgetDailyBridge.Face
 }
 
 struct DailyGuidanceTimelineProvider: TimelineProvider {
     private let store = WidgetDailyStore()
 
     func placeholder(in context: Context) -> DailyGuidanceEntry {
-        DailyGuidanceEntry(
+        let payload = WidgetDailyPayload(
+            calendarDay: WidgetDailyStore.calendarDay(for: .now),
+            identity: "壬水 · 紫微天府",
+            oneLiner: "今天先安頓自己，再靠近別人。",
+            yiJiHeadline: "今日可選 · 安靜待在一起",
+            scoreCategories: [
+                .init(id: "career", title: "事業", score: 72),
+                .init(id: "love", title: "感情", score: 68),
+                .init(id: "energy", title: "體力", score: 64),
+                .init(id: "mood", title: "心情", score: 70),
+            ],
+            isPremium: true,
+            publishedAt: ISO8601DateFormatter().string(from: .now)
+        )
+        return DailyGuidanceEntry(
             date: .now,
-            payload: WidgetDailyPayload(
-                calendarDay: WidgetDailyStore.calendarDay(for: .now),
-                identity: "壬水 · 紫微天府",
-                oneLiner: "今天先安頓自己，再靠近別人。",
-                yiJiHeadline: "今日可選 · 安靜待在一起",
-                scoreCategories: [
-                    .init(id: "career", title: "事業", score: 72),
-                    .init(id: "love", title: "感情", score: 68),
-                    .init(id: "energy", title: "體力", score: 64),
-                    .init(id: "mood", title: "心情", score: 70),
-                ],
-                isPremium: true,
-                publishedAt: ISO8601DateFormatter().string(from: .now)
-            ),
-            isStale: false
+            face: WidgetDailyBridge.resolveFace(payload: payload, on: .now)
         )
     }
 
@@ -59,23 +60,17 @@ struct DailyGuidanceTimelineProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<DailyGuidanceEntry>) -> Void) {
         let now = Date()
-        let entry = makeEntry(for: now)
-        // Reload at least once/day after local midnight (post daily-batch window).
         let calendar = Calendar.current
-        let nextMidnight = calendar.nextDate(
-            after: now,
-            matching: DateComponents(hour: 0, minute: 5),
-            matchingPolicy: .nextTime
-        ) ?? now.addingTimeInterval(60 * 60 * 24)
-        completion(Timeline(entries: [entry], policy: .after(nextMidnight)))
+        // NS-110 — at least now + next local midnight so rollover needs no app open.
+        let dates = WidgetDailyBridge.timelineDates(from: now, calendar: calendar)
+        let entries = dates.map { makeEntry(for: $0) }
+        let reloadAt = WidgetDailyBridge.nextPostMidnightReload(after: now, calendar: calendar)
+        completion(Timeline(entries: entries, policy: .after(reloadAt)))
     }
 
     private func makeEntry(for date: Date) -> DailyGuidanceEntry {
-        guard let payload = store.load() else {
-            return DailyGuidanceEntry(date: date, payload: nil, isStale: true)
-        }
-        let stale = !WidgetDailyStore.isFresh(payload, on: date)
-        return DailyGuidanceEntry(date: date, payload: payload, isStale: stale)
+        let face = WidgetDailyBridge.resolveFace(payload: store.load(), on: date)
+        return DailyGuidanceEntry(date: date, face: face)
     }
 }
 
@@ -87,26 +82,45 @@ struct DailyGuidanceWidgetView: View {
 
     var body: some View {
         Group {
-            if entry.isStale || entry.payload == nil {
-                staleFace
-            } else if family == .systemMedium {
-                mediumFace(entry.payload!)
-            } else {
-                smallFace(entry.payload!)
+            switch entry.face.kind {
+            case .waiting:
+                waitingFace(entry.face)
+            case .paused:
+                if family == .systemMedium, let payload = entry.face.payload {
+                    mediumFace(payload, face: entry.face)
+                } else {
+                    smallFace(entry.face)
+                }
+            case .readComplete:
+                if family == .systemMedium, let payload = entry.face.payload {
+                    mediumFace(payload, face: entry.face)
+                } else {
+                    smallFace(entry.face)
+                }
+            case .fresh:
+                if family == .systemMedium, let payload = entry.face.payload {
+                    mediumFace(payload, face: entry.face)
+                } else {
+                    smallFace(entry.face)
+                }
             }
         }
-        .widgetURL(WidgetDeepLink.dailyURL)
+        .widgetURL(WidgetDeepLink.dailyURL(calendarDay: entry.face.calendarDay))
     }
 
-    private var staleFace: some View {
+    private func waitingFace(_ face: WidgetDailyBridge.Face) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(WidgetDailyCopy.brandZh)
                 .font(.system(size: 13, weight: .semibold, design: .serif))
                 .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216)) // gold
-            Text(WidgetDailyCopy.staleTitleZh)
+            Text(face.identity)
+                .font(.system(size: 12, weight: .medium, design: .serif))
+                .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.9))
+                .lineLimit(1)
+            Text(WidgetDailyCopy.waitingTitleZh)
                 .font(.system(size: 18, weight: .medium, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910)) // parchment
-            Text(WidgetDailyCopy.staleBodyZh)
+            Text(face.oneLiner)
                 .font(.system(size: 13))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910).opacity(0.75))
             Spacer(minLength: 0)
@@ -115,19 +129,24 @@ struct DailyGuidanceWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func smallFace(_ payload: WidgetDailyPayload) -> some View {
+    private func smallFace(_ face: WidgetDailyBridge.Face) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            if payload.isPaused {
+            if face.kind == .paused {
                 Text(WidgetDailyCopy.pausedBadgeZh)
                     .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                     .lineLimit(1)
+            } else if face.kind == .readComplete {
+                Text(WidgetDailyCopy.readCompleteBadgeZh)
+                    .font(.system(size: 12, weight: .medium, design: .serif))
+                    .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
+                    .lineLimit(1)
             }
-            Text(payload.identity)
+            Text(face.identity)
                 .font(.system(size: 12, weight: .medium, design: .serif))
                 .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                 .lineLimit(1)
-            Text(payload.displayOneLiner)
+            Text(face.oneLiner)
                 .font(.system(size: 15, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(3)
@@ -138,27 +157,27 @@ struct DailyGuidanceWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func mediumFace(_ payload: WidgetDailyPayload) -> some View {
+    private func mediumFace(_ payload: WidgetDailyPayload, face: WidgetDailyBridge.Face) -> some View {
         let scores = WidgetScorePolicy.visibleCategories(
             from: payload.scoreCategories,
             isPremium: payload.isPremium
         )
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(payload.isPaused ? WidgetDailyCopy.pausedBadgeZh : WidgetDailyCopy.brandZh)
+                Text(badgeTitle(for: face.kind))
                     .font(.system(size: 13, weight: .semibold, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                 Spacer()
-                Text(payload.identity)
+                Text(face.identity)
                     .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.9))
                     .lineLimit(1)
             }
-            Text(payload.displayOneLiner)
+            Text(face.oneLiner)
                 .font(.system(size: 17, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(2)
-            if !payload.isPaused,
+            if face.kind == .fresh,
                WidgetScorePolicy.showsScoreStrip(isPremium: payload.isPremium, categories: payload.scoreCategories) {
                 HStack(spacing: 12) {
                     ForEach(scores) { cat in
@@ -178,5 +197,13 @@ struct DailyGuidanceWidgetView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func badgeTitle(for kind: WidgetDailyBridge.FaceKind) -> String {
+        switch kind {
+        case .paused: return WidgetDailyCopy.pausedBadgeZh
+        case .readComplete: return WidgetDailyCopy.readCompleteBadgeZh
+        case .fresh, .waiting: return WidgetDailyCopy.brandZh
+        }
     }
 }

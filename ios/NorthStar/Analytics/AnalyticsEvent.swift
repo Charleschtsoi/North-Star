@@ -208,6 +208,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case authSoftAskAccepted = "auth_soft_ask_accepted"
     /// Auth soft-ask 「稍後」 deferred (NS-109).
     case authSoftAskDeferred = "auth_soft_ask_deferred"
+    /// Widget face shows today's fresh / read / paused payload (NS-110).
+    case widgetFreshnessOk = "widget_freshness_ok"
+    /// Widget face is waiting — no fresh today teaser (NS-110).
+    case widgetStaleWaiting = "widget_stale_waiting"
+    /// Widget deep link failed to land on Daily (NS-110).
+    case widgetDeeplinkMiss = "widget_deeplink_miss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -329,6 +335,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .authSoftAskShown: return "顯示登入軟詢問"
         case .authSoftAskAccepted: return "接受登入軟詢問"
         case .authSoftAskDeferred: return "稍後登入軟詢問"
+        case .widgetFreshnessOk: return "小組件今日內容就緒"
+        case .widgetStaleWaiting: return "小組件等待今日內容"
+        case .widgetDeeplinkMiss: return "小組件深連結未達每日"
         }
     }
 }

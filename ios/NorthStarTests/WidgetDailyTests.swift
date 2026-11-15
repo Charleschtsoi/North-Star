@@ -106,9 +106,137 @@ final class WidgetDailyTests: XCTestCase {
             publishedAt: "1999-01-01T08:00:00Z"
         )
         XCTAssertFalse(WidgetDailyStore.isFresh(stale))
-        XCTAssertEqual(WidgetDailyCopy.staleTitleZh, "資料稍歇")
+        XCTAssertEqual(WidgetDailyCopy.staleTitleZh, WidgetDailyCopy.waitingTitleZh)
+        XCTAssertEqual(WidgetDailyCopy.waitingTitleZh, "今日指引準備中")
         XCTAssertFalse(WidgetDailyCopy.staleBodyZh.contains("兇"))
         XCTAssertFalse(WidgetDailyCopy.staleBodyZh.contains("大凶"))
+    }
+
+    // MARK: - NS-110 day-bound bridge
+
+    func testBridgeIgnoresYesterdayGuidanceForTodayFace() {
+        let yesterday = WidgetDailyPayload(
+            calendarDay: "1999-01-01",
+            identity: "壬水 · 紫微天府",
+            oneLiner: "昨日不該再出現的句子",
+            yiJiHeadline: nil,
+            scoreCategories: [],
+            isPremium: false,
+            publishedAt: "1999-01-01T08:00:00Z"
+        )
+        let face = WidgetDailyBridge.resolveFace(payload: yesterday, on: .now)
+        XCTAssertEqual(face.kind, .waiting)
+        XCTAssertEqual(face.identity, "壬水 · 紫微天府")
+        XCTAssertFalse(face.oneLiner.contains("昨日"))
+        XCTAssertEqual(face.oneLiner, WidgetDailyCopy.waitingBodyZh)
+        XCTAssertNil(face.payload)
+    }
+
+    func testBridgeFreshAndReadCompleteFaces() {
+        let today = WidgetDailyStore.calendarDay(for: .now)
+        let fresh = WidgetDailyPayload(
+            calendarDay: today,
+            identity: "壬水 · 紫微天府",
+            oneLiner: "今天先安頓自己。",
+            yiJiHeadline: nil,
+            scoreCategories: [],
+            isPremium: false,
+            publishedAt: "2026-11-15T08:00:00Z",
+            isRead: false
+        )
+        XCTAssertEqual(WidgetDailyBridge.resolveFace(payload: fresh).kind, .fresh)
+
+        let read = WidgetDailyPayload(
+            calendarDay: today,
+            identity: "壬水 · 紫微天府",
+            oneLiner: "今天先安頓自己。",
+            yiJiHeadline: nil,
+            scoreCategories: [],
+            isPremium: false,
+            publishedAt: "2026-11-15T08:00:00Z",
+            isRead: true
+        )
+        let readFace = WidgetDailyBridge.resolveFace(payload: read)
+        XCTAssertEqual(readFace.kind, .readComplete)
+        XCTAssertEqual(readFace.oneLiner, WidgetDailyCopy.readCompleteOneLinerZh)
+    }
+
+    func testBridgePausedFaceNoGuilt() {
+        let today = WidgetDailyStore.calendarDay(for: .now)
+        let paused = WidgetDailyPayload(
+            calendarDay: today,
+            identity: "壬水 · 紫微天府",
+            oneLiner: WidgetDailyCopy.pausedOneLinerZh,
+            yiJiHeadline: nil,
+            scoreCategories: [],
+            isPremium: false,
+            publishedAt: "2026-11-15T08:00:00Z",
+            isPaused: true
+        )
+        let face = WidgetDailyBridge.resolveFace(payload: paused)
+        XCTAssertEqual(face.kind, .paused)
+        XCTAssertFalse(face.oneLiner.contains("大凶"))
+        XCTAssertFalse(face.oneLiner.lowercased().contains("streak"))
+        XCTAssertFalse(face.oneLiner.contains("錯過"))
+    }
+
+    func testTimelineIncludesMidnightEntry() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0)!
+        let noon = cal.date(from: DateComponents(year: 2026, month: 11, day: 15, hour: 12))!
+        let dates = WidgetDailyBridge.timelineDates(from: noon, calendar: cal)
+        XCTAssertEqual(dates.count, 2)
+        XCTAssertEqual(dates[0], noon)
+        let midnight = WidgetDailyBridge.nextMidnight(after: noon, calendar: cal)
+        XCTAssertEqual(dates[1], midnight)
+        XCTAssertEqual(cal.component(.hour, from: midnight), 0)
+        XCTAssertEqual(cal.component(.day, from: midnight), 16)
+    }
+
+    func testDeepLinkIncludesCalendarDay() {
+        let url = WidgetDeepLink.dailyURL(calendarDay: "2026-11-15")
+        XCTAssertEqual(AppTab.from(url: url), .daily)
+        XCTAssertTrue(WidgetDeepLink.isWidgetSource(url))
+        XCTAssertEqual(WidgetDeepLink.calendarDay(from: url), "2026-11-15")
+
+        let navDefaults = UserDefaults(suiteName: "northstar.tests.widget.day.\(UUID().uuidString)")!
+        defer { navDefaults.removePersistentDomain(forName: navDefaults.suiteName!) }
+        let nav = AppNavigationStore(defaults: navDefaults)
+        nav.selectedTab = .charts
+        XCTAssertTrue(nav.open(url: url))
+        XCTAssertEqual(nav.selectedTab, .daily)
+        XCTAssertEqual(nav.consumePendingDailyDay(), "2026-11-15")
+        XCTAssertNil(nav.pendingDailyDay)
+    }
+
+    func testMarkReadFlipsFlagAndPublishTracksFreshness() {
+        let store = WidgetDailyStore(defaults: defaults)
+        let payload = WidgetDailyPublisher.publish(
+            guidance: sampleGuidance(),
+            identity: "壬水 · 紫微天府",
+            isPremium: false,
+            store: store,
+            isRead: false
+        )
+        XCTAssertFalse(payload.isRead)
+        XCTAssertEqual(memory.count(of: .widgetFreshnessOk), 1)
+
+        let marked = WidgetDailyPublisher.markRead(store: store)
+        XCTAssertEqual(marked?.isRead, true)
+        XCTAssertEqual(store.load()?.isRead, true)
+    }
+
+    func testWidgetFreshnessAnalyticsOutsideCoreFunnel() {
+        XCTAssertEqual(WidgetDailyBridge.freshnessOkEvent, "widget_freshness_ok")
+        XCTAssertEqual(WidgetDailyBridge.staleWaitingEvent, "widget_stale_waiting")
+        XCTAssertEqual(WidgetDailyBridge.deeplinkMissEvent, "widget_deeplink_miss")
+        XCTAssertEqual(AnalyticsEvent.widgetFreshnessOk.rawValue, "widget_freshness_ok")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetFreshnessOk))
+
+        AnalyticsService.shared.trackWidgetStaleWaiting(calendarDay: "2026-11-15")
+        AnalyticsService.shared.trackWidgetDeeplinkMiss(reason: "unresolved_url")
+        XCTAssertEqual(memory.count(of: .widgetStaleWaiting), 1)
+        XCTAssertEqual(memory.count(of: .widgetDeeplinkMiss), 1)
     }
 
     // MARK: - AC: free/premium score categories

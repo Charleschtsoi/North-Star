@@ -27,9 +27,10 @@ def test_widget_extension_supports_small_and_medium():
     assert "systemSmall" in widget
     assert "systemMedium" in widget
     assert "DailyGuidanceWidget" in widget
-    assert "identity" in widget
-    assert "displayOneLiner" in widget
-    assert "壬水 · 紫微天府" in widget or "payload.identity" in widget
+    # NS-110 — face.identity / face.oneLiner (day-bound) supersedes raw displayOneLiner.
+    assert "face.identity" in widget or "payload.identity" in widget
+    assert "face.oneLiner" in widget or "displayOneLiner" in widget
+    assert "壬水 · 紫微天府" in widget or "face.identity" in widget
 
 
 def test_payload_and_publisher_exist():
@@ -75,16 +76,17 @@ def test_app_group_store_and_stale_copy():
     assert "isFresh" in store
 
     payload = _read("ios/NorthStar/Widgets/WidgetDailyPayload.swift")
-    assert "資料稍歇" in payload
-    assert "輕觸更新今日指引" in payload
-    # Ethical: no alarming misfortune chrome on the stale face.
+    # NS-110 — waiting copy supersedes NS-62 「資料稍歇」 aliases.
+    assert "今日指引準備中" in payload
+    assert "waitingTitleZh" in payload or "staleTitleZh" in payload
+    # Ethical: no alarming misfortune chrome on the waiting face.
     assert "大凶" not in payload
     assert "惡運" not in payload
 
     widget = _read("ios/NorthStarWidget/DailyGuidanceWidget.swift")
-    assert "isStale" in widget
-    assert "staleFace" in widget
-    assert "nextMidnight" in widget or "after(nextMidnight)" in widget
+    assert "WidgetDailyBridge.resolveFace" in widget
+    assert "waitingFace" in widget or "waitingTitleZh" in widget
+    assert "timelineDates" in widget or "nextMidnight" in widget
 
     daily = _read("ios/NorthStar/Views/DailyHomeView.swift")
     assert "WidgetDailyPublisher.publish" in daily

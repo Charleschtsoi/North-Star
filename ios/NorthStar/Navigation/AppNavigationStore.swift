@@ -18,6 +18,11 @@ final class AppNavigationStore: ObservableObject {
     /// so notification / section destinations still land correctly.
     @Published var pendingDailySection: String?
 
+    /// Optional local calendar day from widget / push `?day=YYYY-MM-DD` (NS-110).
+    ///
+    /// Landing still selects Daily; consumers may align glance / analytics to this day.
+    @Published var pendingDailyDay: String?
+
     /// NS-104 — soft invite accepted; Match tab should open the NS-90 invite composer.
     ///
     /// One-shot: MatchHomeView consumes this and mints a QR / share-link invite
@@ -41,13 +46,19 @@ final class AppNavigationStore: ObservableObject {
     ///
     /// Marks an external destination so NS-77 morning daypart land does not fight
     /// notification / widget / universal-link routing. When the URL targets Daily
-    /// with a `section` query, stashes it for NS-98 forced expand.
+    /// with a `section` query, stashes it for NS-98 forced expand. When `day=` is
+    /// present (NS-110 widget), stashes the calendar day for Daily alignment.
     @discardableResult
     func open(url: URL) -> Bool {
         guard let tab = AppTab.from(url: url) else { return false }
         selectedTab = tab
-        if tab == .daily, let section = Self.dailySection(from: url) {
-            pendingDailySection = section
+        if tab == .daily {
+            if let section = Self.dailySection(from: url) {
+                pendingDailySection = section
+            }
+            if let day = WidgetDeepLink.calendarDay(from: url) {
+                pendingDailyDay = day
+            }
         }
         noteExternalDestination()
         return true
@@ -70,6 +81,14 @@ final class AppNavigationStore: ObservableObject {
     func consumePendingDailySection() -> String? {
         let value = pendingDailySection
         pendingDailySection = nil
+        return value
+    }
+
+    /// Consume a pending Daily calendar-day deep-link (one-shot, NS-110).
+    @discardableResult
+    func consumePendingDailyDay() -> String? {
+        let value = pendingDailyDay
+        pendingDailyDay = nil
         return value
     }
 
