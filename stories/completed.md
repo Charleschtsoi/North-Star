@@ -609,3 +609,9 @@
 - Branch: feat/NS-110 → merged to main (PR #112)
 - Files: ios/NorthStar/Widgets/WidgetDailyBridge.swift, WidgetDailyPayload/Publisher/DeepLink.swift, DailyGuidanceWidget.swift, AppNavigationStore.swift, NorthStarApp.swift, DailyHomeView.swift, ProfileView.swift, AnalyticsEvent/Service, WidgetDailyTests.swift, AnalyticsTests.swift, backend/tests/test_widget_day_bound_ns110.py (+ NS-62/NS-70 smoke updates), stories/*
 - Notes: Day-bound App Group contract; waiting 「今日指引準備中」; midnight timeline + reload after Daily/已讀; deep link day=YYYY-MM-DD; analytics widget_freshness_ok|stale_waiting|tap|deeplink_miss. Linux smoke **9** NS-110 + **20** NS-62 green. Synced NS-262–263. Next → NS-111.
+
+## NS-111: Retention — evening 「今晚已收」 finite wind-down close
+- Completed: 2026-11-16T16:10:00Z
+- Branch: feat/NS-111 → merged to main
+- Files: ios/NorthStar/Models/EveningComplete.swift, Views/EveningCompleteGlanceView.swift, Views/EveningWindDownCard.swift, Views/DailyHomeView.swift, Services/PushCadenceSettings.swift, PushNotificationService.swift, DailyReminderScheduler.swift, NorthStarApp.swift, AnalyticsEvent/Service, EveningCompleteTests.swift, AnalyticsTests.swift, backend/tests/test_evening_complete_ns111.py, stories/*
+- Notes: 「今晚已收」 complete via save note or 「收起今晚」; same-night glance; evening notif open/snooze/skip; Pause + daily cap respected; analytics evening_complete|snooze|skip|reopen_glance. Synced NS-264–267. Linux smoke **8** green (+ NS-66 still green). Next → NS-112.

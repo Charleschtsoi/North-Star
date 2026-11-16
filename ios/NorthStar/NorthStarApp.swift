@@ -47,12 +47,17 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             await PushNotificationService.handleNotificationAction(
                 identifier: action,
                 apiClient: env.apiClient,
-                accessToken: env.authSessionStore.bearerToken
+                accessToken: env.authSessionStore.bearerToken,
+                profile: nil,
+                notificationBody: response.notification.request.content.body
             )
-            // Default tap (or any non-mute action) → Daily with jin_yi_ju contract.
+            // Mute / evening skip / snooze stay quiet — no Daily open forced.
             let isMute = action == PushCadenceSettings.mute24hActionId
                 || action == PushCadenceSettings.mute7dActionId
-            if !isMute {
+            let isEveningExit = action == PushCadenceSettings.eveningSnoozeActionId
+                || action == PushCadenceSettings.eveningSkipActionId
+            // Default tap or evening open → Daily with jin_yi_ju contract.
+            if !isMute, !isEveningExit {
                 let day = (userInfo["northstar_day"] as? String)
                     ?? (userInfo["reading_date"] as? String)
                 let source = (userInfo["payload_source"] as? String)

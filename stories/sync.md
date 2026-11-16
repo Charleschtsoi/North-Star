@@ -1,3 +1,24 @@
+## 2026-11-16T16:06Z — Daily sync (NS-111 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-111](https://app.notion.com/p/3cb7161f126181c69e08e843416d4671) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-111 page last edited:** 2026-08-29T16:06:12.223Z (unchanged)
+- **NS-111 AC vs backlog:** identical — no AC text updates required
+  - Toggle ON + open + save note **or** 「收起今晚」 → 「今晚已收」 complete
+  - Same calendar night re-open → completed glance (NS-98 spirit)
+  - Evening local notif actions: open / snooze once / 「今晚略過」
+  - No streak-broken / bad-night / missed-night counters
+  - Counts toward NS-61 daily cap; Pause (NS-70) suppresses evening
+  - Analytics: `evening_complete`, `evening_snooze`, `evening_skip`, `evening_reopen_glance`
+  - 繁中 primary; reflective; no sleep-anxiety medical claims
+- **Dependencies:** NS-66 ✅, NS-97 ✅, NS-78 ✅, NS-61 ✅, NS-70 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-264**, **NS-265**, **NS-266**, **NS-267** appended
+- **Current story:** NS-111
+- **Notion status:** NS-111 → In progress
+- **Inferred files:** EveningComplete + GlanceView; EveningWindDownCard close CTA; DailyHomeView; Push categories/scheduler; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-15T16:08Z — Daily sync (NS-110 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-110](https://app.notion.com/p/3cb7161f12618141b1dcf9aa73632b2f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

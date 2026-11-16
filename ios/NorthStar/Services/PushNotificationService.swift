@@ -18,7 +18,7 @@ enum PushNotificationService {
         set { UserDefaults.standard.set(newValue, forKey: tokenDefaultsKey) }
     }
 
-    /// Register UNNotificationCategory for mute actions (call at launch).
+    /// Register UNNotificationCategory for mute + evening exits (call at launch).
     static func registerEthicalCategories() {
         let mute24 = UNNotificationAction(
             identifier: PushCadenceSettings.mute24hActionId,
@@ -36,7 +36,29 @@ enum PushNotificationService {
             intentIdentifiers: [],
             options: []
         )
-        UNUserNotificationCenter.current().setNotificationCategories([category])
+        // NS-111 — Buffy-style evening exits: open / snooze once / skip tonight.
+        let eveningOpen = UNNotificationAction(
+            identifier: PushCadenceSettings.eveningOpenActionId,
+            title: "打開收心",
+            options: [.foreground]
+        )
+        let eveningSnooze = UNNotificationAction(
+            identifier: PushCadenceSettings.eveningSnoozeActionId,
+            title: EveningCompleteCopy.snoozeActionZh,
+            options: []
+        )
+        let eveningSkip = UNNotificationAction(
+            identifier: PushCadenceSettings.eveningSkipActionId,
+            title: EveningCompleteCopy.skipActionZh,
+            options: []
+        )
+        let eveningCategory = UNNotificationCategory(
+            identifier: PushCadenceSettings.eveningCategoryId,
+            actions: [eveningOpen, eveningSnooze, eveningSkip],
+            intentIdentifiers: [],
+            options: []
+        )
+        UNUserNotificationCenter.current().setNotificationCategories([category, eveningCategory])
     }
 
     /// Ask iOS for a remote notification token (`registerForRemoteNotifications`).
@@ -153,11 +175,13 @@ enum PushNotificationService {
         }
     }
 
-    /// Handle mute notification actions (NS-61).
+    /// Handle mute (NS-61) + evening snooze/skip (NS-111) notification actions.
     static func handleNotificationAction(
         identifier: String,
         apiClient: APIClient,
-        accessToken: String?
+        accessToken: String?,
+        profile: LocalUserProfile? = nil,
+        notificationBody: String? = nil
     ) async {
         switch identifier {
         case PushCadenceSettings.mute24hActionId:
@@ -168,6 +192,13 @@ enum PushNotificationService {
             PushCadenceSettings.applyMute7d()
             AnalyticsService.shared.trackPushMute(duration: "7d")
             await postMute(duration: "7d", apiClient: apiClient, accessToken: accessToken)
+        case PushCadenceSettings.eveningSnoozeActionId:
+            await DailyReminderScheduler.snoozeEveningWindDownOnce(
+                profile: profile,
+                bodyFallback: notificationBody
+            )
+        case PushCadenceSettings.eveningSkipActionId:
+            await DailyReminderScheduler.skipEveningWindDownTonight()
         default:
             break
         }

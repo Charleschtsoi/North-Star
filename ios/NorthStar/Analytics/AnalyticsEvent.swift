@@ -144,6 +144,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case eveningSoftEnableDecline = "evening_soft_enable_decline"
     /// Cold/warm open landed on Daily in evening wind-down window (NS-97).
     case eveningColdOpen = "evening_cold_open"
+    /// Evening wind-down marked 「今晚已收」 (NS-111).
+    case eveningComplete = "evening_complete"
+    /// Evening local notification snoozed once (NS-111).
+    case eveningSnooze = "evening_snooze"
+    /// Evening local notification skipped for tonight (NS-111).
+    case eveningSkip = "evening_skip"
+    /// Same-night re-open 「今晚已收」 glance shown (NS-111).
+    case eveningReopenGlance = "evening_reopen_glance"
     /// Same-day re-open 「已收到」 glance shown or expanded (NS-98).
     case sameDayReopenGlance = "same_day_reopen_glance"
     /// Unread Daily first-viewport skim impression (NS-99).
@@ -303,6 +311,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .eveningSoftEnableAccept: return "接受晚間收心軟開啟"
         case .eveningSoftEnableDecline: return "婉拒晚間收心軟開啟"
         case .eveningColdOpen: return "晚間開啟落在每日"
+        case .eveningComplete: return "今晚已收"
+        case .eveningSnooze: return "晚間提醒稍後"
+        case .eveningSkip: return "今晚略過"
+        case .eveningReopenGlance: return "同夜再開今晚已收"
         case .sameDayReopenGlance: return "同日再開已收到一瞥"
         case .dailyFirstViewportImpression: return "每日首屏一句印象"
         case .dualPeekTap: return "點擊八字紫微雙句"
