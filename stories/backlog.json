@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-15T16:10:10Z",
+  "synced_at": "2026-11-16T16:10:30Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -3890,7 +3890,23 @@
         "NS-70",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/EveningComplete.swift",
+        "ios/NorthStar/Views/EveningCompleteGlanceView.swift",
+        "ios/NorthStar/Views/EveningWindDownCard.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Services/PushCadenceSettings.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/EveningCompleteTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_evening_complete_ns111.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -3899,7 +3915,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3cb7161f126181c69e08e843416d4671",
-      "status": "not_started"
+      "status": "completed"
     },
     {
       "id": "NS-112",
@@ -8663,6 +8679,136 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4187161f126181f19ec8cd16e2287154",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-264",
+      "title": "Onboarding \u2014 \u300c\u5207\u63db\u4e5f\u8b77\u751f\u8fb0\u300d App Switcher privacy face (birth fields \u00b7 calm brand)",
+      "description": "As a new user entering my birth date / time / place during onboarding, I want the App Switcher thumbnail to show a calm \u5317\u8fb0 privacy face \u2014 not my raw \u751f\u8fb0 \u2014 so I can trust the first wow path without fearing desk-peek or multitasking leaks.",
+      "acceptance": [
+        "On scenePhase / resign-active / enter-background while birth date/time/place/gender capture, NS-178 pre-generate review, or NS-150 \u6392\u76e4\u4e2d (if fields still in hierarchy) are visible \u2014 present an opaque branded privacy overlay before the system snapshot (no animation that delays capture)",
+        "Overlay must not show birth fields, identity line, or Stage-A sentence; use \u6c34\u58a8 brand mark + short calm label e.g. \u300c\u5317\u8fb0\u300d / \u201cBeiChen\u201d only",
+        "On become-active / enter-foreground, remove overlay and restore the exact onboarding step + draft (NS-122 ownership of draft persistence unchanged)",
+        "Distinct from NS-224 (Stage-A guidance sentence App Switcher face), NS-77 (non-sale promise UX), NS-241 (lock-screen push preview), NS-263 (widget redaction)",
+        "Does not require Face ID / passcode to return; no fear \u201csomeone saw your fate\u201d toast",
+        "Analytics (NS-50): onboarding_privacy_overlay_shown, onboarding_privacy_overlay_restored (no birth values in payloads)",
+        "QA: background from each birth step + review; App Switcher shows overlay; foreground resumes; Reduce Motion OK; guest path OK"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-178",
+        "NS-150",
+        "NS-122",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4197161f1261811c8c1cf63906eefdc7",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-265",
+      "title": "Onboarding \u2014 \u300c\u6392\u76e4\u672a\u5b8c\u53ef\u56de\u300d mid-generate interrupt resume (background \u00b7 kill \u00b7 calm)",
+      "description": "As a new user who backgrounds or gets killed mid-\u300c\u6392\u76e4\u4e2d\u300d, I want to return to a calm continue \u2014 not step one, not a stuck spinner \u2014 so my first wow still arrives and I don\u2019t abandon activation.",
+      "acceptance": [
+        "Persist a stable onboarding checkpoint id for generating (not a raw array index) + draft payload already owned by NS-122",
+        "On foreground / cold start while checkpoint == generating: if chart result already present \u2192 advance to wow path (NS-24 / NS-136 / NS-250 as built); else show NS-150 wait or a one-tap \u300c\u63a5\u8457\u6392\u76e4\u300d that resumes idempotent generate",
+        "Never auto-restart from Welcome / birth step 1 solely because of background or process death",
+        "Never leave an infinite spinner after resume; if generate cannot continue, route to NS-223 failure recovery (preserve \u00b7 retry \u00b7 edit)",
+        "Distinct from NS-122 (pre-generate draft resume), NS-150 (wait presentation), NS-223 (explicit failure), NS-237 (pre-submit reachability), NS-155 (Morning mid-ritual Daily resume)",
+        "Analytics (NS-50): onboarding_generate_interrupt, onboarding_generate_resume, onboarding_generate_resume_result (completed | continued | retry | failed)",
+        "QA: background mid-wait; kill mid-wait; call interrupt; offline mid-wait \u2192 NS-237/NS-223 paths; \u7e41\u4e2d/EN copy calm; no \u201cyou abandoned your fate\u201d guilt"
+      ],
+      "depends_on": [
+        "NS-122",
+        "NS-150",
+        "NS-223",
+        "NS-24",
+        "NS-92",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI"
+      ],
+      "notion_url": "https://app.notion.com/p/4197161f12618175801ecbd74ef20a14",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-266",
+      "title": "Morning \u2014 \u300c\u77ed\u96e2\u4e0d\u91cd\u6f14\u300d warm resume without first-open replay (scenePhase \u00b7 calm)",
+      "description": "As someone who briefly leaves \u5317\u8fb0 mid-morning skim (Control Center, a message banner, App Switcher peek) then returns, I want today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d to stay where it was \u2014 without replaying the half-awake first-open settle \u2014 so the ritual feels continuous, not restarting.",
+      "acceptance": [
+        "Define MorningOpenKind: coldFirstOpen vs warmResume for the current local dayKey (persist stageAPaintedAt / firstOpenCompleted once Stage-A has painted)",
+        "On scenePhase \u2192 .active: if same dayKey and Stage-A already painted and ritual not complete \u2192 skip NS-141 settle / decorative first-open; keep current Stage-A (or Home hero) visible",
+        "Brief .inactive only (Control Center / banner) never restarts first-open chrome",
+        "True process death / cold launch before any Stage-A paint this day still uses cold path (NS-77 land + NS-141/196)",
+        "After NS-78 / NS-154 complete \u2192 NS-98 path; warm-resume rule does not invent a second skim animation",
+        "Soft coexistence: if Phase was Stage-B unread, NS-155 still owns restore + optional \u300c\u63a5\u8457\u525b\u624d\u300d",
+        "Ban: \u300c\u4f60\u96e2\u958b\u4e86\u904b\u52e2\u300d\u300c\u56de\u4f86\u91cd\u770b\u624d\u7b97\u300d; no streak / miss chrome on short leave",
+        "Analytics: morning_warm_resume, morning_cold_first_open (NS-50); no sentence payloads / PII",
+        "Unit/UI test: paint Stage-A \u2192 simulate inactive\u2192active \u2192 assert settle animation not replayed; fresh day-key still cold"
+      ],
+      "depends_on": [
+        "NS-141",
+        "NS-155",
+        "NS-98",
+        "NS-113",
+        "NS-196",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41a7161f12618168b2a0c0ab62e5079a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-267",
+      "title": "Morning \u2014 \u300c\u7701\u6d41\u4e5f\u898b\u53e5\u300d Low Data Mode quiet first-open (cache-first \u00b7 no guilt)",
+      "description": "As someone who opens \u5317\u8fb0 on a Low Data / constrained network morning (travel SIM, hotspot, expensive cellular), I want today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d from cache or offline \u6d41\u65e5 without data-guilt banners or blocked guidance \u2014 so the ritual still works when I am saving data.",
+      "acceptance": [
+        "Detect constrained path via NWPathMonitor / networkUnavailableReason == .constrained (or equivalent URLSession Low Data signals)",
+        "When constrained on morning first-open: prefer warm Stage-A cache (NS-196); else offline Stage-A (NS-225); do not block the sentence waiting on discretionary dual-core AI polish",
+        "Disable / skip discretionary prefetch while constrained (NS-252 BG refresh hydrate must not force constrained transfers; mark discretionary / allowsConstrainedNetworkAccess = false for prewarm only)",
+        "Never show guilt / upsell chrome: ban \u300c\u7701\u6d41\u91cf\u770b\u4e0d\u5230\u5b8c\u6574\u904b\u52e2\u300d\u300c\u95dc\u9589 Low Data \u89e3\u9396\u4eca\u65e5\u300d; no paywall gated on network mode",
+        "User-initiated expand / pull for deeper Daily modules may use network without a \u201care you sure this uses data?\u201d intercept (Apple guidance)",
+        "Soft dual-core upgrade after leave constrained may refresh below the fold without bait-and-switch flash of Stage-A (align continuity spirit of NS-210 \u2014 do not reshuffle completed Stage-A)",
+        "Analytics: morning_low_data_first_open, morning_stage_a_source \u2208 {cache, offline, network} (NS-50); no PII / payloads",
+        "Unit test: constrained flag \u2192 cache/offline path chosen; discretionary prewarm request not started on constrained"
+      ],
+      "depends_on": [
+        "NS-196",
+        "NS-225",
+        "NS-252",
+        "NS-238",
+        "NS-113",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Infra",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/41a7161f126181a296f8e1ab04618e86",
       "status": "not_started"
     }
   ]

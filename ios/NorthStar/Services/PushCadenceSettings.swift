@@ -44,6 +44,15 @@ enum PushCadenceSettings {
     static let mute24hActionId = "MUTE_24H"
     static let mute7dActionId = "MUTE_7D"
 
+    /// NS-111 — evening wind-down notification category (open / snooze / skip).
+    static let eveningCategoryId = "northstar.daily.evening"
+    /// Open the evening card (foreground Daily).
+    static let eveningOpenActionId = "EVENING_OPEN"
+    /// Snooze once (+30–60 min within quiet-hours bounds).
+    static let eveningSnoozeActionId = "EVENING_SNOOZE"
+    /// 「今晚略過」 — no further evening nudge that night.
+    static let eveningSkipActionId = "EVENING_SKIP"
+
     static var eveningWindDownEnabled: Bool {
         get { UserDefaults.standard.bool(forKey: Keys.eveningWindDown) }
         set { UserDefaults.standard.set(newValue, forKey: Keys.eveningWindDown) }

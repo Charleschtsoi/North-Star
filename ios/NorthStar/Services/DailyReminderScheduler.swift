@@ -120,19 +120,114 @@ enum DailyReminderScheduler {
 
         let guidance = DailyGuidanceLibrary.guidance(profile: profile)
         let reflection = EveningWindDownLibrary.resolve(guidance: guidance, date: evening, calendar: cal)
+        await enqueueEveningNotification(
+            fireDate: evening,
+            reflection: reflection,
+            calendar: cal
+        )
+    }
+
+    /// NS-111 — cancel tonight’s pending evening nudge after 「今晚已收」 / skip.
+    static func cancelEveningWindDownTonight() async {
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [eveningNotificationID])
+    }
+
+    /// NS-111 — 「今晚略過」 from notification action (quiet; no guilt).
+    static func skipEveningWindDownTonight(
+        now: Date = .now,
+        calendar: Calendar = .current,
+        defaults: UserDefaults = .standard
+    ) async {
+        _ = EveningCompleteStore.markSkipped(on: now, calendar: calendar, defaults: defaults)
+        AnalyticsService.shared.trackEveningSkip(
+            dayKey: EveningCompleteStore.dayKey(for: now, calendar: calendar)
+        )
+        await cancelEveningWindDownTonight()
+    }
+
+    /// NS-111 — snooze once (+30–60 min), still one evening slot toward NS-61 daily cap.
+    @discardableResult
+    static func snoozeEveningWindDownOnce(
+        profile: LocalUserProfile?,
+        bodyFallback: String? = nil,
+        now: Date = .now,
+        calendar: Calendar = .current,
+        defaults: UserDefaults = .standard
+    ) async -> Bool {
+        guard let fire = EveningCompleteStore.snoozeFireDate(
+            from: now,
+            calendar: calendar,
+            defaults: defaults
+        ) else { return false }
+        guard EveningCompleteStore.markSnoozed(
+            on: now,
+            calendar: calendar,
+            defaults: defaults
+        ) else { return false }
+
+        let day = EveningCompleteStore.dayKey(for: now, calendar: calendar)
+        AnalyticsService.shared.trackEveningSnooze(dayKey: day)
+
+        // Replace pending evening with the snoozed fire (same id → still one nudge).
+        await cancelEveningWindDownTonight()
+
+        let body: String
+        if let profile {
+            let guidance = DailyGuidanceLibrary.guidance(profile: profile)
+            let reflection = EveningWindDownLibrary.resolve(
+                guidance: guidance,
+                date: fire,
+                calendar: calendar
+            )
+            body = reflection.questionZh
+        } else {
+            let trimmed = (bodyFallback ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            body = trimmed.isEmpty
+                ? "晚間收心還在——有空再打開即可。"
+                : trimmed
+        }
+        await enqueueEveningNotification(
+            fireDate: fire,
+            body: body,
+            calendar: calendar
+        )
+        return true
+    }
+
+    private static func enqueueEveningNotification(
+        fireDate: Date,
+        reflection: EveningWindDownContent,
+        calendar: Calendar
+    ) async {
+        await enqueueEveningNotification(
+            fireDate: fireDate,
+            body: reflection.questionZh,
+            calendar: calendar
+        )
+    }
+
+    private static func enqueueEveningNotification(
+        fireDate: Date,
+        body: String,
+        calendar: Calendar
+    ) async {
         let content = UNMutableNotificationContent()
         content.title = "\(Brand.appName) · 晚間收心"
-        // Prefer the reflection question; fall back to calm dual sentence.
-        content.body = reflection.questionZh
+        content.body = body
         content.sound = .default
-        content.categoryIdentifier = PushCadenceSettings.categoryId
+        // NS-111 — dedicated evening category (open / snooze / skip).
+        content.categoryIdentifier = PushCadenceSettings.eveningCategoryId
         content.userInfo = [
-            "northstar_day": dayKey(evening),
+            "northstar_day": dayKey(fireDate),
             "slot": "evening",
             "surface": "evening_wind_down",
         ]
 
-        let triggerComps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: evening)
+        let triggerComps = calendar.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: fireDate
+        )
         let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
         let request = UNNotificationRequest(
             identifier: eveningNotificationID,

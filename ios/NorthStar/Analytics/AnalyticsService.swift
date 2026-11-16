@@ -743,6 +743,39 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-111 — evening wind-down finished (save note or 「收起今晚」).
+    func trackEveningComplete(dayKey: String, via: String) {
+        track(.eveningComplete, [
+            "day_key": dayKey,
+            "via": via,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-111 — evening local notification snoozed once.
+    func trackEveningSnooze(dayKey: String) {
+        track(.eveningSnooze, [
+            "day_key": dayKey,
+            "surface": "notification",
+        ])
+    }
+
+    /// NS-111 — 「今晚略過」 from notification (quiet; no guilt).
+    func trackEveningSkip(dayKey: String) {
+        track(.eveningSkip, [
+            "day_key": dayKey,
+            "surface": "notification",
+        ])
+    }
+
+    /// NS-111 — same-night 「今晚已收」 glance shown (`expanded` when re-opened card).
+    func trackEveningReopenGlance(expanded: Bool = false) {
+        track(.eveningReopenGlance, [
+            "expanded": expanded ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
+
     /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
     func trackSameDayReopenGlance(expanded: Bool) {
         track(.sameDayReopenGlance, [

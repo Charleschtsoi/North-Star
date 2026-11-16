@@ -103,6 +103,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("widget_freshness_ok"))
         XCTAssertTrue(all.contains("widget_stale_waiting"))
         XCTAssertTrue(all.contains("widget_deeplink_miss"))
+        // NS-111 — evening complete / snooze / skip / reopen glance outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningSnooze))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningSkip))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningReopenGlance))
+        XCTAssertEqual(AnalyticsEvent.eveningComplete.rawValue, "evening_complete")
+        XCTAssertEqual(AnalyticsEvent.eveningSnooze.rawValue, "evening_snooze")
+        XCTAssertEqual(AnalyticsEvent.eveningSkip.rawValue, "evening_skip")
+        XCTAssertEqual(AnalyticsEvent.eveningReopenGlance.rawValue, "evening_reopen_glance")
+        XCTAssertTrue(all.contains("evening_complete"))
+        XCTAssertTrue(all.contains("evening_snooze"))
+        XCTAssertTrue(all.contains("evening_skip"))
+        XCTAssertTrue(all.contains("evening_reopen_glance"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))
@@ -135,6 +148,21 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(memory.events.last?.properties["shared"], "false")
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningWindDownShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningJournalSaved))
+    }
+
+    func testEveningCompleteAnalyticsHelpers() {
+        AnalyticsService.shared.trackEveningComplete(dayKey: "2026-11-16", via: "save_note")
+        AnalyticsService.shared.trackEveningSnooze(dayKey: "2026-11-16")
+        AnalyticsService.shared.trackEveningSkip(dayKey: "2026-11-16")
+        AnalyticsService.shared.trackEveningReopenGlance(expanded: true)
+        XCTAssertEqual(memory.count(of: .eveningComplete), 1)
+        XCTAssertEqual(memory.count(of: .eveningSnooze), 1)
+        XCTAssertEqual(memory.count(of: .eveningSkip), 1)
+        XCTAssertEqual(memory.count(of: .eveningReopenGlance), 1)
+        XCTAssertEqual(memory.events[0].properties["via"], "save_note")
+        XCTAssertEqual(memory.events[3].properties["expanded"], "true")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.eveningReopenGlance))
     }
 
     func testWelcomeBackAnalyticsHelpers() {

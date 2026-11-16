@@ -38,6 +38,12 @@ struct DailyHomeView: View {
     @State private var forcedSectionActive = false
     /// NS-98 — fire glance analytics once per collapsed presentation.
     @State private var glanceShownAnalyticsFired = false
+    /// NS-111 — evening 「今晚已收」 complete for local night.
+    @State private var eveningComplete = EveningCompleteStore.isComplete()
+    /// NS-111 — user tapped 「再看一眼」 on the evening glance (session).
+    @State private var eveningExpandedFromGlance = false
+    /// NS-111 — fire evening glance analytics once per collapsed presentation.
+    @State private var eveningGlanceAnalyticsFired = false
     /// NS-99 — fire first-viewport impression once per unread skim session.
     @State private var firstViewportImpressionFired = false
     /// NS-99 — wall-clock for `time_to_first_guidance_ms`.
@@ -142,6 +148,10 @@ struct DailyHomeView: View {
                     )
                 }
                 ritualComplete = MorningRitualStore.isComplete()
+                // NS-111 — refresh evening complete for local night (resets after midnight).
+                eveningComplete = EveningCompleteStore.isComplete()
+                eveningExpandedFromGlance = false
+                eveningGlanceAnalyticsFired = false
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
@@ -204,6 +214,7 @@ struct DailyHomeView: View {
             .onChange(of: navigation.selectedTab) { _, tab in
                 guard tab == .daily else { return }
                 ritualComplete = MorningRitualStore.isComplete()
+                eveningComplete = EveningCompleteStore.isComplete()
                 applySameDayReopenRouting()
             }
             .sheet(isPresented: $showSoftAsk) {
@@ -683,7 +694,7 @@ struct DailyHomeView: View {
         dailyLessonSection(guidance)
             .padding(.top, 28)
 
-        // NS-66 — optional evening wind-down (Profile toggle, default OFF).
+        // NS-66 / NS-111 — optional evening wind-down (Profile toggle, default OFF).
         if PushCadenceSettings.eveningWindDownEnabled {
             eveningWindDownSection(guidance, profile: profile)
                 .padding(.top, 28)
@@ -890,23 +901,83 @@ struct DailyHomeView: View {
         .accessibilityIdentifier("dailyLesson.surface.daily")
     }
 
-    /// NS-66 — evening reflection card when Profile 「晚間收心」 is on.
+    /// NS-66 / NS-111 — evening reflection card, or 「今晚已收」 glance when complete.
+    @ViewBuilder
     private func eveningWindDownSection(_ guidance: DailyGuidance, profile: LocalUserProfile) -> some View {
         let content = EveningWindDownLibrary.resolve(guidance: guidance)
-        return EveningWindDownCard(
-            content: content,
+        let showGlance = EveningCompleteStore.shouldPresentGlance(
+            eveningEnabled: true,
+            ritualCompleteForNight: eveningComplete,
+            userExpanded: eveningExpandedFromGlance
+        )
+        if showGlance {
+            eveningCompleteGlanceContent(guidance: guidance, content: content, profile: profile)
+        } else {
+            EveningWindDownCard(
+                content: content,
+                language: preferences.language,
+                profileId: profile.id,
+                onShown: {
+                    AnalyticsService.shared.trackEveningWindDownShown(dayKey: content.dayKey)
+                },
+                onJournalSaved: {
+                    AnalyticsService.shared.trackEveningJournalSaved(dayKey: content.dayKey)
+                    completeEveningWindDown(content: content, via: "save_note")
+                },
+                onCloseTonight: {
+                    completeEveningWindDown(content: content, via: "close_tonight")
+                }
+            )
+            .opacity(appear ? 1 : 0)
+            .offset(y: appear ? 0 : 8)
+            .accessibilityIdentifier("eveningWindDown.surface.daily")
+        }
+    }
+
+    /// NS-111 — calm 「今晚已收」 glance (identity-safe; no streak / missed-night chrome).
+    private func eveningCompleteGlanceContent(
+        guidance: DailyGuidance,
+        content: EveningWindDownContent,
+        profile: LocalUserProfile
+    ) -> some View {
+        let takeaway = EveningCompleteStore.resolveTakeaway(
+            liveSentence: content.dualSentence(language: preferences.language),
+            dayKey: content.dayKey
+        )
+        return EveningCompleteGlanceView(
+            identityLine: identityChip(profile, guidance: guidance),
+            takeaway: takeaway,
             language: preferences.language,
-            profileId: profile.id,
-            onShown: {
-                AnalyticsService.shared.trackEveningWindDownShown(dayKey: content.dayKey)
-            },
-            onJournalSaved: {
-                AnalyticsService.shared.trackEveningJournalSaved(dayKey: content.dayKey)
+            reduceMotion: accessibilityReduceMotion,
+            onExpand: {
+                eveningExpandedFromGlance = true
+                AnalyticsService.shared.trackEveningReopenGlance(expanded: true)
             }
         )
+        .onAppear {
+            guard !eveningGlanceAnalyticsFired else { return }
+            eveningGlanceAnalyticsFired = true
+            AnalyticsService.shared.trackEveningReopenGlance(expanded: false)
+        }
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 8)
-        .accessibilityIdentifier("eveningWindDown.surface.daily")
+        .accessibilityIdentifier("eveningComplete.surface.daily")
+    }
+
+    /// NS-111 — mark tonight complete, cancel pending evening nudge, show glance.
+    private func completeEveningWindDown(content: EveningWindDownContent, via: String) {
+        EveningCompleteStore.cacheTakeaway(
+            content.dualSentence(language: preferences.language),
+            dayKey: content.dayKey
+        )
+        _ = EveningCompleteStore.markComplete()
+        eveningComplete = true
+        eveningExpandedFromGlance = false
+        eveningGlanceAnalyticsFired = false
+        AnalyticsService.shared.trackEveningComplete(dayKey: content.dayKey, via: via)
+        Task {
+            await DailyReminderScheduler.cancelEveningWindDownTonight()
+        }
     }
 
     /// Major stars sitting in today's 流日 palace (for star-anchored lessons).

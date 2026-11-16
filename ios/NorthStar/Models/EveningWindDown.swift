@@ -151,19 +151,29 @@ enum EveningWindDownLibrary {
     /// Whether a local evening notification may fire for this clock time.
     ///
     /// Requires opt-in, not muted, outside quiet hours, and inside the
-    /// user-chosen evening hour window (hour match).
+    /// user-chosen evening hour window (hour match). NS-111 also blocks after
+    /// 「今晚已收」 / 「今晚略過」 for the same local night.
     static func mayScheduleLocalNotification(
         date: Date = .now,
         calendar: Calendar = .current,
         eveningEnabled: Bool = PushCadenceSettings.eveningWindDownEnabled,
         eveningHour: Int = PushCadenceSettings.eveningHour,
         isMuted: Bool = PushCadenceSettings.isMuted,
-        isPaused: Bool = GuidancePauseSettings.isPaused
+        isPaused: Bool = GuidancePauseSettings.isPaused,
+        defaults: UserDefaults = .standard
     ) -> Bool {
         guard eveningEnabled else { return false }
         guard !isMuted else { return false }
         // NS-70 — intentional Pause suppresses evening wind-down locals.
         guard !isPaused else { return false }
+        // NS-111 — finite night: complete / skip suppress further evening nudges.
+        guard EveningCompleteStore.mayDeliverEveningNudge(
+            date: date,
+            calendar: calendar,
+            defaults: defaults,
+            eveningEnabled: eveningEnabled,
+            isPaused: isPaused
+        ) else { return false }
         guard allowedEveningHours.contains(eveningHour) else { return false }
         if PushCadenceSettings.inQuietHours(date: date, calendar: calendar) {
             return false

@@ -1,16 +1,19 @@
 import SwiftUI
 import SwiftData
 
-/// Optional evening reflection card (NS-66).
+/// Optional evening reflection card (NS-66 / NS-111).
 ///
 /// Shown when Profile 「晚間收心」 is opted in. One question + one dual-reading
 /// sentence + optional private SwiftData journal note (no social share).
+/// Primary finish: save note **or** explicit 「收起今晚」 (journal optional).
 struct EveningWindDownCard: View {
     let content: EveningWindDownContent
     let language: AppPreferencesStore.Language
     let profileId: UUID?
     let onShown: () -> Void
     let onJournalSaved: () -> Void
+    /// NS-111 — finish tonight without requiring a journal note.
+    let onCloseTonight: () -> Void
 
     @Environment(\.modelContext) private var modelContext
     @Query private var journalEntries: [EveningJournalEntry]
@@ -24,13 +27,15 @@ struct EveningWindDownCard: View {
         language: AppPreferencesStore.Language = .zhHant,
         profileId: UUID? = nil,
         onShown: @escaping () -> Void = {},
-        onJournalSaved: @escaping () -> Void = {}
+        onJournalSaved: @escaping () -> Void = {},
+        onCloseTonight: @escaping () -> Void = {}
     ) {
         self.content = content
         self.language = language
         self.profileId = profileId
         self.onShown = onShown
         self.onJournalSaved = onJournalSaved
+        self.onCloseTonight = onCloseTonight
     }
 
     var body: some View {
@@ -85,6 +90,14 @@ struct EveningWindDownCard: View {
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
             .accessibilityIdentifier("eveningWindDown.saveNote")
+
+            // NS-111 — finite close without journaling (agency exit).
+            Button(action: onCloseTonight) {
+                Text(EveningCompleteCopy.resolve(language: language).closeCTA)
+            }
+            .buttonStyle(NorthStarSecondaryButtonStyle())
+            .accessibilityIdentifier("eveningWindDown.closeTonight")
+            .accessibilityLabel(EveningCompleteCopy.closeCTAEn)
             // Private by default — no social share affordance (NS-66).
         }
         .frame(maxWidth: .infinity, alignment: .leading)
