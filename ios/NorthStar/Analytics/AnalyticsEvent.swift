@@ -152,6 +152,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case eveningSkip = "evening_skip"
     /// Same-night re-open 「今晚已收」 glance shown (NS-111).
     case eveningReopenGlance = "evening_reopen_glance"
+    /// Morning 「今日可做」 micro-intent surfaced on unread Daily (NS-112).
+    case morningMicroIntentShown = "morning_micro_intent_shown"
+    /// User tapped the single micro-intent chip (NS-112).
+    case morningMicroIntentChosen = "morning_micro_intent_chosen"
+    /// User skipped micro-intent via 「略過」 or 「今日已讀」 (NS-112).
+    case morningMicroIntentSkipped = "morning_micro_intent_skipped"
     /// Same-day re-open 「已收到」 glance shown or expanded (NS-98).
     case sameDayReopenGlance = "same_day_reopen_glance"
     /// Unread Daily first-viewport skim impression (NS-99).

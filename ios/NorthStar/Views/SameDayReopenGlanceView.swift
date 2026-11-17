@@ -11,6 +11,8 @@ struct SameDayReopenGlanceView: View {
     let language: AppPreferencesStore.Language
     let reduceMotion: Bool
     let onExpand: () -> Void
+    /// NS-112 — optional “today’s chosen line” when a micro-intent was picked.
+    var chosenMicroIntentLine: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -36,6 +38,15 @@ struct SameDayReopenGlanceView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, identityLine == nil || identityLine?.isEmpty == true ? 14 : 12)
                     .accessibilityIdentifier("sameDayGlance.takeaway")
+            }
+
+            if let chosenMicroIntentLine, !chosenMicroIntentLine.isEmpty {
+                Text(chosenMicroIntentLine)
+                    .font(NorthStarType.caption(13))
+                    .foregroundStyle(Color.northStarGold.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 10)
+                    .accessibilityIdentifier("sameDayGlance.microIntent")
             }
 
             Text(copy.soft)

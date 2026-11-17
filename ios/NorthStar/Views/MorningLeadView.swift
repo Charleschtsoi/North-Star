@@ -3,7 +3,8 @@ import SwiftUI
 /// First-viewport 「今日一句」 skim (NS-99).
 ///
 /// Composition (unread Daily): lead sentence + ≤1-line support + quiet
-/// 「八字 · 紫微」 peek + soft 「今日已讀」 CTA. Scores / 宜忌 stay outside this view.
+/// 「八字 · 紫微」 peek + optional 「今日可做」 (NS-112) + soft 「今日已讀」 CTA.
+/// Scores / 宜忌 stay outside this view.
 struct MorningLeadView: View {
     let content: MorningLead.Content
     let language: AppPreferencesStore.Language
@@ -12,6 +13,13 @@ struct MorningLeadView: View {
     let reduceMotion: Bool
     /// When false, parent already rendered `Text(guidance.headline)` (NS-95 prose path).
     var showsLead: Bool = true
+    /// NS-112 — at most one soft micro-intent adjacent to 「今日已讀」.
+    var microIntent: MorningMicroIntentCandidate? = nil
+    var microIntentOutcome: MorningMicroIntentOutcome = .pending
+    var showsMicroIntent: Bool = false
+    var onMicroIntentShown: (() -> Void)? = nil
+    var onMicroIntentChoose: (() -> Void)? = nil
+    var onMicroIntentSkip: (() -> Void)? = nil
     let onDualPeek: () -> Void
     let onMarkDone: () -> Void
     let onLeadAppeared: (_ timeToGuidanceMs: Int) -> Void
@@ -32,6 +40,16 @@ struct MorningLeadView: View {
             if peekOpen {
                 dualPeekReveal
                     .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            }
+            if showsMicroIntent, let microIntent {
+                MorningMicroIntentView(
+                    candidate: microIntent,
+                    outcome: microIntentOutcome,
+                    language: language,
+                    onChoose: { onMicroIntentChoose?() },
+                    onSkip: { onMicroIntentSkip?() },
+                    onShown: { onMicroIntentShown?() }
+                )
             }
             if !ritualComplete {
                 markDoneButton
