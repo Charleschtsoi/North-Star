@@ -1,3 +1,9 @@
+## NS-112: Morning — 「今日可做」 one-breath micro-intent before 「今日已讀」
+- Completed: 2026-11-17
+- Branch: feat/NS-112 → merged to main (PR #114)
+- Files: MorningMicroIntent.swift, MorningMicroIntentView.swift, MorningLeadView.swift, DailyHomeView.swift, SameDayReopenGlanceView.swift, AnalyticsEvent/Service, MorningMicroIntentTests.swift, test_morning_micro_intent_ns112.py; sync backlog NS-268/269
+- Notes: Optional one 「今日可做」 from NS-89 「可選」 before 「今日已讀」; 「略過」 / mark-done without select = skip; same-day glance may show chosen line; analytics morning_micro_intent_shown|chosen|skipped. Linux smoke **6** green (+ NS-111 still green). Notion NS-112 → Done. Next = NS-113.
+
 ## NS-108: Onboarding — 「時辰不確定」 honesty path (no silent fake precision)
 - Completed: 2026-11-13T16:09:43Z
 - Branch: feat/NS-108 → merged to main
