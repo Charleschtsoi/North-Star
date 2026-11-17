@@ -48,6 +48,8 @@ struct DailyHomeView: View {
     @State private var firstViewportImpressionFired = false
     /// NS-99 — wall-clock for `time_to_first_guidance_ms`.
     @State private var dailyAppearAt: Date?
+    /// NS-112 — 「今日可做」 outcome for the local day (pending / chosen / skipped).
+    @State private var microIntentOutcome = MorningMicroIntentStore.outcome()
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
@@ -152,6 +154,8 @@ struct DailyHomeView: View {
                 eveningComplete = EveningCompleteStore.isComplete()
                 eveningExpandedFromGlance = false
                 eveningGlanceAnalyticsFired = false
+                // NS-112 — refresh micro-intent outcome for local day (resets after midnight).
+                microIntentOutcome = MorningMicroIntentStore.outcome()
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
@@ -215,6 +219,7 @@ struct DailyHomeView: View {
                 guard tab == .daily else { return }
                 ritualComplete = MorningRitualStore.isComplete()
                 eveningComplete = EveningCompleteStore.isComplete()
+                microIntentOutcome = MorningMicroIntentStore.outcome()
                 applySameDayReopenRouting()
             }
             .sheet(isPresented: $showSoftAsk) {
@@ -643,6 +648,13 @@ struct DailyHomeView: View {
             language: preferences.language
         )
         let skimReady = identityVisible && !content.lead.isEmpty && !content.isSkeleton
+        let microCandidate = MorningMicroIntentPicker.resolve(from: guidance)
+        let day = MorningMicroIntentStore.dayKey()
+        let showMicro = MorningMicroIntentStore.shouldPresent(
+            ritualComplete: ritualComplete,
+            candidate: microCandidate,
+            dayKey: day
+        )
         return VStack(alignment: .leading, spacing: 16) {
             // Unmarked prose stays readable without taps (NS-95); styles the skim lead.
             if content.isSkeleton || guidance.headline.isEmpty {
@@ -663,6 +675,14 @@ struct DailyHomeView: View {
                 ritualComplete: ritualComplete,
                 reduceMotion: accessibilityReduceMotion,
                 showsLead: false,
+                microIntent: microCandidate,
+                microIntentOutcome: microIntentOutcome,
+                showsMicroIntent: showMicro,
+                onMicroIntentShown: { handleMicroIntentShown(dayKey: day) },
+                onMicroIntentChoose: {
+                    handleMicroIntentChoose(candidate: microCandidate, dayKey: day)
+                },
+                onMicroIntentSkip: { handleMicroIntentSkip(dayKey: day, via: "skip_cta") },
                 onDualPeek: {
                     AnalyticsService.shared.trackDualPeekTap(source: "morning_lead")
                 },
@@ -1257,12 +1277,18 @@ struct DailyHomeView: View {
             dayKey: day
         )
         let identity = dualIdentity(for: profile)?.summary
+        // NS-112 — optional chosen line on glance; never re-ask the micro-intent.
+        let chosenLine = MorningMicroIntentStore.glanceLine(
+            dayKey: day,
+            language: preferences.language
+        )
         SameDayReopenGlanceView(
             identityLine: identity,
             takeaway: takeaway,
             language: preferences.language,
             reduceMotion: accessibilityReduceMotion,
-            onExpand: { expandSameDayGlance() }
+            onExpand: { expandSameDayGlance() },
+            chosenMicroIntentLine: chosenLine
         )
         .opacity(appear ? 1 : 0)
         .onAppear { trackSameDayGlanceShownIfNeeded() }
@@ -1321,6 +1347,41 @@ struct DailyHomeView: View {
         }
     }
 
+    // MARK: - NS-112 morning micro-intent
+
+    private func handleMicroIntentShown(dayKey: String) {
+        guard MorningMicroIntentStore.shouldFireShownAnalytics(dayKey: dayKey) else { return }
+        AnalyticsService.shared.trackMorningMicroIntentShown(dayKey: dayKey)
+        MorningMicroIntentStore.markShownAnalyticsFired(dayKey: dayKey)
+    }
+
+    private func handleMicroIntentChoose(
+        candidate: MorningMicroIntentCandidate?,
+        dayKey: String
+    ) {
+        guard let candidate else { return }
+        guard MorningMicroIntentStore.markChosen(phrase: candidate.phraseZh) else { return }
+        microIntentOutcome = .chosen
+        if MorningMicroIntentStore.shouldFireTerminalAnalytics(dayKey: dayKey) {
+            AnalyticsService.shared.trackMorningMicroIntentChosen(dayKey: dayKey)
+            MorningMicroIntentStore.markTerminalAnalyticsFired(dayKey: dayKey)
+        }
+    }
+
+    private func handleMicroIntentSkip(dayKey: String, via: String) {
+        guard MorningMicroIntentStore.markSkipped() else {
+            microIntentOutcome = MorningMicroIntentStore.outcome(dayKey: dayKey)
+            return
+        }
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.25)) {
+            microIntentOutcome = .skipped
+        }
+        if MorningMicroIntentStore.shouldFireTerminalAnalytics(dayKey: dayKey) {
+            AnalyticsService.shared.trackMorningMicroIntentSkipped(dayKey: dayKey, via: via)
+            MorningMicroIntentStore.markTerminalAnalyticsFired(dayKey: dayKey)
+        }
+    }
+
     /// NS-78 — mark morning ritual complete via explicit 「今日已讀」 (or check-in path).
     private func performMorningRitualComplete(usedExplicitDone: Bool, usedCheckIn: Bool = false) {
         var condition = MorningRitualCompleteCondition(
@@ -1336,6 +1397,11 @@ struct DailyHomeView: View {
         let day = MorningRitualStore.dayKey()
         let already = MorningRitualStore.isComplete(dayKey: day)
         guard MorningRitualStore.markComplete(condition: condition) else { return }
+
+        // NS-112 — 「今日已讀」 without a prior choose is a first-class skip.
+        if MorningMicroIntentStore.outcome(dayKey: day) == .pending {
+            handleMicroIntentSkip(dayKey: day, via: "mark_done")
+        }
 
         withAnimation(.easeInOut(duration: 0.45)) {
             ritualComplete = true

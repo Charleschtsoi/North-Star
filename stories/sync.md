@@ -1,3 +1,25 @@
+## 2026-11-17T16:05Z — Daily sync (NS-112 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-112](https://app.notion.com/p/3cc7161f126181649008c9b97062e115) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-112 page last edited:** 2026-08-30T16:07:38.729Z (unchanged)
+- **NS-112 AC vs backlog:** identical — no AC text updates required
+  - Unread Daily: at most one 「今日可做」 before/adjacent to 「今日已讀」 (after NS-99 lead)
+  - Agency-framed copy; never 必須 / 大凶 / fear FOMO
+  - Source: NS-89 「可選」 / soft action from daily payload — no new engine; no upsell
+  - Skip first-class: 「略過」 or 「今日已讀」 without select still completes (NS-78)
+  - Optional acknowledgment only — no timer / streak / XP / guilt ping
+  - Same-day re-open (NS-98) does not re-ask; glance may show chosen line
+  - Analytics: `morning_micro_intent_shown`, `morning_micro_intent_chosen`, `morning_micro_intent_skipped`
+  - 繁中 primary / EN secondary; Spec §4.2 tone
+- **Dependencies:** NS-99 ✅, NS-78 ✅, NS-89 ✅, NS-32 ✅, NS-74 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-268**, **NS-269** appended
+- **Current story:** NS-112
+- **Notion status:** NS-112 → In progress
+- **Inferred files:** MorningMicroIntent + View; MorningLeadView / DailyHomeView / SameDayReopenGlanceView wire; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-16T16:06Z — Daily sync (NS-111 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-111](https://app.notion.com/p/3cb7161f126181c69e08e843416d4671) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

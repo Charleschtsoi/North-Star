@@ -776,6 +776,31 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-112 — 「今日可做」 micro-intent painted on unread Daily skim.
+    func trackMorningMicroIntentShown(dayKey: String) {
+        track(.morningMicroIntentShown, [
+            "day_key": dayKey,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-112 — user tapped the single soft intent chip (acknowledgment only).
+    func trackMorningMicroIntentChosen(dayKey: String) {
+        track(.morningMicroIntentChosen, [
+            "day_key": dayKey,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-112 — 「略過」 or 「今日已讀」 without selecting an intent.
+    func trackMorningMicroIntentSkipped(dayKey: String, via: String) {
+        track(.morningMicroIntentSkipped, [
+            "day_key": dayKey,
+            "via": via,
+            "surface": "daily",
+        ])
+    }
+
     /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
     func trackSameDayReopenGlance(expanded: Bool) {
         track(.sameDayReopenGlance, [

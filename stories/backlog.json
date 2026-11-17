@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-16T16:10:30Z",
+  "synced_at": "2026-11-17T16:05:16Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB.",
   "stories": [
@@ -3939,7 +3939,18 @@
         "NS-74",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningMicroIntent.swift",
+        "ios/NorthStar/Views/MorningMicroIntentView.swift",
+        "ios/NorthStar/Views/MorningLeadView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/SameDayReopenGlanceView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningMicroIntentTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_micro_intent_ns112.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -3948,7 +3959,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3cc7161f126181649008c9b97062e115",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-113",
@@ -8809,6 +8820,71 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/41a7161f126181a296f8e1ab04618e86",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-268",
+      "title": "Push \u2014 \u300c\u6458\u8981\u4e0d\u5931\u53e5\u300d Apple Intelligence summarization-safe \u300c\u4eca\u65e5\u4e00\u53e5\u300d (self-contained \u00b7 literal \u00b7 one idea)",
+      "description": "As someone who Allowed \u5317\u8fb0 morning reminders on a device with Apple Intelligence Summarize Notifications, I want \u300c\u4eca\u65e5\u4e00\u53e5\u300d to still read as the same calm agency line after the system rewrites or stacks it \u2014 never a teaser the model invents into fear, fate, or an upsell.",
+      "acceptance": [
+        "Extend PushPayloadBuilder / push_payload contract with summarization-safe rules: (1) one idea per notification; (2) self-contained \u2014 meaning survives without prior NC context; (3) literal agency language \u2014 ban wordplay-as-meaning, emoji-as-content, \u201copen to see / \u9ede\u958b\u624d\u77e5\u9053\u201d teasers already in NS-101 plus multi-clause cliffhangers that invite AI invention",
+        "Title carries a calm context cue (e.g. \u4eca\u65e5\u4e00\u53e5 / \u5317\u8fb0) without a second contradictory claim; body is a complete sentence (sentence case + punctuation) matching Stage-A source (NS-99/101)",
+        "Document \u2260 NS-185: this is AI rewrite survival, not character-count truncation QA; both must pass",
+        "Document \u2260 NS-213: Scheduled Summary / relevanceScore education stays there; do not use Time Sensitive / Critical to \u201cbeat\u201d Apple Intelligence",
+        "Fixture suite \u226512 Stage-A samples: for each, assert banned teaser patterns absent; assert single-idea heuristic (no \u201cA\u2026 but also B\u2026 open for C\u201d); bilingual \u7e41\u4e2d primary / EN secondary",
+        "Manual QA checklist: device with Summarize Notifications enabled for \u5317\u8fb0 \u2014 stacked ritual still expands to original faithful line; summary italic line must not introduce fear/illness/death/fate-guarantee language (NS-51)",
+        "Analytics (NS-50): optional push_ai_summary_qa_flagged count in CI only \u2014 no lock-screen PII logged",
+        "Fail CI if new push samples introduce teaser / multi-idea patterns"
+      ],
+      "depends_on": [
+        "NS-101",
+        "NS-185",
+        "NS-75",
+        "NS-34",
+        "NS-157",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "AI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41b7161f12618142af0cf7403bcd6633",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-269",
+      "title": "Push \u2014 \u300c\u6668\u9593\u81ea\u6210\u4e00\u4e32\u300d ritual-only thread-id (no stitch with \u5408\u76e4 / marketing)",
+      "description": "As someone who receives \u5317\u8fb0 \u300c\u4eca\u65e5\u4e00\u53e5\u300d and may also get a \u5408\u76e4 invite or rare product notice, I want morning ritual notifications to stay in their own system thread \u2014 so Apple Intelligence / Notification Center never merges today\u2019s guidance with an invite or promo into one confusing (or scary) summary.",
+      "acceptance": [
+        "Define constants: thread.ritual.morning for Daily ritual; thread.hepan.invite (or existing invite category) for \u5408\u76e4 invites; never reuse ritual thread for non-ritual",
+        "Local UNMutableNotificationContent.threadIdentifier and remote APNs thread-id both set for ritual sends; matches day-agnostic ritual family (collapse-id may still be day-keyed per NS-255)",
+        "Document \u2260 NS-255: collapse-id replaces same-day duplicate ritual; thread-id groups related ritual history for NC/AI \u2014 both required, different keys",
+        "QA: deliver ritual + invite in same morning \u2192 NC shows two threads; AI summary of ritual thread does not include invite wording",
+        "Lint/CI: payload builder fails if ritual category emits non-ritual thread-id or if banned marketing category uses ritual thread",
+        "Analytics: no PII; optional push_thread=ritual.morning dimension on push_scheduled / push_tapped"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-75",
+        "NS-255",
+        "NS-101"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/41b7161f126181eb93a2d106222c62da",
       "status": "not_started"
     }
   ]
