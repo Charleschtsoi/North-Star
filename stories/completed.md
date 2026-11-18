@@ -1,3 +1,9 @@
+## NS-113: Morning — in-app day-bound Daily freshness (midnight / foreground rollover)
+- Completed: 2026-11-18
+- Branch: feat/NS-113 → merged to main (PR #115)
+- Files: LocalCalendarDay.swift; NorthStarApp.swift; RootView.swift; DailyHomeView.swift; AnalyticsEvent/Service; LocalCalendarDayTests.swift; AnalyticsTests.swift; test_daily_day_freshness_ns113.py; stories sync/backlog
+- Notes: LocalCalendarDayStore shares NS-110 day key; rebind on scenePhase.active / NSCalendarDayChanged / significantTimeChange; new day resets unread ritual UI; calm skeleton while awaiting; analytics daily_day_rollover (foreground|calendar_day_changed|cold_open). Linux smoke **8** green (+ NS-112/110 still green). Notion NS-113 → Done. Next = NS-114.
+
 ## NS-112: Morning — 「今日可做」 one-breath micro-intent before 「今日已讀」
 - Completed: 2026-11-17
 - Branch: feat/NS-112 → merged to main (PR #114)
