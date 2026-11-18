@@ -1,11 +1,13 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct RootView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var preferences: AppPreferencesStore
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var localCalendarDay: LocalCalendarDayStore
     @Environment(\.scenePhase) private var scenePhase
     @Query private var profiles: [LocalUserProfile]
 
@@ -17,6 +19,8 @@ struct RootView: View {
     @State private var lastCardBody: String?
     /// NS-77 — avoid double-firing morning land on onAppear + scenePhase.active.
     @State private var didApplyColdOpenThisActivation = false
+    /// NS-113 — first ensureBound this process is `cold_open`; later actives are `foreground`.
+    @State private var didBindLocalDayThisProcess = false
 
     private var onboarded: LocalUserProfile? {
         profiles.first(where: \.hasCompletedOnboarding)
@@ -37,6 +41,8 @@ struct RootView: View {
                 didApplyColdOpenThisActivation = false
                 return
             }
+            // NS-113 — rebind Daily when the local calendar day advanced while backgrounded.
+            ensureLocalCalendarDayBound(trigger: didBindLocalDayThisProcess ? .foreground : .coldOpen)
             guard let profile = onboarded else { return }
             // NS-77 — morning cold/warm open lands on 每日 (before re-entry sheets).
             applyColdOpenDaypartIfNeeded()
@@ -51,6 +57,8 @@ struct RootView: View {
             evaluateReentry(profile: profile)
         }
         .onAppear {
+            // NS-113 — cold open day bind before first Daily paint.
+            ensureLocalCalendarDayBound(trigger: .coldOpen)
             guard let profile = onboarded else { return }
             // NS-77 — morning cold/warm open lands on 每日.
             applyColdOpenDaypartIfNeeded()
@@ -58,6 +66,15 @@ struct RootView: View {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
             }
             evaluateReentry(profile: profile)
+        }
+        // NS-113 — overnight open session rolls without kill-relaunch.
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            ensureLocalCalendarDayBound(trigger: .calendarDayChanged)
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)
+        ) { _ in
+            ensureLocalCalendarDayBound(trigger: .calendarDayChanged)
         }
         .sheet(isPresented: $showWelcomeBack, onDismiss: {
             welcomeBackContent = nil
@@ -96,6 +113,12 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
             }
         }
+    }
+
+    /// NS-113 — bump bound local day; Daily observes `boundDay` and resets ritual UI.
+    private func ensureLocalCalendarDayBound(trigger: LocalCalendarDayStore.RolloverTrigger) {
+        _ = localCalendarDay.ensureBound(trigger: trigger)
+        didBindLocalDayThisProcess = true
     }
 
     /// NS-77 / NS-97 — icon open lands on 每日 in morning or evening wind-down window.
@@ -253,5 +276,6 @@ struct RootView: View {
         .environmentObject(AppNavigationStore())
         .environmentObject(AppPreferencesStore())
         .environmentObject(ActiveProfileStore())
+        .environmentObject(LocalCalendarDayStore())
         .modelContainer(for: [LocalUserProfile.self, EveningJournalEntry.self], inMemory: true)
 }

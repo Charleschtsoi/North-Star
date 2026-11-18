@@ -126,6 +126,10 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("morning_micro_intent_shown"))
         XCTAssertTrue(all.contains("morning_micro_intent_chosen"))
         XCTAssertTrue(all.contains("morning_micro_intent_skipped"))
+        // NS-113 — in-app Daily day rollover outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyDayRollover))
+        XCTAssertEqual(AnalyticsEvent.dailyDayRollover.rawValue, "daily_day_rollover")
+        XCTAssertTrue(all.contains("daily_day_rollover"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

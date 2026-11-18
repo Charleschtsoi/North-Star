@@ -1,3 +1,25 @@
+## 2026-11-18T16:05Z — Daily sync (NS-113 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-113](https://app.notion.com/p/3cc7161f1261815db340e27b4d08f017) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-113 page last edited:** 2026-08-30T16:07:38.729Z (unchanged)
+- **NS-113 AC vs backlog:** identical — no AC text updates required
+  - Daily keyed by local calendar day (align NS-110 App Group)
+  - scenePhase → .active rebinds when bound_day ≠ today before lead paint
+  - NSCalendarDayChanged / significantTimeChangeNotification while foreground
+  - New day ⇒ unread morning (no yesterday NS-78/98/112 carry)
+  - Never yesterday 「今日一句」 with today’s chrome; calm skeleton if not ready
+  - Dated deep links keep intended day; undated morning opens = today
+  - Analytics: daily_day_rollover trigger=foreground|calendar_day_changed|cold_open
+  - No Live Activities; no “you missed yesterday” fear banner
+- **Dependencies:** NS-32 ✅, NS-74 ✅, NS-73 ✅, NS-78 ✅, NS-98 ✅, NS-112 ✅, NS-110 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** none (NS-268/269 already synced 2026-11-17)
+- **Current story:** NS-113
+- **Notion status:** NS-113 → In progress
+- **Inferred files:** LocalCalendarDay; RootView / DailyHomeView / NorthStarApp wire; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-17T16:05Z — Daily sync (NS-112 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-112](https://app.notion.com/p/3cc7161f126181649008c9b97062e115) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
