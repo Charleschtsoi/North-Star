@@ -125,6 +125,8 @@ struct NorthStarApp: App {
     @StateObject private var chartExploreHandoff = ChartExploreHandoffStore()
     @StateObject private var preferences = AppPreferencesStore()
     @StateObject private var activeProfileStore = ActiveProfileStore()
+    /// NS-113 — in-app Daily day-bound freshness (midnight / foreground rollover).
+    @StateObject private var localCalendarDay = LocalCalendarDayStore(trackColdOpenIfNeeded: true)
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -150,6 +152,7 @@ struct NorthStarApp: App {
                 .environmentObject(chartExploreHandoff)
                 .environmentObject(preferences)
                 .environmentObject(activeProfileStore)
+                .environmentObject(localCalendarDay)
                 .preferredColorScheme(preferences.appearance.colorScheme)
                 .onAppear {
                     // NS-50 — Mixpanel (token) + console in DEBUG.

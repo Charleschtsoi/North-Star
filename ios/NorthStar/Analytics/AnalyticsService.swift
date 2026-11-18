@@ -801,6 +801,17 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-113 — Daily rebound to a new local calendar day.
+    ///
+    /// - Parameter trigger: `foreground` | `calendar_day_changed` | `cold_open`.
+    func trackDailyDayRollover(trigger: String, dayKey: String) {
+        track(.dailyDayRollover, [
+            "trigger": trigger,
+            "day_key": dayKey,
+            "surface": "daily",
+        ])
+    }
+
     /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
     func trackSameDayReopenGlance(expanded: Bool) {
         track(.sameDayReopenGlance, [

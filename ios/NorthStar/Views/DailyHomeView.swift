@@ -7,6 +7,8 @@ struct DailyHomeView: View {
     @EnvironmentObject private var activeProfileStore: ActiveProfileStore
     @EnvironmentObject private var navigation: AppNavigationStore
     @EnvironmentObject private var preferences: AppPreferencesStore
+    /// NS-113 — day-bound Daily freshness (never paint yesterday’s lead as today).
+    @EnvironmentObject private var localCalendarDay: LocalCalendarDayStore
     @Query private var profiles: [LocalUserProfile]
 
     /// NS-78 — morning ritual complete (local-day; no streak chrome).
@@ -69,10 +71,7 @@ struct DailyHomeView: View {
             ZStack {
                 InkWashBackground()
                 if let profile {
-                    let guidance = DailyGuidanceLibrary.guidance(
-                        profile: profile,
-                        cachedChart: environment.chart
-                    )
+                    let guidance = dailyGuidance(for: profile)
                     if prefersSameDayGlance {
                         sameDayGlanceContent(profile: profile, guidance: guidance)
                     } else {
@@ -185,26 +184,16 @@ struct DailyHomeView: View {
                    let natal = NatalBaZiCaster.cast(from: profile) {
                     NatalBaZiCaster.persist(natal, onto: profile)
                 }
-                // NS-62 — publish App Group payload after daily surface resolves (post-batch).
+                // NS-62 / NS-110 / NS-113 — publish App Group payload for bound local day.
                 if let profile {
-                    let guidance = DailyGuidanceLibrary.guidance(
-                        profile: profile,
-                        cachedChart: environment.chart
-                    )
-                    // Offline cache for NS-98 glance takeaway.
-                    SameDayReopenGlance.cacheTakeaway(
-                        guidance.headline,
-                        dayKey: SameDayReopenGlance.dayKey()
-                    )
-                    // NS-110 — day-bound publish; `isRead` mirrors 「今日已讀」.
-                    WidgetDailyPublisher.publish(
-                        guidance: guidance,
-                        identity: identityChip(profile, guidance: guidance),
-                        isPremium: environment.entitlementStore.isPremium,
-                        isRead: MorningRitualStore.isComplete() || ritualComplete
-                    )
+                    publishBoundDayPayload(profile: profile)
                     // Consume widget `?day=` so cold/warm opens stay on Daily (NS-110).
-                    _ = navigation.consumePendingDailyDay()
+                    // Explicit dated deep links still resolve for section routing; undated → today.
+                    let explicitDay = navigation.consumePendingDailyDay()
+                    _ = LocalCalendarDayStore.resolveDisplayDayKey(
+                        explicitDeepLinkDay: explicitDay,
+                        boundDay: localCalendarDay.boundDay
+                    )
                 }
                 withAnimation(.easeOut(duration: 0.85)) { appear = true }
                 // NS-86 — mark first guidance/identity value, then soft-ask (post-value).
@@ -221,6 +210,10 @@ struct DailyHomeView: View {
                 eveningComplete = EveningCompleteStore.isComplete()
                 microIntentOutcome = MorningMicroIntentStore.outcome()
                 applySameDayReopenRouting()
+            }
+            // NS-113 — new local day ⇒ unread morning path (no yesterday complete/glance/intent).
+            .onChange(of: localCalendarDay.boundDay) { _, _ in
+                applyDayRolloverRefresh()
             }
             .sheet(isPresented: $showSoftAsk) {
                 NotificationSoftAskSheet(
@@ -304,10 +297,7 @@ struct DailyHomeView: View {
     private func considerSoftAskAfterFirstValue() async {
         guard let profile else { return }
         // First-value gate: dual identity crumb and/or today's headline.
-        let guidance = DailyGuidanceLibrary.guidance(
-            profile: profile,
-            cachedChart: environment.chart
-        )
+        let guidance = dailyGuidance(for: profile)
         let hasValue = !guidance.headline.isEmpty
             || dualIdentity(for: profile) != nil
         guard hasValue else { return }
@@ -637,19 +627,81 @@ struct DailyHomeView: View {
         }
     }
 
+    /// NS-113 — guidance for the currently bound local calendar day.
+    private func guidanceDate() -> Date {
+        LocalCalendarDayStore.date(fromDayKey: localCalendarDay.boundDay) ?? .now
+    }
+
+    private func dailyGuidance(for profile: LocalUserProfile) -> DailyGuidance {
+        DailyGuidanceLibrary.guidance(
+            for: guidanceDate(),
+            profile: profile,
+            cachedChart: environment.chart
+        )
+    }
+
+    /// NS-113 — after midnight / foreground rollover, reset session ritual UI to unread today.
+    private func applyDayRolloverRefresh() {
+        ritualComplete = MorningRitualStore.isComplete()
+        eveningComplete = EveningCompleteStore.isComplete()
+        microIntentOutcome = MorningMicroIntentStore.outcome()
+        dailyExpandedFromGlance = false
+        if navigation.pendingDailySection == nil {
+            forcedSectionActive = false
+        }
+        glanceShownAnalyticsFired = false
+        firstViewportImpressionFired = false
+        eveningExpandedFromGlance = false
+        eveningGlanceAnalyticsFired = false
+        dailyAppearAt = Date()
+        MorningRitualStore.markSessionStarted()
+        applySameDayReopenRouting()
+        if let profile {
+            publishBoundDayPayload(profile: profile)
+        }
+    }
+
+    /// Publish App Group + glance cache for the bound day; clear rollover skeleton when ready.
+    private func publishBoundDayPayload(profile: LocalUserProfile) {
+        let guidance = dailyGuidance(for: profile)
+        let dayKey = localCalendarDay.boundDay
+        // Never paint yesterday’s takeaway under today’s chrome.
+        if !guidance.headline.isEmpty,
+           !LocalCalendarDayStore.isStaleLead(boundDay: dayKey, leadDayKey: dayKey) {
+            SameDayReopenGlance.cacheTakeaway(guidance.headline, dayKey: dayKey)
+            localCalendarDay.markTodayPayloadReady()
+        }
+        WidgetDailyPublisher.publish(
+            guidance: guidance,
+            identity: identityChip(profile, guidance: guidance),
+            isPremium: environment.entitlementStore.isPremium,
+            isRead: MorningRitualStore.isComplete() || ritualComplete
+        )
+    }
+
     /// NS-99 — first-viewport 「今日一句」 + dual peek + soft 「今日已讀」.
     ///
     /// Named `hero` so cold-open first-paint (NS-77) still finds identity above hero.
     private func hero(_ guidance: DailyGuidance) -> some View {
         let ziwei = ziweiPeekLine(guidance)
-        let content = MorningLead.resolve(
+        let resolved = MorningLead.resolve(
             guidance: guidance,
             ziweiClause: ziwei,
             language: preferences.language
         )
+        // NS-113 — calm skeleton while rebinding until today’s lead is ready (NS-99).
+        let forceSkeleton = localCalendarDay.isAwaitingTodayPayload && resolved.lead.isEmpty
+        let content = MorningLead.Content(
+            lead: forceSkeleton ? "" : resolved.lead,
+            supporting: resolved.supporting,
+            baziClause: resolved.baziClause,
+            ziweiClause: resolved.ziweiClause,
+            isDualAware: resolved.isDualAware,
+            isSkeleton: forceSkeleton || resolved.isSkeleton
+        )
         let skimReady = identityVisible && !content.lead.isEmpty && !content.isSkeleton
         let microCandidate = MorningMicroIntentPicker.resolve(from: guidance)
-        let day = MorningMicroIntentStore.dayKey()
+        let day = localCalendarDay.boundDay
         let showMicro = MorningMicroIntentStore.shouldPresent(
             ritualComplete: ritualComplete,
             candidate: microCandidate,
@@ -693,6 +745,11 @@ struct DailyHomeView: View {
             )
         }
         .accessibilityIdentifier("morningLead.hero")
+        .onAppear {
+            if !content.isSkeleton, !content.lead.isEmpty {
+                localCalendarDay.markTodayPayloadReady()
+            }
+        }
     }
 
     /// Depth stack below first fold — provenance, body, chips, scores, 宜忌, ritual done banner.
@@ -1271,7 +1328,7 @@ struct DailyHomeView: View {
         profile: LocalUserProfile,
         guidance: DailyGuidance
     ) -> some View {
-        let day = SameDayReopenGlance.dayKey()
+        let day = localCalendarDay.boundDay
         let takeaway = SameDayReopenGlance.resolveTakeaway(
             liveHeadline: guidance.headline,
             dayKey: day
@@ -1394,7 +1451,7 @@ struct DailyHomeView: View {
         if !condition.identityVisible { condition.identityVisible = true }
         if !condition.primaryInsightSeen { condition.primaryInsightSeen = true }
 
-        let day = MorningRitualStore.dayKey()
+        let day = localCalendarDay.boundDay
         let already = MorningRitualStore.isComplete(dayKey: day)
         guard MorningRitualStore.markComplete(condition: condition) else { return }
 
@@ -1417,10 +1474,7 @@ struct DailyHomeView: View {
 
         // NS-110 — republish App Group with 「已讀」 + reloadTimelines (no app reopen needed).
         if let profile {
-            let guidance = DailyGuidanceLibrary.guidance(
-                profile: profile,
-                cachedChart: environment.chart
-            )
+            let guidance = dailyGuidance(for: profile)
             WidgetDailyPublisher.publish(
                 guidance: guidance,
                 identity: identityChip(profile, guidance: guidance),
