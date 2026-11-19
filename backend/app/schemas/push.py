@@ -66,6 +66,8 @@ class PushPreferencesResponse(BaseModel):
     mute_until: str | None = None
     pause_until: str | None = None
     opt_out_reason: str | None = None
+    cooldown_active: bool = False
+    morning_ignore_streak: int = 0
 
 
 class MutePushRequest(BaseModel):
@@ -123,3 +125,30 @@ class RitualDoneRequest(BaseModel):
 class RitualDoneResponse(BaseModel):
     ritual_done_on: str
     signal: str
+
+
+class CooldownSyncRequest(BaseModel):
+    """NS-114 — sync morning ignore streak / auto-cooldown from the client."""
+
+    cooldown_active: bool
+    morning_ignore_streak: int = Field(default=0, ge=0, le=365)
+    day_key: str | None = Field(
+        default=None,
+        max_length=16,
+        description="Local civil day yyyy-MM-dd related to this sync.",
+    )
+    signal: str | None = Field(
+        default=None,
+        max_length=64,
+        description=(
+            "dismissed | no_open | enter | exit | daily_open | "
+            "profile_notifications | master_toggle | resume_cta"
+        ),
+    )
+    timezone: str | None = Field(default=None, max_length=64)
+
+
+class CooldownSyncResponse(BaseModel):
+    cooldown_active: bool
+    morning_ignore_streak: int
+    daily_push_enabled: bool = True

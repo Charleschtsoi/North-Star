@@ -42,8 +42,37 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     ) {
         let action = response.actionIdentifier
         let userInfo = response.notification.request.content.userInfo
+        let categoryId = response.notification.request.content.categoryIdentifier
         Task { @MainActor in
             let env = AppEnvironment.bootstrap()
+            // NS-114 — dismissed morning nudge counts toward ignore streak / cooldown.
+            if PushCooldownSettings.isMorningDismiss(
+                actionIdentifier: action,
+                userInfo: userInfo,
+                categoryIdentifier: categoryId
+            ) {
+                let day = (userInfo["northstar_day"] as? String)
+                    ?? (userInfo["reading_date"] as? String)
+                    ?? PushCooldownSettings.dayKey()
+                let result = PushCooldownSettings.recordIgnore(dayKey: day)
+                if !result.alreadyCounted {
+                    AnalyticsService.shared.trackPushIgnoreStreak(streak: result.streak)
+                }
+                if result.enteredCooldown, !result.alreadyCounted {
+                    AnalyticsService.shared.trackPushCooldownEntered(streak: result.streak)
+                    DailyReminderScheduler.cancelPendingMorningForCooldown()
+                    await PushNotificationService.syncPushCooldown(
+                        apiClient: env.apiClient,
+                        accessToken: env.authSessionStore.bearerToken,
+                        cooldownActive: true,
+                        morningIgnoreStreak: result.streak,
+                        signal: "dismissed",
+                        dayKey: day
+                    )
+                }
+                completionHandler()
+                return
+            }
             await PushNotificationService.handleNotificationAction(
                 identifier: action,
                 apiClient: env.apiClient,
@@ -69,6 +98,24 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                     slot: slot,
                     payloadSource: source
                 )
+                // Opening from push is engagement — resets ignore streak / cooldown.
+                if MorningPushSuppression.isMorningDailyNudge(
+                    userInfo: userInfo,
+                    categoryIdentifier: categoryId
+                ) {
+                    let exited = PushCooldownSettings.noteMeaningfulOpen(reason: .dailyOpen)
+                    if exited {
+                        AnalyticsService.shared.trackPushCooldownExited(reason: "daily_open")
+                        await PushNotificationService.syncPushCooldown(
+                            apiClient: env.apiClient,
+                            accessToken: env.authSessionStore.bearerToken,
+                            cooldownActive: false,
+                            morningIgnoreStreak: 0,
+                            signal: "daily_open",
+                            dayKey: day ?? PushCooldownSettings.dayKey()
+                        )
+                    }
+                }
                 NotificationCenter.default.post(
                     name: PushPayloadBuilder.openDailyNotification,
                     object: PushPayloadBuilder.deepLinkURL(dayKey: day)

@@ -473,6 +473,31 @@ final class AnalyticsService {
             "channel": channel,
             "timezone": TimeZone.current.identifier,
         ])
+        // NS-114 — remember delivery day for ignore-without-open evaluation.
+        PushCooldownSettings.noteMorningDelivered()
+    }
+
+    /// NS-114 — consecutive morning ignore streak (toward auto-cooldown).
+    func trackPushIgnoreStreak(streak: Int) {
+        track(.pushIgnoreStreak, [
+            "streak": String(streak),
+            "threshold": String(PushCooldownSettings.ignoreThreshold),
+        ])
+    }
+
+    /// NS-114 — entered morning push cooldown after N ignores.
+    func trackPushCooldownEntered(streak: Int) {
+        track(.pushCooldownEntered, [
+            "streak": String(streak),
+            "threshold": String(PushCooldownSettings.ignoreThreshold),
+        ])
+    }
+
+    /// NS-114 — exited cooldown on meaningful return (no backlog blast).
+    func trackPushCooldownExited(reason: String) {
+        track(.pushCooldownExited, [
+            "reason": reason,
+        ])
     }
 
     /// NS-88 — user tapped a readable weather domain for the why-line.

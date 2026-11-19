@@ -169,6 +169,11 @@ struct DailyHomeView: View {
                 }
                 // NS-65 — persist local day of daily_open for quiet-period detection.
                 WelcomeBackPolicy.recordDailyOpen()
+                // NS-114 — meaningful Daily open exits ignore cooldown (no backlog blast).
+                let exitedCooldown = PushCooldownSettings.noteMeaningfulOpen(reason: .dailyOpen)
+                if exitedCooldown {
+                    AnalyticsService.shared.trackPushCooldownExited(reason: "daily_open")
+                }
                 // NS-100 — ritual-done (daily_open) cancels today's pending morning nudge.
                 if let profile {
                     Task {
@@ -178,6 +183,17 @@ struct DailyHomeView: View {
                             accessToken: environment.authSessionStore.bearerToken,
                             signal: "daily_open"
                         )
+                        if exitedCooldown {
+                            await PushNotificationService.syncPushCooldown(
+                                apiClient: environment.apiClient,
+                                accessToken: environment.authSessionStore.bearerToken,
+                                cooldownActive: false,
+                                morningIgnoreStreak: 0,
+                                signal: "daily_open"
+                            )
+                            // Resume at NS-87 clock once — no catch-up multi-push.
+                            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+                        }
                     }
                 }
                 if let profile, profile.cachedNatalJSON == nil,

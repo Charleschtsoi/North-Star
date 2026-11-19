@@ -1691,3 +1691,23 @@
 - **Current story:** NS-109
 - **Notion status:** NS-109 → In progress
 - **Inferred files:** AuthSoftAsk + AuthSoftAskSheet; DailyHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke
+
+## 2026-11-19T16:08:20Z — Daily sync (NS-114 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-114](https://app.notion.com/p/3cd7161f126181248511e15f975bebe2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-114 page last edited:** 2026-08-31T16:06:54.994Z (unchanged)
+- **NS-114 AC vs backlog:** identical — no AC text updates required
+  - Ignore signal: dismissed OR delivered + no daily_open / 「今日已讀」 before next window
+  - After N=3 consecutive ignores → `push_cooldown`; cancel pending morning; skip remote morning
+  - One calm notice: 「提醒先歇一下。你回來時，我們再輕輕接上。」
+  - Exit on daily_open / Profile notifications / master toggle; resume NS-87 clock; no backlog
+  - Precedence: Pause → mute → quiet hours → already-done → cooldown → send
+  - Cooldown ≠ OS denied / soft-ask; Profile 「晨間提醒：暫時休息中」 + 「恢復提醒」
+  - Analytics: `push_ignore_streak`, `push_cooldown_entered`, `push_cooldown_exited`, `push_opt_out`
+  - Evening independent; NS-101 payload on resume
+- **Dependencies:** NS-61 ✅, NS-34 ✅, NS-75 ✅, NS-87 ✅, NS-100 ✅, NS-70 ✅, NS-50 ✅, NS-101 ✅
+- **New stories in Notion not in backlog:** **NS-270**, **NS-271** appended
+- **Current story:** NS-114
+- **Notion status:** NS-114 → In progress
+- **Inferred files:** PushCooldown; DailyReminderScheduler / NorthStarApp / DailyHome / Profile wire; Analytics; push_cadence/dispatch/API; XCTest + Linux smoke

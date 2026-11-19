@@ -275,6 +275,31 @@ enum PushNotificationService {
             NSLog("POST /push/ritual-done failed: \(error.localizedDescription)")
         }
     }
+
+    /// NS-114 — sync morning ignore cooldown so remote dispatch skips while resting.
+    static func syncPushCooldown(
+        apiClient: APIClient,
+        accessToken: String?,
+        cooldownActive: Bool,
+        morningIgnoreStreak: Int,
+        signal: String,
+        dayKey: String = PushCooldownSettings.dayKey(),
+        timezone: String = TimeZone.current.identifier
+    ) async {
+        guard let accessToken else { return }
+        do {
+            _ = try await apiClient.syncPushCooldown(
+                accessToken: accessToken,
+                cooldownActive: cooldownActive,
+                morningIgnoreStreak: morningIgnoreStreak,
+                dayKey: dayKey,
+                signal: signal,
+                timezone: timezone
+            )
+        } catch {
+            NSLog("POST /push/cooldown failed: \(error.localizedDescription)")
+        }
+    }
 }
 
 // MARK: - API payloads (NS-34 / NS-61)
@@ -436,5 +461,34 @@ struct RitualDoneResponse: Decodable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case ritualDoneOn = "ritual_done_on"
         case signal
+    }
+}
+
+/// NS-114 — sync auto-cooldown after consecutive morning ignores.
+struct CooldownSyncRequest: Encodable, Sendable {
+    let cooldownActive: Bool
+    let morningIgnoreStreak: Int
+    let dayKey: String
+    let signal: String
+    let timezone: String
+
+    enum CodingKeys: String, CodingKey {
+        case cooldownActive = "cooldown_active"
+        case morningIgnoreStreak = "morning_ignore_streak"
+        case dayKey = "day_key"
+        case signal
+        case timezone
+    }
+}
+
+struct CooldownSyncResponse: Decodable, Equatable, Sendable {
+    let cooldownActive: Bool
+    let morningIgnoreStreak: Int
+    let dailyPushEnabled: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case cooldownActive = "cooldown_active"
+        case morningIgnoreStreak = "morning_ignore_streak"
+        case dailyPushEnabled = "daily_push_enabled"
     }
 }

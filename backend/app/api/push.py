@@ -10,6 +10,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from app.auth.deps import require_user
 from app.auth.service import AuthUser
 from app.schemas.push import (
+    CooldownSyncRequest,
+    CooldownSyncResponse,
     DeviceRegistrationRequest,
     DeviceRegistrationResponse,
     MutePushRequest,
@@ -64,6 +66,8 @@ def _prefs_response(target) -> PushPreferencesResponse:
         mute_until=target.mute_until,
         pause_until=target.pause_until,
         opt_out_reason=target.opt_out_reason,
+        cooldown_active=getattr(target, "cooldown_active", False),
+        morning_ignore_streak=getattr(target, "morning_ignore_streak", 0),
     )
 
 
@@ -316,3 +320,43 @@ def report_ritual_done(
         body.timezone,
     )
     return RitualDoneResponse(ritual_done_on=day_key, signal=body.signal)
+
+
+@router.post(
+    "/cooldown",
+    response_model=CooldownSyncResponse,
+    summary="Sync morning ignore auto-cooldown (NS-114)",
+)
+def sync_cooldown(
+    body: CooldownSyncRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryPushDeviceRepository, Depends(get_push_device_repo)],
+) -> CooldownSyncResponse:
+    """Persist cooldown so remote morning dispatch skips while resting.
+
+    Does **not** clear ``daily_push_enabled`` (permission / opt-in stays granted).
+    Evening wind-down remains independent of morning cooldown.
+    """
+    target = repo.set_cooldown(
+        user_id=user.id,
+        cooldown_active=body.cooldown_active,
+        morning_ignore_streak=body.morning_ignore_streak,
+    )
+    if target is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No APNs device registered — call PUT /push/device first",
+        )
+    logger.info(
+        "push_cooldown user=%s active=%s streak=%s signal=%s day=%s",
+        user.id,
+        body.cooldown_active,
+        body.morning_ignore_streak,
+        body.signal,
+        body.day_key,
+    )
+    return CooldownSyncResponse(
+        cooldown_active=target.cooldown_active,
+        morning_ignore_streak=target.morning_ignore_streak,
+        daily_push_enabled=target.daily_push_enabled,
+    )

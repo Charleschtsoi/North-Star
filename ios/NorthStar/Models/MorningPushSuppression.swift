@@ -9,7 +9,8 @@ import UserNotifications
 /// 2. 「今日已讀」 / morning ritual complete (`MorningRitualStore`, NS-78).
 ///
 /// Precedence for whether a morning nudge may fire (server + client):
-/// **Pause (NS-70) → mute 24h/7d (NS-61) → quiet hours → already-done → send.**
+/// **Pause (NS-70) → mute 24h/7d (NS-61) → quiet hours → already-done (NS-100)
+/// → cooldown (NS-114) → send.**
 ///
 /// Suppression is silent — no shame / streak / FOMO substitute ping.
 /// Evening wind-down (NS-66 / NS-97) is independent and is never auto-disabled.

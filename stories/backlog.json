@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-18T16:08:52Z",
+  "synced_at": "2026-11-19T16:08:16Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4030,7 +4030,27 @@
         "NS-50",
         "NS-101"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/PushCooldown.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Models/MorningPushSuppression.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStarTests/PushCooldownTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/app/schemas/push.py",
+        "backend/app/api/push.py",
+        "backend/tests/test_push_cooldown_ns114.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4039,7 +4059,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3cd7161f126181248511e15f975bebe2",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-115",
@@ -8895,6 +8915,65 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/41b7161f126181eb93a2d106222c62da",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-270",
+      "title": "Daily \u2014 \u300c\u5716\u4e5f\u6709\u53e5\u300d share-image accessibility caption (\u4eca\u65e5\u4e00\u53e5 as alt \u00b7 optional soft edit)",
+      "description": "As someone sharing today\u2019s card after \u300c\u5206\u4eab\u524d\u5148\u770b\u300d, I want the image payload to carry a short accessibility caption (default = \u300c\u4eca\u65e5\u4e00\u53e5\u300d, optional soft edit) \u2014 so people who hear or read the share still get the guidance, not a silent PNG.",
+      "acceptance": [
+        "Default caption = Stage-A \u300c\u4eca\u65e5\u4e00\u53e5\u300d string used by NS-103/NS-99 (identity omitted when NS-228 hide is on)",
+        "NS-186 preview shows optional \u300c\u5716\u8aaa\u300d field prefilled; empty-on-send falls back to default \u2014 never blocks share",
+        "Image NSItemProvider / ShareLink path registers accessibility-equivalent text (plain-text companion and/or provider accessibility metadata) alongside PNG",
+        "Shared caption bans: scores/meters, \u5fcc fearbait, birth data, medical/financial guarantees, superstition marketplace CTAs, hashtag spam",
+        "\u2260 LPLinkMetadata title (NS-256) \u2014 caption rides with the image item, not only the sheet header",
+        "Analytics (NS-50): daily_share_caption_used with buckets default / edited / cleared_to_default \u2014 no caption body PII",
+        "Snapshot / unit tests: default caption; edited caption; identity-hidden caption; ban-list lint on caption builder"
+      ],
+      "depends_on": [
+        "NS-186",
+        "NS-103",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41c7161f126181579ae7e7f39c9f9da0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-271",
+      "title": "Daily \u2014 \u300c\u6c23\u8c61\u6703\u904e\u300d first-visit weather legend (conditions \u00b7 not grades \u00b7 dismiss once)",
+      "description": "As someone seeing \u300c\u4eca\u65e5\u6c23\u8c61\u300d for the first time, I want a one-breath legend that these bands are today\u2019s conditions that pass \u2014 not luck grades \u2014 so I keep using Daily as weather, not as a casino scoreboard.",
+      "acceptance": [
+        "First eligible view of \u300c\u4eca\u65e5\u6c23\u8c61\u300d shows one soft legend (\u7e41\u4e2d primary); English secondary OK",
+        "Legend copy states conditions that pass, never fate grades / \u5927\u5409\u5927\u51f6 / medical-financial guarantees",
+        "Single dismiss control; preference persisted; no re-show nag, streak, or \u201cdon\u2019t ignore your scores\u201d guilt",
+        "Does not appear on Stage-A-only early close (NS-154) until meters are actually shown",
+        "VoiceOver: legend is informational, not an alert/error",
+        "Analytics (NS-50): daily_weather_legend_shown / daily_weather_legend_dismissed \u2014 no score values logged",
+        "UI test: first launch shows; second launch hidden; Profile \u201creset tips\u201d (if exists) can re-arm once"
+      ],
+      "depends_on": [
+        "NS-88",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41c7161f12618135908dccfeb52cb0de",
       "status": "not_started"
     }
   ]

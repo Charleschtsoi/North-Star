@@ -263,6 +263,10 @@ def sends_on_day(
     return count
 
 
+# NS-114 — consecutive ignored morning nudges before auto-cooldown (default 3).
+DEFAULT_IGNORE_THRESHOLD = 3
+
+
 def may_send_slot(
     *,
     slot: PushSlot,
@@ -279,11 +283,13 @@ def may_send_slot(
     pause_until: str | None = None,
     morning_send_hour: int = MORNING_HOUR,
     ritual_done_on: str | None = None,
+    cooldown_active: bool = False,
 ) -> tuple[bool, str]:
     """Decide whether a slot may fire. Returns (allowed, skip_reason).
 
-    Precedence (NS-100): Pause → mute → quiet hours → already-done → send.
-    Evening wind-down is independent of morning ritual-done.
+    Precedence (NS-100 / NS-114): Pause → mute → quiet hours → already-done
+    → cooldown → send. Evening wind-down is independent of morning ritual-done
+    and of morning auto-cooldown.
     """
     if not daily_push_enabled:
         return False, "opted_out"
@@ -297,6 +303,9 @@ def may_send_slot(
     # NS-100 — re-check ritual-done at send time (do not trust enrollment alone).
     if slot == "morning" and ritual_done_on == day_key:
         return False, "already_done"
+    # NS-114 — auto-cooldown after consecutive ignores (morning only).
+    if slot == "morning" and cooldown_active:
+        return False, "cooldown"
     expected_hour = (
         morning_send_hour if slot == "morning" else slot_hour(slot)
     )
@@ -323,6 +332,7 @@ def may_send_slot(
 
 __all__ = [
     "DEFAULT_DAILY_CAP",
+    "DEFAULT_IGNORE_THRESHOLD",
     "DEFAULT_QUIET_END_HOUR",
     "DEFAULT_QUIET_START_HOUR",
     "EVENING_HOUR",
