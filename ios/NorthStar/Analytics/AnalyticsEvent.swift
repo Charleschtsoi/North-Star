@@ -230,6 +230,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case widgetDeeplinkMiss = "widget_deeplink_miss"
     /// In-app Daily rebound to a new local calendar day (NS-113).
     case dailyDayRollover = "daily_day_rollover"
+    /// Consecutive morning ignores toward auto-cooldown (NS-114); property `streak`.
+    case pushIgnoreStreak = "push_ignore_streak"
+    /// Auto-entered morning push cooldown after N ignores (NS-114).
+    case pushCooldownEntered = "push_cooldown_entered"
+    /// Exited morning push cooldown on meaningful return (NS-114).
+    case pushCooldownExited = "push_cooldown_exited"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -323,6 +329,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .eveningSnooze: return "晚間提醒稍後"
         case .eveningSkip: return "今晚略過"
         case .eveningReopenGlance: return "同夜再開今晚已收"
+        case .morningMicroIntentShown: return "顯示今日可做微意圖"
+        case .morningMicroIntentChosen: return "選擇今日可做微意圖"
+        case .morningMicroIntentSkipped: return "略過今日可做微意圖"
         case .sameDayReopenGlance: return "同日再開已收到一瞥"
         case .dailyFirstViewportImpression: return "每日首屏一句印象"
         case .dualPeekTap: return "點擊八字紫微雙句"
@@ -359,6 +368,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .widgetStaleWaiting: return "小組件等待今日內容"
         case .widgetDeeplinkMiss: return "小組件深連結未達每日"
         case .dailyDayRollover: return "每日日界刷新"
+        case .pushIgnoreStreak: return "晨間忽略連續次數"
+        case .pushCooldownEntered: return "進入晨間提醒休息"
+        case .pushCooldownExited: return "結束晨間提醒休息"
         }
     }
 }

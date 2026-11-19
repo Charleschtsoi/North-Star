@@ -106,6 +106,9 @@ class PushTarget:
     # NS-100 — local civil day (yyyy-MM-dd) when ritual was reported done.
     ritual_done_on: str | None = None
     ritual_done_signal: str | None = None
+    # NS-114 — auto-cooldown after consecutive morning ignores.
+    cooldown_active: bool = False
+    morning_ignore_streak: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -168,6 +171,14 @@ class PushDeviceRepository(Protocol):
         signal: str,
     ) -> PushTarget | None: ...
 
+    def set_cooldown(
+        self,
+        *,
+        user_id: UUID,
+        cooldown_active: bool,
+        morning_ignore_streak: int = 0,
+    ) -> PushTarget | None: ...
+
 
 class MemoryPushDeviceRepository:
     """In-memory device store for unit tests / AUTH_PERSIST_DB=false."""
@@ -222,6 +233,10 @@ class MemoryPushDeviceRepository:
             opt_out_reason=existing.opt_out_reason if existing else None,
             ritual_done_on=existing.ritual_done_on if existing else None,
             ritual_done_signal=existing.ritual_done_signal if existing else None,
+            cooldown_active=existing.cooldown_active if existing else False,
+            morning_ignore_streak=(
+                existing.morning_ignore_streak if existing else 0
+            ),
         )
         old_token = self._by_user.get(user_id)
         if old_token and old_token != apns_token:
@@ -346,6 +361,26 @@ class MemoryPushDeviceRepository:
         self._by_token[token] = updated
         return updated
 
+    def set_cooldown(
+        self,
+        *,
+        user_id: UUID,
+        cooldown_active: bool,
+        morning_ignore_streak: int = 0,
+    ) -> PushTarget | None:
+        """Set morning auto-cooldown state (NS-114). Keeps daily_push_enabled."""
+        token = self._by_user.get(user_id)
+        if not token:
+            return None
+        current = self._by_token[token]
+        updated = replace(
+            current,
+            cooldown_active=bool(cooldown_active),
+            morning_ignore_streak=max(0, int(morning_ignore_streak)),
+        )
+        self._by_token[token] = updated
+        return updated
+
 
 class ReadingLookup(Protocol):
     def get_reading(
@@ -417,6 +452,7 @@ def dispatch_timezone_pushes(
             quiet_end_hour=target.quiet_hours_end,
             morning_send_hour=target.morning_send_hour,
             ritual_done_on=target.ritual_done_on,
+            cooldown_active=target.cooldown_active,
         )
         # Hour filter: may_send_slot already checks per-user morning hour;
         # if caller passes a custom hour (NS-34 tests), also enforce it.

@@ -29,6 +29,9 @@ struct ProfileView: View {
     @State private var showPauseSheet = false
     @State private var pauseStatusLabel: String? = GuidancePauseSettings.statusLabelZh()
     @State private var isGuidancePaused = GuidancePauseSettings.isPaused
+    /// NS-114 — auto-cooldown after consecutive morning ignores.
+    @State private var isPushCooldown = PushCooldownSettings.isInCooldown
+    @State private var cooldownNotice: String?
     /// NS-86 — Settings recovery when OS notifications are denied.
     @State private var showSettingsRecovery = false
 
@@ -125,6 +128,36 @@ struct ProfileView: View {
                                 .accessibilityIdentifier("profile.dailyMorningReminders")
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
+                                }
+
+                                // NS-114 — cooldown ≠ OS denied; one-tap resume while permission stays granted.
+                                if isPushCooldown {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text(preferences.language == .en
+                                              ? PushCooldownSettings.profileStatusEn
+                                              : PushCooldownSettings.profileStatusZh)
+                                            .font(NorthStarType.caption(13))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.9))
+                                            .accessibilityIdentifier("profile.pushCooldownStatus")
+                                        Button {
+                                            Task { await resumePushCooldown(profile: profile) }
+                                        } label: {
+                                            Text(preferences.language == .en
+                                                  ? PushCooldownSettings.resumeCTAEn
+                                                  : PushCooldownSettings.resumeCTAZh)
+                                                .font(NorthStarType.body(15, weight: .medium))
+                                                .foregroundStyle(Color.northStarCinnabar)
+                                        }
+                                        .accessibilityIdentifier("profile.pushCooldownResume")
+                                    }
+                                    .padding(.vertical, 4)
+                                }
+
+                                if let cooldownNotice {
+                                    Text(cooldownNotice)
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                                        .accessibilityIdentifier("profile.pushCooldownNotice")
                                 }
 
                                 if remindersOn {
@@ -541,6 +574,8 @@ struct ProfileView: View {
             }
             .onAppear {
                 refreshPauseStatus()
+                // NS-114 — visiting Profile notifications/habits is a meaningful open.
+                noteProfileNotificationsVisit(profile: profile)
             }
             .task {
                 await entitlements.refresh()
@@ -552,6 +587,54 @@ struct ProfileView: View {
         _ = GuidancePauseSettings.consumeAutoExpiryIfNeeded()
         isGuidancePaused = GuidancePauseSettings.isPaused
         pauseStatusLabel = GuidancePauseSettings.statusLabelZh()
+        isPushCooldown = PushCooldownSettings.isInCooldown
+        if cooldownNotice == nil {
+            cooldownNotice = PushCooldownSettings.consumeCooldownNotice()
+        }
+    }
+
+    /// NS-114 — Profile notifications visit exits cooldown and resumes NS-87 clock once.
+    @MainActor
+    private func noteProfileNotificationsVisit(profile: LocalUserProfile?) {
+        let exited = PushCooldownSettings.noteMeaningfulOpen(reason: .profileNotifications)
+        isPushCooldown = PushCooldownSettings.isInCooldown
+        guard exited else { return }
+        AnalyticsService.shared.trackPushCooldownExited(reason: "profile_notifications")
+        guard let profile else { return }
+        Task {
+            await PushNotificationService.syncPushCooldown(
+                apiClient: environment.apiClient,
+                accessToken: environment.authSessionStore.bearerToken,
+                cooldownActive: false,
+                morningIgnoreStreak: 0,
+                signal: "profile_notifications"
+            )
+            if remindersOn {
+                await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+            }
+        }
+    }
+
+    @MainActor
+    private func resumePushCooldown(profile: LocalUserProfile) async {
+        let exited = PushCooldownSettings.noteMeaningfulOpen(reason: .resumeCTA)
+        isPushCooldown = PushCooldownSettings.isInCooldown
+        if exited {
+            AnalyticsService.shared.trackPushCooldownExited(reason: "resume_cta")
+        }
+        await PushNotificationService.syncPushCooldown(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken,
+            cooldownActive: false,
+            morningIgnoreStreak: 0,
+            signal: "resume_cta"
+        )
+        if remindersOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        statusMessage = preferences.language == .en
+            ? "Morning reminders resumed"
+            : "已恢復晨間提醒"
     }
 
     @MainActor
@@ -745,6 +828,19 @@ struct ProfileView: View {
             }
             let granted = await DailyReminderScheduler.requestAuthorization()
             if granted {
+                // NS-114 — master toggle interaction exits cooldown (permission stays granted path).
+                let exited = PushCooldownSettings.noteMeaningfulOpen(reason: .masterToggle)
+                isPushCooldown = PushCooldownSettings.isInCooldown
+                if exited {
+                    AnalyticsService.shared.trackPushCooldownExited(reason: "master_toggle")
+                    await PushNotificationService.syncPushCooldown(
+                        apiClient: environment.apiClient,
+                        accessToken: environment.authSessionStore.bearerToken,
+                        cooldownActive: false,
+                        morningIgnoreStreak: 0,
+                        signal: "master_toggle"
+                    )
+                }
                 DailyReminderScheduler.isEnabled = true
                 await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
                 await PushNotificationService.enableRemotePush(
