@@ -627,3 +627,10 @@
 - Branch: feat/NS-111 → merged to main
 - Files: ios/NorthStar/Models/EveningComplete.swift, Views/EveningCompleteGlanceView.swift, Views/EveningWindDownCard.swift, Views/DailyHomeView.swift, Services/PushCadenceSettings.swift, PushNotificationService.swift, DailyReminderScheduler.swift, NorthStarApp.swift, AnalyticsEvent/Service, EveningCompleteTests.swift, AnalyticsTests.swift, backend/tests/test_evening_complete_ns111.py, stories/*
 - Notes: 「今晚已收」 complete via save note or 「收起今晚」; same-night glance; evening notif open/snooze/skip; Pause + daily cap respected; analytics evening_complete|snooze|skip|reopen_glance. Synced NS-264–267. Linux smoke **8** green (+ NS-66 still green). Next → NS-112.
+
+
+## NS-114: Push — auto-cooldown after consecutive ignores (kind pause until return)
+- Completed: 2026-11-19T16:09:01Z
+- Branch: feat/NS-114 → merged to main (PR #116)
+- Files: PushCooldown.swift, DailyReminderScheduler, MorningPushSuppression, AnalyticsEvent/Service, NorthStarApp, DailyHomeView, ProfileView, PushNotificationService, APIClient, PushCooldownTests, push_cadence/dispatch/schemas/api, test_push_cooldown_ns114.py, stories sync/backlog
+- Notes: After N=3 consecutive morning ignores (dismiss or delivered+no open), auto `push_cooldown` cancels pending morning + skips remote morning; one calm notice; Profile 「晨間提醒：暫時休息中」 + 「恢復提醒」; exit on daily_open / Profile notifications / master toggle; resume NS-87 once (no backlog); precedence Pause→mute→quiet→already-done→cooldown; evening independent; analytics push_ignore_streak / push_cooldown_entered / push_cooldown_exited. Synced NS-270–271. **12** Linux smoke tests green. Next → NS-115.
