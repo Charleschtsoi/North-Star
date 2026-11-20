@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-19T16:09:01Z",
+  "synced_at": "2026-11-20T16:04:56Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB.",
   "stories": [
@@ -4085,7 +4085,21 @@
         "NS-66",
         "NS-114"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/NotificationCategory.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Views/NotificationSoftAskSheet.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/Models/EveningSoftEnable.swift",
+        "ios/NorthStarTests/NotificationCategoryTests.swift",
+        "ios/NorthStarTests/NotificationSoftAskTests.swift",
+        "ios/NorthStarTests/EveningWindDownTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_push_category_prefs_ns115.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P2",
@@ -8974,6 +8988,132 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/41c7161f12618135908dccfeb52cb0de",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-272",
+      "title": "\u5408\u76e4 \u2014 \u300c\u5169\u908a\u540c\u4e00\u6c23\u300d pair-symmetric weather composition (same metaphor \u00b7 no flipped roles)",
+      "description": "As someone in an accepted \u5408\u76e4 friendship, I want the relationship weather I see to match what my friend sees for the same pair \u2014 so we can talk about our \u76f8\u8655\u7bc0\u594f without arguing over opposite advice.",
+      "acceptance": [
+        "Accepted \u5408\u76e4 detail + \u300c\u4eca\u65e5\u76f8\u8655\u300d (NS-118) compose from a pair-keyed weather payload (friendship id + lens + calendar day key per NS-258 viewer-local day) \u2014 not from two independently randomized \u201cyou vs them\u201d templates",
+        "Both accounts in the same accepted friendship, same lens, same viewer-local calendar day, render the same primary weather metaphor + same primary agency sentence (\u7e41\u4e2d primary)",
+        "Banned: flipped-role templates that assign opposite states to self vs friend across devices; \u201cyou\u2019re X / they\u2019re not-X\u201d as the hero; friend-open receipts; waiting clocks",
+        "Optional secondary \u201c\u7d66\u4f60\u81ea\u5df1\u7684\u63d0\u9192\u201d line may be first-person and personal \u2014 but must not contradict or invert the shared pair weather",
+        "Lens switch (NS-91) regenerates a new shared pair composition (still symmetric), never a pass/fail fate %",
+        "Analytics: hepan_pair_weather_view, hepan_pair_weather_mismatch (client assert / canary when hashes diverge)",
+        "Automated test: two viewer fixtures for one friendship assert identical primary weather hash"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-36",
+        "NS-91",
+        "NS-118",
+        "NS-258",
+        "NS-40",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "AI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41d7161f126181ae82caed84dec105b9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-273",
+      "title": "\u5408\u76e4 \u2014 \u300c\u672a\u88dd\u5148\u770b\u61c2\u300d invite web land for non-installed invitees (calm preview \u00b7 then App Store)",
+      "description": "As someone who receives a \u5317\u8fb0 \u5408\u76e4 invite link but does not have the app yet, I want a calm mobile web preview that explains who invited me and what accept means \u2014 so I can decide to install with intent instead of bouncing from a blank App Store wall.",
+      "acceptance": [
+        "Invite URLs are HTTPS Universal Links (applinks:) that open NS-132 when the app is installed",
+        "When not installed, the same URL serves a mobile web land (\u7e41\u4e2d primary): inviter display name; \u53cb\u60c5-default relationship intent; \u300c\u63a5\u53d7\u5f8c\u6703\u600e\u6a23\u300d summary-scope bullets (mirror NS-132 / NS-119); App Store button; dismissible Not now",
+        "Web land never shows: raw birth date/time/place; fate % / soulmate labels; countdown guilt; \u201cthey\u2019re waiting\u201d; full \u547d\u76e4; contacts scrape prompts",
+        "After install from this path, first cold open restores invite token context and routes into NS-132 (deferred deep link / pasteboard fallback documented)",
+        "Expired / revoked tokens on web land use NS-259 calm terminal copy (ask for a new invite; no auto-revive; no account leak)",
+        "Analytics: hepan_invite_web_open, hepan_invite_web_store_tap, hepan_invite_web_dismiss, hepan_invite_deferred_resume",
+        "Page is lightweight, no infinite feed, no marketing carousel that outranks the invite explanation"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-132",
+        "NS-259",
+        "NS-119",
+        "NS-175"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "Infra",
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41d7161f12618136a9e4e4c43bc8bb2c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-274",
+      "title": "Explore \u2014 \u300c\u9019\u5c6c\u516b\u5b57\uff0f\u9019\u5c6c\u7d2b\u5fae\u300d system-lane chip (which core owns the term)",
+      "description": "As someone learning \u516b\u5b57 / \u7d2b\u5fae terms inside Explore, I want every finite explain card to show a calm \u300c\u9019\u5c6c\u516b\u5b57\u300d or \u300c\u9019\u5c6c\u7d2b\u5fae\u300d (or both when shared) lane chip \u2014 so I always know which core system the word belongs to, and dual-core curiosity stays oriented instead of mixed into one jargon fog.",
+      "acceptance": [
+        "Every finite explain card (NS-95 sheet, NS-205 lookup result, NS-191 doorway, path micro-page, NS-247 pair sides) shows a system-lane chip: \u9019\u5c6c\u516b\u5b57 | \u9019\u5c6c\u7d2b\u5fae | \u5169\u5957\u90fd\u6709 (only when CMS marks shared)",
+        "Chip is static metadata from glossary CMS (system: bazi | ziwei | both) \u2014 never LLM-guessed",
+        "Tapping the chip opens \u22641 short sentence of orientation (e.g. \u300c\u516b\u5b57\u770b\u6642\u9593\u7bc0\u594f \u00b7 \u7d2b\u5fae\u770b\u751f\u6d3b\u9818\u57df\u300d) \u2014 no auto-lesson, no paywall",
+        "If a curated NS-148 bridge exists for the term/theme, show optional secondary \u300c\u540c\u4e00\u4ef6\u4e8b \u00b7 \u5169\u7a2e\u8aaa\u6cd5\u300d \u2014 visually secondary; skippable; respects NS-177 budget when it opens a full bite",
+        "Distinct from NS-148 (full bridge lesson), NS-136 (onboarding dual-wow), NS-232 (fact vs \u8aaa\u6cd5 sections), NS-260 (natal presence), NS-246 (jargon density mode)",
+        "Works in both \u767d\u8a71\uff0f\u5b78\u7fd2 modes (NS-246); chip always visible even when jargon is collapsed",
+        "Analytics: explore_system_lane_shown / explore_system_lane_tap / explore_system_lane_bridge_open"
+      ],
+      "depends_on": [
+        "NS-47"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/41e7161f1261819fb8ffd853b3de5552",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-275",
+      "title": "Explore \u2014 \u300c\u4eca\u65e5\u70ba\u4f55\u63d0\u5230\u300d today-mention reason on Daily-sourced explains",
+      "description": "As someone who taps a Daily \u300c\u9019\u662f\u4ec0\u9ebc\u300d term chip into Explore, I want the explain card to open with one calm line \u300c\u4eca\u65e5\u6307\u5f15\u63d0\u5230\u5b83\uff0c\u56e0\u70ba\u2026\u300d grounded in today\u2019s chart fact \u2014 so literacy connects back to this morning\u2019s life guidance instead of feeling like a random encyclopedia page.",
+      "acceptance": [
+        "When explain opens from Daily chip / \u4eca\u65e5\u4e00\u8b58 / \u4eca\u65e5\u76e4\u8a9e with a known termId + today\u2019s guidance context, show one line: \u300c\u4eca\u65e5\u6307\u5f15\u63d0\u5230\u5b83\uff0c\u56e0\u70ba\u2026\u300d + \u226412 \u5b57 fact (\u7e41\u4e2d primary)",
+        "Reason text is templated from structured daily JSON (engine facts) \u2014 LLM may polish wording later but must not invent new chart claims",
+        "Line is omitted (not faked) when entry was not Daily-sourced (path lesson, typed lookup, chart tap) \u2014 those keep NS-204 / NS-260 / NS-69 contracts instead",
+        "Distinct from NS-102 (Daily-screen provenance expander), NS-204 (why this curriculum lesson was suggested), NS-191 (hub doorway), NS-260 (natal presence), NS-261 (pre-lookup noticing question)",
+        "Primary close remains NS-149 \u300c\u9019\u4e00\u9801\u5920\u4e86\u300d returning to Daily; reason line does not add a second scroll of related lessons",
+        "Ban fear copy (\u201c\u4e0d\u5b78\u6703\u6f0f\u904b\u201d); tone matches NS-40 / NS-176 for hard terms",
+        "Analytics: explore_today_reason_shown / explore_today_reason_dismiss_with_close"
+      ],
+      "depends_on": [
+        "NS-95",
+        "NS-64",
+        "NS-191"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Backend",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41e7161f1261812fa223c4ece252a9c3",
       "status": "not_started"
     }
   ]

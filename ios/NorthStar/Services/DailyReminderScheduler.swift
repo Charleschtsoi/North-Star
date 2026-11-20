@@ -26,7 +26,11 @@ enum DailyReminderScheduler {
         }
     }
 
-    /// Schedule the next morning (and optional evening) local notification.
+    /// Schedule morning and/or evening locals per NS-115 category prefs.
+    ///
+    /// Categories are independent: morning OFF still allows evening ON (and
+    /// vice versa). Quiet hours (NS-61), ritual clock (NS-87), Pause (NS-70),
+    /// already-done (NS-100), and cooldown (NS-114) still apply per category.
     ///
     /// When `hour` / `minute` are omitted, uses the user-chosen ritual clock
     /// from ``PushCadenceSettings`` (NS-87). Changing that preference and
@@ -42,7 +46,10 @@ enum DailyReminderScheduler {
             eveningNotificationID,
         ])
 
-        guard isEnabled else { return }
+        let morningOn = isEnabled
+        let eveningOn = PushCadenceSettings.eveningWindDownEnabled
+        guard morningOn || eveningOn else { return }
+
         // NS-61 short mute OR NS-70 intentional Pause — both suppress locals.
         if PushCadenceSettings.isMuted { return }
         if GuidancePauseSettings.isPaused { return }
@@ -57,62 +64,64 @@ enum DailyReminderScheduler {
             }
         }
 
-        let sendHour = hour ?? PushCadenceSettings.morningSendHour
-        let sendMinute = minute ?? PushCadenceSettings.morningSendMinute
-        // Defensive clamp — prefs setter already clamps; keep schedule safe.
-        let clamped = PushCadenceSettings.clampMorningMinutes(sendHour * 60 + sendMinute)
-        let fireHour = clamped.minutes / 60
-        let fireMinute = clamped.minutes % 60
-
         await MainActor.run {
             PushNotificationService.registerEthicalCategories()
             PushNotificationService.registerForRemoteNotifications()
         }
 
-        // NS-114 — cooldown skips morning only (evening independent).
-        let skipMorningForCooldown = PushCooldownSettings.shouldSkipMorningSend()
+        if morningOn {
+            let sendHour = hour ?? PushCadenceSettings.morningSendHour
+            let sendMinute = minute ?? PushCadenceSettings.morningSendMinute
+            // Defensive clamp — prefs setter already clamps; keep schedule safe.
+            let clamped = PushCadenceSettings.clampMorningMinutes(sendHour * 60 + sendMinute)
+            let fireHour = clamped.minutes / 60
+            let fireMinute = clamped.minutes % 60
 
-        // NS-100 — if ritual already done today, never re-queue today's morning;
-        // jump to tomorrow's morning while still allowing evening for today.
-        var nextFire = nextMorning(hour: fireHour, minute: fireMinute)
-        if MorningPushSuppression.isRitualDone(), dayKey(nextFire) == dayKey(.now) {
-            // Skip today's morning silently here; `cancelTodaysMorningIfRitualDone`
-            // owns the suppressed_already_done analytics when a pending existed.
-            if let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: nextFire) {
-                nextFire = tomorrow
+            // NS-114 — cooldown skips morning only (evening independent).
+            let skipMorningForCooldown = PushCooldownSettings.shouldSkipMorningSend()
+
+            // NS-100 — if ritual already done today, never re-queue today's morning;
+            // jump to tomorrow's morning while still allowing evening for today.
+            var nextFire = nextMorning(hour: fireHour, minute: fireMinute)
+            if MorningPushSuppression.isRitualDone(), dayKey(nextFire) == dayKey(.now) {
+                // Skip today's morning silently here; `cancelTodaysMorningIfRitualDone`
+                // owns the suppressed_already_done analytics when a pending existed.
+                if let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: nextFire) {
+                    nextFire = tomorrow
+                }
             }
-        }
-        if !skipMorningForCooldown, !PushCadenceSettings.inQuietHours(date: nextFire) {
-            // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
-            let payload = DailyGuidanceLibrary.morningPushPayload(
-                for: nextFire,
-                profile: profile,
-                record: true
-            )
-            let content = UNMutableNotificationContent()
-            content.title = payload.title
-            content.body = payload.body
-            content.sound = .default
-            content.categoryIdentifier = PushCadenceSettings.categoryId
-            content.userInfo = payload.userInfo
-
-            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-            let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
-            try? await center.add(request)
-
-            await MainActor.run {
-                AnalyticsService.shared.trackPushScheduledAt(
-                    hour: fireHour,
-                    minute: fireMinute,
-                    dayKey: dayKey(nextFire),
-                    slot: "morning"
+            if !skipMorningForCooldown, !PushCadenceSettings.inQuietHours(date: nextFire) {
+                // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
+                let payload = DailyGuidanceLibrary.morningPushPayload(
+                    for: nextFire,
+                    profile: profile,
+                    record: true
                 )
+                let content = UNMutableNotificationContent()
+                content.title = payload.title
+                content.body = payload.body
+                content.sound = .default
+                content.categoryIdentifier = PushCadenceSettings.categoryId
+                content.userInfo = payload.userInfo
+
+                let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+                let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
+                try? await center.add(request)
+
+                await MainActor.run {
+                    AnalyticsService.shared.trackPushScheduledAt(
+                        hour: fireHour,
+                        minute: fireMinute,
+                        dayKey: dayKey(nextFire),
+                        slot: "morning"
+                    )
+                }
             }
         }
 
-        // Evening is independent of morning suppress (NS-100) / cooldown (NS-114).
-        if PushCadenceSettings.eveningWindDownEnabled {
+        // Evening is independent of morning category / suppress (NS-100) / cooldown (NS-114).
+        if eveningOn {
             let eveningAnchor = Calendar.current.startOfDay(for: .now)
             await scheduleEveningWindDown(profile: profile, relativeTo: eveningAnchor)
         }
@@ -259,13 +268,22 @@ enum DailyReminderScheduler {
     /// Call on app foreground so the pending body tracks 流日.
     ///
     /// Also re-applies the current timezone + ritual clock (NS-87) without
-    /// requiring an app reinstall.
+    /// requiring an app reinstall. NS-115: refresh when either category is on.
     static func refreshIfNeeded(profile: LocalUserProfile) async {
-        guard isEnabled else { return }
+        guard isEnabled || PushCadenceSettings.eveningWindDownEnabled else { return }
         // NS-100 — if ritual already done today, cancel today's morning only
         // before a full refresh would re-schedule it.
         let cancelled = await cancelTodaysMorningIfRitualDone(profile: profile)
-        if cancelled { return }
+        if cancelled {
+            // Morning path handled; still re-queue evening if that category is on.
+            if PushCadenceSettings.eveningWindDownEnabled,
+               !PushCadenceSettings.isMuted,
+               !GuidancePauseSettings.isPaused {
+                let eveningAnchor = Calendar.current.startOfDay(for: .now)
+                await scheduleEveningWindDown(profile: profile, relativeTo: eveningAnchor)
+            }
+            return
+        }
         await scheduleMorningReminder(profile: profile)
     }
 
@@ -394,12 +412,23 @@ enum DailyReminderScheduler {
         return f.string(from: date)
     }
 
-    static func disable() {
+    /// Disable morning category only (NS-115) — keeps evening pending / prefs.
+    static func disableMorningCategory() {
         isEnabled = false
-        UNUserNotificationCenter.current()
-            .removePendingNotificationRequests(withIdentifiers: [
-                notificationID,
-                eveningNotificationID,
-            ])
+        NotificationCategory.morningDaily.cancelPendingLocals()
+    }
+
+    /// Legacy alias — morning category OFF without touching evening (NS-115).
+    ///
+    /// Prefer ``disableMorningCategory()`` at new call sites. Does **not**
+    /// revoke OS notification permission or clear evening wind-down.
+    static func disable() {
+        disableMorningCategory()
+    }
+
+    /// Disable evening category only — keeps morning pending / prefs.
+    static func disableEveningCategory() {
+        PushCadenceSettings.eveningWindDownEnabled = false
+        NotificationCategory.eveningWindDown.cancelPendingLocals()
     }
 }

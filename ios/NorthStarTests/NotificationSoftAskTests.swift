@@ -152,14 +152,18 @@ final class NotificationSoftAskTests: XCTestCase {
 
     func testSoftAskCopyBilingualAndCalm() {
         let zh = NotificationSoftAskCopy.resolve(language: .zhHant)
-        XCTAssertEqual(zh.primaryCTA, "開啟晨間提醒")
+        XCTAssertEqual(zh.primaryCTA, "開啟晨間指引")
         XCTAssertEqual(zh.secondaryCTA, "稍後")
         XCTAssertFalse(zh.secondaryCTA.contains("拒絕"))
-        XCTAssertTrue(zh.promise.contains("一句") || zh.promise.contains("靜音"))
+        // NS-115 — promise names morning category only; evening never required for Allow.
+        XCTAssertTrue(zh.promise.contains("晨間指引"))
+        XCTAssertFalse(zh.promise.contains("晚間必開"))
+        XCTAssertEqual(zh.promise, NotificationCategorySoftAskPromise.morningOnlyZh)
 
         let en = NotificationSoftAskCopy.resolve(language: .en)
-        XCTAssertEqual(en.primaryCTA, "Enable morning reminder")
+        XCTAssertEqual(en.primaryCTA, "Enable morning guidance")
         XCTAssertEqual(en.secondaryCTA, "Later")
+        XCTAssertEqual(en.promise, NotificationCategorySoftAskPromise.morningOnlyEn)
 
         for fragment in NotificationPermissionCoordinator.bannedCopyFragments {
             XCTAssertFalse(zh.title.contains(fragment))
@@ -167,6 +171,11 @@ final class NotificationSoftAskTests: XCTestCase {
             XCTAssertFalse(zh.promise.contains(fragment))
             XCTAssertFalse(en.title.contains(fragment))
             XCTAssertFalse(en.subtitle.contains(fragment))
+        }
+        for fragment in NotificationCategorySoftAskPromise.bannedEveningBundleFragments {
+            XCTAssertFalse(zh.promise.localizedCaseInsensitiveContains(fragment))
+            XCTAssertFalse(zh.subtitle.localizedCaseInsensitiveContains(fragment))
+            XCTAssertFalse(en.promise.localizedCaseInsensitiveContains(fragment))
         }
     }
 

@@ -236,6 +236,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushCooldownEntered = "push_cooldown_entered"
     /// Exited morning push cooldown on meaningful return (NS-114).
     case pushCooldownExited = "push_cooldown_exited"
+    /// Purpose-driven category toggle in 我的 prefs (NS-115); props `category`, `state`.
+    case pushCategoryToggled = "push_category_toggled"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -371,6 +373,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushIgnoreStreak: return "晨間忽略連續次數"
         case .pushCooldownEntered: return "進入晨間提醒休息"
         case .pushCooldownExited: return "結束晨間提醒休息"
+        case .pushCategoryToggled: return "切換推播類別"
         }
     }
 }

@@ -1,3 +1,24 @@
+## 2026-11-20T16:10Z — Daily sync (NS-115 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-115](https://app.notion.com/p/3cd7161f12618154bb5bddfe5f9f9a4d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-115 page last edited:** 2026-08-31T16:06:54.994Z (unchanged)
+- **NS-115 AC vs backlog:** identical — no AC text updates required
+  - Prefs list 「晨間指引」 + 「晚間收束」 as separate toggles with benefit copy
+  - Category OFF cancels that category only (no OS revoke / other category)
+  - Quiet hours / ritual clock / Pause / already-done / cooldown still apply
+  - Soft-ask promises morning category only; evening never required for Allow
+  - No marketing/「升級」 category; no Settings unread red-dot FOMO
+  - Analytics: `push_category_toggled` (category, on|off) correlate with `push_opt_out`
+  - QA: VoiceOver / bilingual / Reduce Motion / ink-wash prefs
+- **Dependencies:** NS-61 ✅, NS-37 ✅, NS-86 ✅, NS-87 ✅, NS-34 ✅, NS-97 ✅, NS-66 ✅, NS-114 ✅
+- **New stories in Notion not in backlog:** **NS-272**, **NS-273**, **NS-274**, **NS-275** appended
+- **Current story:** NS-115
+- **Notion status:** NS-115 → In progress
+- **Inferred files:** NotificationCategory; ProfileView / DailyReminderScheduler / SoftAsk; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-18T16:05Z — Daily sync (NS-113 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-113](https://app.notion.com/p/3cc7161f1261815db340e27b4d08f017) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

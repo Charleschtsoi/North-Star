@@ -140,6 +140,11 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("push_ignore_streak"))
         XCTAssertTrue(all.contains("push_cooldown_entered"))
         XCTAssertTrue(all.contains("push_cooldown_exited"))
+        // NS-115 — category toggles outside coreFunnel; correlate with push_opt_out.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushCategoryToggled))
+        XCTAssertEqual(AnalyticsEvent.pushCategoryToggled.rawValue, "push_category_toggled")
+        XCTAssertTrue(all.contains("push_category_toggled"))
+        XCTAssertTrue(all.contains("push_opt_out"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

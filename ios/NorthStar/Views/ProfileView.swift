@@ -111,26 +111,41 @@ struct ProfileView: View {
                                 .accessibilityLabel("開啟定盤輔助，比對相鄰時辰")
                             }
 
-                            section("習慣") {
+                            section("通知") {
+                                // NS-115 — purpose-driven categories (not a vague single dump).
+                                // No marketing / 「升級」 category; no unread red-dot FOMO badge.
                                 Toggle(isOn: $remindersOn) {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text("每日早上提醒")
+                                        Text(NotificationCategory.morningDaily.title(
+                                            language: preferences.language
+                                        ))
                                             .font(NorthStarType.body(16, weight: .medium))
                                             .foregroundStyle(Color.northStarParchment)
-                                        Text(preferences.language == .en
-                                              ? "Local + personalized · \(PushCadenceSettings.morningWindowLabelZh)"
-                                              : "早上 \(PushCadenceSettings.morningWindowLabelZh) · 本地提醒 + 個人化推播")
+                                        Text(NotificationCategory.morningDaily.benefit(
+                                            language: preferences.language
+                                        ))
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                            .fixedSize(horizontal: false, vertical: true)
                                     }
                                 }
                                 .tint(Color.northStarCinnabar)
                                 .accessibilityIdentifier("profile.dailyMorningReminders")
+                                .accessibilityLabel(
+                                    NotificationCategory.morningDaily.title(
+                                        language: preferences.language
+                                    )
+                                )
+                                .accessibilityHint(
+                                    NotificationCategory.morningDaily.benefit(
+                                        language: preferences.language
+                                    )
+                                )
                                 .onChange(of: remindersOn) { _, on in
                                     Task { await updateReminders(on, profile: profile) }
                                 }
 
-                                // NS-114 — cooldown ≠ OS denied; one-tap resume while permission stays granted.
+                                // NS-114 — cooldown shows on morning category row (≠ OS denied).
                                 if isPushCooldown {
                                     VStack(alignment: .leading, spacing: 8) {
                                         Text(preferences.language == .en
@@ -223,20 +238,34 @@ struct ProfileView: View {
                                         : "已關閉早晨先看每日（保留上次分頁）"
                                 }
 
-                                // NS-61 / NS-66 — evening wind-down opt-in (default OFF)
+                                // NS-115 / NS-66 / NS-97 — evening category independent of morning.
                                 Toggle(isOn: $eveningWindDownOn) {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text("晚間收心")
+                                        Text(NotificationCategory.eveningWindDown.title(
+                                            language: preferences.language
+                                        ))
                                             .font(NorthStarType.body(16, weight: .medium))
                                             .foregroundStyle(Color.northStarParchment)
-                                        Text("預設關閉 · 開啟後每日最多兩則；含晚間反思卡")
+                                        Text(NotificationCategory.eveningWindDown.benefit(
+                                            language: preferences.language
+                                        ))
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                            .fixedSize(horizontal: false, vertical: true)
                                     }
                                 }
                                 .tint(Color.northStarCinnabar)
-                                .disabled(!remindersOn)
                                 .accessibilityIdentifier("profile.eveningWindDown")
+                                .accessibilityLabel(
+                                    NotificationCategory.eveningWindDown.title(
+                                        language: preferences.language
+                                    )
+                                )
+                                .accessibilityHint(
+                                    NotificationCategory.eveningWindDown.benefit(
+                                        language: preferences.language
+                                    )
+                                )
                                 .onChange(of: eveningWindDownOn) { _, on in
                                     Task { await updateEveningWindDown(on, profile: profile) }
                                 }
@@ -609,7 +638,7 @@ struct ProfileView: View {
                 morningIgnoreStreak: 0,
                 signal: "profile_notifications"
             )
-            if remindersOn {
+            if remindersOn || eveningWindDownOn {
                 await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
             }
         }
@@ -629,7 +658,7 @@ struct ProfileView: View {
             morningIgnoreStreak: 0,
             signal: "resume_cta"
         )
-        if remindersOn {
+        if remindersOn || eveningWindDownOn {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         statusMessage = preferences.language == .en
@@ -697,7 +726,7 @@ struct ProfileView: View {
             apiClient: environment.apiClient,
             accessToken: environment.authSessionStore.bearerToken
         )
-        if remindersOn {
+        if remindersOn || eveningWindDownOn {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         republishWidget(profile: profile)
@@ -828,7 +857,7 @@ struct ProfileView: View {
             }
             let granted = await DailyReminderScheduler.requestAuthorization()
             if granted {
-                // NS-114 — master toggle interaction exits cooldown (permission stays granted path).
+                // NS-114 — morning category toggle interaction exits cooldown (permission stays).
                 let exited = PushCooldownSettings.noteMeaningfulOpen(reason: .masterToggle)
                 isPushCooldown = PushCooldownSettings.isInCooldown
                 if exited {
@@ -848,10 +877,16 @@ struct ProfileView: View {
                     accessToken: environment.authSessionStore.bearerToken
                 )
                 AnalyticsService.shared.trackPushOptIn(granted: true)
-                statusMessage = "已開啟每日 \(PushCadenceSettings.morningWindowLabelZh) 提醒"
+                AnalyticsService.shared.trackPushCategoryToggled(
+                    category: .morningDaily,
+                    enabled: true
+                )
+                statusMessage = preferences.language == .en
+                    ? "Morning guidance on · \(PushCadenceSettings.morningWindowLabelZh)"
+                    : "已開啟晨間指引 · \(PushCadenceSettings.morningWindowLabelZh)"
             } else {
                 remindersOn = false
-                DailyReminderScheduler.disable()
+                DailyReminderScheduler.disableMorningCategory()
                 // Fresh denial from this intentional request — offer Settings once.
                 let after = await NotificationPermissionCoordinator.currentAuthorizationStatus()
                 if after == .denied {
@@ -861,36 +896,58 @@ struct ProfileView: View {
                 }
             }
         } else {
-            DailyReminderScheduler.disable()
-            eveningWindDownOn = false
-            PushCadenceSettings.eveningWindDownEnabled = false
+            // NS-115 — morning OFF cancels morning locals / skips morning remote;
+            // does NOT revoke OS permission or turn off evening category.
+            DailyReminderScheduler.disableMorningCategory()
             await PushNotificationService.disableRemotePush(
                 apiClient: environment.apiClient,
                 accessToken: environment.authSessionStore.bearerToken,
-                reason: "profile_toggle"
+                reason: "category_morning_off"
             )
-            statusMessage = "已關閉提醒"
+            AnalyticsService.shared.trackPushCategoryToggled(
+                category: .morningDaily,
+                enabled: false
+            )
+            // Reschedule evening-only if that category remains on.
+            if eveningWindDownOn {
+                await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+            }
+            statusMessage = preferences.language == .en
+                ? "Morning guidance off — evening unchanged"
+                : "已關閉晨間指引 · 晚間收束不變"
         }
     }
 
     @MainActor
     private func updateEveningWindDown(_ on: Bool, profile: LocalUserProfile) async {
         PushCadenceSettings.eveningWindDownEnabled = on
+        if !on {
+            NotificationCategory.eveningWindDown.cancelPendingLocals()
+        }
         await PushNotificationService.syncCadencePreferences(
             apiClient: environment.apiClient,
             accessToken: environment.authSessionStore.bearerToken
         )
-        if remindersOn {
-            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
-        }
-        statusMessage = on ? "已開啟晚間收心（每日最多兩則）" : "已關閉晚間收心"
+        AnalyticsService.shared.trackPushCategoryToggled(
+            category: .eveningWindDown,
+            enabled: on
+        )
+        // NS-115 — evening toggle reschedules regardless of morning category.
+        await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        statusMessage = on
+            ? (preferences.language == .en
+                ? "Evening wind-down on"
+                : "已開啟晚間收束")
+            : (preferences.language == .en
+                ? "Evening wind-down off — morning unchanged"
+                : "已關閉晚間收束 · 晨間指引不變")
     }
 
     @MainActor
     private func updateEveningHour(_ hour: Int, profile: LocalUserProfile) async {
         PushCadenceSettings.eveningHour = hour
         eveningHour = PushCadenceSettings.eveningHour
-        if remindersOn, eveningWindDownOn {
+        if eveningWindDownOn {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         statusMessage = "晚間提醒設為 \(PushCadenceSettings.eveningWindowLabelZh)"
@@ -920,7 +977,7 @@ struct ProfileView: View {
             apiClient: environment.apiClient,
             accessToken: environment.authSessionStore.bearerToken
         )
-        if remindersOn {
+        if remindersOn || eveningWindDownOn {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         statusMessage = preferences.language == .en

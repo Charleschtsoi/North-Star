@@ -544,13 +544,19 @@ struct DailyHomeView: View {
         let hour = eveningSoftHour
         EveningSoftEnable.accept(eveningHour: hour)
         AnalyticsService.shared.trackEveningSoftEnableAccept(eveningHour: hour)
+        // NS-115 — soft-enable flips evening category ON once (still user-reversible).
+        AnalyticsService.shared.trackPushCategoryToggled(
+            category: .eveningWindDown,
+            enabled: true
+        )
         showEveningSoftEnable = false
         // Sync cadence prefs only — never request OS authorization here (NS-86/NS-61).
         await PushNotificationService.syncCadencePreferences(
             apiClient: environment.apiClient,
             accessToken: environment.authSessionStore.bearerToken
         )
-        if let profile, DailyReminderScheduler.isEnabled {
+        // Schedule evening even when morning category is off (NS-115 independence).
+        if let profile {
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
         }
         // NS-104 — after evening soft settles, maybe offer 合盤 soft invite.

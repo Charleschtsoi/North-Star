@@ -53,12 +53,17 @@ def test_north_star_app_does_not_request_auth_on_launch():
 def test_soft_ask_sheet_copy_and_ctas():
     sheet = _read("ios/NorthStar/Views/NotificationSoftAskSheet.swift")
     assert "struct NotificationSoftAskSheet" in sheet
-    assert "開啟晨間提醒" in sheet
+    # NS-115 — CTA / promise name morning category 「晨間指引」 (still morning-only Allow).
+    assert "開啟晨間指引" in sheet or "開啟晨間提醒" in sheet
+    assert "晨間指引" in sheet
     assert "稍後" in sheet
     assert "Later" in sheet
     assert "softAsk.mock" in sheet
     assert "accessibilityReduceMotion" in sheet or "reduceMotion" in sheet
     assert "拒絕" not in sheet.split("secondaryCTA")[1][:200] if "secondaryCTA" in sheet else True
+    # Evening never bundled as required for Allow.
+    assert "晚間必開" not in sheet
+    assert "must enable evening" not in sheet.lower()
 
 
 def test_banned_fomo_streak_paywall_fragments():

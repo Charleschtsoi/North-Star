@@ -46,11 +46,13 @@ final class EveningWindDownTests: XCTestCase {
             contentsOf: root.appendingPathComponent("NorthStar/Views/ProfileView.swift"),
             encoding: .utf8
         )
-        XCTAssertTrue(profile.contains("晚間收心"))
+        // NS-115 — Profile category label is 「晚間收束」 (benefit copy); card may still say 收心.
+        XCTAssertTrue(profile.contains("晚間收束") || profile.contains("NotificationCategory.eveningWindDown"))
         XCTAssertTrue(profile.contains("profile.eveningWindDown"))
         XCTAssertTrue(profile.contains("profile.eveningWindow"))
         XCTAssertTrue(profile.contains("EveningWindDownLibrary.allowedEveningHours"))
-        XCTAssertTrue(profile.contains("預設關閉"))
+        // Evening is independent of morning — no disabled(!remindersOn) coupling.
+        XCTAssertFalse(profile.contains("disabled(!remindersOn)"))
     }
 
     // MARK: - AC: Evening card — question + dual sentence
