@@ -146,9 +146,9 @@ enum EveningSoftEnable {
         }
     }
 
-    /// Accept → enable NS-66 toggle; permanently complete soft-enable path.
+    /// Accept → enable NS-66 / NS-115 evening category; permanently complete soft-enable path.
     ///
-    /// Does **not** request OS notification permission.
+    /// Does **not** request OS notification permission. Evening stays user-reversible.
     static func accept(
         eveningHour: Int = PushCadenceSettings.eveningHour,
         defaults: UserDefaults = .standard

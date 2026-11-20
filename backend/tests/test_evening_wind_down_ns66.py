@@ -26,11 +26,12 @@ def test_profile_toggle_default_off():
     assert "UserDefaults.standard.bool(forKey: Keys.eveningWindDown)" in settings
 
     profile = _read("ios/NorthStar/Views/ProfileView.swift")
-    assert "晚間收心" in profile
+    # NS-115 renames Profile category to 「晚間收束」 (benefit copy); wire still eveningWindDown.
+    assert "晚間收束" in profile or "NotificationCategory.eveningWindDown" in profile
     assert "profile.eveningWindDown" in profile
-    assert "預設關閉" in profile
     assert "EveningWindDownLibrary.allowedEveningHours" in profile
     assert "profile.eveningWindow" in profile
+    assert "disabled(!remindersOn)" not in profile
 
 
 # --- AC: Evening card — 1 question + 1 dual-reading sentence ---

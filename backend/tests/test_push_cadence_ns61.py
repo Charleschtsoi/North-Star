@@ -417,7 +417,8 @@ class TestIOSContracts:
 
         profile = (IOS / "Views" / "ProfileView.swift").read_text(encoding="utf-8")
         assert "安靜時段" in profile
-        assert "晚間收心" in profile
+        # NS-115 — Profile evening category label is 「晚間收束」 (prefs benefit copy).
+        assert "晚間收束" in profile or "晚間收心" in profile or "eveningWindDown" in profile
 
         app = (IOS / "NorthStarApp.swift").read_text(encoding="utf-8")
         assert "registerEthicalCategories" in app

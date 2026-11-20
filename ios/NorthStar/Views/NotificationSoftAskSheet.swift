@@ -115,12 +115,13 @@ struct NotificationSoftAskSheet: View {
 enum NotificationSoftAskCopy {
     static let titleZh = "晨間一句，剛好就好"
     static let titleEn = "One calm morning line"
-    static let subtitleZh = "看過今日指引後，可選擇開啟提醒。每天最多一句，安靜時段不會打擾。"
-    static let subtitleEn = "After today's guidance, you can turn on a morning reminder. One line a day — quiet hours stay quiet."
-    static let promiseZh = "一句就好 · 可隨時靜音 · 絕不催促"
-    static let promiseEn = "One line · easy mute · never nagging"
-    static let primaryCTAZh = "開啟晨間提醒"
-    static let primaryCTAEn = "Enable morning reminder"
+    static let subtitleZh = "看過今日指引後，可選擇開啟「晨間指引」。每天最多一句，安靜時段不會打擾。"
+    static let subtitleEn = "After today's guidance, you can turn on Morning guidance. One line a day — quiet hours stay quiet."
+    /// NS-115 — soft-ask promises the morning category only; evening never required for Allow.
+    static let promiseZh = NotificationCategorySoftAskPromise.morningOnlyZh
+    static let promiseEn = NotificationCategorySoftAskPromise.morningOnlyEn
+    static let primaryCTAZh = "開啟晨間指引"
+    static let primaryCTAEn = "Enable morning guidance"
     static let secondaryCTAZh = "稍後"
     static let secondaryCTAEn = "Later"
     static let nowLabelZh = "現在"

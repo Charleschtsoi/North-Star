@@ -158,6 +158,14 @@ final class AnalyticsService {
         track(.pushOptOut, props)
     }
 
+    /// NS-115 — purpose-driven category toggle; correlate with `push_opt_out`.
+    func trackPushCategoryToggled(category: NotificationCategory, enabled: Bool) {
+        track(.pushCategoryToggled, [
+            "category": category.analyticsKey,
+            "state": enabled ? "on" : "off",
+        ])
+    }
+
     /// NS-62 — Home / Lock Screen widget tap deep-links into Daily.
     func trackWidgetTap(family: String? = nil, isStale: Bool = false) {
         var props: [String: String] = [
