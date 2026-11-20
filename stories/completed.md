@@ -629,6 +629,12 @@
 - Notes: 「今晚已收」 complete via save note or 「收起今晚」; same-night glance; evening notif open/snooze/skip; Pause + daily cap respected; analytics evening_complete|snooze|skip|reopen_glance. Synced NS-264–267. Linux smoke **8** green (+ NS-66 still green). Next → NS-112.
 
 
+## NS-115: Push — purpose-driven category prefs (晨間 / 晚間) with benefit copy
+- Completed: 2026-11-20T16:08:30Z
+- Branch: feat/NS-115 → merged to main (PR #117)
+- Files: NotificationCategory.swift, ProfileView.swift, DailyReminderScheduler.swift, NotificationSoftAskSheet.swift, DailyHomeView.swift, AnalyticsEvent/Service, EveningSoftEnable.swift, NotificationCategoryTests.swift, NotificationSoftAskTests/EveningWindDownTests/AnalyticsTests updates, test_push_category_prefs_ns115.py, stories sync/backlog
+- Notes: Profile 「通知」 lists 「晨間指引」 + 「晚間收束」 with benefit copy; categories independent (morning OFF keeps evening); soft-ask morning-only promise; analytics push_category_toggled; synced NS-272–275. **8** Linux smoke tests green (+ related NS-61/66/86/97/114). Next → NS-116.
+
 ## NS-114: Push — auto-cooldown after consecutive ignores (kind pause until return)
 - Completed: 2026-11-19T16:09:01Z
 - Branch: feat/NS-114 → merged to main (PR #116)
