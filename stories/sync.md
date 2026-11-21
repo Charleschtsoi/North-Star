@@ -1,3 +1,24 @@
+## 2026-11-21T16:04Z — Daily sync (NS-116 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-116](https://app.notion.com/p/3ce7161f1261812eb800f15201143c6a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-116 page last edited:** 2026-09-01T16:06:02.051Z (unchanged)
+- **NS-116 AC vs backlog:** identical — no AC text updates required
+  - Cold open / morning land: no StoreKit / soft-paywall before lead readable
+  - Mid-scroll of 「今日一句」 / dual peek / 何以如此 / scores / 宜忌: no interrupting paywall
+  - Free lead + ≥1 focus domain + 宜忌 agency list readable on free tier
+  - Soft-ask only after 「今日已讀」 or Premium-labeled depth tap; never timed pop
+  - Copy ban: no 「今日運勢將過期」, no blur-as-fear on lead, no medical/financial guarantees
+  - Analytics: `daily_paywall_blocked_mid_ritual` (0 happy path), `daily_soft_upsell_after_complete`, `daily_soft_upsell_dismiss`
+  - Snapshot / UI tests: free Premium=false path to 「今日已讀」 with no modal
+- **Dependencies:** NS-42 ✅, NS-32 ✅, NS-74 ✅, NS-99 ✅, NS-78 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** none (NS-272–275 already synced 2026-11-20)
+- **Current story:** NS-116
+- **Notion status:** NS-116 → In progress
+- **Inferred files:** DailyRitualPaywallPolicy; DailyRitualSoftUpsellBanner; DailyHomeView / DailyWeatherScoreStrip; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-20T16:10Z — Daily sync (NS-115 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-115](https://app.notion.com/p/3cd7161f12618154bb5bddfe5f9f9a4d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

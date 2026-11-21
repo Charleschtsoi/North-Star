@@ -845,6 +845,38 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-116 — paywall presenter blocked mid free morning ritual (happy path → 0).
+    func trackDailyPaywallBlockedMidRitual(
+        reason: String,
+        phase: String,
+        intent: String,
+        surface: String = "daily"
+    ) {
+        track(.dailyPaywallBlockedMidRitual, [
+            "reason": reason,
+            "phase": phase,
+            "intent": intent,
+            "surface": surface,
+        ])
+    }
+
+    /// NS-116 — optional soft upsell after 「今日已讀」.
+    func trackDailySoftUpsellAfterComplete(dayKey: String) {
+        track(.dailySoftUpsellAfterComplete, [
+            "day_key": dayKey,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-116 — soft upsell dismissed (「維持免費」).
+    func trackDailySoftUpsellDismiss(dayKey: String) {
+        track(.dailySoftUpsellDismiss, [
+            "day_key": dayKey,
+            "surface": "daily",
+            "action": "dismiss",
+        ])
+    }
+
     /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
     func trackSameDayReopenGlance(expanded: Bool) {
         track(.sameDayReopenGlance, [

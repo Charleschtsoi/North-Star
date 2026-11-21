@@ -145,6 +145,25 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.pushCategoryToggled.rawValue, "push_category_toggled")
         XCTAssertTrue(all.contains("push_category_toggled"))
         XCTAssertTrue(all.contains("push_opt_out"))
+        // NS-116 — ritual paywall gate / soft upsell outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyPaywallBlockedMidRitual))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailySoftUpsellAfterComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailySoftUpsellDismiss))
+        XCTAssertEqual(
+            AnalyticsEvent.dailyPaywallBlockedMidRitual.rawValue,
+            "daily_paywall_blocked_mid_ritual"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.dailySoftUpsellAfterComplete.rawValue,
+            "daily_soft_upsell_after_complete"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.dailySoftUpsellDismiss.rawValue,
+            "daily_soft_upsell_dismiss"
+        )
+        XCTAssertTrue(all.contains("daily_paywall_blocked_mid_ritual"))
+        XCTAssertTrue(all.contains("daily_soft_upsell_after_complete"))
+        XCTAssertTrue(all.contains("daily_soft_upsell_dismiss"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

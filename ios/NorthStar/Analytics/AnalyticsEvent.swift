@@ -238,6 +238,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushCooldownExited = "push_cooldown_exited"
     /// Purpose-driven category toggle in 我的 prefs (NS-115); props `category`, `state`.
     case pushCategoryToggled = "push_category_toggled"
+    /// Soft paywall blocked mid free morning ritual (NS-116); assert 0 on happy path.
+    case dailyPaywallBlockedMidRitual = "daily_paywall_blocked_mid_ritual"
+    /// Optional soft upsell shown after 「今日已讀」 (NS-116).
+    case dailySoftUpsellAfterComplete = "daily_soft_upsell_after_complete"
+    /// Soft upsell dismissed / 「維持免費」 (NS-116).
+    case dailySoftUpsellDismiss = "daily_soft_upsell_dismiss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -374,6 +380,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushCooldownEntered: return "進入晨間提醒休息"
         case .pushCooldownExited: return "結束晨間提醒休息"
         case .pushCategoryToggled: return "切換推播類別"
+        case .dailyPaywallBlockedMidRitual: return "阻擋晨間儀式中付費牆"
+        case .dailySoftUpsellAfterComplete: return "今日已讀後軟升級"
+        case .dailySoftUpsellDismiss: return "關閉今日軟升級"
         }
     }
 }

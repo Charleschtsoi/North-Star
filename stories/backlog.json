@@ -4131,7 +4131,17 @@
         "NS-78",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyRitualPaywallPolicy.swift",
+        "ios/NorthStar/Views/DailyRitualSoftUpsellBanner.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/DailyWeatherScoreStrip.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyRitualPaywallTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_ritual_paywall_ns116.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4140,7 +4150,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3ce7161f1261812eb800f15201143c6a",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-117",

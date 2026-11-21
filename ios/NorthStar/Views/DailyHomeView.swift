@@ -52,6 +52,11 @@ struct DailyHomeView: View {
     @State private var dailyAppearAt: Date?
     /// NS-112 — 「今日可做」 outcome for the local day (pending / chosen / skipped).
     @State private var microIntentOutcome = MorningMicroIntentStore.outcome()
+    /// NS-116 — optional post-「今日已讀」 soft upsell banner (never mid-ritual modal).
+    @State private var showRitualSoftUpsell = false
+    /// NS-116 — SoftPaywall only after complete soft-ask CTA or Premium depth tap.
+    @State private var showRitualPaywall = false
+    @State private var ritualPaywallHighlight: PremiumFeature = .fullTimelines
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
@@ -304,6 +309,11 @@ struct DailyHomeView: View {
                         routeTermExplainToExplore(item.explain)
                     }
                 )
+            }
+            // NS-116 — SoftPaywall only via after-complete soft ask or Premium depth tap.
+            .sheet(isPresented: $showRitualPaywall) {
+                SoftPaywallView(highlight: ritualPaywallHighlight)
+                    .environmentObject(environment.entitlementStore)
             }
         }
     }
@@ -675,6 +685,9 @@ struct DailyHomeView: View {
         firstViewportImpressionFired = false
         eveningExpandedFromGlance = false
         eveningGlanceAnalyticsFired = false
+        // NS-116 — never carry yesterday’s soft upsell / paywall into a new day.
+        showRitualSoftUpsell = false
+        showRitualPaywall = false
         dailyAppearAt = Date()
         MorningRitualStore.markSessionStarted()
         applySameDayReopenRouting()
@@ -813,7 +826,20 @@ struct DailyHomeView: View {
         // NS-78 — done banner / scroll-path complete (lead owns unread CTA).
         morningRitualCompleteSection(guidance)
             .padding(.top, 36)
-            .padding(.bottom, 48)
+
+        // NS-116 — optional dismissible soft upsell *after* 「今日已讀」 (never mid-ritual).
+        if showRitualSoftUpsell {
+            DailyRitualSoftUpsellBanner(
+                language: preferences.language,
+                reduceMotion: accessibilityReduceMotion,
+                onExplorePremium: { handleRitualSoftUpsellExplore() },
+                onDismiss: { handleRitualSoftUpsellDismiss() }
+            )
+            .padding(.top, 20)
+            .transition(.opacity)
+        }
+
+        Color.clear.frame(height: 48)
     }
 
     /// NS-102 — calm 「何以如此」 under the lead fold (never auto-expands).
@@ -1167,6 +1193,13 @@ struct DailyHomeView: View {
                     band: meter.band.rawValue,
                     isFocus: meter.isFocus
                 )
+            },
+            onPremiumDepthTap: { meter in
+                requestRitualPaywall(
+                    intent: .userTappedPremiumDepth,
+                    highlight: .fullTimelines,
+                    surface: meter.id
+                )
             }
         )
         .opacity(appear ? 1 : 0)
@@ -1519,8 +1552,88 @@ struct DailyHomeView: View {
             }
         }
 
+        // NS-116 — optional soft upsell after 「今日已讀」 (banner, not mid-ritual modal).
+        considerRitualSoftUpsell()
+
         // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤.
         Task { await considerAuthSoftAsk(trigger: "ritual_complete") }
+    }
+
+    // MARK: - NS-116 Daily ritual paywall policy
+
+    /// Resolve current ritual phase for paywall gating.
+    private func currentRitualPhase(leadReadable: Bool = true) -> DailyRitualPaywallPolicy.Phase {
+        DailyRitualPaywallPolicy.phase(
+            isLoading: localCalendarDay.isAwaitingTodayPayload,
+            ritualComplete: ritualComplete || MorningRitualStore.isComplete(),
+            leadReadable: leadReadable,
+            depthExpanded: dailyExpandedFromGlance || forcedSectionActive
+        )
+    }
+
+    /// Present SoftPaywall only when policy allows; otherwise track a mid-ritual block.
+    private func requestRitualPaywall(
+        intent: DailyRitualPaywallPolicy.Intent,
+        highlight: PremiumFeature,
+        surface: String
+    ) {
+        let phase = currentRitualPhase()
+        let isPremium = environment.entitlementStore.isPremium
+        switch DailyRitualPaywallPolicy.requestPresent(
+            phase: phase,
+            intent: intent,
+            isPremium: isPremium
+        ) {
+        case .allow:
+            ritualPaywallHighlight = highlight
+            showRitualPaywall = true
+        case .block(let reason):
+            if reason == "mid_ritual"
+                || intent == .autoColdOpen
+                || intent == .autoMidScroll
+                || intent == .timedPop {
+                AnalyticsService.shared.trackDailyPaywallBlockedMidRitual(
+                    reason: reason,
+                    phase: phase.rawValue,
+                    intent: intent.rawValue,
+                    surface: surface
+                )
+            }
+        }
+    }
+
+    /// After 「今日已讀」, maybe show the dismissible soft-upsell banner (free tier).
+    private func considerRitualSoftUpsell() {
+        let day = localCalendarDay.boundDay
+        let isPremium = environment.entitlementStore.isPremium
+        guard DailyRitualPaywallPolicy.shouldShowSoftUpsell(
+            ritualComplete: true,
+            isPremium: isPremium,
+            dayKey: day
+        ) else { return }
+        DailyRitualPaywallPolicy.markSoftUpsellShown(dayKey: day)
+        AnalyticsService.shared.trackDailySoftUpsellAfterComplete(dayKey: day)
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.28)) {
+            showRitualSoftUpsell = true
+        }
+    }
+
+    private func handleRitualSoftUpsellExplore() {
+        showRitualSoftUpsell = false
+        requestRitualPaywall(
+            intent: .afterCompleteSoftAsk,
+            highlight: .fullTimelines,
+            surface: "soft_upsell_banner"
+        )
+    }
+
+    private func handleRitualSoftUpsellDismiss() {
+        let day = localCalendarDay.boundDay
+        DailyRitualPaywallPolicy.markSoftUpsellDismissed(dayKey: day)
+        AnalyticsService.shared.trackDailySoftUpsellDismiss(dayKey: day)
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.22)) {
+            showRitualSoftUpsell = false
+        }
     }
 }
 
