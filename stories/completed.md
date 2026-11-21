@@ -1,3 +1,9 @@
+## NS-116: Daily — free morning ritual never mid-interrupted by paywall
+- Completed: 2026-11-21
+- Branch: feat/NS-116 → merged to main (PR #118)
+- Files: DailyRitualPaywallPolicy.swift; DailyRitualSoftUpsellBanner.swift; DailyHomeView.swift; DailyWeatherScoreStrip.swift; AnalyticsEvent/Service; DailyRitualPaywallTests.swift; AnalyticsTests.swift; test_daily_ritual_paywall_ns116.py; stories sync/backlog
+- Notes: Policy blocks cold-open / mid-scroll / timed SoftPaywall; optional dismissible soft-upsell after 「今日已讀」; Premium-labeled depth taps may open SoftPaywall; analytics daily_paywall_blocked_mid_ritual / daily_soft_upsell_after_complete / daily_soft_upsell_dismiss. Linux smoke **9** green (+ NS-88/89/102/109/112 still green). Notion NS-116 → Done. Next = NS-117.
+
 ## NS-113: Morning — in-app day-bound Daily freshness (midnight / foreground rollover)
 - Completed: 2026-11-18
 - Branch: feat/NS-113 → merged to main (PR #115)
