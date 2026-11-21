@@ -10,6 +10,8 @@ struct DailyWeatherScoreStrip: View {
     let language: AppPreferencesStore.Language
     let onFocusView: () -> Void
     let onTap: (_ meter: DailyWeatherMeter) -> Void
+    /// NS-116 — user-initiated Premium depth (locked meter); never auto mid-ritual.
+    var onPremiumDepthTap: ((_ meter: DailyWeatherMeter) -> Void)? = nil
 
     @State private var selected: DailyWeatherMeter?
     @State private var didTrackFocus = false
@@ -50,9 +52,13 @@ struct DailyWeatherScoreStrip: View {
     @ViewBuilder
     private func meterRow(_ meter: DailyWeatherMeter) -> some View {
         Button {
-            guard meter.isReadable else { return }
-            onTap(meter)
-            selected = meter
+            if meter.isReadable {
+                onTap(meter)
+                selected = meter
+            } else {
+                // NS-116 — Premium-labeled depth only; never auto mid-ritual.
+                onPremiumDepthTap?(meter)
+            }
         } label: {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -73,6 +79,18 @@ struct DailyWeatherScoreStrip: View {
                                 .foregroundStyle(Color.northStarGold)
                                 .tracking(1)
                                 .accessibilityHidden(true)
+                        }
+
+                        if !meter.isReadable {
+                            Text(
+                                language == .en
+                                    ? DailyRitualSoftUpsellCopy.premiumDepthLabelEn
+                                    : DailyRitualSoftUpsellCopy.premiumDepthLabelZh
+                            )
+                            .font(NorthStarType.caption(10))
+                            .foregroundStyle(Color.northStarGold.opacity(0.7))
+                            .tracking(1)
+                            .accessibilityIdentifier("dailyWeather.meter.premiumLabel.\(meter.id)")
                         }
                     }
 
@@ -125,7 +143,6 @@ struct DailyWeatherScoreStrip: View {
             .opacity(meter.isFocus || meter.isReadable ? 1 : 0.72)
         }
         .buttonStyle(.plain)
-        .disabled(!meter.isReadable)
         .accessibilityIdentifier("dailyWeather.meter.\(meter.id)")
         .accessibilityLabel(
             language == .en ? meter.accessibilityLabelEn : meter.accessibilityLabelZh
