@@ -1,6 +1,6 @@
 {
   "current_story": "NS-117",
-  "status": "not_started",
+  "status": "in_progress",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -556,6 +556,6 @@
   "blocked_stories": [],
   "last_sync_at": "2026-11-21T16:07:33Z",
   "last_completed": "NS-116",
-  "note": "NS-116 completed; next NS-117",
-  "updated_at": "2026-11-21T16:07:33Z"
+  "note": "NS-117 in progress \u2014 Daily \u300c\u5169\u7a2e\u5929\u6c23\u300d soft dual-lens",
+  "updated_at": "2026-11-22T16:04:57Z"
 }

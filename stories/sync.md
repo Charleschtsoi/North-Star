@@ -1,3 +1,25 @@
+## 2026-11-22T16:03Z — Daily sync (NS-117 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-117](https://app.notion.com/p/3ce7161f126181cda3c4cec7af9a009c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-117 page last edited:** 2026-09-01T16:06:02.051Z (unchanged)
+- **NS-117 AC vs backlog:** identical — no AC text updates required
+  - Payload-driven `divergence: soft | none` (absent → none); no new engine math
+  - When none: no empty 「兩種天氣」 chrome
+  - When soft: label 「兩種天氣」; two lens lines ≤1–2 sentences + one bridge ≤1 sentence (agency)
+  - Ban: 「互相矛盾所以不准」, pick-the-true-fate, 大凶/red-alert, paywall-before-divergence, FOMO unlock
+  - Free tier: soft-divergence readable (never blur disagreement)
+  - Below lead / after dual peek (respect NS-99 first viewport)
+  - Optional one-hop chip to 命盤 or NS-102 provenance
+  - Analytics: daily_divergence_shown / bazi_focus / ziwei_focus / chart_handoff
+- **Dependencies:** NS-32 ✅, NS-74 ✅, NS-40 ✅, NS-99 ✅, NS-102 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-276**, **NS-277** appended
+- **Current story:** NS-117
+- **Notion status:** NS-117 → In progress
+- **Inferred files:** DailySoftDivergence; DailySoftDivergenceView; DailyGuidance payload; DailyHomeView; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-21T16:04Z — Daily sync (NS-116 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-116](https://app.notion.com/p/3ce7161f1261812eb800f15201143c6a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

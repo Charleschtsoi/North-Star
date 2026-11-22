@@ -244,6 +244,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailySoftUpsellAfterComplete = "daily_soft_upsell_after_complete"
     /// Soft upsell dismissed / 「維持免費」 (NS-116).
     case dailySoftUpsellDismiss = "daily_soft_upsell_dismiss"
+    /// Soft 「兩種天氣」 dual-lens painted on Daily (NS-117).
+    case dailyDivergenceShown = "daily_divergence_shown"
+    /// User focused the 八字 lens inside soft divergence (NS-117).
+    case dailyDivergenceBaziFocus = "daily_divergence_bazi_focus"
+    /// User focused the 紫微 lens inside soft divergence (NS-117).
+    case dailyDivergenceZiweiFocus = "daily_divergence_ziwei_focus"
+    /// Optional one-hop from soft divergence to 命盤 / provenance (NS-117).
+    case dailyDivergenceChartHandoff = "daily_divergence_chart_handoff"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -383,6 +391,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyPaywallBlockedMidRitual: return "阻擋晨間儀式中付費牆"
         case .dailySoftUpsellAfterComplete: return "今日已讀後軟升級"
         case .dailySoftUpsellDismiss: return "關閉今日軟升級"
+        case .dailyDivergenceShown: return "顯示兩種天氣"
+        case .dailyDivergenceBaziFocus: return "聚焦八字天氣"
+        case .dailyDivergenceZiweiFocus: return "聚焦紫微天氣"
+        case .dailyDivergenceChartHandoff: return "從兩種天氣前往命盤"
         }
     }
 }

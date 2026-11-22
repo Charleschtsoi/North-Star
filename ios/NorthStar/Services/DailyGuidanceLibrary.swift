@@ -20,6 +20,9 @@ struct DailyGuidance: Equatable, Sendable {
     let dayMasterLabelZh: String?
     let dayPillarLabel: String?
     let tenGodZh: String?
+    /// NS-117 — optional soft dual-lens divergence from daily merge (payload-driven).
+    /// Absent / `none` → no 「兩種天氣」 chrome. No new engine math in this field.
+    let softDivergence: DailySoftDivergence.Payload?
 
     init(
         headline: String,
@@ -31,7 +34,8 @@ struct DailyGuidance: Equatable, Sendable {
         invitation: String,
         dayMasterLabelZh: String? = nil,
         dayPillarLabel: String? = nil,
-        tenGodZh: String? = nil
+        tenGodZh: String? = nil,
+        softDivergence: DailySoftDivergence.Payload? = nil
     ) {
         self.headline = headline
         self.body = body
@@ -43,6 +47,7 @@ struct DailyGuidance: Equatable, Sendable {
         self.dayMasterLabelZh = dayMasterLabelZh
         self.dayPillarLabel = dayPillarLabel
         self.tenGodZh = tenGodZh
+        self.softDivergence = softDivergence
     }
 }
 

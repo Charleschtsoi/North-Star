@@ -877,6 +877,38 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-117 — soft 「兩種天氣」 dual-lens painted (payload `divergence: soft`).
+    func trackDailyDivergenceShown() {
+        track(.dailyDivergenceShown, [
+            "surface": "daily",
+            "state": "soft",
+        ])
+    }
+
+    /// NS-117 — user focused the 八字 lens line.
+    func trackDailyDivergenceBaziFocus() {
+        track(.dailyDivergenceBaziFocus, [
+            "surface": "daily",
+            "system": "bazi",
+        ])
+    }
+
+    /// NS-117 — user focused the 紫微 lens line.
+    func trackDailyDivergenceZiweiFocus() {
+        track(.dailyDivergenceZiweiFocus, [
+            "surface": "daily",
+            "system": "ziwei",
+        ])
+    }
+
+    /// NS-117 — optional one-hop to 命盤 (or provenance).
+    func trackDailyDivergenceChartHandoff(destination: String = "charts") {
+        track(.dailyDivergenceChartHandoff, [
+            "surface": "daily",
+            "destination": destination,
+        ])
+    }
+
     /// NS-98 — same-day re-open glance presented or expanded (`expanded` bool).
     func trackSameDayReopenGlance(expanded: Bool) {
         track(.sameDayReopenGlance, [

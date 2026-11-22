@@ -795,6 +795,10 @@ struct DailyHomeView: View {
             .padding(.top, 28)
             .accessibilityIdentifier("morningLead.depthBelowFold")
 
+        // NS-117 — 「兩種天氣」 soft dual-lens (only when payload marks soft; below lead).
+        softDivergenceSection(guidance)
+            .padding(.top, 24)
+
         // Longer body + focus + NS-95 chips (jargon depth, not hero).
         insightDepth(guidance)
             .padding(.top, 32)
@@ -875,6 +879,38 @@ struct DailyHomeView: View {
             )
             .opacity(appear ? 1 : 0)
             .accessibilityIdentifier("daily.provenance")
+        }
+    }
+
+    /// NS-117 — 「兩種天氣」 when daily merge marks soft divergence (never in hero).
+    @ViewBuilder
+    private func softDivergenceSection(_ guidance: DailyGuidance) -> some View {
+        if let content = DailySoftDivergence.resolve(payload: guidance.softDivergence) {
+            DailySoftDivergenceView(
+                content: content,
+                language: preferences.language,
+                reduceMotion: accessibilityReduceMotion,
+                onOpenChart: {
+                    navigation.selectedTab = .charts
+                },
+                onOpenProvenance: nil,
+                onShown: {
+                    AnalyticsService.shared.trackDailyDivergenceShown()
+                },
+                onBaziFocus: {
+                    AnalyticsService.shared.trackDailyDivergenceBaziFocus()
+                },
+                onZiweiFocus: {
+                    AnalyticsService.shared.trackDailyDivergenceZiweiFocus()
+                },
+                onChartHandoff: {
+                    AnalyticsService.shared.trackDailyDivergenceChartHandoff(destination: "charts")
+                }
+            )
+            .opacity(appear ? 1 : 0)
+            .accessibilityIdentifier("daily.softDivergence")
+        } else {
+            EmptyView()
         }
     }
 

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-21T16:07:33Z",
+  "synced_at": "2026-11-22T16:02:53Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4174,7 +4174,19 @@
         "NS-102",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailySoftDivergence.swift",
+        "ios/NorthStar/Views/DailySoftDivergenceView.swift",
+        "ios/NorthStar/Services/DailyGuidanceLibrary.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailySoftDivergenceTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_soft_divergence_ns117.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4184,7 +4196,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3ce7161f126181cda3c4cec7af9a009c",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-118",
@@ -9124,6 +9136,80 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/41e7161f1261812fa223c4ece252a9c3",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-276",
+      "title": "Retention \u2014 \u300c\u5225\u8655\u5df2\u6536\u300d cross-device ritual-complete sync (\u4eca\u65e5\u5df2\u6536 \u00b7 widgets demote together)",
+      "description": "As someone who finishes \u300c\u4eca\u65e5\u5df2\u6536\u300d on iPhone (in-app or widget) and later glances at iPad / another iPhone, I want every device\u2019s Home/Lock/StandBy faces and Smart Stack relevance to already treat today as received \u2014 so I am not guilt-nudged by an unread elevate on a second screen I already honored.",
+      "acceptance": [
+        "\u4eca\u65e5\u5df2\u6536 and \u4eca\u665a\u5df2\u6536 (and equivalent complete flags used by NS-138 / NS-111 / NS-248) sync across the user\u2019s Apple devices for the same local day-key when iCloud / account sync is available",
+        "Merge rule: OR-complete per day-key \u2014 if any device marked received, all devices treat received; never \u201cunreceive\u201d because another device is stale",
+        "After remote sync lands, WidgetCenter reloads timelines (and NS-248 relevance demotes) without requiring a visible notification",
+        "Works whether complete was set via in-app \u300c\u4eca\u65e5\u5df2\u8b80\u300d, widget App Intent (NS-138), or evening close (NS-111)",
+        "No account / iCloud unavailable: keep existing single-device App Group behavior; no crash, no guilt banner demanding Sign in",
+        "Pause (NS-70) still suppresses elevate; sync must not invent catch-up homework",
+        "Analytics: ritual_complete_sync_write, ritual_complete_sync_apply (counts/booleans only; never sentence body) per NS-50",
+        "Tests: device A marks \u5df2\u6536 \u2192 device B App Group / widget state reflects received for same day-key; second mark is idempotent; offline then online merges OR-complete"
+      ],
+      "depends_on": [
+        "NS-138",
+        "NS-111",
+        "NS-248",
+        "NS-110",
+        "NS-04",
+        "NS-109",
+        "NS-50",
+        "NS-70"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Infra"
+      ],
+      "notion_url": "https://app.notion.com/p/41f7161f126181f294f1c8cf8b81eb8e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-277",
+      "title": "Retention \u2014 \u300c\u5348\u524d\u6536\u4e86\u63db\u665a\u53e5\u300d widget day-phase face swap (morning done \u2192 evening line \u00b7 calm)",
+      "description": "As someone who already finished this morning\u2019s \u300c\u4eca\u65e5\u5df2\u6536\u300d but keeps \u5317\u8fb0 on the Home Screen into the evening, I want the widget face to quietly become tonight\u2019s wind-down line (if I enabled evening) or a calm done glance \u2014 not forever look like an unread morning card I already honored.",
+      "acceptance": [
+        "Timeline provider exposes an explicit day-phase: morning_unread | morning_done_calm | evening_ready | evening_done (names flexible) driven by local day-key + \u5df2\u6536 flags + evening-enable + evening payload presence",
+        "After morning \u5df2\u6536: Home small/medium and Lock accessory stop presenting morning-unread teaser chrome the same day",
+        "If evening enabled + evening Stage-A available: swap to evening sentence; if evening enabled but payload not ready: calm waiting face (not yesterday; not fake fortune)",
+        "If evening disabled: stay on calm morning-done face until midnight rollover \u2014 no nag to enable evening (NS-97 remains the soft-enable path inside app)",
+        "Respects NS-194 / NS-206 / NS-263 contracts (no streak meters; privacySensitive still applies)",
+        "NS-248 demotes on morning_done; may gently re-elevate only for evening_ready within quiet evening window \u2014 never all-day FOMO",
+        "Analytics: widget_phase_morning_done, widget_phase_evening_ready, widget_phase_evening_done per NS-50",
+        "Tests: mark morning \u5df2\u6536 \u2192 face \u2260 morning_unread; evening off \u2192 calm done; evening on + payload \u2192 evening line; midnight \u2192 morning_unread for new day-key"
+      ],
+      "depends_on": [
+        "NS-138",
+        "NS-66",
+        "NS-97",
+        "NS-111",
+        "NS-110",
+        "NS-182",
+        "NS-194",
+        "NS-206",
+        "NS-263",
+        "NS-248",
+        "NS-50"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/41f7161f126181afa73bfff7f44cc525",
       "status": "not_started"
     }
   ]
