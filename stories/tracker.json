@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-117",
-  "status": "in_progress",
+  "current_story": "NS-118",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -551,11 +551,16 @@
       "id": "NS-116",
       "completed_at": "2026-11-21T16:07:33Z",
       "branch": "feat/NS-116"
+    },
+    {
+      "id": "NS-117",
+      "completed_at": "2026-11-22T16:05:29Z",
+      "branch": "feat/NS-117"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-11-21T16:07:33Z",
-  "last_completed": "NS-116",
-  "note": "NS-117 in progress \u2014 Daily \u300c\u5169\u7a2e\u5929\u6c23\u300d soft dual-lens",
-  "updated_at": "2026-11-22T16:04:57Z"
+  "last_sync_at": "2026-11-22T16:05:29Z",
+  "last_completed": "NS-117",
+  "note": "NS-117 completed; next NS-118",
+  "updated_at": "2026-11-22T16:05:29Z"
 }

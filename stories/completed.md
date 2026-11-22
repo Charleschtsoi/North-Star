@@ -646,3 +646,10 @@
 - Branch: feat/NS-114 → merged to main (PR #116)
 - Files: PushCooldown.swift, DailyReminderScheduler, MorningPushSuppression, AnalyticsEvent/Service, NorthStarApp, DailyHomeView, ProfileView, PushNotificationService, APIClient, PushCooldownTests, push_cadence/dispatch/schemas/api, test_push_cooldown_ns114.py, stories sync/backlog
 - Notes: After N=3 consecutive morning ignores (dismiss or delivered+no open), auto `push_cooldown` cancels pending morning + skips remote morning; one calm notice; Profile 「晨間提醒：暫時休息中」 + 「恢復提醒」; exit on daily_open / Profile notifications / master toggle; resume NS-87 once (no backlog); precedence Pause→mute→quiet→already-done→cooldown; evening independent; analytics push_ignore_streak / push_cooldown_entered / push_cooldown_exited. Synced NS-270–271. **12** Linux smoke tests green. Next → NS-115.
+
+## NS-117: Daily — 「兩種天氣」 dual-lens when 八字×紫微 soft-diverge
+- Completed: 2026-11-22T16:05:29Z
+- Branch: feat/NS-117 → merged to main (PR #119)
+- Files: ios/NorthStar/Models/DailySoftDivergence.swift, Views/DailySoftDivergenceView.swift, Services/DailyGuidanceLibrary.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, DailySoftDivergenceTests.swift, AnalyticsTests.swift, backend/tests/test_daily_soft_divergence_ns117.py, stories sync/backlog
+- Notes: Payload-driven soft|none 「兩種天氣」 below Daily lead; two agency lenses + bridge; free readable; ban conflict/FOMO/paywall; analytics daily_divergence_*; synced NS-276–277. Linux smoke **8** green (+ NS-99/102/116 still green). Next → NS-118.
+
