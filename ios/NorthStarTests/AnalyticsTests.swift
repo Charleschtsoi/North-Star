@@ -164,6 +164,28 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("daily_paywall_blocked_mid_ritual"))
         XCTAssertTrue(all.contains("daily_soft_upsell_after_complete"))
         XCTAssertTrue(all.contains("daily_soft_upsell_dismiss"))
+        // NS-117 — 「兩種天氣」 soft divergence outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyDivergenceShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyDivergenceBaziFocus))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyDivergenceZiweiFocus))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyDivergenceChartHandoff))
+        XCTAssertEqual(AnalyticsEvent.dailyDivergenceShown.rawValue, "daily_divergence_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.dailyDivergenceBaziFocus.rawValue,
+            "daily_divergence_bazi_focus"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.dailyDivergenceZiweiFocus.rawValue,
+            "daily_divergence_ziwei_focus"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.dailyDivergenceChartHandoff.rawValue,
+            "daily_divergence_chart_handoff"
+        )
+        XCTAssertTrue(all.contains("daily_divergence_shown"))
+        XCTAssertTrue(all.contains("daily_divergence_bazi_focus"))
+        XCTAssertTrue(all.contains("daily_divergence_ziwei_focus"))
+        XCTAssertTrue(all.contains("daily_divergence_chart_handoff"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))
