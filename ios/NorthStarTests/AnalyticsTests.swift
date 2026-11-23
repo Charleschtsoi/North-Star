@@ -186,6 +186,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("daily_divergence_bazi_focus"))
         XCTAssertTrue(all.contains("daily_divergence_ziwei_focus"))
         XCTAssertTrue(all.contains("daily_divergence_chart_handoff"))
+        // NS-118 — 「今日相處」 day-bound glance outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanTodayView))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanTodayComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanTodayListHighlightDismiss))
+        XCTAssertEqual(AnalyticsEvent.hepanTodayView.rawValue, "hepan_today_view")
+        XCTAssertEqual(AnalyticsEvent.hepanTodayComplete.rawValue, "hepan_today_complete")
+        XCTAssertEqual(
+            AnalyticsEvent.hepanTodayListHighlightDismiss.rawValue,
+            "hepan_today_list_highlight_dismiss"
+        )
+        XCTAssertTrue(all.contains("hepan_today_view"))
+        XCTAssertTrue(all.contains("hepan_today_complete"))
+        XCTAssertTrue(all.contains("hepan_today_list_highlight_dismiss"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

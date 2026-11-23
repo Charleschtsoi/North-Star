@@ -1775,3 +1775,22 @@
 - **Current story:** NS-114
 - **Notion status:** NS-114 → In progress
 - **Inferred files:** PushCooldown; DailyReminderScheduler / NorthStarApp / DailyHome / Profile wire; Analytics; push_cadence/dispatch/API; XCTest + Linux smoke
+
+## 2026-11-23T16:03:03Z — Daily sync (NS-118 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-118](https://app.notion.com/p/3cf7161f126181d0ad78f33ee1f13e0a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-118 page last edited:** 2026-09-02T16:03:49.210Z
+- **NS-118 AC vs backlog:** expanded to match Notion story page (day-bound block, finite 「今日已收」, ≤1 list highlight, ban FOMO/push, free MVP, analytics)
+  - Accepted friendship detail: 「今日相處」 lead + ≤1 agency tip (繁中 primary)
+  - Local `calendar_day` pair key; midnight / NS-113 rollover refresh
+  - Dual-system 八字流日 × 紫微流日 under NS-91 lens; ban 大凶 / 不宜往來
+  - Finite close → 「今日已收」; same-day reopen is calm glance
+  - List: at most one dismissible today highlight; no red badges / FOMO counts
+  - No friend-fortune push / streak counters; free 1-friend full glance
+  - Analytics: `hepan_today_view`, `hepan_today_complete`, `hepan_today_list_highlight_dismiss`
+- **Dependencies:** NS-35 ✅, NS-36 ✅, NS-32 ✅, NS-33 ✅, NS-91 ✅, NS-67 ✅, NS-105 ✅, NS-113 ✅, NS-40 ✅
+- **New stories in Notion not in backlog:** **NS-278**, **NS-279** appended
+- **Current story:** NS-118
+- **Notion status:** NS-118 → In progress
+- **Inferred files:** HepanTodayGlance + View; MatchHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke

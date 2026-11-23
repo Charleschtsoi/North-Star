@@ -252,6 +252,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyDivergenceZiweiFocus = "daily_divergence_ziwei_focus"
     /// Optional one-hop from soft divergence to 命盤 / provenance (NS-117).
     case dailyDivergenceChartHandoff = "daily_divergence_chart_handoff"
+    /// 合盤 「今日相處」 detail glance painted (NS-118).
+    case hepanTodayView = "hepan_today_view"
+    /// Pair marked 「今日已收」 for the local day (NS-118).
+    case hepanTodayComplete = "hepan_today_complete"
+    /// List Friend-of-the-Day highlight dismissed / snoozed (NS-118).
+    case hepanTodayListHighlightDismiss = "hepan_today_list_highlight_dismiss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -395,6 +401,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyDivergenceBaziFocus: return "聚焦八字天氣"
         case .dailyDivergenceZiweiFocus: return "聚焦紫微天氣"
         case .dailyDivergenceChartHandoff: return "從兩種天氣前往命盤"
+        case .hepanTodayView: return "查看今日相處"
+        case .hepanTodayComplete: return "收起今日相處"
+        case .hepanTodayListHighlightDismiss: return "略過今日可看"
         }
     }
 }
