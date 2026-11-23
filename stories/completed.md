@@ -653,3 +653,9 @@
 - Files: ios/NorthStar/Models/DailySoftDivergence.swift, Views/DailySoftDivergenceView.swift, Services/DailyGuidanceLibrary.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, DailySoftDivergenceTests.swift, AnalyticsTests.swift, backend/tests/test_daily_soft_divergence_ns117.py, stories sync/backlog
 - Notes: Payload-driven soft|none 「兩種天氣」 below Daily lead; two agency lenses + bridge; free readable; ban conflict/FOMO/paywall; analytics daily_divergence_*; synced NS-276–277. Linux smoke **8** green (+ NS-99/102/116 still green). Next → NS-118.
 
+
+## NS-118: 合盤 — 「今日相處」 day-bound mutual glance (finite social ritual)
+- Completed: 2026-11-23T16:10:00Z
+- Branch: feat/NS-118 → merged to main (PR #120)
+- Files: ios/NorthStar/Models/HepanTodayGlance.swift, Views/HepanTodayGlanceView.swift, Views/MatchHomeView.swift, AnalyticsEvent/Service, HepanTodayGlanceTests.swift, AnalyticsTests.swift, backend/tests/test_hepan_today_glance_ns118.py, stories sync/backlog
+- Notes: Day-keyed dual-system lead + tip under NS-91 lens; 「今日已收」 finite close; ≤1 dismissible list 「今日可看」; free full glance; ban FOMO/大凶; analytics hepan_today_*. Synced NS-278–279. Linux smoke **7** NS-118 + related hepan green (**29** total). Next → NS-119.
