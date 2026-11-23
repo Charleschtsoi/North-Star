@@ -1058,6 +1058,33 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-118 — day-bound 「今日相處」 glance painted on accepted friendship detail.
+    func trackHepanTodayView(friendId: String, dayKey: String, lens: String) {
+        track(.hepanTodayView, [
+            "friend_id": friendId,
+            "day_key": dayKey,
+            "lens": lens,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-118 — pair marked 「今日已收」 (finite close for the local day).
+    func trackHepanTodayComplete(friendId: String, dayKey: String) {
+        track(.hepanTodayComplete, [
+            "friend_id": friendId,
+            "day_key": dayKey,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-118 — list 「今日可看」 highlight dismissed / snoozed until next day.
+    func trackHepanTodayListHighlightDismiss(dayKey: String) {
+        track(.hepanTodayListHighlightDismiss, [
+            "day_key": dayKey,
+            "surface": "hepan",
+        ])
+    }
+
     /// NS-106 — mid-lesson 「接著上次」 surface shown (no unfinished-queue count).
     func trackExploreResumeShown(moduleId: String?, stepIndex: Int?) {
         var props: [String: String] = ["surface": "explore"]

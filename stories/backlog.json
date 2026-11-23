@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-22T16:05:29Z",
+  "synced_at": "2026-11-23T16:03:03Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4201,12 +4201,16 @@
     {
       "id": "NS-118",
       "title": "\u5408\u76e4 \u2014 \u300c\u4eca\u65e5\u76f8\u8655\u300d day-bound mutual glance (finite social ritual)",
-      "description": "As someone with a friend on \u5317\u8fb0, I want a day-bound \u300c\u4eca\u65e5\u76f8\u8655\u300d mutual glance \u2014 so \u5408\u76e4 feels like a finite daily social ritual, not an endless compare-and-judge feed.",
+      "description": "As a user with an accepted \u5408\u76e4 friendship, I want a calm, day-bound \u300c\u4eca\u65e5\u76f8\u8655\u300d glance for that person \u2014 so I reopen \u5408\u76e4 for useful life guidance about today\u2019s rhythm between us, not only a static natal score.",
       "acceptance": [
-        "\u4eca\u65e5\u76f8\u8655 is scoped to the local calendar day and resets next day",
-        "Shows a short dual-system mutual note (\u516b\u5b57\u00d7\u7d2b\u5fae) without ranking people",
-        "Finite ritual: clear start/end; no infinite scroll of friend comparisons",
-        "Ban list: no \u5927\u51f6 compatibility, no scarcity FOMO, no public leaderboard"
+        "Accepted friendship detail shows a day-bound \u300c\u4eca\u65e5\u76f8\u8655\u300d block (\u7e41\u4e2d primary): one lead sentence + \u22641 short agency tip; English secondary optional",
+        "Content is keyed to local calendar_day for the pair (not a static natal dump); refreshes after midnight / day rollover (reuse NS-113 day-key patterns where possible)",
+        "Grounding uses dual-system transit interaction (\u516b\u5b57\u6d41\u65e5 \u00d7 \u7d2b\u5fae\u6d41\u65e5) under active NS-91 lens; no medical/financial guarantees; no \u300c\u5927\u51f6 / \u4e0d\u5b9c\u5f80\u4f86\u300d",
+        "Finite close: after meaningful open/read, pair state can show \u300c\u4eca\u65e5\u5df2\u6536\u300d \u2014 reopening same day is calm glance, not unread restart",
+        "\u5408\u76e4 list may surface at most one calm \u201ctoday\u201d highlight among accepted friends (Friend-of-the-Day style) \u2014 dismissible/snoozable; never red unread badges, never \u201c3 friends have bad days\u201d FOMO",
+        "No push campaign that narrates a friend\u2019s private fortune or shames either person; no shared streak / missed-day counters",
+        "Free 1-friend MVP receives full \u300c\u4eca\u65e5\u76f8\u8655\u300d (not a paywall teaser strip)",
+        "Analytics: hepan_today_view, hepan_today_complete, hepan_today_list_highlight_dismiss"
       ],
       "priority": "P1",
       "phase": "Phase 1 MVP",
@@ -4217,9 +4221,30 @@
         "AI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "https://app.notion.com/p/3ab7161f12618119a4cfb8b8c1e8f0a1",
+      "depends_on": [
+        "NS-35",
+        "NS-36",
+        "NS-32",
+        "NS-33",
+        "NS-91",
+        "NS-67",
+        "NS-105",
+        "NS-113",
+        "NS-40"
+      ],
+      "files": [
+        "ios/NorthStar/Models/HepanTodayGlance.swift",
+        "ios/NorthStar/Views/HepanTodayGlanceView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanTodayGlanceTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_hepan_today_glance_ns118.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
+      "notion_url": "https://app.notion.com/p/3cf7161f126181d0ad78f33ee1f13e0a",
       "status": "not_started"
     },
     {
@@ -9210,6 +9235,77 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/41f7161f126181afa73bfff7f44cc525",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-278",
+      "title": "Onboarding \u2014 \u300c\u5b57\u96a8\u4eba\u586b\u300d Dynamic Type birth-capture contract (no clip \u00b7 AX sizes)",
+      "description": "As a new user who runs iOS at Larger / Accessibility text sizes, I want every birth-capture step to grow with Dynamic Type without clipping \u2014 so I can finish to first wow and \u4eca\u65e5\u6307\u5f15.",
+      "acceptance": [
+        "Birth date / \u6642\u8fb0 / place / gender steps use scalable text styles \u2014 not fixed Font.system(size:) that ignores content size",
+        "At Large \u2192 AX5: field labels, helper why-copy, NS-164 progress map, Continue / Back remain fully readable via wrap + scroll; no mid-character clip",
+        "Tap targets stay \u226544\u00d744 pt after scale",
+        "NS-178 pre-generate review + NS-150 wait chrome + wow identity line reflow; no fixed-height cards that clip \u65e5\u4e3b\u00b7\u547d\u5bae at AX sizes",
+        "Distinct from NS-215 (Daily Stage-A) and NS-253 (Morning VoiceOver) \u2014 owns onboarding visual scaling only",
+        "Snapshot / UI test matrix: at least Large, AX1, AX3 for birth date step + review + wow climax",
+        "Analytics optional onboarding_dynamic_type_ax_session boolean only \u2014 no birth values in payloads",
+        "Ban: shrink-to-fit that makes Continue unreadably small; ban horizontal marquee of why-copy"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-24",
+        "NS-92",
+        "NS-164",
+        "NS-178",
+        "NS-150"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4207161f126181d0808edfe36fb7c413",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-279",
+      "title": "Onboarding \u2014 \u300c\u65c1\u767d\u53ef\u6392\u76e4\u300d VoiceOver birth\u2192wow path (order \u00b7 labels \u00b7 finish to Daily)",
+      "description": "As someone who completes \u5317\u8fb0 onboarding with VoiceOver, I want birth fields, why-copy, progress, Continue, and the wow climax labeled in a logical order \u2014 so I can reach \u300c\u770b\u4eca\u65e5\u6307\u5f15\u300d without sighted help.",
+      "acceptance": [
+        "Each birth step exposes labeled accessibility elements for the control and its purpose",
+        "Accessibility order follows NS-164 ritual map: progress \u2192 primary field \u2192 why-helper \u2192 primary CTA \u2192 Back",
+        "Decorative \u6c34\u58a8 / shimmer / non-informative glyphs are accessibilityHidden",
+        "Wow climax: announce \u65e5\u4e3b\u00b7\u547d\u5bae identity or NS-108 honesty chip before \u300c\u770b\u4eca\u65e5\u6307\u5f15\u300d",
+        "Distinct from NS-253 / NS-278 / NS-108",
+        "Primary CTAs never bare \u300c\u6309\u9215\u300d/\u300c\u4e0b\u4e00\u6b65\u300d without context; agency language only",
+        "QA: VoiceOver completes guest path Welcome \u2192 Daily with notifications still notDetermined",
+        "Ban: VoiceOver-only shortcuts that surface paywall / friends FOMO / ATT before first Daily",
+        "Analytics optional onboarding_voiceover_completed_to_daily \u2014 no PII / birth payloads"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-93",
+        "NS-108",
+        "NS-136",
+        "NS-164",
+        "NS-178",
+        "NS-150"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4207161f1261819a9cb6f5a28c801787",
       "status": "not_started"
     }
   ]

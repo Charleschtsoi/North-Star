@@ -38,6 +38,16 @@ struct MatchHomeView: View {
     @State private var didTrackRhythmView = false
     /// NS-105 — calm dual weather presentation (not a fate ring).
     @State private var rhythmPresentation: HepanRhythmPresentation?
+    /// NS-118 — day-bound 「今日相處」 glance for the selected pair.
+    @State private var todayGlance: HepanTodayGlance.Content?
+    /// NS-118 — tracks whether `hepan_today_view` already fired for this compare.
+    @State private var didTrackTodayView = false
+    /// NS-118 — 「今日已收」 for the selected pair + day (reopen expands calmly).
+    @State private var todayComplete = false
+    /// NS-118 — user expanded the completed glance same day (calm reopen).
+    @State private var todayExpanded = false
+    /// NS-118 — at most one list 「今日可看」 highlight (dismissible).
+    @State private var listTodayHighlight: HepanTodayGlance.ListHighlight?
     /// NS-104 — consume soft-invite → auto-mint composer once per pending flag.
     @State private var didConsumeSoftInviteComposer = false
 
@@ -61,6 +71,7 @@ struct MatchHomeView: View {
                             addFriendSection
                             acceptInviteSection
                             pendingSection
+                            todayListHighlightSection
                             friendsSection
                             if let friend = selectedFriend {
                                 compareSection(friend)
@@ -340,6 +351,31 @@ struct MatchHomeView: View {
         }
     }
 
+    /// NS-118 — at most one calm 「今日可看」 doorway; never red unread / FOMO counts.
+    @ViewBuilder
+    private var todayListHighlightSection: some View {
+        if let listTodayHighlight {
+            HepanTodayListHighlightView(
+                highlight: listTodayHighlight,
+                language: preferences.language,
+                onOpen: {
+                    if let friend = bundle?.friends.first(where: {
+                        $0.userId == listTodayHighlight.friendId
+                    }) {
+                        selectFriend(friend)
+                    }
+                },
+                onDismiss: {
+                    HepanTodayGlance.dismissListHighlight(dayKey: listTodayHighlight.dayKey)
+                    AnalyticsService.shared.trackHepanTodayListHighlightDismiss(
+                        dayKey: listTodayHighlight.dayKey
+                    )
+                    self.listTodayHighlight = nil
+                }
+            )
+        }
+    }
+
     @ViewBuilder
     private var friendsSection: some View {
         if let friends = bundle?.friends {
@@ -355,15 +391,7 @@ struct MatchHomeView: View {
                     ForEach(listed) { friend in
                         HStack {
                             Button {
-                                selectedFriend = friend
-                                compareResult = nil
-                                conversationBundle = nil
-                                lensPresentation = nil
-                                rhythmPresentation = nil
-                                didTrackLensView = false
-                                didTrackRhythmView = false
-                                // NS-91 — restore last lens for this pair (default 友情).
-                                selectedLens = HepanLensPreferenceStore.shared.lens(for: friend.userId)
+                                selectFriend(friend)
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 4) {
@@ -381,6 +409,7 @@ struct MatchHomeView: View {
                                 .padding(.vertical, 6)
                             }
                             .buttonStyle(.plain)
+                            // NS-118 — never paint red unread badges on friend rows.
 
                             Button(HepanInviteCopy.revokeZh) {
                                 Task { await revoke(friend) }
@@ -393,6 +422,23 @@ struct MatchHomeView: View {
                 }
             }
         }
+    }
+
+    private func selectFriend(_ friend: FriendListItemDTO) {
+        selectedFriend = friend
+        compareResult = nil
+        conversationBundle = nil
+        lensPresentation = nil
+        rhythmPresentation = nil
+        todayGlance = nil
+        didTrackLensView = false
+        didTrackRhythmView = false
+        didTrackTodayView = false
+        todayExpanded = false
+        // NS-91 — restore last lens for this pair (default 友情).
+        selectedLens = HepanLensPreferenceStore.shared.lens(for: friend.userId)
+        let dayKey = HepanTodayGlance.dayKey()
+        todayComplete = HepanTodayGlance.isRead(friendId: friend.userId, dayKey: dayKey)
     }
 
     private func compareSection(_ friend: FriendListItemDTO) -> some View {
@@ -439,6 +485,7 @@ struct MatchHomeView: View {
 
             // NS-105 — dual weather rhythm (八字 / 紫微) as primary; numerics behind 「細節」.
             // Never SoftPaywall-tease “bad news”; free 1-friend still sees full dual rows.
+            // Composition: NS-105 weather → NS-118 「今日相處」 → NS-67 prompts.
             if compareResult != nil, let rhythmPresentation {
                 HepanRhythmScoreView(
                     presentation: rhythmPresentation,
@@ -459,6 +506,43 @@ struct MatchHomeView: View {
                     }
                 )
                 .accessibilityIdentifier("hepan.lens.detail")
+
+                // NS-118 — day-bound 「今日相處」 (finite; free full glance).
+                if let todayGlance {
+                    HepanTodayGlanceView(
+                        content: todayGlance,
+                        language: preferences.language,
+                        isComplete: HepanTodayGlance.shouldPresentComplete(
+                            isRead: todayComplete,
+                            userExpanded: todayExpanded
+                        ),
+                        onView: {
+                            guard !didTrackTodayView else { return }
+                            didTrackTodayView = true
+                            AnalyticsService.shared.trackHepanTodayView(
+                                friendId: todayGlance.friendId,
+                                dayKey: todayGlance.dayKey,
+                                lens: selectedLens.analyticsValue
+                            )
+                        },
+                        onComplete: {
+                            HepanTodayGlance.markRead(
+                                friendId: todayGlance.friendId,
+                                dayKey: todayGlance.dayKey
+                            )
+                            todayComplete = true
+                            todayExpanded = false
+                            AnalyticsService.shared.trackHepanTodayComplete(
+                                friendId: todayGlance.friendId,
+                                dayKey: todayGlance.dayKey
+                            )
+                        },
+                        onReopen: {
+                            todayExpanded = true
+                        }
+                    )
+                    .accessibilityIdentifier("hepan.today.card")
+                }
 
                 // NS-67 — 「今日可聊」 conversation starters (lens-retargeted).
                 if let conversationBundle {
@@ -496,6 +580,8 @@ struct MatchHomeView: View {
         }
         do {
             bundle = try await environment.apiClient.fetchFriends(accessToken: token)
+            // NS-118 — rotate ≤1 calm list highlight among accepted friends (no FOMO).
+            refreshListTodayHighlight()
             errorMessage = nil
             if let chart = environment.chart {
                 let identity = ChartIdentityDTO(
@@ -640,8 +726,12 @@ struct MatchHomeView: View {
                 conversationBundle = nil
                 lensPresentation = nil
                 rhythmPresentation = nil
+                todayGlance = nil
                 didTrackLensView = false
                 didTrackRhythmView = false
+                didTrackTodayView = false
+                todayComplete = false
+                todayExpanded = false
             }
             await refresh()
         } catch {
@@ -778,6 +868,7 @@ struct MatchHomeView: View {
             lensPresentation = nil
             rhythmPresentation = nil
             conversationBundle = nil
+            todayGlance = nil
             return
         }
         lensPresentation = HepanLensPresentation.make(
@@ -792,6 +883,15 @@ struct MatchHomeView: View {
             friendUsername: friend.username,
             isPremium: environment.entitlementStore.allows(.unlimitedFriends)
         )
+        // NS-118 — day-bound 「今日相處」 under active lens (not a natal dump).
+        todayGlance = HepanTodayGlance.resolve(
+            compare: compareResult,
+            friendId: friend.userId,
+            friendUsername: friend.username,
+            lens: lens
+        )
+        let dayKey = todayGlance?.dayKey ?? HepanTodayGlance.dayKey()
+        todayComplete = HepanTodayGlance.isRead(friendId: friend.userId, dayKey: dayKey)
         conversationBundle = HepanConversationPromptLibrary.resolve(
             compare: compareResult,
             friendId: friend.userId,
@@ -808,6 +908,19 @@ struct MatchHomeView: View {
                 friendId: friend.userId
             )
         }
+    }
+
+    /// NS-118 — deterministic Friend-of-the-Day; snooze lasts until next local day.
+    private func refreshListTodayHighlight() {
+        guard let friends = bundle?.friends else {
+            listTodayHighlight = nil
+            return
+        }
+        listTodayHighlight = HepanTodayGlance.listHighlight(
+            friends: friends,
+            compareProvider: { _ in nil },
+            lensProvider: { HepanLensPreferenceStore.shared.lens(for: $0) }
+        )
     }
 
     private func qrImage(_ payload: String) -> UIImage? {
