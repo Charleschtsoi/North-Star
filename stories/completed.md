@@ -659,3 +659,9 @@
 - Branch: feat/NS-118 → merged to main (PR #120)
 - Files: ios/NorthStar/Models/HepanTodayGlance.swift, Views/HepanTodayGlanceView.swift, Views/MatchHomeView.swift, AnalyticsEvent/Service, HepanTodayGlanceTests.swift, AnalyticsTests.swift, backend/tests/test_hepan_today_glance_ns118.py, stories sync/backlog
 - Notes: Day-keyed dual-system lead + tip under NS-91 lens; 「今日已收」 finite close; ≤1 dismissible list 「今日可看」; free full glance; ban FOMO/大凶; analytics hepan_today_*. Synced NS-278–279. Linux smoke **7** NS-118 + related hepan green (**29** total). Next → NS-119.
+
+## NS-119: 合盤 — mutual visibility scope (摘要 default · full 命盤 opt-in)
+- Completed: 2026-11-24
+- Branch: feat/NS-119 → merged to main (PR #121)
+- Files: HepanVisibilityScope.swift; HepanVisibilityScopeView.swift; FriendshipDTOs.swift; MatchHomeView.swift; friendships service/API/schemas; AnalyticsEvent/Service; HepanVisibilityScopeTests.swift; AnalyticsTests; test_hepan_visibility_ns119.py; stories sync/backlog
+- Notes: Default post-accept = 合盤摘要; free dual compare without full-chart gate; 「互相可見命盤」 mutual opt-in + pending; chart-peek strips birth fields; revoke without unfriend; analytics hepan_visibility_*; synced NS-280–281. Linux smoke **8** NS-119 + related hepan (**39** friendships suite) green. Next → NS-120.
