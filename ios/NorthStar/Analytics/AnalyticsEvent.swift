@@ -258,6 +258,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanTodayComplete = "hepan_today_complete"
     /// List Friend-of-the-Day highlight dismissed / snoozed (NS-118).
     case hepanTodayListHighlightDismiss = "hepan_today_list_highlight_dismiss"
+    /// 合盤 summary-scope detail painted (NS-119).
+    case hepanVisibilityDefaultView = "hepan_visibility_default_view"
+    /// One-sided 「互相可見命盤」 pending (NS-119).
+    case hepanVisibilityOptInPending = "hepan_visibility_opt_in_pending"
+    /// Mutual full-chart visibility enabled (NS-119).
+    case hepanVisibilityMutualEnabled = "hepan_visibility_mutual_enabled"
+    /// Full-chart opt-in revoked; friendship kept (NS-119).
+    case hepanVisibilityRevoked = "hepan_visibility_revoked"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -404,6 +412,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanTodayView: return "查看今日相處"
         case .hepanTodayComplete: return "收起今日相處"
         case .hepanTodayListHighlightDismiss: return "略過今日可看"
+        case .hepanVisibilityDefaultView: return "查看合盤摘要可見範圍"
+        case .hepanVisibilityOptInPending: return "等待互相可見命盤"
+        case .hepanVisibilityMutualEnabled: return "啟用互相可見命盤"
+        case .hepanVisibilityRevoked: return "改回合盤摘要"
         }
     }
 }

@@ -199,6 +199,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("hepan_today_view"))
         XCTAssertTrue(all.contains("hepan_today_complete"))
         XCTAssertTrue(all.contains("hepan_today_list_highlight_dismiss"))
+        // NS-119 — mutual visibility scope outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityDefaultView))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityOptInPending))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityMutualEnabled))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityRevoked))
+        XCTAssertEqual(
+            AnalyticsEvent.hepanVisibilityDefaultView.rawValue,
+            "hepan_visibility_default_view"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.hepanVisibilityOptInPending.rawValue,
+            "hepan_visibility_opt_in_pending"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.hepanVisibilityMutualEnabled.rawValue,
+            "hepan_visibility_mutual_enabled"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.hepanVisibilityRevoked.rawValue,
+            "hepan_visibility_revoked"
+        )
+        XCTAssertTrue(all.contains("hepan_visibility_default_view"))
+        XCTAssertTrue(all.contains("hepan_visibility_opt_in_pending"))
+        XCTAssertTrue(all.contains("hepan_visibility_mutual_enabled"))
+        XCTAssertTrue(all.contains("hepan_visibility_revoked"))
         XCTAssertTrue(all.contains("cold_open_landed_daily"))
         XCTAssertTrue(all.contains("onboarding_wow_shown"))
         XCTAssertTrue(all.contains("onboarding_to_daily_tap"))

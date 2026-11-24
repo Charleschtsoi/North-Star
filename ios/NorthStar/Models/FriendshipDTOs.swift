@@ -74,6 +74,11 @@ struct FriendListItemDTO: Codable, Equatable, Identifiable, Sendable {
     var myPermissions: ChartSharePermissionsDTO
     var theirPermissions: ChartSharePermissionsDTO
     var canCompare: Bool
+    /// NS-119 — `summary` | `pending_full` | `mutual_full`.
+    var visibilityScope: String
+    var myFullChartOptIn: Bool
+    var theirFullChartOptIn: Bool
+    var canViewFullChart: Bool
 
     var id: String { userId }
 
@@ -86,6 +91,57 @@ struct FriendListItemDTO: Codable, Equatable, Identifiable, Sendable {
         case myPermissions = "my_permissions"
         case theirPermissions = "their_permissions"
         case canCompare = "can_compare"
+        case visibilityScope = "visibility_scope"
+        case myFullChartOptIn = "my_full_chart_opt_in"
+        case theirFullChartOptIn = "their_full_chart_opt_in"
+        case canViewFullChart = "can_view_full_chart"
+    }
+
+    init(
+        userId: String,
+        username: String,
+        displayName: String?,
+        status: String,
+        method: String,
+        myPermissions: ChartSharePermissionsDTO,
+        theirPermissions: ChartSharePermissionsDTO,
+        canCompare: Bool,
+        visibilityScope: String = "summary",
+        myFullChartOptIn: Bool = false,
+        theirFullChartOptIn: Bool = false,
+        canViewFullChart: Bool = false
+    ) {
+        self.userId = userId
+        self.username = username
+        self.displayName = displayName
+        self.status = status
+        self.method = method
+        self.myPermissions = myPermissions
+        self.theirPermissions = theirPermissions
+        self.canCompare = canCompare
+        self.visibilityScope = visibilityScope
+        self.myFullChartOptIn = myFullChartOptIn
+        self.theirFullChartOptIn = theirFullChartOptIn
+        self.canViewFullChart = canViewFullChart
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        userId = try c.decode(String.self, forKey: .userId)
+        username = try c.decode(String.self, forKey: .username)
+        displayName = try c.decodeIfPresent(String.self, forKey: .displayName)
+        status = try c.decode(String.self, forKey: .status)
+        method = try c.decode(String.self, forKey: .method)
+        myPermissions = try c.decode(ChartSharePermissionsDTO.self, forKey: .myPermissions)
+        theirPermissions = try c.decode(ChartSharePermissionsDTO.self, forKey: .theirPermissions)
+        canCompare = try c.decode(Bool.self, forKey: .canCompare)
+        visibilityScope = try c.decodeIfPresent(String.self, forKey: .visibilityScope) ?? "summary"
+        myFullChartOptIn = try c.decodeIfPresent(Bool.self, forKey: .myFullChartOptIn)
+            ?? myPermissions.fullChartOptIn
+        theirFullChartOptIn = try c.decodeIfPresent(Bool.self, forKey: .theirFullChartOptIn)
+            ?? theirPermissions.fullChartOptIn
+        canViewFullChart = try c.decodeIfPresent(Bool.self, forKey: .canViewFullChart)
+            ?? (visibilityScope == "mutual_full")
     }
 }
 
@@ -93,11 +149,34 @@ struct ChartSharePermissionsDTO: Codable, Equatable, Sendable {
     var shareSummary: Bool
     var shareBazi: Bool
     var shareZiwei: Bool
+    /// NS-119 — owner intent to share interactive 命盤 (needs mutual).
+    var fullChartOptIn: Bool
 
     enum CodingKeys: String, CodingKey {
         case shareSummary = "share_summary"
         case shareBazi = "share_bazi"
         case shareZiwei = "share_ziwei"
+        case fullChartOptIn = "full_chart_opt_in"
+    }
+
+    init(
+        shareSummary: Bool,
+        shareBazi: Bool,
+        shareZiwei: Bool,
+        fullChartOptIn: Bool = false
+    ) {
+        self.shareSummary = shareSummary
+        self.shareBazi = shareBazi
+        self.shareZiwei = shareZiwei
+        self.fullChartOptIn = fullChartOptIn
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        shareSummary = try c.decodeIfPresent(Bool.self, forKey: .shareSummary) ?? true
+        shareBazi = try c.decodeIfPresent(Bool.self, forKey: .shareBazi) ?? false
+        shareZiwei = try c.decodeIfPresent(Bool.self, forKey: .shareZiwei) ?? false
+        fullChartOptIn = try c.decodeIfPresent(Bool.self, forKey: .fullChartOptIn) ?? false
     }
 }
 
@@ -247,12 +326,61 @@ struct SharePermissionsRequestBody: Codable, Sendable {
     var shareSummary: Bool?
     var shareBazi: Bool?
     var shareZiwei: Bool?
+    var fullChartOptIn: Bool?
 
     enum CodingKeys: String, CodingKey {
         case friendId = "friend_id"
         case shareSummary = "share_summary"
         case shareBazi = "share_bazi"
         case shareZiwei = "share_ziwei"
+        case fullChartOptIn = "full_chart_opt_in"
+    }
+}
+
+/// Mutual-consent read-only 命盤 peek (NS-119) — never raw birth fields.
+struct FriendChartPeekDTO: Codable, Equatable, Sendable {
+    var friendId: String
+    var username: String
+    var displayName: String?
+    var consentChromeZh: String
+    var scope: String
+    var chart: FriendChartPeekChartDTO
+
+    enum CodingKeys: String, CodingKey {
+        case friendId = "friend_id"
+        case username
+        case displayName = "display_name"
+        case consentChromeZh = "consent_chrome_zh"
+        case scope
+        case chart
+    }
+}
+
+struct FriendChartPeekChartDTO: Codable, Equatable, Sendable {
+    var dayMasterStem: String?
+    var dayMasterElement: String?
+    var mingGongStars: [String]
+    var stems: [String]
+    var branches: [String]
+    var spousePalaceStars: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case dayMasterStem = "day_master_stem"
+        case dayMasterElement = "day_master_element"
+        case mingGongStars = "ming_gong_stars"
+        case stems
+        case branches
+        case spousePalaceStars = "spouse_palace_stars"
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        dayMasterStem = try c.decodeIfPresent(String.self, forKey: .dayMasterStem)
+        dayMasterElement = try c.decodeIfPresent(String.self, forKey: .dayMasterElement)
+        mingGongStars = try c.decodeIfPresent([String].self, forKey: .mingGongStars) ?? []
+        stems = try c.decodeIfPresent([String].self, forKey: .stems) ?? []
+        branches = try c.decodeIfPresent([String].self, forKey: .branches) ?? []
+        spousePalaceStars = try c.decodeIfPresent([String].self, forKey: .spousePalaceStars) ?? []
     }
 }
 

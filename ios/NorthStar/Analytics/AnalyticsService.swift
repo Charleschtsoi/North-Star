@@ -1085,6 +1085,39 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-119 — summary visibility chrome painted on friend detail.
+    func trackHepanVisibilityDefaultView(friendId: String, scope: String) {
+        track(.hepanVisibilityDefaultView, [
+            "friend_id": friendId,
+            "scope": scope,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-119 — one-sided full-chart opt-in waiting on the other person.
+    func trackHepanVisibilityOptInPending(friendId: String) {
+        track(.hepanVisibilityOptInPending, [
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-119 — both opted into 「互相可見命盤」.
+    func trackHepanVisibilityMutualEnabled(friendId: String) {
+        track(.hepanVisibilityMutualEnabled, [
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-119 — full-chart opt-in revoked without deleting friendship.
+    func trackHepanVisibilityRevoked(friendId: String) {
+        track(.hepanVisibilityRevoked, [
+            "friend_id": friendId,
+            "surface": "hepan",
+        ])
+    }
+
     /// NS-106 — mid-lesson 「接著上次」 surface shown (no unfinished-queue count).
     func trackExploreResumeShown(moduleId: String?, stepIndex: Int?) {
         var props: [String: String] = ["surface": "explore"]
