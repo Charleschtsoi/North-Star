@@ -1,10 +1,10 @@
 import SwiftUI
 import CoreImage.CIFilterBuiltins
 
-/// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 / NS-90).
+/// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 / NS-90 / NS-119).
 ///
-/// Free plan: 1 friend comparison. Chart data is shared only after mutual
-/// permission grants (summary + 八字 and/or 紫微).
+/// Free plan: 1 friend comparison. Default visibility is **摘要** (dual weather);
+/// full interactive 命盤 peek requires mutual 「互相可見命盤」 opt-in (NS-119).
 /// NS-90: consent-first invite (QR / link) before any score is shown.
 struct MatchHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
@@ -23,8 +23,11 @@ struct MatchHomeView: View {
     /// NS-91 — presentation derived from dual payload + active lens (no reload).
     @State private var lensPresentation: HepanLensPresentation?
     @State private var activeInvite: HepanInviteDTO?
-    @State private var shareBazi = true
-    @State private var shareZiwei = true
+    /// NS-119 — local mirror of full-chart opt-in while editing.
+    @State private var fullChartOptIn = false
+    @State private var chartPeek: FriendChartPeekDTO?
+    @State private var showChartPeek = false
+    @State private var didTrackVisibilityDefault = false
     @State private var errorMessage: String?
     @State private var busy = false
     @State private var appear = false
@@ -120,6 +123,18 @@ struct MatchHomeView: View {
             .sheet(isPresented: $showShareInvite) {
                 if let link = activeInvite?.deepLink {
                     ActivityShareSheet(activityItems: [link])
+                }
+            }
+            .sheet(isPresented: $showChartPeek) {
+                if let peek = chartPeek {
+                    HepanFriendChartPeekView(
+                        username: peek.username,
+                        dayMasterStem: peek.chart.dayMasterStem,
+                        mingGongStars: peek.chart.mingGongStars,
+                        language: preferences.language,
+                        onDismiss: { showChartPeek = false }
+                    )
+                    .presentationDetents([.medium])
                 }
             }
         }
@@ -397,7 +412,7 @@ struct MatchHomeView: View {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text("@\(friend.username)")
                                             .font(NorthStarType.body(16, weight: .medium))
-                                        Text(friend.canCompare ? "可合盤" : "需雙方開啟分享權限")
+                                        Text(friend.canCompare ? "可合盤（摘要）" : "需雙方開啟摘要分享")
                                             .font(NorthStarType.caption(12))
                                             .foregroundStyle(Color.northStarGold.opacity(0.85))
                                     }
@@ -431,36 +446,54 @@ struct MatchHomeView: View {
         lensPresentation = nil
         rhythmPresentation = nil
         todayGlance = nil
+        chartPeek = nil
         didTrackLensView = false
         didTrackRhythmView = false
         didTrackTodayView = false
+        didTrackVisibilityDefault = false
         todayExpanded = false
+        fullChartOptIn = friend.myFullChartOptIn || friend.myPermissions.fullChartOptIn
         // NS-91 — restore last lens for this pair (default 友情).
         selectedLens = HepanLensPreferenceStore.shared.lens(for: friend.userId)
         let dayKey = HepanTodayGlance.dayKey()
         todayComplete = HepanTodayGlance.isRead(friendId: friend.userId, dayKey: dayKey)
+        // NS-119 — summary compare is useful by default after accept.
+        if friend.canCompare {
+            Task { await compare(with: friend) }
+        }
     }
 
     private func compareSection(_ friend: FriendListItemDTO) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let scope = HepanVisibilityScope.from(friend: friend)
+        return VStack(alignment: .leading, spacing: 14) {
             Text("與 @\(friend.username) 合盤")
                 .font(NorthStarType.display(22))
                 .foregroundStyle(Color.northStarParchment)
 
-            Text("分享權限（你的命盤）")
-                .font(NorthStarType.caption(12))
-                .foregroundStyle(Color.northStarGold)
-            Toggle("分享八字", isOn: $shareBazi)
-                .tint(Color.northStarCinnabar)
-                .foregroundStyle(Color.northStarParchment)
-            Toggle("分享紫微", isOn: $shareZiwei)
-                .tint(Color.northStarCinnabar)
-                .foregroundStyle(Color.northStarParchment)
-            Button("更新分享權限") {
-                Task { await updatePermissions(for: friend) }
-            }
-            .font(NorthStarType.body(14, weight: .medium))
-            .foregroundStyle(Color.northStarGold)
+            // NS-119 — 摘要 default · mutual full 命盤 opt-in (replaces 八字/紫微 share toggles).
+            HepanVisibilityScopeView(
+                scope: scope,
+                myOptIn: fullChartOptIn,
+                theirOptIn: friend.theirFullChartOptIn || friend.theirPermissions.fullChartOptIn,
+                language: preferences.language,
+                canPeek: friend.canViewFullChart || scope == .mutualFull,
+                onToggleFull: { enabled in
+                    fullChartOptIn = enabled
+                    Task { await updateFullChartOptIn(for: friend, enabled: enabled) }
+                },
+                onPeek: {
+                    Task { await peekFriendChart(friend) }
+                },
+                onAppearTrack: {
+                    guard !didTrackVisibilityDefault else { return }
+                    didTrackVisibilityDefault = true
+                    AnalyticsService.shared.trackHepanVisibilityDefaultView(
+                        friendId: friend.userId,
+                        scope: scope.analyticsValue
+                    )
+                }
+            )
+            .accessibilityIdentifier("hepan.visibility.card")
 
             // NS-91 — segmented lens (友情 default). Switching after compare
             // retargets headline / factors / 「今日可聊」 in-session — no reload.
@@ -805,22 +838,57 @@ struct MatchHomeView: View {
     }
 
     @MainActor
-    private func updatePermissions(for friend: FriendListItemDTO) async {
+    private func updateFullChartOptIn(for friend: FriendListItemDTO, enabled: Bool) async {
         guard let token = environment.authSessionStore.bearerToken else { return }
+        let previousScope = HepanVisibilityScope.from(friend: friend)
         do {
             _ = try await environment.apiClient.updateFriendSharePermissions(
                 SharePermissionsRequestBody(
                     friendId: friend.userId,
                     shareSummary: true,
-                    shareBazi: shareBazi,
-                    shareZiwei: shareZiwei
+                    fullChartOptIn: enabled
                 ),
                 accessToken: token
             )
             await refresh()
             if let refreshed = bundle?.friends.first(where: { $0.userId == friend.userId }) {
                 selectedFriend = refreshed
+                fullChartOptIn = refreshed.myFullChartOptIn
+                    || refreshed.myPermissions.fullChartOptIn
+                let newScope = HepanVisibilityScope.from(friend: refreshed)
+                if enabled {
+                    if newScope == .mutualFull {
+                        AnalyticsService.shared.trackHepanVisibilityMutualEnabled(
+                            friendId: friend.userId
+                        )
+                    } else if newScope == .pendingFull {
+                        AnalyticsService.shared.trackHepanVisibilityOptInPending(
+                            friendId: friend.userId
+                        )
+                    }
+                } else if previousScope == .mutualFull || previousScope == .pendingFull {
+                    AnalyticsService.shared.trackHepanVisibilityRevoked(
+                        friendId: friend.userId
+                    )
+                }
             }
+        } catch {
+            errorMessage = error.localizedDescription
+            fullChartOptIn = !enabled
+        }
+    }
+
+    @MainActor
+    private func peekFriendChart(_ friend: FriendListItemDTO) async {
+        guard let token = environment.authSessionStore.bearerToken else { return }
+        do {
+            let peek = try await environment.apiClient.peekFriendChart(
+                friendId: friend.userId,
+                accessToken: token
+            )
+            chartPeek = peek
+            showChartPeek = true
+            errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
         }

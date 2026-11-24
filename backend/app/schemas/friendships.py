@@ -83,6 +83,9 @@ class FriendshipEdgeResponse(BaseModel):
     method: str
 
 
+VisibilityScopeLiteral = Literal["summary", "pending_full", "mutual_full"]
+
+
 class FriendListItem(BaseModel):
     user_id: UUID
     username: str
@@ -92,6 +95,11 @@ class FriendListItem(BaseModel):
     my_permissions: dict[str, bool]
     their_permissions: dict[str, bool]
     can_compare: bool
+    # NS-119 — mutual visibility scope for full 命盤 peek.
+    visibility_scope: VisibilityScopeLiteral = "summary"
+    my_full_chart_opt_in: bool = False
+    their_full_chart_opt_in: bool = False
+    can_view_full_chart: bool = False
 
 
 class PendingRequestItem(BaseModel):
@@ -111,11 +119,23 @@ class SharePermissionsRequest(BaseModel):
     share_summary: bool | None = None
     share_bazi: bool | None = None
     share_ziwei: bool | None = None
+    full_chart_opt_in: bool | None = None
 
 
 class SharePermissionsResponse(BaseModel):
     friend_id: UUID
     permissions: dict[str, bool]
+
+
+class FriendChartPeekResponse(BaseModel):
+    """Mutual-consent read-only 命盤 peek (NS-119) — never raw birth fields."""
+
+    friend_id: UUID
+    username: str
+    display_name: str | None = None
+    consent_chrome_zh: str = "雙方同意可見"
+    scope: VisibilityScopeLiteral = "mutual_full"
+    chart: dict[str, Any]
 
 
 class CompareRequest(BaseModel):

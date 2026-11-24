@@ -18,6 +18,7 @@ from app.schemas.friendships import (
     CompareResponse,
     ContactsSyncRequest,
     ContactsSyncResponse,
+    FriendChartPeekResponse,
     FriendListItem,
     FriendshipEdgeResponse,
     FriendsBundleResponse,
@@ -52,6 +53,7 @@ _ERROR_STATUS: dict[str, int] = {
     "forbidden": status.HTTP_403_FORBIDDEN,
     "not_friends": status.HTTP_403_FORBIDDEN,
     "permission_denied": status.HTTP_403_FORBIDDEN,
+    "full_chart_locked": status.HTTP_403_FORBIDDEN,
     "chart_missing": status.HTTP_400_BAD_REQUEST,
     "free_limit": status.HTTP_402_PAYMENT_REQUIRED,
     "invalid_category": status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -166,6 +168,10 @@ def list_friends_bundle(
             my_permissions=row["my_permissions"],
             their_permissions=row["their_permissions"],
             can_compare=row["can_compare"],
+            visibility_scope=row.get("visibility_scope", "summary"),
+            my_full_chart_opt_in=bool(row.get("my_full_chart_opt_in", False)),
+            their_full_chart_opt_in=bool(row.get("their_full_chart_opt_in", False)),
+            can_view_full_chart=bool(row.get("can_view_full_chart", False)),
         )
         for row in (repo.list_friends(user.id) if me else [])
     ]
@@ -266,9 +272,35 @@ def patch_permissions(
             share_summary=body.share_summary,
             share_bazi=body.share_bazi,
             share_ziwei=body.share_ziwei,
+            full_chart_opt_in=body.full_chart_opt_in,
         )
         return SharePermissionsResponse(
             friend_id=body.friend_id, permissions=perm.to_dict()
+        )
+    except FriendshipError as exc:
+        _raise(exc)
+        raise  # pragma: no cover
+
+
+@router.get(
+    "/{friend_id}/chart-peek",
+    response_model=FriendChartPeekResponse,
+    summary="Mutual-consent read-only 命盤 peek (NS-119)",
+)
+def peek_friend_chart(
+    friend_id: UUID,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> FriendChartPeekResponse:
+    try:
+        payload = repo.friend_chart_peek(user.id, friend_id)
+        return FriendChartPeekResponse(
+            friend_id=UUID(payload["friend_id"]),
+            username=payload["username"],
+            display_name=payload.get("display_name"),
+            consent_chrome_zh=payload.get("consent_chrome_zh", "雙方同意可見"),
+            scope=payload.get("scope", "mutual_full"),
+            chart=payload["chart"],
         )
     except FriendshipError as exc:
         _raise(exc)

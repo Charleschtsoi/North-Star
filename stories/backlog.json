@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-23T16:06:17Z",
+  "synced_at": "2026-11-24T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB.",
   "stories": [
@@ -4250,12 +4250,15 @@
     {
       "id": "NS-119",
       "title": "\u5408\u76e4 \u2014 mutual visibility scope (\u6458\u8981 default \u00b7 full \u547d\u76e4 opt-in)",
-      "description": "As a user sharing with a friend, I want mutual visibility to default to \u6458\u8981 with full \u547d\u76e4 only on explicit opt-in \u2014 so intimacy stays consensual.",
+      "description": "As a user in an accepted \u5408\u76e4 friendship, I want clear control over how much of my \u547d\u76e4 the other person can see \u2014 defaulting to a calm compatibility summary \u2014 so inviting friends feels safe.",
       "acceptance": [
-        "Default share scope is \u6458\u8981 (not full natal chart)",
-        "Full \u547d\u76e4 requires explicit bilateral or owner opt-in",
-        "UI copy explains what the friend can see in \u7e41\u4e2d",
-        "Changing scope is reversible without deleting the friendship"
+        "Default post-accept scope = \u5408\u76e4\u6458\u8981 only (dual weather + agency bullets + prompts/today glance) \u2014 not full interactive \u547d\u76e4 of the other user",
+        "Optional \u300c\u4e92\u76f8\u53ef\u898b\u547d\u76e4\u300d toggle requires mutual opt-in (A on + B on) before either can open the other\u2019s detailed chart UI; one-sided intent shows pending, never silent full reveal",
+        "Exact birth time / place fields are never shown to the friend unless both opt into full visibility (summary never needs raw birth strings)",
+        "Either user can revoke full-visibility (or the friendship) anytime; UI copy is calm, not punitive",
+        "Free 1-friend comparison remains fully useful at summary scope (no paywall that hides \u201cbad news\u201d behind Premium chart peek)",
+        "Analytics: hepan_visibility_default_view, hepan_visibility_opt_in_pending, hepan_visibility_mutual_enabled, hepan_visibility_revoked",
+        "\u7e41\u4e2d primary; English secondary optional"
       ],
       "priority": "P1",
       "phase": "Phase 1 MVP",
@@ -4265,10 +4268,37 @@
         "Backend",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-90",
+        "NS-35",
+        "NS-105",
+        "NS-25",
+        "NS-26",
+        "NS-27",
+        "NS-28",
+        "NS-29",
+        "NS-03"
+      ],
+      "files": [
+        "ios/NorthStar/Models/HepanVisibilityScope.swift",
+        "ios/NorthStar/Views/HepanVisibilityScopeView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Models/FriendshipDTOs.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanVisibilityScopeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/friendships.py",
+        "backend/app/schemas/friendships.py",
+        "backend/app/api/friendships.py",
+        "backend/tests/test_friendships_ns35.py",
+        "backend/tests/test_hepan_visibility_ns119.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
+      "notion_url": "https://app.notion.com/p/3cf7161f126181649bced5487a55423c",
+      "status": "in_progress"
     },
     {
       "id": "NS-120",
@@ -9306,6 +9336,76 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4207161f1261819a9cb6f5a28c801787",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-280",
+      "title": "Morning \u2014 \u300c\u8272\u5916\u4e5f\u8fa8\u300d Differentiate Without Color + Increase Contrast Stage-A (first-open \u00b7 no color-only meaning)",
+      "description": "As someone who uses Increase Contrast, Differentiate Without Color, or a grayscale filter, I want the morning first viewport to stay readable without relying on \u7843\u7d05/\u7da0 alone.",
+      "acceptance": [
+        "Observe accessibilityDifferentiateWithoutColor / Increase Contrast; swap Stage-A chip styles to shape+label",
+        "High-contrast \u6c34\u58a8 token set for Stage-A when Increase Contrast is on",
+        "Identity crumb + \u300c\u4eca\u65e5\u4e00\u53e5\u300d remain primary; decorative ink never sole state cue",
+        "\u300c\u4eca\u65e5\u5df2\u6536\u300d / unread states use icon or text marker in addition to any tint",
+        "Snapshot / UI tests: default, Increase Contrast, DWC, grayscale smoke",
+        "Analytics: morning_contrast_mode_active, morning_dwc_mode_active",
+        "Ban: fear-color bad-day red walls; score rings that only change hue"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-63",
+        "NS-78",
+        "NS-98",
+        "NS-105",
+        "NS-211",
+        "NS-253",
+        "NS-215"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4217161f1261812ea599d4bb8b34c75c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-281",
+      "title": "Morning \u2014 \u300c\u7c21\u5f91\u898b\u4eca\u65e5\u300d Assistive Access morning ritual (Stage-A + \u5df2\u8b80 only \u00b7 no timed auto-dismiss)",
+      "description": "As someone using iOS Assistive Access, I want \u5317\u8fb0 to open into a distilled morning path \u2014 only today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d and a clear \u300c\u4eca\u65e5\u5df2\u8b80\u300d.",
+      "acceptance": [
+        "Detect Assistive Access; present distilled root (\u22642 primary actions)",
+        "Core path: Stage-A \u2192 explicit \u300c\u4eca\u65e5\u5df2\u8b80\u300d \u2192 calm \u5df2\u6536; no timed auto-dismiss",
+        "Hide while in AA: \u5408\u76e4 invites, Explore feed, Premium upsell, friend rankings",
+        "NS-141 decorative delay skipped under AA",
+        "Snapshot / manual checklist: AA grid + rows reach Stage-A and complete",
+        "Analytics: assistive_access_morning_open, assistive_access_ritual_complete",
+        "Ban: streak meters, miss-guilt, Live Activity pressure inside AA"
+      ],
+      "depends_on": [
+        "NS-77",
+        "NS-78",
+        "NS-98",
+        "NS-99",
+        "NS-141",
+        "NS-154",
+        "NS-196",
+        "NS-211",
+        "NS-253",
+        "NS-280"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4217161f126181edb787ce13eeb0c517",
       "status": "not_started"
     }
   ]

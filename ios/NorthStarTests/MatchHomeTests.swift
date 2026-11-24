@@ -63,5 +63,6 @@ final class MatchHomeTests: XCTestCase {
         XCTAssertTrue(decoded.shareSummary)
         XCTAssertFalse(decoded.shareBazi)
         XCTAssertFalse(decoded.shareZiwei)
+        XCTAssertFalse(decoded.fullChartOptIn)
     }
 }

@@ -234,7 +234,8 @@ class TestFreeFriendLimit:
 
 
 class TestChartSharePermissions:
-    def test_compare_requires_mutual_permissions(self, client: TestClient):
+    def test_compare_works_at_default_summary_scope(self, client: TestClient):
+        """NS-119: post-accept default = 摘要; free compare needs no full-命盤 opt-in."""
         a_tok, _ = _login(client, "perm-a")
         b_tok, b_id = _login(client, "perm-b")
         _claim(client, a_tok, "perm_a")
@@ -258,51 +259,14 @@ class TestChartSharePermissions:
             == 200
         )
 
-        denied = client.post(
-            "/friends/compare",
-            headers=_auth(a_tok),
-            json={"friend_id": b_id, "category": "友情"},
-        )
-        assert denied.status_code == 403, denied.text
-        assert denied.json()["detail"]["code"] == "permission_denied"
+        friends_a = client.get("/friends", headers=_auth(a_tok)).json()["friends"]
+        assert friends_a[0]["visibility_scope"] == "summary"
+        assert friends_a[0]["can_compare"] is True
+        assert friends_a[0]["can_view_full_chart"] is False
+        assert friends_a[0]["my_permissions"]["share_summary"] is True
+        assert friends_a[0]["my_permissions"]["full_chart_opt_in"] is False
 
-        # Grant one side only — still denied.
-        assert (
-            client.patch(
-                "/friends/permissions",
-                headers=_auth(a_tok),
-                json={
-                    "friend_id": b_id,
-                    "share_summary": True,
-                    "share_bazi": True,
-                    "share_ziwei": True,
-                },
-            ).status_code
-            == 200
-        )
-        still = client.post(
-            "/friends/compare",
-            headers=_auth(a_tok),
-            json={"friend_id": b_id, "category": "友情"},
-        )
-        assert still.status_code == 403
-
-        # Mutual grant unlocks dual score.
-        friends_b = client.get("/friends", headers=_auth(b_tok)).json()["friends"]
-        a_user_id = friends_b[0]["user_id"]
-        assert (
-            client.patch(
-                "/friends/permissions",
-                headers=_auth(b_tok),
-                json={
-                    "friend_id": a_user_id,
-                    "share_summary": True,
-                    "share_bazi": True,
-                    "share_ziwei": False,
-                },
-            ).status_code
-            == 200
-        )
+        # Summary-scope compare is useful immediately (no paywall / full-chart gate).
         ok = client.post(
             "/friends/compare",
             headers=_auth(a_tok),
@@ -313,6 +277,23 @@ class TestChartSharePermissions:
         assert body["category"] == "事業夥伴"
         assert "bazi_score" in body and "ziwei_score" in body
         assert set(body["categories"]) == {"愛情", "友情", "事業夥伴"}
+
+        # Turning off summary still blocks compare (mutual share_summary required).
+        assert (
+            client.patch(
+                "/friends/permissions",
+                headers=_auth(a_tok),
+                json={"friend_id": b_id, "share_summary": False},
+            ).status_code
+            == 200
+        )
+        denied = client.post(
+            "/friends/compare",
+            headers=_auth(a_tok),
+            json={"friend_id": b_id, "category": "友情"},
+        )
+        assert denied.status_code == 403, denied.text
+        assert denied.json()["detail"]["code"] == "permission_denied"
 
 
 class TestCompareAPICategories:
@@ -384,7 +365,9 @@ class TestMatchHomeIOSContracts:
         assert "分享" in match
         assert "八字" in match and "紫微" in match
         assert "愛情" in dtos and "友情" in dtos and "事業夥伴" in dtos
-        assert "HepanCategory" in match
+        # HepanCategory lives on FriendshipDTOs (NS-35); Match uses NS-91 lens.
+        assert "HepanCategory" in dtos
+        assert "HepanVisibilityScopeView" in match  # NS-119 visibility chrome
 
     def test_main_tab_wires_match_home(self):
         main = (IOS / "Views" / "MainTabView.swift").read_text(encoding="utf-8")

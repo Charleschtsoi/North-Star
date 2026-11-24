@@ -604,6 +604,24 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// NS-119 — mutual-consent read-only 命盤 peek (never raw birth fields).
+    func peekFriendChart(
+        friendId: String,
+        accessToken: String
+    ) async throws -> FriendChartPeekDTO {
+        let url = baseURL.appending(path: "friends/\(friendId)/chart-peek")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(FriendChartPeekDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - 合盤 consent-first invites (NS-90)
 
     func createHepanInvite(accessToken: String) async throws -> HepanInviteDTO {

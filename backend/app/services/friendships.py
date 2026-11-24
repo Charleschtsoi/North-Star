@@ -80,21 +80,47 @@ class FriendshipError(Exception):
 
 @dataclass
 class ChartSharePermission:
-    """What chart slices a user opts to share with a specific friend."""
+    """What chart slices a user opts to share with a specific friend.
+
+    NS-119 — mutual visibility scope
+    --------------------------------
+    - ``share_summary`` defaults True: 合盤摘要 (dual weather / agency) after accept
+    - ``full_chart_opt_in`` defaults False: interactive 命盤 peek needs **mutual** opt-in
+    - Legacy ``share_bazi`` / ``share_ziwei`` remain for older clients; scoring no longer
+      requires them (summary identity snapshot is enough for free 1-friend compare)
+    """
 
     share_summary: bool = True
     share_bazi: bool = False
     share_ziwei: bool = False
+    full_chart_opt_in: bool = False
 
     def allows_scoring(self) -> bool:
-        return self.share_summary and (self.share_bazi or self.share_ziwei)
+        """Summary scope is enough for dual 合盤 weather / compare (NS-119)."""
+        return self.share_summary
+
+    def allows_full_chart(self) -> bool:
+        """Owner-side intent to share interactive 命盤 (still needs mutual)."""
+        return self.full_chart_opt_in
 
     def to_dict(self) -> dict[str, bool]:
         return {
             "share_summary": self.share_summary,
             "share_bazi": self.share_bazi,
             "share_ziwei": self.share_ziwei,
+            "full_chart_opt_in": self.full_chart_opt_in,
         }
+
+
+def visibility_scope_for(
+    mine: ChartSharePermission, theirs: ChartSharePermission
+) -> str:
+    """Resolve mutual visibility: ``summary`` | ``pending_full`` | ``mutual_full``."""
+    if mine.full_chart_opt_in and theirs.full_chart_opt_in:
+        return "mutual_full"
+    if mine.full_chart_opt_in or theirs.full_chart_opt_in:
+        return "pending_full"
+    return "summary"
 
 
 @dataclass
@@ -379,6 +405,7 @@ class MemoryFriendshipRepository:
                 perm_in = self._permissions.get(
                     (other_id, user_id), ChartSharePermission()
                 )
+                scope = visibility_scope_for(perm_out, perm_in)
                 rows.append(
                     {
                         "user_id": str(other_id),
@@ -390,6 +417,10 @@ class MemoryFriendshipRepository:
                         "their_permissions": perm_in.to_dict(),
                         "can_compare": perm_out.allows_scoring()
                         and perm_in.allows_scoring(),
+                        "visibility_scope": scope,
+                        "my_full_chart_opt_in": perm_out.full_chart_opt_in,
+                        "their_full_chart_opt_in": perm_in.full_chart_opt_in,
+                        "can_view_full_chart": scope == "mutual_full",
                     }
                 )
             rows.sort(key=lambda r: r["username"])
@@ -419,6 +450,7 @@ class MemoryFriendshipRepository:
         share_summary: bool | None = None,
         share_bazi: bool | None = None,
         share_ziwei: bool | None = None,
+        full_chart_opt_in: bool | None = None,
     ) -> ChartSharePermission:
         with self._lock:
             if not self._are_accepted_locked(owner_id, friend_id):
@@ -434,8 +466,59 @@ class MemoryFriendshipRepository:
                 perm.share_bazi = share_bazi
             if share_ziwei is not None:
                 perm.share_ziwei = share_ziwei
+            if full_chart_opt_in is not None:
+                perm.full_chart_opt_in = full_chart_opt_in
             self._permissions[key] = perm
             return perm
+
+    def friend_chart_peek(
+        self, viewer_id: UUID, friend_id: UUID
+    ) -> dict[str, Any]:
+        """Read-only friend 命盤 peek — requires mutual full-chart opt-in (NS-119).
+
+        Never returns raw birth time / place strings (even when mutual).
+        """
+        with self._lock:
+            if not self._are_accepted_locked(viewer_id, friend_id):
+                raise FriendshipError("not_friends", "Friendship not accepted")
+            mine = self._permissions.get(
+                (viewer_id, friend_id), ChartSharePermission()
+            )
+            theirs = self._permissions.get(
+                (friend_id, viewer_id), ChartSharePermission()
+            )
+            if visibility_scope_for(mine, theirs) != "mutual_full":
+                raise FriendshipError(
+                    "full_chart_locked",
+                    "Mutual 「互相可見命盤」 opt-in required before chart peek",
+                )
+            them = self._require_profile_locked(friend_id)
+            chart = them.chart
+            if chart is None:
+                raise FriendshipError(
+                    "chart_missing",
+                    "Friend has not published a chart identity snapshot yet",
+                )
+            # Structured identity / pillars only — strip any birth field leakage.
+            payload: dict[str, Any] = {
+                "friend_id": str(friend_id),
+                "username": them.username,
+                "display_name": them.display_name,
+                "consent_chrome_zh": "雙方同意可見",
+                "scope": "mutual_full",
+                "chart": {
+                    "day_master_stem": chart.day_master_stem,
+                    "day_master_element": chart.day_master_element,
+                    "ming_gong_stars": list(chart.ming_gong_stars),
+                    "stems": list(chart.stems),
+                    "branches": list(chart.branches),
+                    "spouse_palace_stars": list(chart.spouse_palace_stars),
+                },
+            }
+            for banned in BIRTH_PAYLOAD_BANLIST:
+                payload.pop(banned, None)
+                payload["chart"].pop(banned, None)
+            return payload
 
     def compare(
         self,
@@ -470,8 +553,7 @@ class MemoryFriendshipRepository:
             if not perm_out.allows_scoring() or not perm_in.allows_scoring():
                 raise FriendshipError(
                     "permission_denied",
-                    "Mutual chart-share permission required "
-                    "(share_summary + share_bazi and/or share_ziwei)",
+                    "Mutual summary share required (share_summary) for 合盤 compare",
                 )
 
             if not me.is_premium:
@@ -763,4 +845,5 @@ __all__ = [
     "MemoryFriendshipRepository",
     "get_friendship_repo",
     "reset_friendship_repo",
+    "visibility_scope_for",
 ]

@@ -1,3 +1,25 @@
+## 2026-11-24T16:05Z — Daily sync (NS-119 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-119](https://app.notion.com/p/3cf7161f126181649bced5487a55423c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-119 page last edited:** 2026-09-02T16:03:49.210Z (unchanged)
+- **NS-119 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Default post-accept = 合盤摘要 only (not full interactive 命盤)
+  - 「互相可見命盤」 requires mutual opt-in; one-sided = pending
+  - Birth time/place never on summary; gated with full visibility
+  - Revoke full-visibility anytime without deleting friendship
+  - Free 1-friend comparison useful at summary scope
+  - Analytics: hepan_visibility_default_view / opt_in_pending / mutual_enabled / revoked
+  - 繁中 primary
+- **Dependencies:** NS-90 ✅, NS-35 ✅, NS-105 ✅, NS-25–29 ✅, NS-03 ✅
+- **New stories in Notion not in backlog:** **NS-280**, **NS-281** appended
+- **Current story:** NS-119
+- **Notion status:** NS-119 → In progress
+- **Inferred files:** HepanVisibilityScope; HepanVisibilityScopeView; FriendshipDTOs / friendships service+API; MatchHomeView; Analytics; XCTest + Linux smoke
+
+---
+
+
 ## 2026-11-22T16:03Z — Daily sync (NS-117 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-117](https://app.notion.com/p/3ce7161f126181cda3c4cec7af9a009c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
