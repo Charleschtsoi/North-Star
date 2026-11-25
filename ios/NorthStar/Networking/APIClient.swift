@@ -394,6 +394,42 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    // MARK: - Finite chart Q&A (NS-120)
+
+    func askChartQA(
+        _ body: ChartQARequestBody,
+        accessToken: String
+    ) async throws -> ChartQAResponseDTO {
+        let url = baseURL.appending(path: "ai/chart-qa")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(body)
+        request.timeoutInterval = 45
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ChartQAResponseDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
+    func fetchChartQAQuota(accessToken: String) async throws -> ChartQAQuotaDTO {
+        let url = baseURL.appending(path: "ai/chart-qa/quota")
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ChartQAQuotaDTO.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - Explore conversational Q&A (NS-44)
 
     func askExploreQA(

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-24T16:12:04Z",
+  "synced_at": "2026-11-25T16:06:58Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4303,12 +4303,16 @@
     {
       "id": "NS-120",
       "title": "Explore \u300c\u554f\u554f\u4f60\u7684\u76e4\u300d conversational chart Q&A (finite, chart-grounded)",
-      "description": "As a curious learner, I want a finite \u300c\u554f\u554f\u4f60\u7684\u76e4\u300d Q&A grounded in my chart \u2014 so Explore teaches without open-ended fortune chatbot sprawl.",
+      "description": "As a user who just read a lesson or tapped a term on my chart, I want to ask a follow-up in my own words and get a concise, chart-grounded answer \u2014 so I deepen understanding without leaving to Google (finite, not an open chatbot).",
       "acceptance": [
-        "Questions are answered with chart-grounded citations (palace/star/pillar)",
-        "Session is finite (turn cap or clear done state)",
-        "No medical/legal/fear predictions",
-        "Works offline with canned educational fallback when AI unavailable"
+        "After Explore lesson or chart tap-explain, show \u300c\u554f\u554f\u4f60\u7684\u76e4\u300d input (placeholder \u300c\u9019\u5c0d\u6211\u4f86\u8aaa\u4ee3\u8868\u4ec0\u9ebc\uff1f\u300d)",
+        "AI response \u2264120 words, grounded in natal data (\u65e5\u4e3b/\u547d\u5bae + palace/pillar); cites specific placement",
+        "\u7e41\u4e2d primary, gentle philosophical tone; no medical/financial/legal guarantees or fear predictions",
+        "Session finite: max 3 follow-up turns per entry, then calm \u300c\u5148\u6d88\u5316\u4e00\u4e0b\uff0c\u660e\u5929\u518d\u4f86\u300d close (no guilt)",
+        "Free: 1 Q&A/day; Premium: 5/day",
+        "No hallucinated placements \u2014 missing engine data \u2192 \u300c\u76ee\u524d\u8cc7\u6599\u4e0d\u8db3\uff0c\u53ef\u4ee5\u5148\u770b\u770b\u76f8\u95dc\u7684\u8ab2\u300d + Explore lesson link",
+        "Works offline with canned educational fallback when AI unavailable",
+        "Telemetry: question topics for NS-47 CMS gaps (outside coreFunnel)"
       ],
       "priority": "P2",
       "phase": "Phase 2",
@@ -4318,10 +4322,36 @@
         "AI",
         "Backend"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-38",
+        "NS-95",
+        "NS-68",
+        "NS-10",
+        "NS-11"
+      ],
+      "files": [
+        "backend/app/ai/chart_qa.py",
+        "backend/app/schemas/chart_qa.py",
+        "backend/app/services/chart_qa_rate_limit.py",
+        "backend/app/api/chart_qa.py",
+        "backend/app/api/router.py",
+        "backend/tests/test_chart_qa_ns120.py",
+        "ios/NorthStar/Models/ChartQASession.swift",
+        "ios/NorthStar/Views/ChartQAPanelView.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Views/InterpretationCardLoader.swift",
+        "ios/NorthStar/Views/DailyTermExplainSheet.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Networking/ChartQADTO.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ChartQASessionTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
+      "notion_url": "https://app.notion.com/p/3d07161f126181b9b36bf0a5925de07a",
+      "status": "in_progress"
     },
     {
       "id": "NS-121",
@@ -9406,6 +9436,68 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4217161f126181edb787ce13eeb0c517",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-282",
+      "title": "Push \u2014 \u300c\u4e0d\u6436\u512a\u5148\u300d Priority Notifications coexistence (no Time Sensitive / Communication gaming)",
+      "description": "As someone who enabled Apple Intelligence Prioritize Notifications, I want \u5317\u8fb0\u2019s morning \u300c\u4eca\u65e5\u4e00\u53e5\u300d to stay a calm ritual cue \u2014 never escalate interruption, fake Communication Notifications, or inflate urgency to climb Priority.",
+      "acceptance": [
+        "CI / payload builder asserts ritual morning never sets interruption-level time-sensitive/critical, never INSendMessageIntent / Communication metadata",
+        "Document \u2260 NS-142 (Passive/TS ban) and \u2260 NS-213 (Summary relevance) and \u2260 NS-268 (Summarize) \u2014 this owns Priority coexistence honesty + ban on Communication/relevance inflation as Priority gaming",
+        "Profile \u2192 \u901a\u77e5: one \u7e41\u4e2d honesty row that \u5317\u8fb0 will not force Priority rank; no guilt if not prioritized",
+        "Soft-ask / post-Allow copy never promises breakthrough Focus / Priority",
+        "Analytics: optional push_priority_honesty_shown once per install when Profile row viewed (no PII)",
+        "Manual QA: Prioritize on \u2014 ritual without Time Sensitive chrome; Priority off for \u5317\u8fb0 does not re-ask guilt"
+      ],
+      "depends_on": [
+        "NS-142",
+        "NS-34",
+        "NS-75",
+        "NS-101"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4227161f1261818ab3a9dd2e08ccba7b",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-283",
+      "title": "Push \u2014 \u300c\u8f15\u97ff\u53ef\u95dc\u300d ritual sound preference (default quiet \u00b7 calm optional chime)",
+      "description": "As someone who Allowed reminders and later enabled Banners + Sounds, I want morning \u300c\u4eca\u65e5\u4e00\u53e5\u300d quiet by default \u2014 with an optional soft \u6c34\u58a8-matched chime I can enable or disable in Profile \u2014 never a jarring default alert.",
+      "acceptance": [
+        "Profile \u2192 \u901a\u77e5: toggle \u300c\u6668\u9593\u8f15\u97ff\u300d default OFF; \u7e41\u4e2d helper; no miss-your-fate copy",
+        "When OFF: ritual local + remote sound = nil even if system Sounds on",
+        "When ON: one bundled soft custom sound \u22642s; never default system alert as brand voice; never loop",
+        "Document \u2260 NS-142 (Passive still wins) and \u2260 NS-115 (category separate from timbre)",
+        "Ban: Critical for silent bypass; marketing/\u5408\u76e4 invite reusing ritual chime; evening sound unless separate pref",
+        "Pref syncs to push prefs API; next ritual respects choice; no guilt push announcing change",
+        "Analytics: push_ritual_sound_enabled boolean \u2014 no audio content logged"
+      ],
+      "depends_on": [
+        "NS-34",
+        "NS-75",
+        "NS-142",
+        "NS-115",
+        "NS-37"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "Backend"
+      ],
+      "notion_url": "https://app.notion.com/p/4227161f126181c09361c1cf05f67ed1",
       "status": "not_started"
     }
   ]

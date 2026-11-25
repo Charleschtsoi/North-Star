@@ -266,6 +266,16 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanVisibilityMutualEnabled = "hepan_visibility_mutual_enabled"
     /// Full-chart opt-in revoked; friendship kept (NS-119).
     case hepanVisibilityRevoked = "hepan_visibility_revoked"
+    /// Finite 「問問你的盤」 panel shown (NS-120).
+    case chartQAShown = "chart_qa_shown"
+    /// User submitted a finite chart Q&A question (NS-120); property `topic`.
+    case chartQAAsk = "chart_qa_ask"
+    /// Finite chart Q&A answer rendered online or offline (NS-120).
+    case chartQAAnswer = "chart_qa_answer"
+    /// Finite chart Q&A session reached turn cap / calm close (NS-120).
+    case chartQADone = "chart_qa_done"
+    /// Finite chart Q&A daily quota exhausted (NS-120).
+    case chartQAQuota = "chart_qa_quota"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -416,6 +426,11 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanVisibilityOptInPending: return "等待互相可見命盤"
         case .hepanVisibilityMutualEnabled: return "啟用互相可見命盤"
         case .hepanVisibilityRevoked: return "改回合盤摘要"
+        case .chartQAShown: return "顯示問問你的盤"
+        case .chartQAAsk: return "送出問問你的盤"
+        case .chartQAAnswer: return "收到問問你的盤回答"
+        case .chartQADone: return "結束問問你的盤"
+        case .chartQAQuota: return "問問你的盤次數用完"
         }
     }
 }

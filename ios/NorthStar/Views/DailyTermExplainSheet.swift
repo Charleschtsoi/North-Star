@@ -67,6 +67,20 @@ struct DailyTermExplainSheet: View {
                             .accessibilityLabel(DailyTermChipL10n.learnMoreCTA(language: .en))
                         }
 
+                        // NS-120 — finite 「問問你的盤」 after term explain.
+                        ChartQAPanelView(
+                            entryId: "term.\(explain.glossaryKey)",
+                            entryKind: .termChip,
+                            facts: ChartQAFactsDTO(
+                                dualIdentity: explain.groundingZh,
+                                starFocus: explain.title
+                            ),
+                            contextKey: explain.glossaryKey,
+                            language: language,
+                            onExploreLessonHint: onLearnMore
+                        )
+                        .accessibilityIdentifier("dailyTerm.sheet.chartQA")
+
                         // First explain is always free — no entitlement gate, no unread badge.
                         EmptyView()
                             .accessibilityIdentifier("dailyTerm.sheet.freeExplain")

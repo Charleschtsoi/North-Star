@@ -47,6 +47,28 @@ struct InterpretationCardLoader: View {
                 systemHint: "ziwei",
                 label: ChartExploreCatalog.learnCTAZh
             )
+
+            // NS-120 — finite 「問問你的盤」 under chart tap-explain.
+            ChartQAPanelView(
+                entryId: "chart.\(target).\(glossaryTerm)",
+                entryKind: .chartTap,
+                facts: ChartQAFactsDTO(
+                    mingGongStars: target == "palace" ? palaceNameZh : nil,
+                    palaceFocus: palaceNameZh,
+                    starFocus: starNameZh,
+                    dualIdentity: {
+                        if let starNameZh, !starNameZh.isEmpty {
+                            return "\(starNameZh) · \(palaceNameZh)"
+                        }
+                        return palaceNameZh
+                    }()
+                ),
+                contextKey: glossaryTerm,
+                language: preferences.language == .en ? .en : .zhHant,
+                accessToken: environment.authSessionStore.bearerToken,
+                apiClient: environment.apiClient
+            )
+            .accessibilityIdentifier("ziwei.interpretation.chartQA")
         }
         .padding(.top, 6)
         .task(id: cacheKey) {

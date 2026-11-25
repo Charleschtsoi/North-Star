@@ -1816,3 +1816,21 @@
 - **Current story:** NS-118
 - **Notion status:** NS-118 → In progress
 - **Inferred files:** HepanTodayGlance + View; MatchHomeView wire; AnalyticsEvent/Service; XCTest + Linux smoke
+
+## 2026-11-25T16:04:43Z — Daily sync (NS-120 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-120](https://app.notion.com/p/3d07161f126181b9b36bf0a5925de07a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-120 page last edited:** 2026-09-03T16:04:27.572Z
+- **NS-120 AC vs backlog:** expanded to match Notion story page (finite 3-turn session, free 1 / premium 5 daily, ≤120 words, offline fallback, topic telemetry)
+  - Entry after Explore lesson or chart tap-explain: 「問問你的盤」 + placeholder 「這對我來說代表什麼？」
+  - Chart-grounded citations (日主/命宮/palace/pillar); no hallucinated placements
+  - Max 3 turns → calm 「先消化一下，明天再來」
+  - Free 1/day · Premium 5/day; 繁中 primary; ban medical/legal/fear
+  - Offline canned educational fallback; missing data → Explore lesson nudge
+  - Analytics: chart_qa_* topic telemetry outside coreFunnel
+- **Dependencies:** NS-38 ✅, NS-95 ✅, NS-68 ✅, NS-10 ✅, NS-11 ✅
+- **New stories in Notion not in backlog:** **NS-282**, **NS-283** appended
+- **Current story:** NS-120
+- **Notion status:** NS-120 → In progress
+- **Inferred files:** ChartQASession + ChartQAPanelView; chart_qa AI/API/rate-limit; wire ExploreLesson/InterpretationCard/DailyTermExplain; Analytics; XCTest + Linux smoke

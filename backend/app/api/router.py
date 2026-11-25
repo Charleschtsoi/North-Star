@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.api import (
     auth,
+    chart_qa,
     charts,
     cross_analysis,
     daily,
@@ -27,6 +28,7 @@ api_router.include_router(push.router)
 api_router.include_router(profile.router)
 api_router.include_router(interpretation.router)
 api_router.include_router(qa.router)
+api_router.include_router(chart_qa.router)
 api_router.include_router(cross_analysis.router)
 api_router.include_router(rag.router)
 api_router.include_router(friendships.router)
