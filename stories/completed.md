@@ -665,3 +665,9 @@
 - Branch: feat/NS-119 → merged to main (PR #121)
 - Files: HepanVisibilityScope.swift; HepanVisibilityScopeView.swift; FriendshipDTOs.swift; MatchHomeView.swift; friendships service/API/schemas; AnalyticsEvent/Service; HepanVisibilityScopeTests.swift; AnalyticsTests; test_hepan_visibility_ns119.py; stories sync/backlog
 - Notes: Default post-accept = 合盤摘要; free dual compare without full-chart gate; 「互相可見命盤」 mutual opt-in + pending; chart-peek strips birth fields; revoke without unfriend; analytics hepan_visibility_*; synced NS-280–281. Linux smoke **8** NS-119 + related hepan (**39** friendships suite) green. Next → NS-120.
+
+## NS-120: Explore 「問問你的盤」 conversational chart Q&A (finite, chart-grounded)
+- Completed: 2026-11-25T16:13:12Z
+- Branch: feat/NS-120 → merged to main (PR #122)
+- Files: backend/app/ai/chart_qa.py, api/chart_qa.py, schemas/chart_qa.py, services/chart_qa_rate_limit.py, tests/test_chart_qa_ns120.py; ios ChartQASession/ChartQAPanelView/ChartQADTO; wire ExploreLessonView/InterpretationCardLoader/DailyTermExplainSheet; AnalyticsEvent/Service; ChartQASessionTests; stories sync/backlog
+- Notes: Finite max-3-turn chart Q&A with citations; free 1 / premium 5 daily; offline canned fallback; calm 「先消化一下，明天再來」; topic telemetry outside coreFunnel. Linux smoke **15** green (+ NS-44 still green). Synced NS-282–283. Next → NS-121.
