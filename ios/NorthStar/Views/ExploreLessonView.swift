@@ -145,6 +145,27 @@ struct ExploreLessonView: View {
                             .onAppear { markStep(.locate) }
                         }
 
+                        // NS-120 — finite 「問問你的盤」 follow-up (max 3 turns).
+                        ChartQAPanelView(
+                            entryId: "explore.\(lesson.id.rawValue)",
+                            entryKind: .exploreLesson,
+                            facts: ChartQAFactsDTO(
+                                dayMaster: facts.dayMaster.isEmpty ? nil : facts.dayMaster,
+                                mingGongStars: facts.mingGongLabel.isEmpty ? nil : facts.mingGongLabel,
+                                dualIdentity: {
+                                    let dm = facts.dayMaster.trimmingCharacters(in: .whitespacesAndNewlines)
+                                    let ming = facts.mingGongLabel
+                                    if dm.isEmpty && ming.isEmpty { return nil }
+                                    if dm.isEmpty { return ming }
+                                    if ming.isEmpty { return dm }
+                                    return "\(dm) · \(ming)"
+                                }()
+                            ),
+                            contextKey: lesson.id.rawValue,
+                            language: language
+                        )
+                        .accessibilityIdentifier("exploreLesson.chartQA")
+
                         // Primary finite end — no autoplay next lesson.
                         // Always available even if locate was skipped (NS-107).
                         Button(action: handleDone) {

@@ -1118,6 +1118,67 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-120 — finite 「問問你的盤」 panel painted under lesson / chart / chip.
+    func trackChartQAShown(entryKind: String, entryId: String, contextKey: String?) {
+        var props: [String: String] = [
+            "entry_kind": entryKind,
+            "entry_id": entryId,
+            "surface": "explore",
+        ]
+        if let contextKey { props["context_key"] = contextKey }
+        track(.chartQAShown, props)
+    }
+
+    /// NS-120 — question submitted; only topic bucket (no raw question / PII).
+    func trackChartQAAsk(entryKind: String, entryId: String, topic: String, turnIndex: Int) {
+        track(.chartQAAsk, [
+            "entry_kind": entryKind,
+            "entry_id": entryId,
+            "topic": topic,
+            "turn_index": String(turnIndex),
+            "surface": "explore",
+        ])
+    }
+
+    /// NS-120 — answer rendered (online or offline canned).
+    func trackChartQAAnswer(
+        entryKind: String,
+        entryId: String,
+        topic: String,
+        turnIndex: Int,
+        offline: Bool,
+        grounded: Bool
+    ) {
+        track(.chartQAAnswer, [
+            "entry_kind": entryKind,
+            "entry_id": entryId,
+            "topic": topic,
+            "turn_index": String(turnIndex),
+            "offline": offline ? "true" : "false",
+            "grounded": grounded ? "true" : "false",
+            "surface": "explore",
+        ])
+    }
+
+    /// NS-120 — session reached max turns / calm close.
+    func trackChartQADone(entryKind: String, entryId: String, turns: Int) {
+        track(.chartQADone, [
+            "entry_kind": entryKind,
+            "entry_id": entryId,
+            "turns": String(turns),
+            "surface": "explore",
+        ])
+    }
+
+    /// NS-120 — daily free/premium quota exhausted soft notice.
+    func trackChartQAQuota(entryKind: String, isPremium: Bool) {
+        track(.chartQAQuota, [
+            "entry_kind": entryKind,
+            "is_premium": isPremium ? "true" : "false",
+            "surface": "explore",
+        ])
+    }
+
     /// NS-106 — mid-lesson 「接著上次」 surface shown (no unfinished-queue count).
     func trackExploreResumeShown(moduleId: String?, stepIndex: Int?) {
         var props: [String: String] = ["surface": "explore"]
