@@ -671,3 +671,10 @@
 - Branch: feat/NS-120 → merged to main (PR #122)
 - Files: backend/app/ai/chart_qa.py, api/chart_qa.py, schemas/chart_qa.py, services/chart_qa_rate_limit.py, tests/test_chart_qa_ns120.py; ios ChartQASession/ChartQAPanelView/ChartQADTO; wire ExploreLessonView/InterpretationCardLoader/DailyTermExplainSheet; AnalyticsEvent/Service; ChartQASessionTests; stories sync/backlog
 - Notes: Finite max-3-turn chart Q&A with citations; free 1 / premium 5 daily; offline canned fallback; calm 「先消化一下，明天再來」; topic telemetry outside coreFunnel. Linux smoke **15** green (+ NS-44 still green). Synced NS-282–283. Next → NS-121.
+
+
+## NS-121: Explore post-lesson 「下一個好奇」 adjacent-concept nudge
+- Completed: 2026-11-26T16:10:28Z
+- Branch: feat/NS-121 → merged to main (PR #123)
+- Files: ios/NorthStar/Models/ExploreNextCuriosity.swift, Views/ExploreNextCuriosityView.swift, ExplorePathModule.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExploreNextCuriosityTests.swift, AnalyticsTests.swift, backend/tests/test_explore_next_curiosity_ns121.py (+ NS-107 home facts wire), stories sync/backlog
+- Notes: After 「學完了」, one chart-linked 「下一個好奇」 (命宮/日主/月柱 → next path lesson) or 「明天見」 farewell; 「明天來看看」 bookmarks without auto-start; dismissible; max one/lesson; no XP/streak; analytics explore_curiosity_*; Linux smoke **6** NS-121 (+ NS-106/107) green. Synced NS-284. Next → NS-122.

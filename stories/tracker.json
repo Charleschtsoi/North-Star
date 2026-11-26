@@ -1,6 +1,6 @@
 {
-  "current_story": "NS-121",
-  "status": "in_progress",
+  "current_story": "NS-122",
+  "status": "not_started",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -571,11 +571,16 @@
       "id": "NS-120",
       "completed_at": "2026-11-25T16:13:12Z",
       "branch": "feat/NS-120"
+    },
+    {
+      "id": "NS-121",
+      "completed_at": "2026-11-26T16:10:28Z",
+      "branch": "feat/NS-121"
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-11-25T16:13:12Z",
-  "last_completed": "NS-120",
-  "note": "NS-121 in progress \u2014 Explore post-lesson \u300c\u4e0b\u4e00\u500b\u597d\u5947\u300d",
-  "updated_at": "2026-11-26T16:06:37Z"
+  "last_sync_at": "2026-11-26T16:10:28Z",
+  "last_completed": "NS-121",
+  "note": "NS-121 completed; next NS-122",
+  "updated_at": "2026-11-26T16:10:28Z"
 }
