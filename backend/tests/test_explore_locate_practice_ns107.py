@@ -168,4 +168,7 @@ def test_resume_step_includes_locate():
 
 def test_home_passes_facts_into_lesson():
     home = _read("ios/NorthStar/Views/ExploreHomeView.swift")
-    assert "facts: ExploreChartFacts.from(identity: resolvedIdentity)" in home
+    # NS-121: home centralizes facts via `chartFacts` (identity + optional 月柱 natal).
+    assert "facts: chartFacts" in home or "ExploreChartFacts.from(identity:" in home
+    assert "ExploreChartFacts.from(identity: resolvedIdentity" in home
+    assert "private var chartFacts: ExploreChartFacts" in home

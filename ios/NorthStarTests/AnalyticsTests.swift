@@ -231,6 +231,22 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingWowShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingToDailyTap))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingWowSkippedSecondary))
+        // NS-121 — 「下一個好奇」 outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreCuriosityShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreCuriosityBookmark))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.exploreCuriosityDismiss))
+        XCTAssertEqual(AnalyticsEvent.exploreCuriosityShown.rawValue, "explore_curiosity_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.exploreCuriosityBookmark.rawValue,
+            "explore_curiosity_bookmark"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.exploreCuriosityDismiss.rawValue,
+            "explore_curiosity_dismiss"
+        )
+        XCTAssertTrue(all.contains("explore_curiosity_shown"))
+        XCTAssertTrue(all.contains("explore_curiosity_bookmark"))
+        XCTAssertTrue(all.contains("explore_curiosity_dismiss"))
     }
 
     func testOnboardingWowAnalyticsHelpers() {

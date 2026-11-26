@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-25T16:13:12Z",
+  "synced_at": "2026-11-26T16:06:37Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB.",
   "stories": [
@@ -4356,11 +4356,15 @@
     {
       "id": "NS-121",
       "title": "Explore post-lesson \u300c\u4e0b\u4e00\u500b\u597d\u5947\u300d adjacent-concept nudge",
-      "description": "As someone finishing a micro-lesson, I want one \u300c\u4e0b\u4e00\u500b\u597d\u5947\u300d adjacent nudge \u2014 so learning continues without binge pressure.",
+      "description": "As a user who just completed an Explore lesson (e.g. \u300c\u4ec0\u9ebc\u662f\u65e5\u4e3b\u300d), I want to see one gentle nudge toward an adjacent concept visible on my chart (e.g. \u300c\u4f60\u7684\u6708\u67f1\u4e5f\u5f88\u6709\u8da3 \u2192\u300d) so I feel curious about tomorrow's learning without pressure to continue now.",
       "acceptance": [
-        "After lesson complete, show one adjacent concept suggestion",
-        "Dismissible; never auto-chains more than one nudge",
-        "No streak/FOMO language",
+        "After marking a lesson \u300c\u5b78\u5b8c\u4e86\u300d, show a single \u300c\u4e0b\u4e00\u500b\u597d\u5947\u300d card below the completion state",
+        "Card references a concept from the user's own chart that connects to the next recommended lesson",
+        "Card is dismissible with no penalty, guilt copy, or countdown",
+        "Tapping the card bookmarks the next lesson for tomorrow but does NOT auto-start it",
+        "If no adjacent concept connects to the user's chart, show a generic \u300c\u660e\u5929\u898b\u300d close instead of a forced recommendation",
+        "Max one nudge per completed lesson; no stacking or unread-queue",
+        "No XP, no streak counter, no leaderboard \u2014 progress is implicit in the path",
         "\u7e41\u4e2d primary"
       ],
       "priority": "P3",
@@ -4370,10 +4374,26 @@
         "SwiftUI",
         "Backend"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-68",
+        "NS-10",
+        "NS-11",
+        "NS-69"
+      ],
+      "files": [
+        "ios/NorthStar/Models/ExploreNextCuriosity.swift",
+        "ios/NorthStar/Views/ExploreNextCuriosityView.swift",
+        "ios/NorthStar/Models/ExplorePathModule.swift",
+        "ios/NorthStar/Views/ExploreLessonView.swift",
+        "ios/NorthStar/Views/ExploreHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/ExploreNextCuriosityTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_explore_next_curiosity_ns121.py"
+      ],
+      "notion_url": "https://app.notion.com/p/3d07161f126181b78e6effd6a09d6c9f",
+      "status": "in_progress"
     },
     {
       "id": "NS-122",
@@ -9498,6 +9518,37 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/4227161f126181c09361c1cf05f67ed1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-284",
+      "title": "Daily \u2014 \u300c\u4e00\u53e5\u53ef\u9078\u300d Stage-A selectable \u4eca\u65e5\u4e00\u53e5 (system Copy \u00b7 no share required)",
+      "description": "As someone who just read today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d, I want to long-press / select and Copy that sentence (and optional \u5b9c\u5fcc agency lines) with the system edit menu \u2014 so I can paste into Notes / Messages / a journal without opening the share sheet or posting socially.",
+      "acceptance": [
+        "\u300c\u4eca\u65e5\u4e00\u53e5\u300d uses selectable text (.textSelection(.enabled) and/or read-only UITextView bridge)",
+        "Long-press / double-tap reveals system edit menu with Copy; no custom duplicate \u8907\u88fd button beside the sentence",
+        "Copy pasteboard = sentence string matching Stage-A source; identity omitted when NS-228 hide would apply",
+        "\u5b9c\u5fcc row labels are selectable independently; empty columns stay empty",
+        "Selecting / Copy does not present share preview, streak UI, or mid-ritual paywall",
+        "VoiceOver: selectable regions remain readable; Copy via system menu",
+        "Analytics: daily_sentence_copy with buckets \u4eca\u65e5\u4e00\u53e5 / \u5b9c / \u5fcc_agency \u2014 no pasteboard body PII",
+        "Snapshot / unit: selection enabled on Stage-A; ban-list lint; share chrome still gated by NS-200"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-89",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4237161f1261817da2d2ff51c0d847d9",
       "status": "not_started"
     }
   ]

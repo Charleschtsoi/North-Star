@@ -1834,3 +1834,21 @@
 - **Current story:** NS-120
 - **Notion status:** NS-120 → In progress
 - **Inferred files:** ChartQASession + ChartQAPanelView; chart_qa AI/API/rate-limit; wire ExploreLesson/InterpretationCard/DailyTermExplain; Analytics; XCTest + Linux smoke
+
+## 2026-11-26T16:10:00Z — Daily sync (NS-121 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-121](https://app.notion.com/p/3d07161f126181b78e6effd6a09d6c9f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-121 page last edited:** 2026-09-03T16:04:27.572Z
+- **NS-121 AC vs backlog:** expanded to match Notion story page (adjacent chart-linked teaser, bookmark≠auto-start, farewell fallback, max one, no XP/streak)
+  - After 「學完了」: single 「下一個好奇」 card
+  - Chart placement → next NS-68 lesson (命宮 / 日主 / 月柱 bridges)
+  - Dismissible; 「明天來看看」 bookmarks only — never auto-starts
+  - No distinctive placement → 「明天見」 farewell
+  - Max one nudge per completed lesson; no stack / unread queue
+  - No XP / streak / leaderboard; 繁中 primary
+- **Dependencies:** NS-68 ✅, NS-10 ✅, NS-11 ✅, NS-69 ✅
+- **New stories in Notion not in backlog:** **NS-284** appended
+- **Current story:** NS-121
+- **Notion status:** NS-121 → In progress
+- **Inferred files:** ExploreNextCuriosity + View; ExplorePathModule/Lesson/Home wire; Analytics; XCTest + Linux smoke

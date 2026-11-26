@@ -1248,6 +1248,48 @@ final class AnalyticsService {
         if let dualKey { props["dual_key"] = dualKey }
         track(.exploreLocateDualPeek, props)
     }
+
+    /// NS-121 — post-lesson 「下一個好奇」 shown (adjacent or farewell).
+    func trackExploreCuriosityShown(
+        moduleId: String?,
+        kind: String?,
+        nextModuleId: String?,
+        placementKey: String?
+    ) {
+        var props: [String: String] = ["surface": "explore"]
+        if let moduleId { props["module_id"] = moduleId }
+        if let kind { props["kind"] = kind }
+        if let nextModuleId { props["next_module_id"] = nextModuleId }
+        if let placementKey { props["placement_key"] = placementKey }
+        track(.exploreCuriosityShown, props)
+    }
+
+    /// NS-121 — 「明天來看看」 bookmarks next lesson (does not auto-start).
+    func trackExploreCuriosityBookmark(
+        moduleId: String?,
+        nextModuleId: String?,
+        placementKey: String?
+    ) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "bookmark",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        if let nextModuleId { props["next_module_id"] = nextModuleId }
+        if let placementKey { props["placement_key"] = placementKey }
+        track(.exploreCuriosityBookmark, props)
+    }
+
+    /// NS-121 — dismiss / farewell close with no penalty.
+    func trackExploreCuriosityDismiss(moduleId: String?, kind: String?) {
+        var props: [String: String] = [
+            "surface": "explore",
+            "action": "dismiss",
+        ]
+        if let moduleId { props["module_id"] = moduleId }
+        if let kind { props["kind"] = kind }
+        track(.exploreCuriosityDismiss, props)
+    }
 }
 
 extension Bundle {

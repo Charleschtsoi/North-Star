@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Finite Explore path lesson detail (NS-68 / NS-106 resume / NS-107 locate).
+/// Finite Explore path lesson detail (NS-68 / NS-106 resume / NS-107 locate / NS-121 curiosity).
 ///
 /// Opens with my-chart grounding, optional locate practice, ends at 「學完了」—
 /// no autoplay of the next module. Mid-leave persists step index (+ optional scroll)
-/// for 「接著上次」.
+/// for 「接著上次」. After complete: one 「下一個好奇」 nudge (bookmark tomorrow, never chain).
 struct ExploreLessonView: View {
     let lesson: ExplorePathLesson
     let facts: ExploreChartFacts
@@ -27,6 +27,10 @@ struct ExploreLessonView: View {
     @State private var didTrackOpen = false
     @State private var currentStepIndex: Int
     @State private var scrollOffset: Double
+    /// NS-121 — at most one post-complete curiosity card.
+    @State private var curiosityNudge: ExploreNextCuriosityNudge?
+    @State private var showCuriosity: Bool
+    @State private var didTrackCuriosityShown = false
 
     init(
         lesson: ExplorePathLesson,
@@ -55,6 +59,9 @@ struct ExploreLessonView: View {
         _completed = State(initialValue: initiallyCompleted)
         _currentStepIndex = State(initialValue: ExploreLessonStep.clamped(initialStepIndex))
         _scrollOffset = State(initialValue: max(initialScrollOffset, 0))
+        // Re-open of an already-completed lesson: never re-stack a nudge.
+        _showCuriosity = State(initialValue: false)
+        _curiosityNudge = State(initialValue: nil)
     }
 
     private var returnLabel: String {
@@ -180,6 +187,18 @@ struct ExploreLessonView: View {
                         .disabled(completed)
                         .accessibilityIdentifier("exploreLesson.doneCTA")
 
+                        // NS-121 — single 「下一個好奇」 below completion (dismissible; no auto-chain).
+                        if completed, showCuriosity, let curiosityNudge {
+                            ExploreNextCuriosityView(
+                                nudge: curiosityNudge,
+                                language: language,
+                                onBookmark: { handleCuriosityBookmark(curiosityNudge) },
+                                onDismiss: { handleCuriosityDismiss(curiosityNudge) }
+                            )
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                            .onAppear { trackCuriosityShownIfNeeded(curiosityNudge) }
+                        }
+
                         // Optional peek / return to 命盤 — secondary, user-initiated (NS-68 / NS-69).
                         Button(action: handleSeeOnChart) {
                             Text(returnLabel)
@@ -253,6 +272,53 @@ struct ExploreLessonView: View {
         completed = true
         onComplete()
         // Stay on end state — do not push the next lesson.
+        // NS-121 — at most one nudge per completed lesson; never auto-chain.
+        presentCuriosityIfNeeded()
+    }
+
+    private func presentCuriosityIfNeeded() {
+        guard !ExploreNextCuriosityStore.wasResolved(lesson.id) else { return }
+        let nudge = ExploreNextCuriosityBuilder.make(after: lesson.id, facts: facts)
+        curiosityNudge = nudge
+        showCuriosity = true
+    }
+
+    private func trackCuriosityShownIfNeeded(_ nudge: ExploreNextCuriosityNudge) {
+        guard !didTrackCuriosityShown else { return }
+        didTrackCuriosityShown = true
+        AnalyticsService.shared.trackExploreCuriosityShown(
+            moduleId: lesson.id.rawValue,
+            kind: nudge.kind.rawValue,
+            nextModuleId: nudge.nextLessonId?.rawValue,
+            placementKey: nudge.placementKey
+        )
+    }
+
+    private func handleCuriosityBookmark(_ nudge: ExploreNextCuriosityNudge) {
+        if let next = nudge.nextLessonId {
+            ExploreNextCuriosityStore.bookmark(next)
+        }
+        ExploreNextCuriosityStore.markResolved(lesson.id)
+        AnalyticsService.shared.trackExploreCuriosityBookmark(
+            moduleId: lesson.id.rawValue,
+            nextModuleId: nudge.nextLessonId?.rawValue,
+            placementKey: nudge.placementKey
+        )
+        withAnimation(.easeOut(duration: 0.25)) {
+            showCuriosity = false
+        }
+        // Never auto-start the next lesson — stay on completed end state.
+    }
+
+    private func handleCuriosityDismiss(_ nudge: ExploreNextCuriosityNudge) {
+        ExploreNextCuriosityStore.markResolved(lesson.id)
+        AnalyticsService.shared.trackExploreCuriosityDismiss(
+            moduleId: lesson.id.rawValue,
+            kind: nudge.kind.rawValue
+        )
+        withAnimation(.easeOut(duration: 0.25)) {
+            showCuriosity = false
+        }
     }
 
     private func handleSeeOnChart() {
