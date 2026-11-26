@@ -276,6 +276,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case chartQADone = "chart_qa_done"
     /// Finite chart Q&A daily quota exhausted (NS-120).
     case chartQAQuota = "chart_qa_quota"
+    /// Explore post-lesson 「下一個好奇」 card shown (NS-121).
+    case exploreCuriosityShown = "explore_curiosity_shown"
+    /// Explore curiosity 「明天來看看」 bookmark tapped (NS-121).
+    case exploreCuriosityBookmark = "explore_curiosity_bookmark"
+    /// Explore curiosity dismissed / farewell closed (NS-121).
+    case exploreCuriosityDismiss = "explore_curiosity_dismiss"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -431,6 +437,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .chartQAAnswer: return "收到問問你的盤回答"
         case .chartQADone: return "結束問問你的盤"
         case .chartQAQuota: return "問問你的盤次數用完"
+        case .exploreCuriosityShown: return "顯示下一個好奇"
+        case .exploreCuriosityBookmark: return "記下明天好奇"
+        case .exploreCuriosityDismiss: return "略過下一個好奇"
         }
     }
 }

@@ -123,7 +123,7 @@ struct ExploreHomeView: View {
                 if let lesson = activeLesson {
                     ExploreLessonView(
                         lesson: lesson,
-                        facts: ExploreChartFacts.from(identity: resolvedIdentity),
+                        facts: chartFacts,
                         language: preferences.language,
                         initiallyCompleted: ExplorePathProgressStore.isCompleted(lesson.id),
                         initialStepIndex: lessonResumeStep,
@@ -135,6 +135,7 @@ struct ExploreHomeView: View {
                         onComplete: {
                             let dayKey = ExplorePathProgressStore.dayKey()
                             ExplorePathProgressStore.markCompleted(lesson.id)
+                            ExploreNextCuriosityStore.clearBookmarkIfCompleted(lesson.id)
                             _ = ExplorePathProgressStore.syncDailyUnlock(on: dayKey)
                             pathRows = ExplorePathProgressStore.rows(on: dayKey)
                             ExploreLessonResumeStore.clear()
@@ -267,10 +268,9 @@ struct ExploreHomeView: View {
         // Prefer NS-68 path module when catalog maps one; else glossary entry.
         if let moduleId = ChartExploreCatalog.term(forKey: request.glossaryKey)?.exploreModuleId,
            let pathId = ExplorePathModuleId(rawValue: moduleId) {
-            let facts = ExploreChartFacts.from(identity: resolvedIdentity)
             lessonResumeStep = 0
             lessonResumeScroll = 0
-            activeLesson = ExplorePathLibrary.lesson(for: pathId, facts: facts)
+            activeLesson = ExplorePathLibrary.lesson(for: pathId, facts: chartFacts)
             showLesson = true
             return
         }
@@ -284,10 +284,9 @@ struct ExploreHomeView: View {
         stepIndex: Int = 0,
         scrollOffset: Double = 0
     ) {
-        let facts = ExploreChartFacts.from(identity: resolvedIdentity)
         lessonResumeStep = ExploreLessonStep.clamped(stepIndex)
         lessonResumeScroll = max(scrollOffset, 0)
-        activeLesson = ExplorePathLibrary.lesson(for: id, facts: facts)
+        activeLesson = ExplorePathLibrary.lesson(for: id, facts: chartFacts)
         showLesson = true
     }
 
@@ -429,19 +428,25 @@ struct ExploreHomeView: View {
         return "免費每日有限提問"
     }
 
+    private var resolvedNatal: NatalBaZi? {
+        guard let profile else { return nil }
+        if let data = profile.cachedNatalJSON,
+           let decoded = try? JSONDecoder().decode(NatalBaZi.self, from: data) {
+            return decoded
+        }
+        return NatalBaZiCaster.cast(from: profile)
+    }
+
     private var resolvedIdentity: DualIdentitySummary? {
-        let natal: NatalBaZi? = {
-            guard let profile else { return nil }
-            if let data = profile.cachedNatalJSON,
-               let decoded = try? JSONDecoder().decode(NatalBaZi.self, from: data) {
-                return decoded
-            }
-            return NatalBaZiCaster.cast(from: profile)
-        }()
-        return DualIdentitySummary.resolve(
+        DualIdentitySummary.resolve(
             chart: environment.chart,
-            natal: natal,
+            natal: resolvedNatal,
             profile: profile
         )
+    }
+
+    /// Chart facts for lessons + NS-121 adjacent curiosity (includes 月柱 when known).
+    private var chartFacts: ExploreChartFacts {
+        ExploreChartFacts.from(identity: resolvedIdentity, natal: resolvedNatal)
     }
 }

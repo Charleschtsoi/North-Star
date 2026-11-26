@@ -48,17 +48,34 @@ enum ExplorePathModuleId: String, CaseIterable, Equatable, Sendable, Identifiabl
     }
 }
 
-/// Chart facts used to personalize Explore lessons (NS-68).
+/// Chart facts used to personalize Explore lessons (NS-68 / NS-121).
 ///
-/// Pulled from stored 八字 日主 + 紫微 命宮 — never generic horoscope paste.
+/// Pulled from stored 八字 日主 / 月柱 + 紫微 命宮 — never generic horoscope paste.
 struct ExploreChartFacts: Equatable, Sendable {
     /// 日主 label, e.g. `壬水`.
     let dayMaster: String
     /// 命宮主星 names (order preserved).
     let mingGongStars: [String]
+    /// 月柱 gan-zhi label when known (NS-121 adjacent bridge), e.g. `甲寅`.
+    let monthPillar: String
+
+    init(
+        dayMaster: String,
+        mingGongStars: [String],
+        monthPillar: String = ""
+    ) {
+        self.dayMaster = dayMaster
+        self.mingGongStars = mingGongStars
+        self.monthPillar = monthPillar
+    }
 
     var mingGongLabel: String {
         DualIdentitySummary.mingLabel(from: mingGongStars)
+    }
+
+    /// Whether 命宮主星 are present (distinctive for NS-121 palace→stars nudge).
+    var hasMingGongStars: Bool {
+        !mingGongStars.isEmpty
     }
 
     /// Whether we have enough natal facts for personal grounding.
@@ -67,10 +84,14 @@ struct ExploreChartFacts: Equatable, Sendable {
             || !mingGongStars.isEmpty
     }
 
-    static func from(identity: DualIdentitySummary?) -> ExploreChartFacts {
+    static func from(
+        identity: DualIdentitySummary?,
+        natal: NatalBaZi? = nil
+    ) -> ExploreChartFacts {
         ExploreChartFacts(
             dayMaster: identity?.dayMaster ?? "",
-            mingGongStars: identity?.mingGongStars ?? []
+            mingGongStars: identity?.mingGongStars ?? [],
+            monthPillar: natal?.monthLabel ?? ""
         )
     }
 }
@@ -423,7 +444,14 @@ enum ExplorePathProgressStore {
     }
 
     /// The single suggested next module (at most one new unlock cue).
+    ///
+    /// NS-121 — prefer a tomorrow bookmark when that module is unlocked and incomplete.
     static func suggestedModule(defaults: UserDefaults = .standard) -> ExplorePathModuleId? {
-        rows(defaults: defaults).first(where: { $0.state == .suggested })?.id
+        if let booked = ExploreNextCuriosityStore.bookmarkedModuleId(defaults: defaults),
+           !isCompleted(booked, defaults: defaults),
+           booked.pathIndex <= unlockedThroughIndex(defaults: defaults) {
+            return booked
+        }
+        return rows(defaults: defaults).first(where: { $0.state == .suggested })?.id
     }
 }
