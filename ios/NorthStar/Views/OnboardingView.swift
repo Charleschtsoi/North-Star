@@ -5,6 +5,7 @@ import SwiftData
 struct OnboardingView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var preferences: AppPreferencesStore
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -37,6 +38,10 @@ struct OnboardingView: View {
     @State private var climaxContent: OnboardingClimaxContent?
     /// NS-93 — optional friends teaser (secondary climax path only; never mandatory).
     @State private var showFriendsTeaser = false
+    /// NS-122 — cold-launch resume surface when an on-device draft exists.
+    @State private var showDraftResume = false
+    /// NS-122 — fire `onboarding_resume_shown` once per offer.
+    @State private var didTrackResumeShown = false
 
     /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
     private let totalSteps = 9
@@ -86,81 +91,93 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            InkWashBackground(accent: step <= 1 ? .northStarGold : .northStarCinnabar)
-            VStack(spacing: 0) {
-                progress
-                    .padding(.top, 16)
-                    .opacity(step <= 1 ? 0 : 1)
-                if step == revealStep {
-                    DualChartRevealView(
-                        controller: revealController,
-                        onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
-                        onContinue: { advanceToClimax() }
-                    )
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .transition(.opacity)
-                } else if step == climaxStep {
-                    // NS-92 — identity + agency + Daily CTA (no paywall / OS dialog / forced friends).
-                    // NS-93 — primary skips friends; secondary may open optional FriendsTeaserSheet.
-                    OnboardingClimaxView(
-                        content: climaxContent ?? OnboardingClimaxBuilder.make(
-                            identitySummary: DualIdentitySummary.productSpecExample,
-                            dayMaster: "壬水",
-                            precision: timePrecision
-                        ),
-                        reduceMotion: reduceMotion,
-                        onPrimaryDaily: {
-                            Task {
-                                await finishOnboarding(
-                                    routeToDaily: true,
-                                    friendsOutcome: .skipped,
-                                    friendsSource: "climax_primary"
-                                )
+            InkWashBackground(accent: (showDraftResume || step <= 1) ? .northStarGold : .northStarCinnabar)
+            if showDraftResume {
+                // NS-122 — calm resume before Splash; no OS / Apple / friends prompts.
+                OnboardingDraftResumeView(
+                    language: preferences.language,
+                    reduceMotion: reduceMotion,
+                    onContinue: { continueFromDraft() },
+                    onRestart: { restartFromDraft() }
+                )
+                .transition(.opacity)
+            } else {
+                VStack(spacing: 0) {
+                    progress
+                        .padding(.top, 16)
+                        .opacity(step <= 1 ? 0 : 1)
+                    if step == revealStep {
+                        DualChartRevealView(
+                            controller: revealController,
+                            onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
+                            onContinue: { advanceToClimax() }
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .transition(.opacity)
+                    } else if step == climaxStep {
+                        // NS-92 — identity + agency + Daily CTA (no paywall / OS dialog / forced friends).
+                        // NS-93 — primary skips friends; secondary may open optional FriendsTeaserSheet.
+                        OnboardingClimaxView(
+                            content: climaxContent ?? OnboardingClimaxBuilder.make(
+                                identitySummary: DualIdentitySummary.productSpecExample,
+                                dayMaster: "壬水",
+                                precision: timePrecision
+                            ),
+                            reduceMotion: reduceMotion,
+                            onPrimaryDaily: {
+                                Task {
+                                    await finishOnboarding(
+                                        routeToDaily: true,
+                                        friendsOutcome: .skipped,
+                                        friendsSource: "climax_primary"
+                                    )
+                                }
+                            },
+                            onSecondarySkip: {
+                                AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
+                                showFriendsTeaser = true
+                            },
+                            onSoftRefine: {
+                                Task {
+                                    await finishOnboarding(
+                                        routeToDaily: false,
+                                        friendsOutcome: .skipped,
+                                        friendsSource: "climax_soft_refine",
+                                        routeToProfileDingpan: true
+                                    )
+                                }
                             }
-                        },
-                        onSecondarySkip: {
-                            AnalyticsService.shared.trackOnboardingWowSkippedSecondary()
-                            showFriendsTeaser = true
-                        },
-                        onSoftRefine: {
-                            Task {
-                                await finishOnboarding(
-                                    routeToDaily: false,
-                                    friendsOutcome: .skipped,
-                                    friendsSource: "climax_soft_refine",
-                                    routeToProfileDingpan: true
-                                )
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .transition(.opacity)
+                    } else {
+                        Group {
+                            switch step {
+                            case 0: splashStep
+                            case 1: welcomeStep
+                            case 2: genderStep
+                            case 3: birthDateStep
+                            case 4: birthTimeStep
+                            case 5: cityStep
+                            default: dingpanStep
                             }
                         }
-                    )
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .transition(.opacity)
-                } else {
-                    Group {
-                        switch step {
-                        case 0: splashStep
-                        case 1: welcomeStep
-                        case 2: genderStep
-                        case 3: birthDateStep
-                        case 4: birthTimeStep
-                        case 5: cityStep
-                        default: dingpanStep
-                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .padding(.horizontal, 24)
+                        .id(step)
+                        .transition(.asymmetric(
+                            insertion: .opacity.combined(with: .move(edge: .trailing)),
+                            removal: .opacity.combined(with: .move(edge: .leading))
+                        ))
+                        footer
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(.horizontal, 24)
-                    .id(step)
-                    .transition(.asymmetric(
-                        insertion: .opacity.combined(with: .move(edge: .trailing)),
-                        removal: .opacity.combined(with: .move(edge: .leading))
-                    ))
-                    footer
                 }
             }
         }
         .preferredColorScheme(.dark)
         .onAppear {
-            withAnimation(.easeOut(duration: 1.0)) { appear = true }
+            withAnimation(.easeOut(duration: reduceMotion ? 0.01 : 1.0)) { appear = true }
+            offerDraftResumeIfNeeded()
         }
         // NS-93 — optional friends teaser; dismiss / skip never blocks onboarding completion.
         .sheet(isPresented: $showFriendsTeaser) {
@@ -652,9 +669,117 @@ struct OnboardingView: View {
             if step + 1 == revealStep - 1 {
                 dingpanRequest = draftGenerateRequest
             }
-            withAnimation(.easeInOut(duration: 0.28)) { step += 1 }
+            let next = step + 1
+            withAnimation(.easeInOut(duration: 0.28)) { step = next }
+            // NS-122 — persist draft once past Welcome (and on each later advance).
+            if next >= OnboardingDraft.minResumeStep {
+                persistInProgressDraft(at: next)
+            }
             return
         }
+    }
+
+    // MARK: - NS-122 draft resume
+
+    /// Cold launch: offer 「接著排盤」 when an on-device draft exists (no account required).
+    private func offerDraftResumeIfNeeded() {
+        guard OnboardingDraftStore.shouldOfferResume(hasCompletedOnboarding: false) else {
+            showDraftResume = false
+            return
+        }
+        showDraftResume = true
+        if !didTrackResumeShown, let draft = OnboardingDraftStore.draft() {
+            didTrackResumeShown = true
+            AnalyticsService.shared.trackOnboardingResumeShown(step: draft.lastStep)
+        }
+    }
+
+    /// Restore fields and land on the last incomplete capture step.
+    private func continueFromDraft() {
+        guard let draft = OnboardingDraftStore.draft() else {
+            showDraftResume = false
+            return
+        }
+        applyDraft(draft)
+        AnalyticsService.shared.trackOnboardingResumeContinued(step: draft.lastStep)
+        withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+            showDraftResume = false
+            step = OnboardingDraft.clampedStep(draft.lastStep)
+        }
+    }
+
+    /// Discard draft and return to Splash — no shame copy.
+    private func restartFromDraft() {
+        OnboardingDraftStore.discard()
+        AnalyticsService.shared.trackOnboardingResumeRestarted()
+        resetCaptureFieldsToDefaults()
+        withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+            showDraftResume = false
+            step = 0
+            appear = true
+        }
+    }
+
+    private func applyDraft(_ draft: OnboardingDraft) {
+        displayName = draft.displayName
+        gender = draft.gender
+        calendarKind = BirthCalendarKind(rawValue: draft.calendarKind) ?? .solar
+        birthDate = Date(timeIntervalSinceReferenceDate: draft.birthDateEpoch)
+        lunarYear = draft.lunarYear
+        lunarMonth = draft.lunarMonth
+        lunarDay = draft.lunarDay
+        isLeapMonth = draft.isLeapMonth
+        timePrecision = BirthTimePrecisionKind(rawValue: draft.timePrecision) ?? .shichen
+        birthHour = draft.birthHour
+        birthMinute = draft.birthMinute
+        selectedShichen = OnboardingDraftStore.resolveShichen(id: draft.shichenId)
+        city = OnboardingDraftStore.resolveCity(id: draft.cityId)
+        cityQuery = ""
+        dingpanRequest = nil
+        validationHint = nil
+    }
+
+    private func resetCaptureFieldsToDefaults() {
+        displayName = ""
+        gender = ""
+        calendarKind = .solar
+        birthDate = Calendar.current.date(from: DateComponents(year: 1990, month: 5, day: 15)) ?? .now
+        lunarYear = 1990
+        lunarMonth = 5
+        lunarDay = 15
+        isLeapMonth = false
+        selectedShichen = Shichen.containing(hour: 12)
+        timePrecision = .shichen
+        birthHour = 12
+        birthMinute = 0
+        city = .default
+        cityQuery = ""
+        enableReminders = false
+        dingpanRequest = nil
+        validationHint = nil
+        pendingProfile = nil
+        climaxContent = nil
+    }
+
+    /// Write on-device draft (UserDefaults) — no account / cloud.
+    private func persistInProgressDraft(at stepIndex: Int) {
+        OnboardingDraftStore.save(
+            displayName: displayName,
+            gender: gender,
+            calendarKind: calendarKind,
+            birthDate: birthDate,
+            lunarYear: lunarYear,
+            lunarMonth: lunarMonth,
+            lunarDay: lunarDay,
+            isLeapMonth: isLeapMonth,
+            timePrecision: timePrecision,
+            birthHour: birthHour,
+            birthMinute: birthMinute,
+            shichen: selectedShichen,
+            city: city,
+            lastStep: stepIndex
+        )
+        AnalyticsService.shared.trackOnboardingDraftSaved(step: stepIndex)
     }
 
     /// Persist draft profile (onboarding incomplete), then enter reveal + generate charts.
@@ -782,6 +907,8 @@ struct OnboardingView: View {
         profile.hasCompletedOnboarding = true
         profile.isPrimary = true
         profile.relationshipLabel = "自己"
+        // NS-122 — clear mid-flow draft atomically with completed profile save.
+        OnboardingDraftStore.clear()
         try? modelContext.save()
 
         // NS-86 / NS-93 — persist interest only; OS dialog waits for post-value soft-ask.
@@ -866,5 +993,6 @@ struct OnboardingView: View {
             )
         )
         .environmentObject(AppNavigationStore())
+        .environmentObject(AppPreferencesStore())
         .modelContainer(for: LocalUserProfile.self, inMemory: true)
 }

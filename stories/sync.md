@@ -1,3 +1,23 @@
+## 2026-11-27T16:04Z — Daily sync (NS-122 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-122](https://app.notion.com/p/3d17161f12618170bad5e4815fc78080) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-122 page last edited:** 2026-09-04T16:07:35.860Z
+- **NS-122 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Persist draft past Welcome (gender/calendar/date/time/city/displayName/lastStep)
+  - Cold launch resume: 「接著排盤」 + quieter 「重新開始」
+  - Resume restores fields + last step; restart clears without shame
+  - finish() clears draft atomically; no account required
+  - No OS notification / Apple / friends prompts on resume path
+  - Analytics: onboarding_draft_saved / resume_shown / continued / restarted
+- **Dependencies:** NS-22 ✅, NS-23 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-285**, **NS-286**, **NS-287** appended
+- **Current story:** NS-122
+- **Notion status:** NS-122 → In progress
+- **Inferred files:** OnboardingDraft; OnboardingDraftResumeView; OnboardingView; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-24T16:05Z — Daily sync (NS-119 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-119](https://app.notion.com/p/3cf7161f126181649bced5487a55423c) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

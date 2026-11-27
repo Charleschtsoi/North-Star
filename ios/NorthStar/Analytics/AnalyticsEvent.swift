@@ -282,6 +282,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreCuriosityBookmark = "explore_curiosity_bookmark"
     /// Explore curiosity dismissed / farewell closed (NS-121).
     case exploreCuriosityDismiss = "explore_curiosity_dismiss"
+    /// Mid-onboarding draft persisted past Welcome (NS-122); property `step` only.
+    case onboardingDraftSaved = "onboarding_draft_saved"
+    /// Cold-launch resume surface shown for in-progress draft (NS-122).
+    case onboardingResumeShown = "onboarding_resume_shown"
+    /// User chose 「接著排盤」 on draft resume (NS-122).
+    case onboardingResumeContinued = "onboarding_resume_continued"
+    /// User chose 「重新開始」 and discarded draft (NS-122).
+    case onboardingResumeRestarted = "onboarding_resume_restarted"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -440,6 +448,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreCuriosityShown: return "顯示下一個好奇"
         case .exploreCuriosityBookmark: return "記下明天好奇"
         case .exploreCuriosityDismiss: return "略過下一個好奇"
+        case .onboardingDraftSaved: return "保存導覽草稿"
+        case .onboardingResumeShown: return "顯示接著排盤"
+        case .onboardingResumeContinued: return "繼續接著排盤"
+        case .onboardingResumeRestarted: return "重新開始排盤"
         }
     }
 }

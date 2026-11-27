@@ -247,6 +247,25 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("explore_curiosity_shown"))
         XCTAssertTrue(all.contains("explore_curiosity_bookmark"))
         XCTAssertTrue(all.contains("explore_curiosity_dismiss"))
+        // NS-122 — mid-onboarding draft resume outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDraftSaved))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingResumeShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingResumeContinued))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingResumeRestarted))
+        XCTAssertEqual(AnalyticsEvent.onboardingDraftSaved.rawValue, "onboarding_draft_saved")
+        XCTAssertEqual(AnalyticsEvent.onboardingResumeShown.rawValue, "onboarding_resume_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingResumeContinued.rawValue,
+            "onboarding_resume_continued"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingResumeRestarted.rawValue,
+            "onboarding_resume_restarted"
+        )
+        XCTAssertTrue(all.contains("onboarding_draft_saved"))
+        XCTAssertTrue(all.contains("onboarding_resume_shown"))
+        XCTAssertTrue(all.contains("onboarding_resume_continued"))
+        XCTAssertTrue(all.contains("onboarding_resume_restarted"))
     }
 
     func testOnboardingWowAnalyticsHelpers() {
