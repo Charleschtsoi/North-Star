@@ -678,3 +678,9 @@
 - Branch: feat/NS-121 → merged to main (PR #123)
 - Files: ios/NorthStar/Models/ExploreNextCuriosity.swift, Views/ExploreNextCuriosityView.swift, ExplorePathModule.swift, ExploreLessonView.swift, ExploreHomeView.swift, AnalyticsEvent/Service, ExploreNextCuriosityTests.swift, AnalyticsTests.swift, backend/tests/test_explore_next_curiosity_ns121.py (+ NS-107 home facts wire), stories sync/backlog
 - Notes: After 「學完了」, one chart-linked 「下一個好奇」 (命宮/日主/月柱 → next path lesson) or 「明天見」 farewell; 「明天來看看」 bookmarks without auto-start; dismissible; max one/lesson; no XP/streak; analytics explore_curiosity_*; Linux smoke **6** NS-121 (+ NS-106/107) green. Synced NS-284. Next → NS-122.
+
+## NS-122: Onboarding — mid-flow draft resume 「接著排盤」
+- Completed: 2026-11-27T16:07:21Z
+- Branch: feat/NS-122 → merged to main (PR #124)
+- Files: ios/NorthStar/Models/OnboardingDraft.swift, Views/OnboardingDraftResumeView.swift, Views/OnboardingView.swift, AnalyticsEvent/Service, OnboardingDraftTests.swift, AnalyticsTests.swift, backend/tests/test_onboarding_draft_resume_ns122.py, stories sync/backlog
+- Notes: On-device draft past Welcome; cold-launch 「接著排盤」 / 「重新開始」; restore fields+step; finish clears draft; no account/OS/Apple/friends on resume; analytics onboarding_draft_* outside coreFunnel. Linux smoke **5** NS-122 (+ NS-22/92/93 → **28**) green. Synced NS-285–287. Next → NS-123.
