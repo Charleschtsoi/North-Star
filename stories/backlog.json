@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-26T16:10:28Z",
+  "synced_at": "2026-11-27T16:04:36Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4398,11 +4398,16 @@
     {
       "id": "NS-122",
       "title": "Onboarding \u2014 mid-flow draft resume \u300c\u63a5\u8457\u6392\u76e4\u300d",
-      "description": "As someone who quit mid-onboarding, I want \u300c\u63a5\u8457\u6392\u76e4\u300d to resume my draft \u2014 so I do not re-enter birth data from scratch.",
+      "description": "As a new user who left mid-onboarding (call, crash, or fatigue), I want to reopen \u5317\u8fb0 and calmly resume where I stopped \u2014 so I can still reach my first chart wow and today's guidance without retyping everything or feeling scolded.",
       "acceptance": [
-        "Draft birth fields persist across app kill mid-onboarding",
-        "Resume CTA copy \u7e41\u4e2d \u300c\u63a5\u8457\u6392\u76e4\u300d",
-        "User can discard draft and start fresh",
+        "Persist in-progress onboarding draft (gender, calendar, date/lunar fields, time/precision, city, displayName, lastStep) when user advances past Welcome \u2014 not only on finish",
+        "On cold launch, if draft exists and hasCompletedOnboarding == false, open resume surface: \u300c\u63a5\u8457\u6392\u76e4\u300d primary + quieter \u300c\u91cd\u65b0\u958b\u59cb\u300d",
+        "Resume restores fields and lands on last incomplete step (or the step they left)",
+        "\u300c\u91cd\u65b0\u958b\u59cb\u300d clears draft and returns to Splash/Welcome \u2014 no shame copy (no \u300c\u4f60\u4e0a\u6b21\u653e\u68c4\u4e86\u300d)",
+        "Successful finish() clears draft atomically with profile save",
+        "No OS notification / Apple / friends prompts introduced by resume path (NS-93 / NS-86 / NS-109 remain owners)",
+        "Analytics (NS-50): onboarding_draft_saved, onboarding_resume_shown, onboarding_resume_continued, onboarding_resume_restarted",
+        "QA: kill mid-City \u2192 relaunch \u2192 fields + step restored; Reduce Motion OK; VoiceOver labels resume CTAs",
         "No account required to resume draft"
       ],
       "priority": "P1",
@@ -4411,10 +4416,23 @@
       "layers": [
         "SwiftUI"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-50"
+      ],
+      "files": [
+        "ios/NorthStar/Models/OnboardingDraft.swift",
+        "ios/NorthStar/Views/OnboardingDraftResumeView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingDraftTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_draft_resume_ns122.py"
+      ],
+      "notion_url": "https://app.notion.com/p/3d17161f12618170bad5e4815fc78080",
+      "status": "in_progress"
     },
     {
       "id": "NS-123",
@@ -9549,6 +9567,102 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4237161f1261817da2d2ff51c0d847d9",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-285",
+      "title": "Daily \u2014 \u300c\u9ede\u6c23\u8c61\u4e00\u53e5\u300d on-demand weather soft-explain (tap meter \u00b7 agency \u00b7 not grades)",
+      "description": "As someone looking at today\u2019s weather-style domain meters, I want to tap one meter and read a single soft agency line about that domain \u2014 so I understand the condition without treating the bar as a fate grade or hunting a buried glossary.",
+      "acceptance": [
+        "Each visible domain meter is tappable (hit target \u226544pt); tap opens a single soft-explain surface (sheet or inline card)",
+        "Explain body = exactly one short agency sentence for that domain today; optional one-line \u201c\u689d\u4ef6\uff0c\u4e0d\u662f\u5206\u6578\u201d reminder \u2014 no multi-paragraph dump",
+        "Banned in explain: numeric grades, \u201cvs yesterday\u201d deltas, streak language, medical/financial guarantees, \u5fcc fearbait lists, mid-ritual paywall / Premium upsell",
+        "Provenance optional chip may link NS-102/NS-275 style honesty without navigating away mid-sentence; Explore deep-link is secondary and labeled",
+        "Respect NS-201 same-day stability: explain text is deterministic for the day\u2019s committed payload",
+        "Differentiate Without Color / Increase Contrast (NS-280) still convey which meter was opened (label + shape, not hue alone)",
+        "Analytics (NS-50): daily_weather_explain_open with domain bucket only \u2014 no explain body PII",
+        "Unit / snapshot: one-sentence cap; ban-list lint; dismiss restores Stage-A; empty/hard-day path still agency (NS-144)"
+      ],
+      "depends_on": [
+        "NS-88",
+        "NS-271",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design",
+        "AI"
+      ],
+      "notion_url": "https://app.notion.com/p/4237161f1261816db37dc543f85b1431",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-286",
+      "title": "\u5408\u76e4 \u2014 \u300c\u5f53\u9762\u540c\u770b\u300d collocated shared-screen (\u4eca\u65e5\u76f8\u8655 + talk line \u00b7 one phone \u00b7 no remote wait)",
+      "description": "As someone sitting with an accepted \u5408\u76e4 friend, I want one calm shared-screen composition of today\u2019s \u76f8\u8655\u7bc0\u594f + talk line on a single phone \u2014 so we can actually talk face-to-face without scrolling two feeds or waiting on remote unlocks.",
+      "acceptance": [
+        "Accepted \u5408\u76e4 detail / \u300c\u4eca\u65e5\u76f8\u8655\u300d exposes one optional CTA \u300c\u5f53\u9762\u540c\u770b\u300d (\u7e41\u4e2d primary; English secondary) \u2014 never auto-launches, never blocks solo reading",
+        "\u300c\u5f53\u9762\u540c\u770b\u300d shows a finite shared composition: primary pair weather (prefer NS-272 hash when available) + one day-bound talk line (NS-174) + optional \u5e36\u8d70\u9019\u53e5 / Copy \u2014 large type, high contrast, works in portrait; landscape layout OK if it improves dual reading",
+        "Banned: remote \u201cwaiting for them to open\u201d unlock; partner clocks; mutual-view streaks; friend-open receipts; in-app DM; infinite card deck; fate % / soulmate labels",
+        "No APNs / local notification is sent to the friend when \u300c\u5f53\u9762\u540c\u770b\u300d starts or ends",
+        "Exit is one-tap \u300c\u7d50\u675f\u540c\u770b\u300d \u2192 returns to prior \u5408\u76e4 screen; no catch-up guilt copy",
+        "VoiceOver: composition reads weather + talk line in a sensible order; CTA and exit are labeled",
+        "Analytics: hepan_collocated_open, hepan_collocated_exit (no content payloads)",
+        "UI test: CTA present for accepted friendship; absent for pending/expired; no network wait gate to enter"
+      ],
+      "depends_on": [
+        "NS-118",
+        "NS-174",
+        "NS-105",
+        "NS-40",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4247161f12618159b3bcfc56b40a1fba",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-287",
+      "title": "\u5408\u76e4 \u2014 \u300c\u53ea\u6df1\u4e00\u4eba\u300d free-tier one-friend depth framing (complete ritual \u00b7 no network FOMO)",
+      "description": "As a free-tier user with zero or one accepted \u5408\u76e4 friend, I want empty and one-friend states to feel like a complete, calm depth ritual \u2014 not a broken social graph that nags me to add more people.",
+      "acceptance": [
+        "Free-tier \u5408\u76e4 with 0 accepted friends: empty state copy frames depth (\u201c\u627e\u4e00\u4f4d\u4f60\u60f3\u597d\u597d\u76f8\u8655\u7684\u4eba\u201d) + one primary invite CTA; banned: contact-graph previews, \u201cX friends waiting,\u201d streak-to-unlock social, fate % teasers",
+        "Free-tier with exactly 1 accepted friend: list/detail presents that friendship as the complete social ritual hero; secondary \u201c\u9080\u8acb\u4e0b\u4e00\u4f4d\u201d is visually demoted (or Settings-only) and never interrupts \u300c\u4eca\u65e5\u76f8\u8655\u300d first viewport",
+        "Premium / entitlement gate for friend #2+ is honest and calm (NS-42 path) \u2014 never disguises upgrade as unread social FOMO",
+        "Empty and one-friend states never show fake friend slots, greyed avatars, or \u201ccomplete your circle\u201d guilt",
+        "Analytics: hepan_empty_view, hepan_one_friend_focus, hepan_invite_from_empty (no PII)",
+        "Snapshot / UI tests for 0-friend and 1-friend free fixtures"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-42",
+        "NS-104",
+        "NS-118",
+        "NS-230",
+        "NS-244",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4247161f1261817da1a1fcf6d115916a",
       "status": "not_started"
     }
   ]

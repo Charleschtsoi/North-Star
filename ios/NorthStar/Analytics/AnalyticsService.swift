@@ -1290,6 +1290,39 @@ final class AnalyticsService {
         if let kind { props["kind"] = kind }
         track(.exploreCuriosityDismiss, props)
     }
+
+    /// NS-122 — draft written after advancing past Welcome (step bucket only; no birth PII).
+    func trackOnboardingDraftSaved(step: Int) {
+        track(.onboardingDraftSaved, [
+            "surface": "onboarding",
+            "step": "\(OnboardingDraft.clampedStep(step))",
+        ])
+    }
+
+    /// NS-122 — cold-launch 「接著排盤」 resume surface painted.
+    func trackOnboardingResumeShown(step: Int) {
+        track(.onboardingResumeShown, [
+            "surface": "onboarding_resume",
+            "step": "\(OnboardingDraft.clampedStep(step))",
+        ])
+    }
+
+    /// NS-122 — primary 「接著排盤」 continued.
+    func trackOnboardingResumeContinued(step: Int) {
+        track(.onboardingResumeContinued, [
+            "surface": "onboarding_resume",
+            "action": "continue",
+            "step": "\(OnboardingDraft.clampedStep(step))",
+        ])
+    }
+
+    /// NS-122 — quieter 「重新開始」 discarded draft (no shame).
+    func trackOnboardingResumeRestarted() {
+        track(.onboardingResumeRestarted, [
+            "surface": "onboarding_resume",
+            "action": "restart",
+        ])
+    }
 }
 
 extension Bundle {
