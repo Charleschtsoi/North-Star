@@ -65,12 +65,46 @@ struct BirthDataEditorView: View {
                             }
                         }
 
-                        labeled(preferences.text(zh: "性別", en: "Gender")) {
-                            Picker("", selection: $gender) {
-                                Text(preferences.text(zh: "女", en: "Female")).tag("female")
-                                Text(preferences.text(zh: "男", en: "Male")).tag("male")
+                        // NS-123 — same why-first 「排盤用」 framing as onboarding.
+                        labeled(
+                            preferences.text(
+                                zh: OnboardingGenderWhy.titleZh,
+                                en: OnboardingGenderWhy.titleEn
+                            )
+                        ) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(
+                                    preferences.text(
+                                        zh: OnboardingGenderWhy.whyZh,
+                                        en: OnboardingGenderWhy.whyEn
+                                    )
+                                )
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.7))
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityLabel(
+                                    preferences.text(
+                                        zh: OnboardingGenderWhy.whyZh,
+                                        en: OnboardingGenderWhy.whyEn
+                                    )
+                                )
+                                Picker("", selection: $gender) {
+                                    Text(
+                                        preferences.text(
+                                            zh: OnboardingGenderWhy.femaleLabelZh,
+                                            en: OnboardingGenderWhy.femaleLabelEn
+                                        )
+                                    ).tag("female")
+                                    Text(
+                                        preferences.text(
+                                            zh: OnboardingGenderWhy.maleLabelZh,
+                                            en: OnboardingGenderWhy.maleLabelEn
+                                        )
+                                    ).tag("male")
+                                }
+                                .pickerStyle(.segmented)
                             }
-                            .pickerStyle(.segmented)
                         }
 
                         labeled(preferences.text(zh: "出生日期", en: "Birth date")) {

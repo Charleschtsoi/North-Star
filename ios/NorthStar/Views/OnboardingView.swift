@@ -42,11 +42,16 @@ struct OnboardingView: View {
     @State private var showDraftResume = false
     /// NS-122 — fire `onboarding_resume_shown` once per offer.
     @State private var didTrackResumeShown = false
+    /// NS-123 — fire `onboarding_gender_shown` once per visit to the gender step.
+    @State private var didTrackGenderShown = false
 
-    /// 0 Splash · 1 Welcome · 2 Gender · 3 Date · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
+    /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
+    /// NS-123 — birth date precedes 「排盤用性別」.
     private let totalSteps = 9
     private let revealStep = 7
     private let climaxStep = 8
+    private let genderStepIndex = OnboardingGenderWhy.onboardingStepIndex
+    private let birthDateStepIndex = OnboardingGenderWhy.birthDateStepIndex
 
     private var filteredCities: [BirthCity] {
         BirthCity.search(cityQuery)
@@ -155,8 +160,8 @@ struct OnboardingView: View {
                             switch step {
                             case 0: splashStep
                             case 1: welcomeStep
-                            case 2: genderStep
-                            case 3: birthDateStep
+                            case 2: birthDateStep
+                            case 3: genderStep
                             case 4: birthTimeStep
                             case 5: cityStep
                             default: dingpanStep
@@ -284,19 +289,31 @@ struct OnboardingView: View {
 
     private var genderStep: some View {
         VStack(alignment: .leading, spacing: 28) {
-            stepTitle("你的性別？", subtitle: "紫微大運方向需要。請擇一。")
+            // NS-123 — why-first 「排盤用」 framing before the control.
+            stepTitle(
+                OnboardingGenderWhy.titleZh,
+                subtitle: OnboardingGenderWhy.whyZh
+            )
             HStack(spacing: 16) {
-                genderChoice("女", value: "female")
-                genderChoice("男", value: "male")
+                genderChoice(OnboardingGenderWhy.femaleLabelZh, value: "female")
+                genderChoice(OnboardingGenderWhy.maleLabelZh, value: "male")
             }
-            if let validationHint, step == 2 {
+            if let validationHint, step == genderStepIndex {
                 Text(validationHint)
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarCinnabar)
+                    .accessibilityIdentifier("onboarding.genderValidation")
             }
             Spacer()
         }
         .padding(.top, 36)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("onboarding.genderStep")
+        .onAppear {
+            guard !didTrackGenderShown else { return }
+            didTrackGenderShown = true
+            AnalyticsService.shared.trackOnboardingGenderShown(step: genderStepIndex)
+        }
     }
 
     private var birthDateStep: some View {
@@ -581,7 +598,7 @@ struct OnboardingView: View {
                 .frame(minWidth: 132)
             }
             .buttonStyle(NorthStarPrimaryButtonStyle())
-            .disabled(isSaving || (step == 2 && !canContinueFromGender && validationHint != nil))
+            .disabled(isSaving || (step == genderStepIndex && !canContinueFromGender && validationHint != nil))
         }
         .padding(24)
     }
@@ -609,6 +626,11 @@ struct OnboardingView: View {
         Button {
             gender = value
             validationHint = nil
+            // NS-123 — selection telemetry with step index (engine value only).
+            AnalyticsService.shared.trackOnboardingGenderSelected(
+                step: genderStepIndex,
+                value: value
+            )
         } label: {
             Text(label)
                 .font(NorthStarType.display(22, weight: .medium))
@@ -623,6 +645,8 @@ struct OnboardingView: View {
                         )
                 )
         }
+        .accessibilityLabel("\(OnboardingGenderWhy.titleZh)，\(label)")
+        .accessibilityHint(OnboardingGenderWhy.whyZh)
     }
 
     private var solarDateRange: ClosedRange<Date> {
@@ -649,8 +673,9 @@ struct OnboardingView: View {
     }
 
     private func primaryAction() {
-        if step == 2, !OnboardingBirthValidation.isGenderSelected(gender) {
-            validationHint = "請選擇性別後再繼續"
+        // NS-123 — gender required at step 3 (after birth date); kind hint, no shame.
+        if step == genderStepIndex, !OnboardingBirthValidation.isGenderSelected(gender) {
+            validationHint = OnboardingGenderWhy.validationHintZh
             return
         }
         // After 定盤 → dual chart reveal (NS-24), not yet Home.
@@ -659,6 +684,7 @@ struct OnboardingView: View {
             return
         }
         // NS-108 — unknown time skips 定盤 (soft refine later via Profile).
+        // City remains step 5 after NS-123 reorder (Date=2 · Gender=3 · Time=4 · City=5).
         if step == 5, BirthTimeHonestyPolicy.shouldSkipOnboardingDingpan(timePrecision) {
             validationHint = nil
             Task { await beginReveal() }
@@ -713,6 +739,7 @@ struct OnboardingView: View {
         OnboardingDraftStore.discard()
         AnalyticsService.shared.trackOnboardingResumeRestarted()
         resetCaptureFieldsToDefaults()
+        didTrackGenderShown = false
         withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
             showDraftResume = false
             step = 0
@@ -786,8 +813,8 @@ struct OnboardingView: View {
     @MainActor
     private func beginReveal() async {
         guard OnboardingBirthValidation.isGenderSelected(gender) else {
-            validationHint = "請選擇性別後再繼續"
-            step = 2
+            validationHint = OnboardingGenderWhy.validationHintZh
+            step = genderStepIndex
             return
         }
         isSaving = true

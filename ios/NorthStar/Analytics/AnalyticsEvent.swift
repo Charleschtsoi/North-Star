@@ -290,6 +290,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingResumeContinued = "onboarding_resume_continued"
     /// User chose 「重新開始」 and discarded draft (NS-122).
     case onboardingResumeRestarted = "onboarding_resume_restarted"
+    /// 「排盤用性別」 step painted (NS-123); property `step`.
+    case onboardingGenderShown = "onboarding_gender_shown"
+    /// Gender choice selected for 大運 (NS-123); properties `step`, `value` (female|male).
+    case onboardingGenderSelected = "onboarding_gender_selected"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -452,6 +456,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingResumeShown: return "顯示接著排盤"
         case .onboardingResumeContinued: return "繼續接著排盤"
         case .onboardingResumeRestarted: return "重新開始排盤"
+        case .onboardingGenderShown: return "顯示排盤用性別"
+        case .onboardingGenderSelected: return "選擇排盤用性別"
         }
     }
 }

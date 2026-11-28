@@ -85,9 +85,13 @@ def test_birth_city_search_lat_lng() -> None:
 def test_gender_required() -> None:
     onboarding = _read(ONBOARDING)
     shichen = _read(SHICHEN)
+    why = _read(IOS / "Models" / "OnboardingGenderWhy.swift")
     assert "isGenderSelected" in shichen
     assert 'gender = ""' in onboarding
-    assert "請選擇性別" in onboarding
+    # NS-123 — kind why-first hint lives on OnboardingGenderWhy.
+    assert "OnboardingGenderWhy" in onboarding
+    assert "validationHintZh" in why
+    assert "請先擇一" in why
 
 
 def test_dark_theme_one_focus_per_screen() -> None:

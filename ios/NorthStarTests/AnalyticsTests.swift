@@ -266,6 +266,29 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("onboarding_resume_shown"))
         XCTAssertTrue(all.contains("onboarding_resume_continued"))
         XCTAssertTrue(all.contains("onboarding_resume_restarted"))
+        // NS-123 — 「排盤用性別」 why-first outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingGenderShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingGenderSelected))
+        XCTAssertEqual(AnalyticsEvent.onboardingGenderShown.rawValue, "onboarding_gender_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingGenderSelected.rawValue,
+            "onboarding_gender_selected"
+        )
+        XCTAssertTrue(all.contains("onboarding_gender_shown"))
+        XCTAssertTrue(all.contains("onboarding_gender_selected"))
+    }
+
+    func testOnboardingGenderAnalyticsHelpers() {
+        AnalyticsService.shared.trackOnboardingGenderShown(step: 3)
+        AnalyticsService.shared.trackOnboardingGenderSelected(step: 3, value: "female")
+        XCTAssertEqual(memory.count(of: .onboardingGenderShown), 1)
+        XCTAssertEqual(memory.count(of: .onboardingGenderSelected), 1)
+        XCTAssertEqual(memory.events[0].properties["step"], "3")
+        XCTAssertEqual(memory.events[0].properties["surface"], "onboarding")
+        XCTAssertEqual(memory.events[1].properties["value"], "female")
+        XCTAssertEqual(memory.events[1].properties["step"], "3")
+        // No birth PII beyond engine enum.
+        XCTAssertNil(memory.events[1].properties["display_name"])
     }
 
     func testOnboardingWowAnalyticsHelpers() {
