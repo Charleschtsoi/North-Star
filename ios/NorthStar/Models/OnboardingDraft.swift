@@ -30,7 +30,8 @@ struct OnboardingDraft: Equatable, Sendable, Codable {
     /// When the draft was last written (ISO-8601).
     var updatedAt: String
 
-    /// Capture steps eligible for resume (Gender…定盤). Splash/Welcome never resume.
+    /// Capture steps eligible for resume (Date…Gender…Time…City…定盤). Splash/Welcome never resume.
+    /// NS-123 — Date is step 2; Gender is step 3 (after birth date).
     static let minResumeStep = 2
     /// 定盤 is the last birth-capture step before dual-chart reveal.
     static let maxResumeStep = 6

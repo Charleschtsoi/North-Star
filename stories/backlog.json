@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-27T16:07:21Z",
+  "synced_at": "2026-11-28T16:04:06Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4437,12 +4437,16 @@
     {
       "id": "NS-123",
       "title": "Onboarding \u2014 \u300c\u6392\u76e4\u7528\u6027\u5225\u300d why-first + after birth date",
-      "description": "As a new user, I want gender asked why-first and after birth date \u2014 so \u300c\u6392\u76e4\u7528\u6027\u5225\u300d feels technical, not identity-policing.",
+      "description": "As a new user entering birth data, I want gender asked with a clear why and after my birth date \u2014 so the first personal question feels like chart math for \u7d2b\u5fae\u5927\u904b, not an abrupt identity gate before I trust the app.",
       "acceptance": [
-        "Gender step appears after birth date",
-        "Why copy explains \u6392\u76e4/\u8d77\u904b\u7528\u9014 in \u7e41\u4e2d before control",
-        "Does not block other onboarding if skipped only when engine allows; otherwise required with clear reason",
-        "No marketing gender stereotypes"
+        "Reorder steps so birth date comes before gender (Splash/Welcome unchanged; time/city/\u5b9a\u76e4 stay after gender)",
+        "Gender screen title/subtitle use \u300c\u6392\u76e4\u7528\u300d framing: explain \u7d2b\u5fae\u5927\u904b\u8d77\u904b\u65b9\u5411 needs traditional \u9670\u967d\u914d\u5c0d convention \u2014 \u7e41\u4e2d primary / EN secondary; calm, philosophical, not clinical interrogation",
+        "Keep engine values female / male only for MVP \u5927\u904b; do not invent a third \u5927\u904b path without engine work",
+        "Validation still blocks continue until a choice is selected; hint copy stays kind (no shaming)",
+        "No OS permission, Apple Sign In, friends, or paywall on this step",
+        "Analytics: onboarding_gender_shown, onboarding_gender_selected (with step index), plus existing funnel events updated for new order",
+        "QA: unit tests for step order + validation; VoiceOver reads why-copy; Reduce Motion OK",
+        "Profile edit path (if any) uses the same why-copy for consistency"
       ],
       "priority": "P1",
       "phase": "Phase 1 MVP",
@@ -4451,10 +4455,25 @@
         "SwiftUI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-22",
+        "NS-23",
+        "NS-50"
+      ],
+      "files": [
+        "ios/NorthStar/Models/OnboardingGenderWhy.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/BirthDataEditorView.swift",
+        "ios/NorthStar/Models/OnboardingDraft.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingGenderWhyTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_gender_why_ns123.py",
+        "backend/tests/test_onboarding_ns22.py"
+      ],
+      "notion_url": "https://app.notion.com/p/3d17161f126181f0a0ddea5579cadc5b",
+      "status": "in_progress"
     },
     {
       "id": "NS-124",
@@ -9663,6 +9682,59 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4247161f1261817da1a1fcf6d115916a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-288",
+      "title": "Explore \u2014 \u300c\u65c1\u767d\u80fd\u8b80\u8a5e\u300d VoiceOver + Dynamic Type glossary card (finite explain \u00b7 one spoken piece)",
+      "description": "As someone using VoiceOver or Larger Text while learning \u516b\u5b57 / \u7d2b\u5fae terms, I want every finite Explore glossary/explain card to read as one calm spoken piece and to reflow at AX text sizes without clipping.",
+      "acceptance": [
+        "Shared Explore explain surface exposes a single VoiceOver reading order: term \u2192 system lane \u2192 presence chip \u2192 primary \u767d\u8a71 \u2192 optional \u300c\u751f\u6d3b\u4e00\u53e5\u300d \u2192 close \u300c\u9019\u4e00\u9801\u5920\u4e86\u300d",
+        "Decorative ink / shimmer / \u6c34\u58a8 flourishes are accessibilityHidden",
+        "Actions appear in the rotor / as trailing accessibility actions \u2014 not interleaved mid-sentence",
+        "Dynamic Type: term + \u767d\u8a71 + life line support full AX size range without clipping; chips may wrap",
+        "Reduce Motion on: open/close/mode switch use opacity cross-fade only",
+        "Distinct from Morning Stage-A VO (NS-253), Daily Dynamic Type (NS-215), Onboarding birth VO/DT (NS-278/279) \u2014 Explore glossary/explain cards only",
+        "Analytics: explore_ax_card_shown / explore_ax_vo_focus (no shame metrics)"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4257161f126181b3b614fc8ca1242061",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-289",
+      "title": "Explore \u2014 \u300c\u751f\u6d3b\u4e00\u53e5\u300d life-vignette line on glossary explains (lived situation \u00b7 not classical dump)",
+      "description": "As a beginner opening a finite Explore glossary/explain card, I want one calm \u300c\u751f\u6d3b\u4e00\u53e5\u300d vignette that maps the term to a lived situation (agency language).",
+      "acceptance": [
+        "Glossary CMS entries gain optional life_vignette_zh (+ life_vignette_en) \u2014 curated copy, not LLM-generated at render time",
+        "Finite explain cards show the vignette as one labeled row \u300c\u751f\u6d3b\u4e00\u53e5\u300d beneath primary \u767d\u8a71; hidden cleanly when empty",
+        "Copy rules: agency / observation language; ban fear FOMO, medical/financial guarantees, \u300c\u5fc5\u300d\u300c\u7d55\u5c0d\u300d, superstition marketplace upsells",
+        "Distinct from NS-190 / NS-261 / NS-134/246 / NS-176 / NS-232 / NS-275",
+        "Works in \u767d\u8a71 mode even when \u5b78\u7fd2 jargon is collapsed",
+        "VoiceOver: vignette is part of the NS-288 spoken piece when that story ships",
+        "Analytics: explore_life_vignette_shown / explore_life_vignette_missing"
+      ],
+      "depends_on": [
+        "NS-47"
+      ],
+      "files": [],
+      "epic": "5-Chart UI",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "Backend",
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4257161f1261817f8a86e9b62d3e3216",
       "status": "not_started"
     }
   ]

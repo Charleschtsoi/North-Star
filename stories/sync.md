@@ -1,3 +1,23 @@
+## 2026-11-28T16:04:16Z — Daily sync (NS-123 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-123](https://app.notion.com/p/3d17161f126181f0a0ddea5579cadc5b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-123 page last edited:** 2026-09-04T16:07:35.860Z
+- **NS-123 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Reorder: birth date before gender (Splash/Welcome unchanged; time/city/定盤 after gender)
+  - 「排盤用」 why-first framing for 紫微大運起運 / 陰陽配對 — 繁中 primary / EN secondary
+  - Engine values female/male only; validation blocks continue with kind hint
+  - No OS permission / Apple / friends / paywall on gender step
+  - Analytics: onboarding_gender_shown / onboarding_gender_selected (step index)
+  - Profile edit shares why-copy; VoiceOver + Reduce Motion OK
+- **Dependencies:** NS-22 ✅, NS-23 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-288**, **NS-289** appended
+- **Current story:** NS-123
+- **Notion status:** NS-123 → In progress
+- **Inferred files:** OnboardingGenderWhy; OnboardingView reorder; BirthDataEditorView; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-27T16:04Z — Daily sync (NS-122 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-122](https://app.notion.com/p/3d17161f12618170bad5e4815fc78080) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

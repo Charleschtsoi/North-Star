@@ -1323,6 +1323,23 @@ final class AnalyticsService {
             "action": "restart",
         ])
     }
+
+    /// NS-123 — 「排盤用性別」 why-first step shown (step index only; no PII).
+    func trackOnboardingGenderShown(step: Int) {
+        track(.onboardingGenderShown, [
+            "surface": "onboarding",
+            "step": "\(step)",
+        ])
+    }
+
+    /// NS-123 — engine gender chosen (`female` / `male`); step index for funnel order.
+    func trackOnboardingGenderSelected(step: Int, value: String) {
+        track(.onboardingGenderSelected, [
+            "surface": "onboarding",
+            "step": "\(step)",
+            "value": value,
+        ])
+    }
 }
 
 extension Bundle {
