@@ -684,3 +684,10 @@
 - Branch: feat/NS-122 → merged to main (PR #124)
 - Files: ios/NorthStar/Models/OnboardingDraft.swift, Views/OnboardingDraftResumeView.swift, Views/OnboardingView.swift, AnalyticsEvent/Service, OnboardingDraftTests.swift, AnalyticsTests.swift, backend/tests/test_onboarding_draft_resume_ns122.py, stories sync/backlog
 - Notes: On-device draft past Welcome; cold-launch 「接著排盤」 / 「重新開始」; restore fields+step; finish clears draft; no account/OS/Apple/friends on resume; analytics onboarding_draft_* outside coreFunnel. Linux smoke **5** NS-122 (+ NS-22/92/93 → **28**) green. Synced NS-285–287. Next → NS-123.
+
+## NS-123: Onboarding — 「排盤用性別」 why-first + after birth date
+- Completed: 2026-11-28T16:05:00Z
+- Branch: feat/NS-123 → merged to main (PR #125)
+- Files: ios/NorthStar/Models/OnboardingGenderWhy.swift, Views/OnboardingView.swift, Views/BirthDataEditorView.swift, Models/OnboardingDraft.swift, AnalyticsEvent/Service, OnboardingGenderWhyTests.swift, AnalyticsTests.swift, backend/tests/test_onboarding_gender_why_ns123.py (+ NS-22 smoke tweak), stories sync/backlog
+- Notes: Birth date before gender; why-first 「排盤用」 framing for 紫微大運起運; female/male only; kind validation; Profile edit shares copy; analytics onboarding_gender_*; Linux smoke **8** NS-123 (+ NS-22/122 → **22**) green. Synced NS-288–289. Next → NS-124.
+
