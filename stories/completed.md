@@ -1,3 +1,10 @@
+## NS-124: Retention — post-Pause 「暫停結束」 agency-affirming resume
+- Completed: 2026-11-29
+- Branch: feat/NS-124 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/126
+- Files: PauseResume.swift, PauseResumeSheet.swift, ReentryPolicy.swift, GuidancePause.swift, RootView.swift, AnalyticsEvent/Service, PauseResumeTests, test_pause_resume_ns124.py (+ NS-71 routing updates)
+- Notes: One-shot 「暫停結束 · 歡迎回來」 after Pause ends; supersedes NS-65/71 for that open; widget republish to normal today face; analytics pause_resume_shown/continue/dismiss. Linux smoke 7 NS-124 (+ NS-65/71 → 21) green.
+
 ## NS-116: Daily — free morning ritual never mid-interrupted by paywall
 - Completed: 2026-11-21
 - Branch: feat/NS-116 → merged to main (PR #118)
