@@ -36,11 +36,13 @@ def test_reentry_policy_long_gap_default_fourteen():
 
 def test_long_gap_band_routing():
     policy = _read("ios/NorthStar/Models/ReentryPolicy.swift")
-    # Long gap prefers episodic; Pause + ≥14 also long.
-    assert "gap >= longGapDays" in policy
+    # Accidental quiet ≥14 → longGap; intentional Pause → pauseResume (NS-124).
+    assert "gapDays >= longGapDays" in policy or "gap >= longGapDays" in policy
     assert "pendingPauseWelcome" in policy
     assert "return .longGap" in policy
     assert "return .shortGap" in policy
+    assert "return .pauseResume" in policy
+    assert "case pauseResume" in policy
 
 
 # --- AC: Episodic sheet — identity + welcome + CTA; omit catch-up bullets ---
@@ -72,20 +74,23 @@ def test_long_gap_content_and_sheet():
     assert "northStarCinnabar" not in sheet
 
 
-def test_wired_on_root_prefers_long_gap_after_pause():
+def test_wired_on_root_long_gap_and_pause_resume_paths():
     root = _read("ios/NorthStar/Views/RootView.swift")
     assert "LongGapReentrySheet" in root
+    assert "PauseResumeSheet" in root
     assert "evaluateReentry" in root
     assert "ReentryPolicy.evaluate" in root
     assert "WelcomeBackPolicy.markShown" in root
     assert "presentLongGap" in root
+    assert "presentPauseResume" in root
     assert "trackLongGapReentryShown" in root
     assert "trackLongGapReentryContinue" in root
     assert "navigation.selectedTab = .daily" in root
-    assert "pendingWelcomeAfterPause" in root
+    assert "showPauseResume" in root or "pendingWelcomeAfterPause" in root
     # No paywall as first frame on re-entry path.
     assert "SoftPaywall" not in root
     assert "showLongGap" in root
+    assert "case .pauseResume:" in root
 
 
 # --- AC: No broken-streak / missed-days red chrome / FOMO ---
@@ -135,7 +140,7 @@ def test_xctest_companion_covers_acceptance():
     assert "testLongGapDefaultThresholdFourteenDays" in tests
     assert "testBandShortVsLongGap" in tests
     assert "testConfigurableLongGapThreshold" in tests
-    assert "testPauseEndedWithLongSilencePrefersLongGap" in tests
+    assert "testPauseEndedPrefersPauseResumeOverLongGap" in tests
     assert "testLongGapContentOmitsCatchUpBulletsAndBannedFOMO" in tests
     assert "testAnalyticsLongGapShownAndContinue" in tests
     assert "testRootViewWiresLongGapSheetAndOmitsPaywallChrome" in tests

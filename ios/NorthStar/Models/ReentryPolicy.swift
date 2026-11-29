@@ -1,8 +1,10 @@
 import Foundation
 
-/// Unified quiet-gap re-entry bands for Home/Daily cold opens (NS-65 / NS-71).
+/// Unified quiet-gap / Pause re-entry bands for Home/Daily cold opens
+/// (NS-65 / NS-71 / NS-124).
 ///
 /// - ``none`` — open normally
+/// - ``pauseResume`` — NS-124 post-Pause 「暫停結束」 sheet (supersedes gap policies)
 /// - ``shortGap`` — NS-65 kind welcome-back with ≤3 calm highlights (default ≥2 days)
 /// - ``longGap`` — NS-71 episodic today-only sheet (default ≥14 days; no catch-up bullets)
 ///
@@ -10,11 +12,13 @@ import Foundation
 /// extend this enum later; keep band math here as the single source of truth.
 enum ReentryBand: String, Equatable, Sendable {
     case none
+    case pauseResume
     case shortGap
     case longGap
 }
 
-/// Routes returning users to the right re-entry surface after a `daily_open` gap.
+/// Routes returning users to the right re-entry surface after a `daily_open` gap
+/// or intentional Pause end.
 enum ReentryPolicy {
     /// Short quiet threshold in local calendar days (NS-65 default).
     static let shortGapDays = WelcomeBackPolicy.defaultQuietDays
@@ -26,20 +30,24 @@ enum ReentryPolicy {
     ///
     /// - Parameters:
     ///   - gapDays: Local civil days between last `daily_open` and today (`nil` = unknown / first open).
-    ///   - pendingPauseWelcome: When Pause (NS-70) just ended, still offer a kind return;
-    ///     if silence ≥ ``longGapDays``, prefer the episodic long-gap path.
+    ///   - pendingPauseWelcome: When Pause (NS-70) just ended, prefer NS-124 Pause-resume
+    ///     over NS-65 / NS-71 gap sheets for that one-shot open.
     static func band(
         gapDays: Int?,
         pendingPauseWelcome: Bool = false
     ) -> ReentryBand {
+        // NS-124 — intentional Pause resume supersedes accidental quiet-gap policies.
+        if pendingPauseWelcome {
+            return .pauseResume
+        }
         // First-ever open — not a return.
         guard let gapDays else {
-            return pendingPauseWelcome ? .shortGap : .none
+            return .none
         }
         if gapDays >= longGapDays {
             return .longGap
         }
-        if pendingPauseWelcome || gapDays >= shortGapDays {
+        if gapDays >= shortGapDays {
             return .shortGap
         }
         return .none
@@ -55,6 +63,10 @@ enum ReentryPolicy {
         longGapDays: Int = longGapDays,
         calendar: Calendar = .current
     ) -> ReentryBand {
+        // Pause-resume is one-shot per episode — not gated by welcome-back shown day.
+        if pendingPauseWelcome {
+            return .pauseResume
+        }
         if alreadyShownForReturnDay == todayKey {
             return .none
         }
@@ -68,12 +80,11 @@ enum ReentryPolicy {
         } else {
             gap = nil
         }
-        // Apply injected thresholds without mutating globals.
         guard let gap else {
-            return pendingPauseWelcome ? .shortGap : .none
+            return .none
         }
         if gap >= longGapDays { return .longGap }
-        if pendingPauseWelcome || gap >= shortGapDays { return .shortGap }
+        if gap >= shortGapDays { return .shortGap }
         return .none
     }
 

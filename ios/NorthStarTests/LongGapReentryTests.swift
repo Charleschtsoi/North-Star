@@ -80,19 +80,29 @@ final class LongGapReentryTests: XCTestCase {
         )
     }
 
-    // MARK: - AC: Pause ended + silence ≥14 prefers long-gap
+    // MARK: - AC: Pause ended routes to NS-124 Pause-resume (not long/short gap)
 
-    func testPauseEndedWithLongSilencePrefersLongGap() {
+    func testPauseEndedPrefersPauseResumeOverLongGap() {
+        // NS-124 — intentional Pause resume supersedes NS-65 / NS-71 for that open.
         XCTAssertEqual(
             ReentryPolicy.band(gapDays: 20, pendingPauseWelcome: true),
-            .longGap
+            .pauseResume
         )
         XCTAssertEqual(
             ReentryPolicy.band(gapDays: 5, pendingPauseWelcome: true),
-            .shortGap
+            .pauseResume
         )
         XCTAssertEqual(
             ReentryPolicy.band(gapDays: nil, pendingPauseWelcome: true),
+            .pauseResume
+        )
+        // Accidental quiet gaps (no Pause flag) still use long/short bands.
+        XCTAssertEqual(
+            ReentryPolicy.band(gapDays: 20, pendingPauseWelcome: false),
+            .longGap
+        )
+        XCTAssertEqual(
+            ReentryPolicy.band(gapDays: 5, pendingPauseWelcome: false),
             .shortGap
         )
     }

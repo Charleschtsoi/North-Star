@@ -15,6 +15,10 @@ struct RootView: View {
     @State private var showWelcomeBack = false
     @State private var longGapContent: LongGapReentryContent?
     @State private var showLongGap = false
+    @State private var pauseResumeContent: PauseResumeContent?
+    @State private var showPauseResume = false
+    /// Tracks whether the Pause-resume primary CTA already fired (avoid double dismiss analytics).
+    @State private var pauseResumeDidContinue = false
     @State private var lastCardHeadline: String?
     @State private var lastCardBody: String?
     /// NS-77 — avoid double-firing morning land on onAppear + scenePhase.active.
@@ -46,14 +50,16 @@ struct RootView: View {
             guard let profile = onboarded else { return }
             // NS-77 — morning cold/warm open lands on 每日 (before re-entry sheets).
             applyColdOpenDaypartIfNeeded()
-            // NS-70 — auto-end Pause when window elapses; queue kind welcome.
+            // NS-70 — auto-end Pause when window elapses; queue NS-124 resume.
             if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
+                // NS-124 / NS-62 — next widget timeline returns to normal today teaser.
+                republishWidgetAfterPause(profile: profile)
             }
             Task {
                 await DailyReminderScheduler.refreshIfNeeded(profile: profile)
             }
-            // NS-65 / NS-70 / NS-71 — re-entry after quiet period or Pause resume.
+            // NS-65 / NS-71 / NS-124 — re-entry after quiet period or Pause resume.
             evaluateReentry(profile: profile)
         }
         .onAppear {
@@ -64,6 +70,7 @@ struct RootView: View {
             applyColdOpenDaypartIfNeeded()
             if GuidancePauseSettings.consumeAutoExpiryIfNeeded() {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
+                republishWidgetAfterPause(profile: profile)
             }
             evaluateReentry(profile: profile)
         }
@@ -113,6 +120,30 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
             }
         }
+        .sheet(isPresented: $showPauseResume, onDismiss: {
+            if !pauseResumeDidContinue {
+                AnalyticsService.shared.trackPauseResumeDismiss()
+                // Optional 「稍後」 / drag-dismiss still lands on Daily without nag.
+                navigation.selectedTab = .daily
+            }
+            pauseResumeContent = nil
+            pauseResumeDidContinue = false
+        }) {
+            if let content = pauseResumeContent {
+                PauseResumeSheet(
+                    content: content,
+                    language: preferences.language,
+                    onContinue: {
+                        handlePauseResumeContinue()
+                    },
+                    onDismissLater: {
+                        handlePauseResumeDismissLater()
+                    }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+        }
     }
 
     /// NS-113 — bump bound local day; Daily observes `boundDay` and resets ritual UI.
@@ -141,29 +172,37 @@ struct RootView: View {
         }
     }
 
-    /// NS-65 / NS-70 / NS-71 — route short vs long quiet-gap re-entry (never broken-streak chrome).
+    /// NS-65 / NS-71 / NS-124 — route Pause-resume vs quiet-gap re-entry (never broken-streak chrome).
+    ///
+    /// While Pause is still active (`isPaused`), do not present a resume sheet.
     private func evaluateReentry(profile: LocalUserProfile) {
-        // Peek Pause flag so long-gap preference can win before consume.
-        let pendingPause = GuidancePauseSettings.pendingWelcomeAfterPause
+        // Keep NS-70 paused UI during an active Pause window — no premature resume.
+        guard !GuidancePauseSettings.isPaused else { return }
+
+        let pendingPause = GuidancePauseSettings.showPauseResume
         let band = ReentryPolicy.evaluate(pendingPauseWelcome: pendingPause)
         guard band != .none else { return }
 
-        // Consume one-shot Pause welcome when we actually show a sheet.
-        _ = GuidancePauseSettings.consumePendingWelcome()
+        // Consume one-shot Pause resume when we actually show a sheet.
+        if band == .pauseResume {
+            _ = GuidancePauseSettings.consumePendingWelcome()
+        }
 
         let todayKey = WelcomeBackPolicy.dayKey()
         let lastOpen = WelcomeBackPolicy.lastDailyOpenDay()
         let silence = ReentryPolicy.silenceDays()
-            ?? (pendingPause ? ReentryPolicy.shortGapDays : ReentryPolicy.longGapDays)
+            ?? (band == .longGap ? ReentryPolicy.longGapDays : ReentryPolicy.shortGapDays)
 
         let guidance = DailyGuidanceLibrary.guidance(
             profile: profile,
             cachedChart: environment.chart
         )
-        WelcomeBackPolicy.markShown(forReturnDay: todayKey)
 
         switch band {
+        case .pauseResume:
+            presentPauseResume(profile: profile, guidance: guidance, returnDayKey: todayKey)
         case .longGap:
+            WelcomeBackPolicy.markShown(forReturnDay: todayKey)
             presentLongGap(
                 profile: profile,
                 guidance: guidance,
@@ -172,6 +211,7 @@ struct RootView: View {
                 lastOpenDayKey: lastOpen
             )
         case .shortGap:
+            WelcomeBackPolicy.markShown(forReturnDay: todayKey)
             let content = WelcomeBackCopy.build(
                 guidance: guidance,
                 quietDays: silence,
@@ -184,6 +224,51 @@ struct RootView: View {
         case .none:
             break
         }
+    }
+
+    private func presentPauseResume(
+        profile: LocalUserProfile,
+        guidance: DailyGuidance,
+        returnDayKey: String
+    ) {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+            ?? guidance.dayMasterLabelZh
+            ?? Brand.appName
+
+        let content = PauseResumeCopy.build(
+            identityLine: identity,
+            guidance: guidance,
+            returnDayKey: returnDayKey,
+            language: preferences.language
+        )
+        pauseResumeDidContinue = false
+        pauseResumeContent = content
+        showPauseResume = true
+        AnalyticsService.shared.trackPauseResumeShown()
+    }
+
+    /// NS-124 / NS-62 — after Pause clears, republish widget with normal today face.
+    private func republishWidgetAfterPause(profile: LocalUserProfile) {
+        let guidance = DailyGuidanceLibrary.guidance(
+            profile: profile,
+            cachedChart: environment.chart
+        )
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        WidgetDailyPublisher.publish(
+            guidance: guidance,
+            identity: identity,
+            isPremium: environment.entitlementStore.isPremium,
+            isPaused: false,
+            isRead: MorningRitualStore.isComplete()
+        )
     }
 
     private func presentLongGap(
@@ -250,6 +335,18 @@ struct RootView: View {
         AnalyticsService.shared.trackLongGapReentryContinue(silenceDays: silence)
         showLongGap = false
         navigation.selectedTab = .daily
+    }
+
+    private func handlePauseResumeContinue() {
+        pauseResumeDidContinue = true
+        AnalyticsService.shared.trackPauseResumeContinue()
+        showPauseResume = false
+        navigation.selectedTab = .daily
+    }
+
+    private func handlePauseResumeDismissLater() {
+        // onDismiss will emit pause_resume_dismiss once.
+        showPauseResume = false
     }
 
     /// Parse `yyyy-MM-dd` to a noon-safe local date for guidance lookup.

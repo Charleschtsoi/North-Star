@@ -62,6 +62,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pauseEnded = "pause_ended"
     /// User tapped 提早恢復 while Pause was active (NS-70).
     case pauseEarlyResume = "pause_early_resume"
+    /// Post-Pause 「暫停結束」 resume sheet shown (NS-124).
+    case pauseResumeShown = "pause_resume_shown"
+    /// Post-Pause primary CTA → today's Daily (NS-124).
+    case pauseResumeContinue = "pause_resume_continue"
+    /// Post-Pause sheet dismissed / 「稍後」 (NS-124).
+    case pauseResumeDismiss = "pause_resume_dismiss"
     /// Long-gap episodic re-entry sheet shown (≥14 quiet days) (NS-71).
     case longGapReentryShown = "long_gap_reentry_shown"
     /// Long-gap primary CTA → today's Daily (NS-71).
@@ -342,6 +348,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pauseStarted: return "開始暫停指引"
         case .pauseEnded: return "結束暫停指引"
         case .pauseEarlyResume: return "提早恢復指引"
+        case .pauseResumeShown: return "顯示暫停結束歡迎"
+        case .pauseResumeContinue: return "繼續今日暫停結束指引"
+        case .pauseResumeDismiss: return "關閉暫停結束歡迎"
         case .longGapReentryShown: return "顯示長間隔回歸"
         case .longGapReentryContinue: return "繼續今日長間隔指引"
         case .coldOpenLandedDaily: return "早晨開啟落在每日"
