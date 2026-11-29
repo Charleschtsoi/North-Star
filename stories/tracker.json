@@ -1,6 +1,6 @@
 {
   "current_story": "NS-124",
-  "status": "not_started",
+  "status": "in_progress",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -589,8 +589,8 @@
     }
   ],
   "blocked_stories": [],
-  "last_sync_at": "2026-11-28T16:05:00Z",
+  "last_sync_at": "2026-11-29T16:11:46Z",
   "last_completed": "NS-123",
-  "note": "NS-123 completed; next NS-124",
-  "updated_at": "2026-11-28T16:05:00Z"
+  "note": "NS-124 in progress \u2014 post-Pause agency-affirming resume",
+  "updated_at": "2026-11-29T16:11:46Z"
 }

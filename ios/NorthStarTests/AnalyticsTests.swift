@@ -351,6 +351,21 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.longGapReentryContinue.rawValue, "long_gap_reentry_continue")
     }
 
+    func testPauseResumeAnalyticsHelpers() {
+        AnalyticsService.shared.trackPauseResumeShown()
+        AnalyticsService.shared.trackPauseResumeContinue()
+        AnalyticsService.shared.trackPauseResumeDismiss()
+        XCTAssertEqual(memory.count(of: .pauseResumeShown), 1)
+        XCTAssertEqual(memory.count(of: .pauseResumeContinue), 1)
+        XCTAssertEqual(memory.count(of: .pauseResumeDismiss), 1)
+        XCTAssertEqual(AnalyticsEvent.pauseResumeShown.rawValue, "pause_resume_shown")
+        XCTAssertEqual(AnalyticsEvent.pauseResumeContinue.rawValue, "pause_resume_continue")
+        XCTAssertEqual(AnalyticsEvent.pauseResumeDismiss.rawValue, "pause_resume_dismiss")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pauseResumeShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pauseResumeContinue))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pauseResumeDismiss))
+    }
+
     func testColdOpenLandedDailyAnalyticsHelper() {
         AnalyticsService.shared.trackColdOpenLandedDaily(daypart: "morning", viaNotification: false)
         XCTAssertEqual(memory.count(of: .coldOpenLandedDaily), 1)

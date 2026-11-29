@@ -367,6 +367,27 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-124 — post-Pause 「暫停結束」 sheet shown (one-shot per episode).
+    func trackPauseResumeShown() {
+        track(.pauseResumeShown, [
+            "surface": "root",
+        ])
+    }
+
+    /// NS-124 — primary CTA 「今日指引」 → Daily.
+    func trackPauseResumeContinue() {
+        track(.pauseResumeContinue, [
+            "destination": "daily",
+        ])
+    }
+
+    /// NS-124 — dismiss / 「稍後」 (still lands on Daily without nag).
+    func trackPauseResumeDismiss() {
+        track(.pauseResumeDismiss, [
+            "surface": "root",
+        ])
+    }
+
     /// NS-71 — episodic long-gap re-entry sheet (≥14 quiet `daily_open` days).
     func trackLongGapReentryShown(silenceDays: Int) {
         track(.longGapReentryShown, [

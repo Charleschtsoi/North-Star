@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-28T16:05:00Z",
+  "synced_at": "2026-11-29T16:11:11Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4478,12 +4478,16 @@
     {
       "id": "NS-124",
       "title": "Retention \u2014 post-Pause \u300c\u66ab\u505c\u7d50\u675f\u300d agency-affirming resume",
-      "description": "As someone ending a Pause, I want \u300c\u66ab\u505c\u7d50\u675f\u300d to affirm agency \u2014 so return feels kind, not punitive.",
+      "description": "As someone who intentionally paused \u5317\u8fb0 and is ready to return, I want a short \u300c\u66ab\u505c\u7d50\u675f\u300d welcome that honors the pause as healthy agency \u2014 then today\u2019s guidance \u2014 so resuming feels like relief, not like I abandoned a streak.",
       "acceptance": [
-        "Resume copy affirms user choice; no guilt streak language",
-        "Does not backfill fear-based missed-day messaging",
-        "One-tap return to \u6bcf\u65e5",
-        "\u7e41\u4e2d primary"
+        "When pause_until clears (timer or early resume), set a one-shot show_pause_resume for the next app open only",
+        "Resume sheet copy: \u7e41\u4e2d primary / EN secondary; affirms pause as chosen rest (e.g. \u300c\u66ab\u505c\u7d50\u675f\u4e86\u3002\u4eca\u5929\u7684\u6307\u5f15\u5728\u9019\u88e1\u300d) \u2014 never shame, FOMO, or \u201cmissed fate\u201d",
+        "Primary CTA \u2192 today\u2019s Daily; sheet is dismissible; no paywall as first frame",
+        "Do not show NS-65 multi-bullet catch-up or NS-71 \u201cmissed N days\u201d framing on this path \u2014 Pause resume supersedes gap policies for that open",
+        "If user opens during Pause, keep NS-70 paused UI (no premature resume sheet)",
+        "Widget (NS-62/110): after resume, next timeline publish returns to normal today teaser (not paused face)",
+        "Analytics: pause_resume_shown, pause_resume_continue, pause_resume_dismiss (NS-50)",
+        "\u6c34\u58a8 calm; finite session \u2014 sheet once per Pause episode"
       ],
       "priority": "P2",
       "phase": "Phase 2",
@@ -4492,10 +4496,25 @@
         "SwiftUI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-70"
+      ],
+      "files": [
+        "ios/NorthStar/Models/ReentryPolicy.swift",
+        "ios/NorthStar/Models/PauseResume.swift",
+        "ios/NorthStar/Models/GuidancePause.swift",
+        "ios/NorthStar/Views/PauseResumeSheet.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/PauseResumeTests.swift",
+        "ios/NorthStarTests/LongGapReentryTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_pause_resume_ns124.py",
+        "backend/tests/test_long_gap_reentry_ns71.py"
+      ],
+      "notion_url": "https://app.notion.com/p/3d27161f126181afbf35ef0f45796a4a",
+      "status": "in_progress"
     },
     {
       "id": "NS-125",
@@ -9735,6 +9754,58 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4257161f1261817f8a86e9b62d3e3216",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-290",
+      "title": "Retention \u2014 \u300c\u65c1\u767d\u8b80\u4e00\u773c\u300d VoiceOver widget one spoken piece (Home/Lock/StandBy \u00b7 privacy-safe)",
+      "description": "As someone who keeps \u5317\u8fb0 as a Home/Lock/StandBy glance habit and uses VoiceOver, I want every widget face to announce as one calm spoken piece.",
+      "acceptance": [
+        "Home small/medium, Lock accessory, StandBy, and ControlWidget faces each expose a single VoiceOver element + one concise accessibilityLabel in \u7e41\u4e2d",
+        "Label content by state: unread Stage-A; \u4eca\u65e5\u5df2\u6536; evening; OS-starved/stale \u2014 never streak/miss/score integers",
+        "Decorative ink/\u6c34\u58a8/score-strip chrome is accessibilityHidden",
+        "When interactive mark-received visible: accessibility action/Button \u300c\u6a19\u70ba\u4eca\u65e5\u5df2\u6536\u300d; label updates after complete",
+        "When privacySensitive/locked redaction active: spoken label uses generic calm placeholder \u2014 must not announce hidden sentence",
+        "Owns WidgetKit/ControlWidget surface labels only (distinct from NS-253/288/279/220)",
+        "Analytics: widget_ax_vo_focus / widget_ax_label_state (enums only; never sentence body)",
+        "Tests/QA: VoiceOver swipe on each family; locked vs unlocked; \u5df2\u6536 before/after"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4267161f12618121bb6afec8daa9a493",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-291",
+      "title": "Retention \u2014 \u300c\u5c0f\u5de5\u5177\u4e0d\u9760\u8272\u300d Differentiate Without Color + Increase Contrast on glance faces (Lock mono \u00b7 calm)",
+      "description": "As someone who glances \u5317\u8fb0 on Lock Screen (often monochrome) or with Increase Contrast / Differentiate Without Color on, I want unread / \u5df2\u6536 / evening / stale states to stay readable without color-only cues.",
+      "acceptance": [
+        "Lock accessory + Home small/medium + StandBy faces never use color as the sole signal for unread vs \u5df2\u6536 vs evening vs stale",
+        "Increase Contrast on: text/icon edges meet contrast expectations on \u6c34\u58a8 backgrounds; containerBackground respected",
+        "Done face includes an explicit non-color marker (text \u300c\u5df2\u6536\u300d / distinct SF Symbol) visible in grayscale",
+        "Unread vs evening distinguishable without hue",
+        "Owns visual non-color/contrast contracts on WidgetKit faces (distinct from NS-280 / NS-290)",
+        "Does not add streak rings, score meters, or unread FOMO badges to satisfy contrast",
+        "Analytics optional: widget_ax_contrast_bucket boolean only",
+        "QA: grayscale Lock screenshot; Increase Contrast on/off; Reduce Transparency on"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4267161f126181f5a37dd170e266ecb0",
       "status": "not_started"
     }
   ]

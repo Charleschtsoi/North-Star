@@ -1,3 +1,24 @@
+## 2026-11-29T16:04:45Z — Daily sync (NS-124 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-124](https://app.notion.com/p/3d27161f126181afbf35ef0f45796a4a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-124 page last edited:** 2026-09-05T16:05:52.562Z
+- **NS-124 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - One-shot `show_pause_resume` when `pause_until` clears (timer / early resume)
+  - 「暫停結束 · 歡迎回來」 sheet affirms chosen rest; 繁中 primary / EN secondary
+  - Primary CTA → 今日指引; dismissible; no paywall first frame
+  - Supersedes NS-65 catch-up / NS-71 missed-N framing for that open
+  - During Pause: keep NS-70 paused UI (no premature resume sheet)
+  - Widget republish returns to normal today teaser after resume
+  - Analytics: pause_resume_shown / continue / dismiss
+- **Dependencies:** NS-70 ✅
+- **New stories in Notion not in backlog:** **NS-290**, **NS-291** appended
+- **Current story:** NS-124
+- **Notion status:** NS-124 → In progress
+- **Inferred files:** PauseResume + Sheet; ReentryPolicy pauseResume band; RootView; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-28T16:04:16Z — Daily sync (NS-123 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-123](https://app.notion.com/p/3d17161f126181f0a0ddea5579cadc5b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

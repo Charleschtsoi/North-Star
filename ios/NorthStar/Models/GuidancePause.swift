@@ -46,11 +46,19 @@ enum GuidancePauseSettings {
         }
     }
 
-    /// One-shot flag: next cold/warm open should show kind re-entry
-    /// (NS-65 short-gap, or NS-71 long-gap when silence ≥14).
+    /// One-shot flag: next cold/warm open should show NS-124 「暫停結束」 resume.
+    ///
+    /// Notion / product name: `show_pause_resume`. Supersedes NS-65 / NS-71
+    /// gap sheets for that open (see ``ReentryPolicy``).
     static var pendingWelcomeAfterPause: Bool {
         get { UserDefaults.standard.bool(forKey: Keys.pendingWelcome) }
         set { UserDefaults.standard.set(newValue, forKey: Keys.pendingWelcome) }
+    }
+
+    /// Alias for ``pendingWelcomeAfterPause`` (`show_pause_resume` in NS-124).
+    static var showPauseResume: Bool {
+        get { pendingWelcomeAfterPause }
+        set { pendingWelcomeAfterPause = newValue }
     }
 
     /// Calm identity line for the widget while paused (never guilt countdown).
@@ -116,29 +124,29 @@ enum GuidancePauseSettings {
         return resolved
     }
 
-    /// Early resume — clears Pause and queues a kind welcome-back (NS-65 path).
+    /// Early resume — clears Pause and queues NS-124 「暫停結束」 for next open.
     static func resumeEarly() {
         guard isPaused || pauseUntil != nil else { return }
         pauseUntil = nil
-        pendingWelcomeAfterPause = true
+        showPauseResume = true
     }
 
-    /// Auto-expire when the window has elapsed; queues welcome-back once.
+    /// Auto-expire when the window has elapsed; queues Pause-resume once.
     ///
     /// Call on foreground / appear. Returns `true` when an expiry was consumed.
     @discardableResult
     static func consumeAutoExpiryIfNeeded(now: Date = .now) -> Bool {
         guard let until = pauseUntil, until <= now else { return false }
         pauseUntil = nil
-        pendingWelcomeAfterPause = true
+        showPauseResume = true
         return true
     }
 
-    /// Consume the one-shot post-Pause welcome flag.
+    /// Consume the one-shot post-Pause resume flag (`show_pause_resume`).
     @discardableResult
     static func consumePendingWelcome() -> Bool {
-        guard pendingWelcomeAfterPause else { return false }
-        pendingWelcomeAfterPause = false
+        guard showPauseResume else { return false }
+        showPauseResume = false
         return true
     }
 
