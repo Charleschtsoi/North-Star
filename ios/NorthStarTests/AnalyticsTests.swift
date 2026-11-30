@@ -98,6 +98,11 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetStaleWaiting))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetDeeplinkMiss))
         XCTAssertEqual(AnalyticsEvent.widgetFreshnessOk.rawValue, "widget_freshness_ok")
+        // NS-125 — glance-mode set / face rendered outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetGlanceModeSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetFaceRendered))
+        XCTAssertEqual(AnalyticsEvent.widgetGlanceModeSet.rawValue, "widget_glance_mode_set")
+        XCTAssertEqual(AnalyticsEvent.widgetFaceRendered.rawValue, "widget_face_rendered")
         XCTAssertEqual(AnalyticsEvent.widgetStaleWaiting.rawValue, "widget_stale_waiting")
         XCTAssertEqual(AnalyticsEvent.widgetDeeplinkMiss.rawValue, "widget_deeplink_miss")
         XCTAssertTrue(all.contains("widget_freshness_ok"))

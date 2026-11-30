@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-29T16:11:11Z",
+  "synced_at": "2026-11-30T16:05:12Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4519,12 +4519,16 @@
     {
       "id": "NS-125",
       "title": "Retention \u2014 widget glance-mode preference (face picker)",
-      "description": "As a widget user, I want a glance-mode face picker \u2014 so the home-screen widget matches how much I want to see at a glance.",
+      "description": "As someone who keeps \u5317\u8fb0 on my Home / Lock Screen, I want to choose what the widget glances (\u4eca\u65e5\u4e00\u53e5 / identity-only / calm \u5df2\u6536\u5230) so the tile stays personally useful \u2014 and I don't remove it when the default face feels noisy or generic.",
       "acceptance": [
-        "Settings/Profile exposes widget face / glance-mode options",
-        "Selection persists and updates widget timeline",
-        "Includes at least a minimal and a richer face",
-        "No paywall in front of basic glance mode"
+        "Settings control with exactly three modes (labels \u7e41\u4e2d primary / EN secondary); default = \u300c\u4eca\u65e5\u4e00\u53e5\u300d",
+        "App Group payload includes glance_mode + existing NS-110 fields; WidgetKit switches face copy/hierarchy per mode without breaking day-bound freshness",
+        "\u300c\u5df2\u6536\u5230\u300d\u512a\u5148: if completed_today (NS-78/110 flag) \u2192 calm finished face; else \u4eca\u65e5\u4e00\u53e5 teaser",
+        "Identity-only mode: \u65e5\u4e3b\u00b7\u547d\u5bae (or equivalent) + optional date \u2014 no full guidance paragraph, scores, or \u5b9c\u5fcc list on the face",
+        "Pause (NS-70) face still wins over user mode while paused",
+        "Deep-link still opens Daily for the shown calendar day (NS-110) \u2014 mode does not change routing",
+        "Analytics: widget_glance_mode_set, widget_face_rendered with mode dimension (NS-50 / extend NS-62)",
+        "\u6c34\u58a8; no streak badges, red unread dots, or casino meters on any face"
       ],
       "priority": "P2",
       "phase": "Phase 2",
@@ -4533,10 +4537,27 @@
         "SwiftUI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-62",
+        "NS-110"
+      ],
+      "files": [
+        "ios/NorthStar/Widgets/WidgetGlanceMode.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPayload.swift",
+        "ios/NorthStar/Widgets/WidgetDailyBridge.swift",
+        "ios/NorthStar/Widgets/WidgetDailyPublisher.swift",
+        "ios/NorthStar/Widgets/WidgetDailyStore.swift",
+        "ios/NorthStarWidget/DailyGuidanceWidget.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/WidgetDailyTests.swift",
+        "ios/NorthStarTests/WidgetGlanceModeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_widget_glance_mode_ns125.py"
+      ],
+      "notion_url": "https://app.notion.com/p/3d27161f126181e6a02af2fbf9384e0a",
+      "status": "in_progress"
     },
     {
       "id": "NS-126",
@@ -9806,6 +9827,107 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4267161f126181f5a37dd170e266ecb0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-292",
+      "title": "Onboarding \u2014 \u300c\u8272\u5916\u4e5f\u586b\u300d Differentiate Without Color + Increase Contrast birth\u2192wow (no color-only meaning)",
+      "description": "As a new user with Differentiate Without Color, Increase Contrast, color-vision difference, or a grayscale filter, I want birth-capture steps, progress chips, \u4e94\u884c accents, and the dual-core wow climax to stay meaningful without relying on \u7843\u7d05/\u7da0/\u4e94\u884c hue alone \u2014 so I can finish to first wow and \u4eca\u65e5\u6307\u5f15 without guessing what each color means.",
+      "acceptance": [
+        "Observe accessibilityDifferentiateWithoutColor / Increase Contrast; birth-path chips, toggles, step markers, and error/validity states use shape+label \u2014 never hue alone",
+        "High-contrast \u6c34\u58a8 token set for onboarding text vs parchment/\u58a8\u9ed1 when Increase Contrast is on",
+        "\u4e94\u884c accents on review / wow include glyph or Chinese label (\u6728\u706b\u571f\u91d1\u6c34) in addition to color; dual-lens chips distinguishable without color",
+        "NS-164 progress map steps remain ordered + labeled in grayscale; selected vs upcoming never color-only",
+        "Snapshot / UI tests: default, Increase Contrast, Differentiate Without Color, grayscale smoke on birth date + review + wow \u2014 still completable",
+        "Analytics: onboarding_contrast_mode_active, onboarding_dwc_mode_active (booleans only; no birth / sentence PII)",
+        "Ban: color-only \u51f6/\u5409 walls on wow; score rings that only change hue; a11y-gated paywall; fear red for invalid birth as destiny-ruin"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4277161f1261811e97edf7e36a7814a1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-293",
+      "title": "Onboarding \u2014 \u300c\u7c21\u5f91\u6392\u76e4\u300d Assistive Access birth\u2192wow\u2192Daily (one step \u00b7 no timed dismiss)",
+      "description": "As someone using iOS Assistive Access (or a trusted supporter setting up \u5317\u8fb0 for them), I want a distilled birth \u2192 first wow \u2192 \u4eca\u65e5\u6307\u5f15 path \u2014 large clear controls, one decision per screen, no timed chrome \u2014 so activation works without five-tab clutter, friends FOMO, or paywall side doors.",
+      "acceptance": [
+        "Detect Assistive Access scene / optimized entry; present distilled onboarding with large Assistive Access-friendly controls",
+        "One primary decision per screen for birth capture; progress visible as simple \u300c\u7b2c N \u6b65\u300d text",
+        "Core path completes: birth \u2192 review \u2192 generate \u2192 wow \u2192 Daily Stage-A; no timed auto-advance or auto-dismiss of wow",
+        "Hide / unreachable while in AA onboarding: \u5408\u76e4 invite, Explore, Premium upsell, contacts, ATT, stacked commitment sheets",
+        "Honor NS-108 unknown \u6642\u8fb0 honesty; NS-237 offline honesty; NS-223 calm failure \u2014 AA-sized controls",
+        "Snapshot / manual checklist: AA grid + rows layouts both finish to Daily; VoiceOver still coherent",
+        "Analytics: assistive_access_onboarding_open, assistive_access_onboarding_wow, assistive_access_onboarding_daily (no PII)",
+        "Ban: streak meters, destiny-ruin copy, Live Activity generate pressure, fear FOMO enable-notif on wow, Face-ID gate to continue"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4277161f126181a9876be478870b5807",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-294",
+      "title": "Morning \u2014 \u300c\u534a\u900f\u660e\u4e5f\u6e05\u300d Reduce Transparency Stage-A (solid parchment \u00b7 readable first-open)",
+      "description": "As someone who enables Reduce Transparency (or reads outdoors / with light sensitivity), I want the morning first viewport \u2014 \u300c\u4eca\u65e5\u4e00\u53e5\u300d, identity crumb, and Stage-A chrome \u2014 to sit on solid, opaque \u6c34\u58a8 surfaces instead of blur/glass, so the daily skim stays readable in one calm open.",
+      "acceptance": [
+        "Observe accessibilityReduceTransparency; when true, Stage-A / Home-hero materials use solid fills (no ultraThinMaterial / custom blur behind sentence or identity crumb)",
+        "Opaque parchment / \u58a8\u9ed1 tokens keep Stage-A body contrast readable (pair with Increase Contrast tokens from NS-280 when both on)",
+        "Decorative ink-wash / shimmer layers under text are disabled or replaced with flat calm fields under RT",
+        "\u300c\u4eca\u65e5\u5df2\u8b80\u300d / chip chrome remains tappable; no glass-only hit targets",
+        "Snapshot / UI tests: Reduce Transparency on/off (+ optional Increase Contrast combo); Stage-A sentence still primary in first viewport",
+        "Analytics: morning_reduce_transparency_active boolean only (no sentence / PII)",
+        "Ban: RT-gated paywall; \u201cturn off Reduce Transparency to see your fate\u201d; fear-colored opaque walls"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4287161f126181b69aebf27b8391d394",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-295",
+      "title": "Morning \u2014 \u300c\u7c97\u9ad4\u4e5f\u8b80\u300d Bold Text / legibilityWeight Stage-A (custom \u601d\u6e90\u5b8b\u9ad4 thickens)",
+      "description": "As someone who enables Bold Text (or needs heavier strokes for half-awake reading), I want \u300c\u4eca\u65e5\u4e00\u53e5\u300d and the \u65e5\u4e3b\u00b7\u547d\u5bae crumb to thicken when system Bold Text is on \u2014 including custom \u601d\u6e90\u5b8b\u9ad4 / decorative weights \u2014 so the morning skim stays legible without squinting.",
+      "acceptance": [
+        "Observe legibilityWeight / Bold Text; when .bold, Stage-A \u300c\u4eca\u65e5\u4e00\u53e5\u300d + \u65e5\u4e3b\u00b7\u547d\u5bae crumb use heavier weight (custom font: explicit bold/semibold face)",
+        "System/PingFang body labels on Stage-A also follow Bold Text",
+        "No clip / truncate of the lead sentence solely because weight increased; wrap / scroll within Stage-A contract",
+        "Decorative \u7bc6\u66f8 accents never replace the readable Stage-A sentence; thicken or hide under Bold Text",
+        "Snapshot / UI tests: Bold Text on/off at default + one AX Dynamic Type size; sentence remains first-viewport primary",
+        "Analytics: morning_bold_text_active boolean only",
+        "Ban: \u201cenable Bold Text to unlock destiny\u201d; bold fear headlines; weight-only paywall chrome"
+      ],
+      "depends_on": [],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4287161f126181f48cd9de5a840d7b9f",
       "status": "not_started"
     }
   ]

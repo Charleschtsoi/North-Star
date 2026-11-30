@@ -1,11 +1,11 @@
 import SwiftUI
 import WidgetKit
 
-/// Home / Lock Screen daily glance — identity + one-liner (NS-62 / NS-110).
+/// Home / Lock Screen daily glance — identity + one-liner (NS-62 / NS-110 / NS-125).
 ///
-/// Families: `systemSmall` (Home + Lock) and `systemMedium` (score strip when premium).
-/// Day-bound: TimelineProvider ignores non-today cache for the “today” face;
-/// waiting / paused / 「已讀」 variants stay calm (no fear FOMO).
+/// Families: `systemSmall` (Home + Lock) and `systemMedium` (score strip when premium
+/// and mode allows). Day-bound: TimelineProvider ignores non-today cache; glance
+/// modes switch hierarchy without changing deep-link routing.
 struct DailyGuidanceWidget: Widget {
     let kind: String = DailyGuidanceWidgetKind.id
 
@@ -46,7 +46,8 @@ struct DailyGuidanceTimelineProvider: TimelineProvider {
                 .init(id: "mood", title: "心情", score: 70),
             ],
             isPremium: true,
-            publishedAt: ISO8601DateFormatter().string(from: .now)
+            publishedAt: ISO8601DateFormatter().string(from: .now),
+            glanceMode: .todayLine
         )
         return DailyGuidanceEntry(
             date: .now,
@@ -69,7 +70,13 @@ struct DailyGuidanceTimelineProvider: TimelineProvider {
     }
 
     private func makeEntry(for date: Date) -> DailyGuidanceEntry {
-        let face = WidgetDailyBridge.resolveFace(payload: store.load(), on: date)
+        let payload = store.load()
+        let mode = payload?.glanceMode ?? WidgetGlanceModeSettings.load()
+        let face = WidgetDailyBridge.resolveFace(
+            payload: payload,
+            on: date,
+            glanceMode: mode
+        )
         return DailyGuidanceEntry(date: date, face: face)
     }
 }
@@ -85,19 +92,9 @@ struct DailyGuidanceWidgetView: View {
             switch entry.face.kind {
             case .waiting:
                 waitingFace(entry.face)
-            case .paused:
-                if family == .systemMedium, let payload = entry.face.payload {
-                    mediumFace(payload, face: entry.face)
-                } else {
-                    smallFace(entry.face)
-                }
-            case .readComplete:
-                if family == .systemMedium, let payload = entry.face.payload {
-                    mediumFace(payload, face: entry.face)
-                } else {
-                    smallFace(entry.face)
-                }
-            case .fresh:
+            case .identityOnly:
+                identityFace(entry.face)
+            case .paused, .readComplete, .fresh:
                 if family == .systemMedium, let payload = entry.face.payload {
                     mediumFace(payload, face: entry.face)
                 } else {
@@ -105,6 +102,7 @@ struct DailyGuidanceWidgetView: View {
                 }
             }
         }
+        // NS-110 / NS-125 — mode does not change routing; still day-bound Daily.
         .widgetURL(WidgetDeepLink.dailyURL(calendarDay: entry.face.calendarDay))
     }
 
@@ -123,6 +121,29 @@ struct DailyGuidanceWidgetView: View {
             Text(face.oneLiner)
                 .font(.system(size: 13))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910).opacity(0.75))
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    /// NS-125 — identity-only: 日主·命宮 + optional date; no guidance / scores / 宜忌.
+    private func identityFace(_ face: WidgetDailyBridge.Face) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(WidgetDailyCopy.brandZh)
+                .font(.system(size: 13, weight: .semibold, design: .serif))
+                .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
+            Text(face.identity)
+                .font(.system(size: family == .systemMedium ? 22 : 18, weight: .medium, design: .serif))
+                .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+            if !face.oneLiner.isEmpty {
+                Text(face.oneLiner)
+                    .font(.system(size: 12, weight: .regular, design: .serif))
+                    .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.85))
+                    .lineLimit(1)
+            }
             Spacer(minLength: 0)
         }
         .padding(16)
@@ -158,6 +179,13 @@ struct DailyGuidanceWidgetView: View {
     }
 
     private func mediumFace(_ payload: WidgetDailyPayload, face: WidgetDailyBridge.Face) -> some View {
+        // Score strip only on fresh 「今日一句」 / readPrefer teaser — never identity / complete.
+        let showScores = face.kind == .fresh
+            && face.glanceMode != .identity
+            && WidgetScorePolicy.showsScoreStrip(
+                isPremium: payload.isPremium,
+                categories: payload.scoreCategories
+            )
         let scores = WidgetScorePolicy.visibleCategories(
             from: payload.scoreCategories,
             isPremium: payload.isPremium
@@ -177,8 +205,7 @@ struct DailyGuidanceWidgetView: View {
                 .font(.system(size: 17, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(2)
-            if face.kind == .fresh,
-               WidgetScorePolicy.showsScoreStrip(isPremium: payload.isPremium, categories: payload.scoreCategories) {
+            if showScores {
                 HStack(spacing: 12) {
                     ForEach(scores) { cat in
                         VStack(alignment: .leading, spacing: 2) {
@@ -203,7 +230,7 @@ struct DailyGuidanceWidgetView: View {
         switch kind {
         case .paused: return WidgetDailyCopy.pausedBadgeZh
         case .readComplete: return WidgetDailyCopy.readCompleteBadgeZh
-        case .fresh, .waiting: return WidgetDailyCopy.brandZh
+        case .fresh, .waiting, .identityOnly: return WidgetDailyCopy.brandZh
         }
     }
 }

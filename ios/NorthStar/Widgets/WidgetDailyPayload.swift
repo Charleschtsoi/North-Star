@@ -27,10 +27,13 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
     var isPaused: Bool
     /// NS-110 / NS-78 — 「今日已讀」 flag for optional calm complete face.
     var isRead: Bool
+    /// NS-125 — glance-mode preference (`glance_mode` in App Group JSON).
+    var glanceMode: WidgetGlanceMode
 
     enum CodingKeys: String, CodingKey {
         case calendarDay, identity, oneLiner, yiJiHeadline
         case scoreCategories, isPremium, publishedAt, isPaused, isRead
+        case glanceMode = "glance_mode"
     }
 
     init(
@@ -42,7 +45,8 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         isPremium: Bool,
         publishedAt: String,
         isPaused: Bool = false,
-        isRead: Bool = false
+        isRead: Bool = false,
+        glanceMode: WidgetGlanceMode = .default
     ) {
         self.calendarDay = calendarDay
         self.identity = identity
@@ -53,6 +57,7 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         self.publishedAt = publishedAt
         self.isPaused = isPaused
         self.isRead = isRead
+        self.glanceMode = glanceMode
     }
 
     init(from decoder: Decoder) throws {
@@ -66,6 +71,7 @@ struct WidgetDailyPayload: Codable, Equatable, Sendable {
         publishedAt = try c.decode(String.self, forKey: .publishedAt)
         isPaused = try c.decodeIfPresent(Bool.self, forKey: .isPaused) ?? false
         isRead = try c.decodeIfPresent(Bool.self, forKey: .isRead) ?? false
+        glanceMode = WidgetGlanceMode.resolve(try c.decodeIfPresent(String.self, forKey: .glanceMode))
     }
 
     /// Resolve the glance line: prefer AI one-liner, else 宜忌 headline, else calm placeholder.

@@ -205,6 +205,24 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-125 — Profile glance-mode picker changed (`today_line` / `identity` / `read_prefer`).
+    func trackWidgetGlanceModeSet(mode: String) {
+        track(.widgetGlanceModeSet, [
+            "mode": mode,
+            "surface": "profile",
+        ])
+    }
+
+    /// NS-125 — widget face rendered with mode dimension (no sentence / PII).
+    func trackWidgetFaceRendered(mode: String, face: String, calendarDay: String) {
+        track(.widgetFaceRendered, [
+            "mode": mode,
+            "face": face,
+            "calendar_day": calendarDay,
+            "surface": "widget",
+        ])
+    }
+
     /// NS-64 — 「今日一識」 card surfaced / opened on Daily.
     func trackDailyLessonOpen(lessonId: String, kind: String, term: String) {
         track(.dailyLessonOpen, [
