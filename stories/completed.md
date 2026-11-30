@@ -698,3 +698,11 @@
 - Files: ios/NorthStar/Models/OnboardingGenderWhy.swift, Views/OnboardingView.swift, Views/BirthDataEditorView.swift, Models/OnboardingDraft.swift, AnalyticsEvent/Service, OnboardingGenderWhyTests.swift, AnalyticsTests.swift, backend/tests/test_onboarding_gender_why_ns123.py (+ NS-22 smoke tweak), stories sync/backlog
 - Notes: Birth date before gender; why-first 「排盤用」 framing for 紫微大運起運; female/male only; kind validation; Profile edit shares copy; analytics onboarding_gender_*; Linux smoke **8** NS-123 (+ NS-22/122 → **22**) green. Synced NS-288–289. Next → NS-124.
 
+
+
+## NS-125: Retention — widget glance-mode preference (face picker)
+- Completed: 2026-11-30
+- Branch: feat/NS-125 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/127
+- Files: WidgetGlanceMode.swift, WidgetDailyPayload/Bridge/Publisher.swift, DailyGuidanceWidget.swift, ProfileView.swift, AnalyticsEvent/Service, WidgetGlanceModeTests.swift, WidgetDailyTests.swift, AnalyticsTests.swift, test_widget_glance_mode_ns125.py, stories sync/backlog
+- Notes: Profile 「小工具」 three-mode face picker (今日一句 / 日主·命宮 / 已收到優先); App Group glance_mode; Pause wins; deep-link unchanged; analytics widget_glance_mode_set|widget_face_rendered. Linux smoke **7** NS-125 (+ NS-62/110 → **36**) green. Synced NS-292–295. Next → NS-126.
