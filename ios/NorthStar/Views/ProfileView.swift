@@ -34,6 +34,8 @@ struct ProfileView: View {
     @State private var cooldownNotice: String?
     /// NS-86 — Settings recovery when OS notifications are denied.
     @State private var showSettingsRecovery = false
+    /// NS-125 — widget glance-mode face picker (free; no paywall).
+    @State private var widgetGlanceMode = WidgetGlanceModeSettings.load()
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -419,6 +421,42 @@ struct ProfileView: View {
                                 .onChange(of: preferences.appearance) { _, appearance in
                                     Task { await syncRemotePreferences(appearance: appearance) }
                                 }
+                            }
+
+                            // NS-125 — widget face picker; free basic glance (no SoftPaywall).
+                            section(preferences.text(zh: "小工具", en: "Widget")) {
+                                Text(preferences.text(
+                                    zh: "主畫面／鎖定畫面要看什麼",
+                                    en: "What the Home / Lock Screen glances"
+                                ))
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarGold.opacity(0.75))
+
+                                Picker(
+                                    preferences.text(zh: "小工具樣式", en: "Widget face"),
+                                    selection: $widgetGlanceMode
+                                ) {
+                                    ForEach(WidgetGlanceMode.allCases) { mode in
+                                        Text(mode.pickerLabel(
+                                            languageIsEnglish: preferences.language == .en
+                                        ))
+                                        .tag(mode)
+                                    }
+                                }
+                                .tint(Color.northStarGold)
+                                .accessibilityIdentifier("profile.widgetGlanceMode")
+                                .accessibilityLabel(preferences.text(
+                                    zh: "小工具樣式",
+                                    en: "Widget glance mode"
+                                ))
+                                .onChange(of: widgetGlanceMode) { _, mode in
+                                    WidgetDailyPublisher.setGlanceMode(mode)
+                                }
+
+                                Text(widgetGlanceMode.detailZh)
+                                    .font(NorthStarType.caption(12))
+                                    .foregroundStyle(Color.northStarParchment.opacity(0.7))
+                                    .accessibilityIdentifier("profile.widgetGlanceMode.detail")
                             }
 
                             section("四化派別") {

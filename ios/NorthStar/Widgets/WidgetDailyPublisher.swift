@@ -49,6 +49,7 @@ enum WidgetDailyPublisher {
         if !isPaused, let identity, !identity.isEmpty {
             GuidancePauseSettings.lastIdentityLine = identity
         }
+        let mode = WidgetGlanceModeSettings.load()
         let payload = WidgetDailyPayload(
             calendarDay: day,
             identity: resolvedIdentity,
@@ -58,14 +59,25 @@ enum WidgetDailyPublisher {
             isPremium: isPremium,
             publishedAt: formatter.string(from: date),
             isPaused: isPaused,
-            isRead: isPaused ? false : isRead
+            isRead: isPaused ? false : isRead,
+            glanceMode: mode
         )
         _ = store.save(payload)
         reloadTimelines()
         if trackAnalytics {
-            let face = WidgetDailyBridge.resolveFace(payload: payload, on: date, calendar: calendar)
+            let face = WidgetDailyBridge.resolveFace(
+                payload: payload,
+                on: date,
+                calendar: calendar,
+                glanceMode: mode
+            )
+            AnalyticsService.shared.trackWidgetFaceRendered(
+                mode: mode.rawValue,
+                face: face.kind.rawValue,
+                calendarDay: day
+            )
             switch face.kind {
-            case .fresh, .readComplete, .paused:
+            case .fresh, .readComplete, .paused, .identityOnly:
                 AnalyticsService.shared.trackWidgetFreshnessOk(
                     calendarDay: day,
                     face: face.kind.rawValue
@@ -75,6 +87,33 @@ enum WidgetDailyPublisher {
             }
         }
         return payload
+    }
+
+    /// NS-125 — persist glance mode, stamp onto cached payload, reload timelines.
+    @discardableResult
+    static func setGlanceMode(
+        _ mode: WidgetGlanceMode,
+        store: WidgetDailyStore = WidgetDailyStore(),
+        defaults: UserDefaults? = nil,
+        trackAnalytics: Bool = true
+    ) -> WidgetGlanceMode {
+        let suite = defaults ?? UserDefaults(suiteName: WidgetDailyStore.appGroupID) ?? .standard
+        WidgetGlanceModeSettings.save(mode, defaults: suite)
+        if var payload = store.load() {
+            payload.glanceMode = mode
+            _ = store.save(payload)
+        }
+        reloadTimelines()
+        if trackAnalytics {
+            AnalyticsService.shared.trackWidgetGlanceModeSet(mode: mode.rawValue)
+            let face = WidgetDailyBridge.resolveFace(payload: store.load(), glanceMode: mode)
+            AnalyticsService.shared.trackWidgetFaceRendered(
+                mode: mode.rawValue,
+                face: face.kind.rawValue,
+                calendarDay: face.calendarDay
+            )
+        }
+        return mode
     }
 
     /// Flip 「已讀」 on today's cached payload (or no-op) and reload timelines (NS-110).

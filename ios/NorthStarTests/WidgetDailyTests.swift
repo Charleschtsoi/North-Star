@@ -142,10 +142,12 @@ final class WidgetDailyTests: XCTestCase {
             scoreCategories: [],
             isPremium: false,
             publishedAt: "2026-11-15T08:00:00Z",
-            isRead: false
+            isRead: false,
+            glanceMode: .todayLine
         )
         XCTAssertEqual(WidgetDailyBridge.resolveFace(payload: fresh).kind, .fresh)
 
+        // NS-125 — 「已收到」優先 mode surfaces the calm finished face when isRead.
         let read = WidgetDailyPayload(
             calendarDay: today,
             identity: "壬水 · 紫微天府",
@@ -154,9 +156,10 @@ final class WidgetDailyTests: XCTestCase {
             scoreCategories: [],
             isPremium: false,
             publishedAt: "2026-11-15T08:00:00Z",
-            isRead: true
+            isRead: true,
+            glanceMode: .readPrefer
         )
-        let readFace = WidgetDailyBridge.resolveFace(payload: read)
+        let readFace = WidgetDailyBridge.resolveFace(payload: read, glanceMode: .readPrefer)
         XCTAssertEqual(readFace.kind, .readComplete)
         XCTAssertEqual(readFace.oneLiner, WidgetDailyCopy.readCompleteOneLinerZh)
     }

@@ -1,3 +1,24 @@
+## 2026-11-30T16:10:00Z — Daily sync (NS-125 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-125](https://app.notion.com/p/3d27161f126181e6a02af2fbf9384e0a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-125 page last edited:** 2026-09-05T16:05:52.562Z
+- **NS-125 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Settings: three modes 繁中/EN; default 「今日一句」
+  - App Group `glance_mode` + NS-110 fields; WidgetKit switches face per mode
+  - 「已收到」優先 when completed_today; else 今日一句
+  - Identity-only: 日主·命宮 + optional date; no guidance/scores/宜忌
+  - Pause wins over mode; deep-link unchanged
+  - Analytics: widget_glance_mode_set, widget_face_rendered
+  - 水墨; no streak / unread FOMO / casino meters
+- **Dependencies:** NS-62 ✅, NS-110 ✅
+- **New stories in Notion not in backlog:** **NS-292**, **NS-293**, **NS-294**, **NS-295** appended
+- **Current story:** NS-125
+- **Notion status:** NS-125 → In progress
+- **Inferred files:** WidgetGlanceMode; Payload/Bridge/Publisher/Store; DailyGuidanceWidget; ProfileView picker; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-29T16:04:45Z — Daily sync (NS-124 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-124](https://app.notion.com/p/3d27161f126181afbf35ef0f45796a4a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
