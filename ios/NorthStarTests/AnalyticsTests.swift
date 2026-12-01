@@ -103,6 +103,16 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetFaceRendered))
         XCTAssertEqual(AnalyticsEvent.widgetGlanceModeSet.rawValue, "widget_glance_mode_set")
         XCTAssertEqual(AnalyticsEvent.widgetFaceRendered.rawValue, "widget_face_rendered")
+        // NS-126 — morning cue stack outside coreFunnel (no raw free-text PII).
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueHomeTap))
+        XCTAssertEqual(AnalyticsEvent.morningCueSet.rawValue, "morning_cue_set")
+        XCTAssertEqual(AnalyticsEvent.morningCueCleared.rawValue, "morning_cue_cleared")
+        XCTAssertEqual(AnalyticsEvent.morningCueHomeTap.rawValue, "morning_cue_home_tap")
+        XCTAssertTrue(all.contains("morning_cue_set"))
+        XCTAssertTrue(all.contains("morning_cue_cleared"))
+        XCTAssertTrue(all.contains("morning_cue_home_tap"))
         XCTAssertEqual(AnalyticsEvent.widgetStaleWaiting.rawValue, "widget_stale_waiting")
         XCTAssertEqual(AnalyticsEvent.widgetDeeplinkMiss.rawValue, "widget_deeplink_miss")
         XCTAssertTrue(all.contains("widget_freshness_ok"))
@@ -553,6 +563,33 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(ids, Set(AnalyticsDashboard.requiredMetricIds))
         let events = obj?["core_events"] as? [String] ?? []
         XCTAssertEqual(Set(events), Set(AnalyticsEvent.coreFunnel.map(\.rawValue)))
+    }
+
+    func testMorningCueAnalyticsHelpers() {
+        AnalyticsService.shared.trackMorningCueSet(cue: "咖啡", surface: "settings")
+        AnalyticsService.shared.trackMorningCueHomeTap(cue: "咖啡")
+        AnalyticsService.shared.trackMorningCueCleared(surface: "settings")
+        AnalyticsService.shared.trackMorningCueSet(cue: "午休伸展", surface: "soft_sheet")
+
+        XCTAssertEqual(memory.count(of: .morningCueSet), 2)
+        XCTAssertEqual(memory.count(of: .morningCueHomeTap), 1)
+        XCTAssertEqual(memory.count(of: .morningCueCleared), 1)
+
+        let presetEvent = memory.events.first { $0.name == AnalyticsEvent.morningCueSet.rawValue }
+        XCTAssertEqual(presetEvent?.properties["source"], "preset")
+        XCTAssertEqual(presetEvent?.properties["preset"], "咖啡")
+        XCTAssertNil(presetEvent?.properties["cue_hash"])
+
+        let customEvent = memory.events.last { $0.name == AnalyticsEvent.morningCueSet.rawValue }
+        XCTAssertEqual(customEvent?.properties["source"], "custom")
+        XCTAssertEqual(customEvent?.properties["cue_len"], "4")
+        XCTAssertNotNil(customEvent?.properties["cue_hash"])
+        // Never leak raw free-text into analytics props.
+        XCTAssertFalse(customEvent?.properties.values.contains("午休伸展") ?? true)
+
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueHomeTap))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {

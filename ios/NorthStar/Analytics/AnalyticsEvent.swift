@@ -304,6 +304,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingGenderShown = "onboarding_gender_shown"
     /// Gender choice selected for 大運 (NS-123); properties `step`, `value` (female|male).
     case onboardingGenderSelected = "onboarding_gender_selected"
+    /// Optional morning cue set in Settings or soft sheet (NS-126); no raw free-text.
+    case morningCueSet = "morning_cue_set"
+    /// Morning cue cleared — Home line removed (NS-126).
+    case morningCueCleared = "morning_cue_cleared"
+    /// Home CTA tapped while a cue is set (NS-126); hash/length only for custom.
+    case morningCueHomeTap = "morning_cue_home_tap"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -473,6 +479,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingResumeRestarted: return "重新開始排盤"
         case .onboardingGenderShown: return "顯示排盤用性別"
         case .onboardingGenderSelected: return "選擇排盤用性別"
+        case .morningCueSet: return "設定晨間接續提示"
+        case .morningCueCleared: return "清除晨間接續提示"
+        case .morningCueHomeTap: return "點擊晨間接續首頁"
         }
     }
 }

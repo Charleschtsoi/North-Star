@@ -36,6 +36,8 @@ struct ProfileView: View {
     @State private var showSettingsRecovery = false
     /// NS-125 — widget glance-mode face picker (free; no paywall).
     @State private var widgetGlanceMode = WidgetGlanceModeSettings.load()
+    /// NS-126 — optional morning cue stack 「接在…之後」.
+    @State private var morningStackCue: String? = MorningStackCue.load()
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -421,6 +423,31 @@ struct ProfileView: View {
                                 .onChange(of: preferences.appearance) { _, appearance in
                                     Task { await syncRemotePreferences(appearance: appearance) }
                                 }
+                            }
+
+                            // NS-126 — optional habit-anchor cue (not a push schedule).
+                            section(preferences.text(
+                                zh: MorningStackCue.Copy.settingsTitleZh,
+                                en: MorningStackCue.Copy.settingsTitleEn
+                            )) {
+                                MorningStackCueEditor(
+                                    language: preferences.language,
+                                    cue: $morningStackCue,
+                                    onSet: { stem in
+                                        _ = MorningStackCue.set(stem)
+                                        AnalyticsService.shared.trackMorningCueSet(
+                                            cue: stem,
+                                            surface: "settings"
+                                        )
+                                    },
+                                    onClear: {
+                                        MorningStackCue.clear()
+                                        AnalyticsService.shared.trackMorningCueCleared(
+                                            surface: "settings"
+                                        )
+                                    }
+                                )
+                                .accessibilityIdentifier("profile.morningStackCue")
                             }
 
                             // NS-125 — widget face picker; free basic glance (no SoftPaywall).
