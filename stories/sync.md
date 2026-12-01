@@ -1,3 +1,24 @@
+## 2026-12-01T16:10:00Z — Daily sync (NS-126 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-126](https://app.notion.com/p/3d37161f1261817c8b6af011904ac37f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-126 page last edited:** 2026-09-06T16:07:40.627Z
+- **NS-126 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Optional cue: chips 喝完水後 / 咖啡後 / 出門前 / 梳洗後 + free-text ≤12; default unset
+  - Home NS-60 shows 「接在{cue}之後」 when set; unset = no placeholder
+  - Not a push / quiet-hours / streak; NS-87 independent
+  - First offer after ≥1 NS-78 complete; dismissible 「先不用」; never mid-onboarding
+  - Settings → 晨間儀式 edit/clear
+  - 繁中 primary / EN secondary; agency tone
+  - Analytics: morning_cue_set / cleared / home_tap (hash or length only for free-text)
+- **Dependencies:** NS-60 ✅, NS-63 ✅, NS-77 ✅, NS-78 ✅, NS-113 ✅
+- **New stories in Notion not in backlog:** none since 2026-11-30
+- **Current story:** NS-126
+- **Notion status:** NS-126 → In progress
+- **Inferred files:** MorningStackCue; Sheet/Editor; MorningRitualCTA; ChartHomeView; DailyHomeView; ProfileView; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-11-30T16:10:00Z — Daily sync (NS-125 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-125](https://app.notion.com/p/3d27161f126181e6a02af2fbf9384e0a) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

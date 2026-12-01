@@ -1055,6 +1055,21 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-126 — cue set (preset id or custom length/hash only — never raw free-text).
+    func trackMorningCueSet(cue: String, surface: String) {
+        track(.morningCueSet, MorningStackCue.analyticsProps(cue: cue, surface: surface))
+    }
+
+    /// NS-126 — cue cleared; Home line removed immediately.
+    func trackMorningCueCleared(surface: String) {
+        track(.morningCueCleared, MorningStackCue.analyticsProps(cue: nil, surface: surface))
+    }
+
+    /// NS-126 — Home ritual CTA tapped while cue is set.
+    func trackMorningCueHomeTap(cue: String) {
+        track(.morningCueHomeTap, MorningStackCue.analyticsProps(cue: cue, surface: "home"))
+    }
+
     /// NS-104 — 合盤 soft invite presented after first Daily value.
     func trackHepanSoftInviteShown(trigger: String = "ritual_complete") {
         track(.hepanSoftInviteShown, [

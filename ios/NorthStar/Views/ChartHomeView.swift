@@ -13,10 +13,13 @@ struct ChartHomeView: View {
     @EnvironmentObject private var navigation: AppNavigationStore
     @EnvironmentObject private var handoff: ChartExploreHandoffStore
     @Query private var profiles: [LocalUserProfile]
+    @EnvironmentObject private var preferences: AppPreferencesStore
     @State private var appear = false
     @State private var lastBirthFingerprint: String = ""
     /// NS-69 — highlight id restored from Explore 「回到我的盤」.
     @State private var restoredHighlight: ChartHighlightTarget?
+    /// NS-126 — optional 「接在…之後」 cue; refreshes on appear / clear.
+    @State private var morningCue: String? = MorningStackCue.load()
     @StateObject private var crossAnalysisStore = CrossAnalysisStore(
         client: APIClient(baseURL: URL(string: "http://127.0.0.1:8000")!)
     )
@@ -64,7 +67,15 @@ struct ChartHomeView: View {
                         .offset(y: appear ? 0 : 6)
                         .accessibilityIdentifier("identityGreeting.surface.home")
                         // NS-60 — primary 「今日指引」 CTA (deep-links to NS-32 Daily).
-                        MorningRitualCTA(model: morningRitual, onOpenDaily: openMorningRitual)
+                        // NS-126 — optional cue line only when set (no empty placeholder).
+                        MorningRitualCTA(
+                            model: morningRitual,
+                            cueLine: MorningStackCue.homeLine(
+                                cue: morningCue,
+                                language: preferences.language
+                            ),
+                            onOpenDaily: openMorningRitual
+                        )
                             .opacity(appear ? 1 : 0)
                         // Spec §3.3 — 雙盤 Summary Card always visible at top.
                         if let dualIdentity {
@@ -119,6 +130,7 @@ struct ChartHomeView: View {
             .task {
                 withAnimation(.easeOut(duration: 0.7)) { appear = true }
                 lastBirthFingerprint = birthFingerprint
+                morningCue = MorningStackCue.load()
                 // NS-50 — land on 命盤 counts as chart_view for the active system.
                 chartSystems.trackCurrentChartView()
                 applyPendingChartReturn()
@@ -131,6 +143,7 @@ struct ChartHomeView: View {
             }
             .onChange(of: navigation.selectedTab) { _, tab in
                 if tab == .charts {
+                    morningCue = MorningStackCue.load()
                     applyPendingChartReturn()
                 }
             }
@@ -324,13 +337,17 @@ struct ChartHomeView: View {
         _ = await environment.generateChart(for: profile)
     }
 
-    /// NS-60 — track `morning_ritual_tap` and deep-link to Daily (NS-32).
+    /// NS-60 — track `morning_ritual_tap` and deep-link to Daily (NS-32 / NS-77 day key).
+    /// NS-126 — when cue is set, also fire `morning_cue_home_tap` (no raw cue PII).
     private func openMorningRitual() {
         let model = morningRitual
         AnalyticsService.shared.trackMorningRitualTap(
             phase: model.phase.rawValue,
             hasIdentity: model.identityChip != nil
         )
+        if let cue = morningCue ?? MorningStackCue.load() {
+            AnalyticsService.shared.trackMorningCueHomeTap(cue: cue)
+        }
         _ = navigation.open(url: MorningRitualModel.dailyDeepLink)
     }
 }

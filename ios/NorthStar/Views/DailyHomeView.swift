@@ -32,6 +32,8 @@ struct DailyHomeView: View {
     @State private var eveningSoftHour = PushCadenceSettings.eveningHour
     /// NS-104 — soft invite to try 合盤 after first Daily value (post-defer).
     @State private var showHepanSoftInvite = false
+    /// NS-126 — optional 「接在…之後」 cue soft offer after first 「今日已讀」.
+    @State private var showMorningStackCue = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
     /// NS-98 — user tapped 「展開今日」 (session); reset on fresh Daily open without section.
@@ -267,6 +269,16 @@ struct DailyHomeView: View {
                     reduceMotion: accessibilityReduceMotion,
                     onDone: { handleWidgetEduDone() },
                     onLater: { handleWidgetEduLater() }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showMorningStackCue) {
+                MorningStackCueSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onSave: { handleMorningStackCueSave($0) },
+                    onDismiss: { handleMorningStackCueDismiss() }
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -604,7 +616,11 @@ struct DailyHomeView: View {
         guard HepanSoftInvite.evaluate(
             ritualComplete: true,
             acceptedFriendshipCount: acceptedCount
-        ) else { return }
+        ) else {
+            // Soft chain continues to NS-126 cue offer when 合盤 invite is skipped.
+            await considerMorningStackCueOffer(trigger: "after_hepan_skip")
+            return
+        }
 
         HepanSoftInvite.recordPresented()
         AnalyticsService.shared.trackHepanSoftInviteShown(trigger: trigger)
@@ -618,6 +634,7 @@ struct DailyHomeView: View {
         showHepanSoftInvite = false
         // Hand off to NS-90 invite composer on 合盤 tab — no Contacts ask.
         navigation.openHepanInviteComposer()
+        Task { await considerMorningStackCueOffer(trigger: "after_hepan_soft") }
     }
 
     @MainActor
@@ -625,6 +642,43 @@ struct DailyHomeView: View {
         HepanSoftInvite.dismiss()
         AnalyticsService.shared.trackHepanSoftInviteDismiss()
         showHepanSoftInvite = false
+        Task { await considerMorningStackCueOffer(trigger: "after_hepan_soft") }
+    }
+
+    /// NS-126 — one-time soft cue offer after ≥1 「今日已讀」; never mid-onboarding.
+    @MainActor
+    private func considerMorningStackCueOffer(trigger: String) async {
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+              !showEveningSoftEnable, !showHepanSoftInvite, !showMorningStackCue else {
+            return
+        }
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+
+        let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+              !showEveningSoftEnable, !showHepanSoftInvite, !showMorningStackCue else {
+            return
+        }
+        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+
+        MorningStackCue.markOfferShown()
+        showMorningStackCue = true
+        _ = trigger // reserved for future analytics dimension
+    }
+
+    @MainActor
+    private func handleMorningStackCueSave(_ stem: String) {
+        _ = MorningStackCue.set(stem)
+        AnalyticsService.shared.trackMorningCueSet(cue: stem, surface: "soft_sheet")
+        showMorningStackCue = false
+    }
+
+    @MainActor
+    private func handleMorningStackCueDismiss() {
+        MorningStackCue.dismissOffer()
+        showMorningStackCue = false
     }
 
     /// Lightweight friendship count for NS-104 gating (0 on guest / error).
@@ -1591,7 +1645,10 @@ struct DailyHomeView: View {
         // NS-116 — optional soft upsell after 「今日已讀」 (banner, not mid-ritual modal).
         considerRitualSoftUpsell()
 
-        // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤.
+        // NS-126 — lifetime gate for optional cue soft offer.
+        MorningStackCue.markEverCompleted()
+
+        // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤 → NS-126.
         Task { await considerAuthSoftAsk(trigger: "ritual_complete") }
     }
 

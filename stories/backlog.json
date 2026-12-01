@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-11-30T16:05:12Z",
+  "synced_at": "2026-12-01T16:05:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
@@ -4562,12 +4562,16 @@
     {
       "id": "NS-126",
       "title": "Morning \u2014 optional real-world cue stack \u300c\u63a5\u5728\u2026\u4e4b\u5f8c\u300d (habit anchor, not push)",
-      "description": "As someone building a morning ritual, I want optional \u300c\u63a5\u5728\u2026\u4e4b\u5f8c\u300d real-world cue stacking \u2014 so habit anchors without more push notifications.",
+      "description": "As someone who already has a morning routine (coffee, water, commute prep), I want \u5317\u8fb0\u2019s morning open to softly attach to a cue I choose \u2014 so opening Daily feels like a natural stack, not a second job or a notification I must obey.",
       "acceptance": [
-        "User can opt into a cue stack phrase (e.g. after coffee)",
-        "Does not schedule additional pushes by itself",
-        "Editable/dismissible in Profile or Daily settings",
-        "Copy stays agency-first; no streak guilt"
+        "Optional cue: preset chips (\u559d\u5b8c\u6c34\u5f8c / \u5496\u5561\u5f8c / \u51fa\u9580\u524d / \u68b3\u6d17\u5f8c) + free-text \u226412 chars; default = unset",
+        "When set, Home morning ritual (NS-60) shows one soft \u300c\u63a5\u5728{cue}\u4e4b\u5f8c\u300d line; tap still opens today\u2019s Daily (NS-77/113 day key)",
+        "When unset, Home looks exactly as today \u2014 no empty placeholder nag",
+        "Cue is not a push schedule, quiet-hours rule, or streak; NS-87 send time remains independent",
+        "First offer: only after \u22651 successful morning complete (NS-78) \u2014 never mid-onboarding; always dismissible \u300c\u5148\u4e0d\u7528\u300d",
+        "Settings \u2192 \u6668\u9593\u5100\u5f0f can edit/clear; clearing removes Home line immediately",
+        "Copy \u7e41\u4e2d primary / English secondary; agency tone (\u63a5\u5728\u2026\u4e4b\u5f8c), never \u300c\u4f60\u5fc5\u9808\u300d\u300c\u5225\u5fd8\u4e86\u9023\u7e8c\u300d",
+        "Analytics: morning_cue_set / morning_cue_cleared / morning_cue_home_tap (no PII in cue text if free-text \u2014 hash or bucket length only)"
       ],
       "priority": "P1",
       "phase": "Phase 1 MVP",
@@ -4576,10 +4580,33 @@
         "SwiftUI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-60",
+        "NS-63",
+        "NS-77",
+        "NS-78",
+        "NS-113"
+      ],
+      "files": [
+        "ios/NorthStar/Models/MorningStackCue.swift",
+        "ios/NorthStar/Views/MorningStackCueSheet.swift",
+        "ios/NorthStar/Views/MorningStackCueEditor.swift",
+        "ios/NorthStar/Views/MorningRitualCTA.swift",
+        "ios/NorthStar/Views/ChartHomeView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningStackCueTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_stack_cue_ns126.py",
+        "stories/backlog.json",
+        "stories/sync.md",
+        "stories/tracker.json",
+        "stories/completed.md"
+      ],
+      "notion_url": "https://app.notion.com/p/3d37161f1261817c8b6af011904ac37f",
+      "status": "in_progress"
     },
     {
       "id": "NS-127",
