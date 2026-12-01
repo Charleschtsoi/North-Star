@@ -706,3 +706,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/127
 - Files: WidgetGlanceMode.swift, WidgetDailyPayload/Bridge/Publisher.swift, DailyGuidanceWidget.swift, ProfileView.swift, AnalyticsEvent/Service, WidgetGlanceModeTests.swift, WidgetDailyTests.swift, AnalyticsTests.swift, test_widget_glance_mode_ns125.py, stories sync/backlog
 - Notes: Profile 「小工具」 three-mode face picker (今日一句 / 日主·命宮 / 已收到優先); App Group glance_mode; Pause wins; deep-link unchanged; analytics widget_glance_mode_set|widget_face_rendered. Linux smoke **7** NS-125 (+ NS-62/110 → **36**) green. Synced NS-292–295. Next → NS-126.
+
+
+## NS-126: Morning — optional real-world cue stack 「接在…之後」 (habit anchor, not push)
+- Completed: 2026-12-01T16:11:21Z
+- Branch: feat/NS-126 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/128
+- Files: MorningStackCue.swift, MorningStackCueSheet/Editor.swift, MorningRitualCTA.swift, ChartHomeView.swift, DailyHomeView.swift, ProfileView.swift, AnalyticsEvent/Service, MorningStackCueTests.swift, AnalyticsTests.swift, test_morning_stack_cue_ns126.py, stories sync/backlog
+- Notes: Optional cue presets + free-text ≤12; Home 「接在…之後」 line; Settings 晨間儀式; soft sheet after first 「今日已讀」; analytics morning_cue_* without raw free-text; not coupled to push. Linux smoke **5** green. Next → NS-127.
