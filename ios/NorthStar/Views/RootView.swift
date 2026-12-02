@@ -200,9 +200,12 @@ struct RootView: View {
 
         switch band {
         case .pauseResume:
+            // NS-127 — Pause resume claims this day; consecutive bridge must not also fire.
+            MorningConsecutiveBridge.markReentryClaimed(forDay: todayKey)
             presentPauseResume(profile: profile, guidance: guidance, returnDayKey: todayKey)
         case .longGap:
             WelcomeBackPolicy.markShown(forReturnDay: todayKey)
+            MorningConsecutiveBridge.markReentryClaimed(forDay: todayKey)
             presentLongGap(
                 profile: profile,
                 guidance: guidance,
@@ -212,6 +215,7 @@ struct RootView: View {
             )
         case .shortGap:
             WelcomeBackPolicy.markShown(forReturnDay: todayKey)
+            MorningConsecutiveBridge.markReentryClaimed(forDay: todayKey)
             let content = WelcomeBackCopy.build(
                 guidance: guidance,
                 quietDays: silence,

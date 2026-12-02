@@ -113,6 +113,13 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("morning_cue_set"))
         XCTAssertTrue(all.contains("morning_cue_cleared"))
         XCTAssertTrue(all.contains("morning_cue_home_tap"))
+        // NS-127 — consecutive-day soft bridge outside coreFunnel (no streak length).
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningConsecutiveBridgeShown))
+        XCTAssertEqual(
+            AnalyticsEvent.morningConsecutiveBridgeShown.rawValue,
+            "morning_consecutive_bridge_shown"
+        )
+        XCTAssertTrue(all.contains("morning_consecutive_bridge_shown"))
         XCTAssertEqual(AnalyticsEvent.widgetStaleWaiting.rawValue, "widget_stale_waiting")
         XCTAssertEqual(AnalyticsEvent.widgetDeeplinkMiss.rawValue, "widget_deeplink_miss")
         XCTAssertTrue(all.contains("widget_freshness_ok"))

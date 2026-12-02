@@ -1,6 +1,6 @@
 {
   "current_story": "NS-127",
-  "status": "not_started",
+  "status": "in_progress",
   "completed_stories": [
     {
       "id": "NS-01",
@@ -607,5 +607,5 @@
   "last_sync_at": "2026-12-01T16:11:21Z",
   "last_completed": "NS-126",
   "note": "NS-126 completed; next NS-127",
-  "updated_at": "2026-12-01T16:11:21Z"
+  "updated_at": "2026-12-02T16:20:00Z"
 }
