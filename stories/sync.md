@@ -1,3 +1,24 @@
+## 2026-12-02T16:02:59Z — Daily sync (NS-127 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-127](https://app.notion.com/p/3d37161f126181958356d613c45c6f40) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-127 page last edited:** 2026-09-06T16:07:40.627Z
+- **NS-127 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Trigger: first open day N when N−1 `daily_complete` and no NS-65/71/124 sheet
+  - UI: 「昨日已收 · 今日新氣」 + optional identity; auto-clear ~2s or first scroll
+  - Bind today via NS-113 — never replay yesterday as catch-up
+  - Yesterday incomplete → normal morning; zero guilt
+  - Gap ≥2 → NS-65/71 win; same-day complete → NS-98 wins
+  - No streak / Day 12 / red X / XP chrome
+  - Analytics: `morning_consecutive_bridge_shown` (boolean props only)
+- **Dependencies:** NS-78 ✅, NS-113 ✅, NS-99 ✅ (soft exclusivity NS-65/71/98/124)
+- **New stories in Notion not in backlog:** **NS-296**, **NS-297** appended
+- **Current story:** NS-127
+- **Notion status:** NS-127 → In progress
+- **Inferred files:** MorningConsecutiveBridge; BridgeView; DailyHomeView; RootView reentry claim; Analytics; XCTest + Linux smoke
+
+---
+
 ## 2026-12-01T16:10:00Z — Daily sync (NS-126 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-126](https://app.notion.com/p/3d37161f1261817c8b6af011904ac37f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

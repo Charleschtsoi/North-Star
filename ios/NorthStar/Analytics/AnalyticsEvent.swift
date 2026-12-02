@@ -310,6 +310,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case morningCueCleared = "morning_cue_cleared"
     /// Home CTA tapped while a cue is set (NS-126); hash/length only for custom.
     case morningCueHomeTap = "morning_cue_home_tap"
+    /// Consecutive-day soft bridge 「昨日已收 · 今日新氣」 shown (NS-127); boolean props only.
+    case morningConsecutiveBridgeShown = "morning_consecutive_bridge_shown"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -482,6 +484,7 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningCueSet: return "設定晨間接續提示"
         case .morningCueCleared: return "清除晨間接續提示"
         case .morningCueHomeTap: return "點擊晨間接續首頁"
+        case .morningConsecutiveBridgeShown: return "顯示連續日晨間橋接"
         }
     }
 }

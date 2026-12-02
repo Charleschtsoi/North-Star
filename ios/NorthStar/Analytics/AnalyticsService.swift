@@ -1070,6 +1070,14 @@ final class AnalyticsService {
         track(.morningCueHomeTap, MorningStackCue.analyticsProps(cue: cue, surface: "home"))
     }
 
+    /// NS-127 — consecutive-day bridge painted (no streak length props).
+    func trackMorningConsecutiveBridgeShown(dayKey: String) {
+        track(
+            .morningConsecutiveBridgeShown,
+            MorningConsecutiveBridge.analyticsProps(dayKey: dayKey)
+        )
+    }
+
     /// NS-104 — 合盤 soft invite presented after first Daily value.
     func trackHepanSoftInviteShown(trigger: String = "ritual_complete") {
         track(.hepanSoftInviteShown, [

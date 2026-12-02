@@ -34,6 +34,8 @@ struct DailyHomeView: View {
     @State private var showHepanSoftInvite = false
     /// NS-126 — optional 「接在…之後」 cue soft offer after first 「今日已讀」.
     @State private var showMorningStackCue = false
+    /// NS-127 — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (once per fresh day).
+    @State private var showConsecutiveBridge = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
     /// NS-98 — user tapped 「展開今日」 (session); reset on fresh Daily open without section.
@@ -90,6 +92,16 @@ struct DailyHomeView: View {
                                     sameDayCollapseBar
                                         .padding(.bottom, 8)
                                 }
+                                // NS-127 — one-breath consecutive bridge before today’s skim (not NS-98).
+                                if showConsecutiveBridge, !prefersSameDayGlance {
+                                    MorningConsecutiveBridgeView(
+                                        isPresented: $showConsecutiveBridge,
+                                        identityLine: dualIdentity(for: profile)?.summary,
+                                        language: preferences.language,
+                                        reduceMotion: accessibilityReduceMotion
+                                    )
+                                    .padding(.bottom, 4)
+                                }
                                 topBar(profile, guidance: guidance)
                                 // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
                                 IdentityGreetingView(
@@ -103,6 +115,12 @@ struct DailyHomeView: View {
                                 .offset(y: appear ? 0 : 6)
                                 .accessibilityIdentifier("identityGreeting.surface.daily")
                                 .onAppear { identityVisible = true }
+                                .simultaneousGesture(
+                                    DragGesture(minimumDistance: 12)
+                                        .onChanged { _ in
+                                            clearConsecutiveBridgeOnScroll()
+                                        }
+                                )
 
                                 // NS-108 — confidence note when 時辰不詳 (日主-led day guidance still shown).
                                 if let honesty = BirthTimeConfidenceBannerModel.from(
@@ -164,6 +182,9 @@ struct DailyHomeView: View {
                 microIntentOutcome = MorningMicroIntentStore.outcome()
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
+                // NS-127 — evaluate consecutive bridge *before* recording today’s open
+                // so gap exclusivity still sees yesterday’s last_open when needed.
+                considerConsecutiveBridge()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
                 // NS-101 — when arriving from push, attach payload_source=jin_yi_ju.
                 if let pushSource = PushPayloadBuilder.PendingOpen.consumePayloadSource() {
@@ -233,6 +254,7 @@ struct DailyHomeView: View {
                 eveningComplete = EveningCompleteStore.isComplete()
                 microIntentOutcome = MorningMicroIntentStore.outcome()
                 applySameDayReopenRouting()
+                considerConsecutiveBridge()
             }
             // NS-113 — new local day ⇒ unread morning path (no yesterday complete/glance/intent).
             .onChange(of: localCalendarDay.boundDay) { _, _ in
@@ -732,6 +754,7 @@ struct DailyHomeView: View {
         eveningComplete = EveningCompleteStore.isComplete()
         microIntentOutcome = MorningMicroIntentStore.outcome()
         dailyExpandedFromGlance = false
+        showConsecutiveBridge = false
         if navigation.pendingDailySection == nil {
             forcedSectionActive = false
         }
@@ -745,9 +768,37 @@ struct DailyHomeView: View {
         dailyAppearAt = Date()
         MorningRitualStore.markSessionStarted()
         applySameDayReopenRouting()
+        considerConsecutiveBridge()
         if let profile {
             publishBoundDayPayload(profile: profile)
         }
+    }
+
+    /// NS-127 — soft 「昨日已收 · 今日新氣」 when yesterday completed and today is fresh.
+    private func considerConsecutiveBridge() {
+        // NS-98 owns same-day re-open after complete.
+        guard !prefersSameDayGlance else {
+            showConsecutiveBridge = false
+            return
+        }
+        let todayKey = localCalendarDay.boundDay
+        let pendingPause = GuidancePauseSettings.showPauseResume
+        let should = MorningConsecutiveBridge.evaluate(
+            pendingPauseWelcome: pendingPause
+        )
+        guard should else {
+            showConsecutiveBridge = false
+            return
+        }
+        MorningConsecutiveBridge.markShown(forDay: todayKey)
+        showConsecutiveBridge = true
+        AnalyticsService.shared.trackMorningConsecutiveBridgeShown(dayKey: todayKey)
+    }
+
+    /// NS-127 — first intentional scroll into today’s content clears the bridge.
+    private func clearConsecutiveBridgeOnScroll() {
+        guard showConsecutiveBridge else { return }
+        showConsecutiveBridge = false
     }
 
     /// Publish App Group + glance cache for the bound day; clear rollover skeleton when ready.

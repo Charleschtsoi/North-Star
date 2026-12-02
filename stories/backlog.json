@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-01T16:11:21Z",
+  "synced_at": "2026-12-02T16:02:55Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
@@ -4611,12 +4611,16 @@
     {
       "id": "NS-127",
       "title": "Morning \u2014 consecutive-day soft bridge \u300c\u6628\u65e5\u5df2\u6536 \u00b7 \u4eca\u65e5\u65b0\u6c23\u300d (no streak)",
-      "description": "As a returning morning reader, I want a soft \u300c\u6628\u65e5\u5df2\u6536 \u00b7 \u4eca\u65e5\u65b0\u6c23\u300d bridge \u2014 so continuity feels calm without streak mechanics.",
+      "description": "As a user who completed yesterday\u2019s morning ritual and opens \u5317\u8fb0 on a new local day, I want a one-breath calm bridge that honors continuity without counting streaks \u2014 so the first open of today feels like a fresh page, not a chain I might break.",
       "acceptance": [
-        "Shows only when prior day was completed and today is fresh",
-        "No numeric streak counter",
-        "Ban list: no \u2018don\u2019t break the chain\u2019, no red urgency",
-        "Dismissible; does not block \u4eca\u65e5\u4e00\u53e5"
+        "Trigger: first open of local day N when day N\u22121 has daily_complete == true and no NS-65/71/124 sheet also applies",
+        "UI: one line max (e.g. \u300c\u6628\u65e5\u5df2\u6536 \u00b7 \u4eca\u65e5\u65b0\u6c23\u300d) + optional identity peek (NS-63); auto-clears after ~2s or first scroll into today\u2019s content",
+        "Then bind today\u2019s payload via NS-113 \u2014 never replay yesterday\u2019s card as \u201ccatch up\u201d",
+        "If yesterday incomplete \u2192 standard morning (NS-60/77/99); zero guilt copy",
+        "Gap \u22652 days \u2192 NS-65/71 paths win; this bridge does not fire",
+        "Same-day re-open after complete \u2192 NS-98 wins; this bridge does not fire",
+        "No streak counters, calendars of red X, XP, or \u201cDay 12\u201d chrome anywhere in this path",
+        "Analytics: morning_consecutive_bridge_shown (boolean props only; no streak length stored for UI)"
       ],
       "priority": "P2",
       "phase": "Phase 1 MVP",
@@ -4625,10 +4629,28 @@
         "SwiftUI",
         "Design"
       ],
-      "depends_on": [],
-      "files": [],
-      "notion_url": "",
-      "status": "not_started"
+      "depends_on": [
+        "NS-78",
+        "NS-113",
+        "NS-99"
+      ],
+      "files": [
+        "ios/NorthStar/Models/MorningConsecutiveBridge.swift",
+        "ios/NorthStar/Views/MorningConsecutiveBridgeView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningConsecutiveBridgeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_consecutive_bridge_ns127.py",
+        "stories/backlog.json",
+        "stories/sync.md",
+        "stories/tracker.json",
+        "stories/completed.md"
+      ],
+      "notion_url": "https://app.notion.com/p/3d37161f126181958356d613c45c6f40",
+      "status": "in_progress"
     },
     {
       "id": "NS-128",
@@ -9955,6 +9977,67 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4287161f126181f48cd9de5a840d7b9f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-296",
+      "title": "Push \u2014 \u300c\u5b57\u96a8\u4eba\u554f\u300d Dynamic Type soft-ask + Profile \u901a\u77e5 (no clip \u00b7 AX sizes)",
+      "description": "As someone who uses Larger Accessibility Text, I want the soft-ask sheet, post-Allow confirm, and Profile \u2192 \u901a\u77e5 rows to stay fully readable and tappable \u2014 so I can make a calm Allow / Later / Settings choice without clipped \u6c34\u58a8 copy or a cramped mock.",
+      "acceptance": [
+        "Soft-ask sheet uses Dynamic Type text styles for title, body, Allow / Later; wraps in ScrollView; no fixed-height clip at AX sizes through at least accessibilityXXXLarge",
+        "Soft-ask Allow / Later hit targets \u226544\u00d744pt; Later remains guilt-free and leaves notDetermined (NS-86 unchanged)",
+        "Stage-A mock (NS-212) truncates with strict-prefix / ellipsis under Dynamic Type \u2014 never a different fear teaser; mock layout never overlaps CTAs",
+        "Post-Allow confirm (NS-156) and Profile \u2192 \u901a\u77e5 rows reflow without horizontal clipping or overlapping toggles at AX sizes",
+        "Document \u2260 NS-215 / NS-278: those own Daily Stage-A and birth-capture size; this owns Push education chrome only",
+        "Document \u2260 NS-185: collapsed-first payload QA \u2260 soft-ask / Profile layout scaling",
+        "Analytics (NS-50): optional once-per-install push_dt_soft_ask_shown_ax when soft-ask presents under accessibility category sizes; no PII",
+        "Manual QA: \u7e41\u4e2d primary / EN secondary; Larger Text + Bold Text on; Reduce Motion OK; no paywall / FOMO on soft-ask"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-212",
+        "NS-156"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4297161f126181dd811cc3a428e8858c",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-297",
+      "title": "Push \u2014 \u300c\u65c1\u767d\u53ef\u958b\u63d0\u9192\u300d VoiceOver soft-ask \u2192 Allow/Later \u2192 Profile \u901a\u77e5 (order \u00b7 labels \u00b7 announce)",
+      "description": "As a VoiceOver user who just finished first Daily guidance, I want to hear a clear soft-ask (what I\u2019ll get, mock preview, Allow / Later), complete the OS permission moment, and later manage Profile \u2192 \u901a\u77e5 \u2014 without unlabeled toggles or lost focus after the sheet dismisses.",
+      "acceptance": [
+        "Soft-ask presents as an accessibility modal: focus moves to heading on appear; on dismiss, focus returns to the trigger / Daily Stage-A region",
+        "Soft-ask elements have concise \u7e41\u4e2d-primary labels: benefit summary, mock preview, Allow, Later \u2014 Later never spoken as failure",
+        "Mock Stage-A (NS-212) is one spoken piece VoiceOver can land on; does not duplicate fear FOMO or upsell strings",
+        "After Allow \u2192 OS dialog \u2192 return: announce calm outcome once via AccessibilityNotification \u2014 no loop; denied path offers Settings deep-link per NS-86/198 without mute-guilt copy",
+        "Profile \u2192 \u901a\u77e5: every toggle/row exposes name + value/state; surfaces-off tip (NS-254) is focusable and actionable",
+        "Document \u2260 NS-253 / NS-279 / NS-290: those own Morning / Onboarding / widget spoken contracts; this owns Push education spoken path",
+        "Document \u2260 NS-296: Dynamic Type layout \u2260 VoiceOver order/labels",
+        "Analytics (NS-50): optional push_vo_soft_ask_completed / push_vo_soft_ask_later \u2014 no PII, no spoken transcript storage",
+        "Manual QA: VoiceOver rotor + swipe path completes soft-ask \u2192 Daily resume; \u7e41\u4e2d primary; Reduce Motion OK"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-212",
+        "NS-156"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4297161f126181b99e33c2f672435333",
       "status": "not_started"
     }
   ]
