@@ -714,3 +714,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/128
 - Files: MorningStackCue.swift, MorningStackCueSheet/Editor.swift, MorningRitualCTA.swift, ChartHomeView.swift, DailyHomeView.swift, ProfileView.swift, AnalyticsEvent/Service, MorningStackCueTests.swift, AnalyticsTests.swift, test_morning_stack_cue_ns126.py, stories sync/backlog
 - Notes: Optional cue presets + free-text ≤12; Home 「接在…之後」 line; Settings 晨間儀式; soft sheet after first 「今日已讀」; analytics morning_cue_* without raw free-text; not coupled to push. Linux smoke **5** green. Next → NS-127.
+
+## NS-127: Morning — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (no streak)
+- Completed: 2026-12-02T16:03:31Z
+- Branch: feat/NS-127 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/129
+- Files: MorningConsecutiveBridge.swift, MorningConsecutiveBridgeView.swift, DailyHomeView.swift, RootView.swift, AnalyticsEvent/Service, MorningConsecutiveBridgeTests.swift, AnalyticsTests.swift, test_morning_consecutive_bridge_ns127.py, stories sync/backlog
+- Notes: Soft D1→D2 bridge when yesterday NS-78 complete; exclusive with NS-65/71/98/124; auto-clear ~2s or scroll; analytics morning_consecutive_bridge_shown (no streak length). Synced NS-296–297. Linux smoke **5** green. Next → NS-128.
+
