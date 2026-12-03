@@ -1,10 +1,18 @@
 import Foundation
 import UserNotifications
 
-/// Morning (+ optional evening) reminders with quiet hours / mute (NS-34 / NS-61 / NS-87).
+/// Morning (+ optional evening) reminders with quiet hours / mute (NS-34 / NS-61 / NS-87 / NS-128).
 ///
 /// Morning fire time comes from ``PushCadenceSettings.morningReminderMinutes``
 /// (default 08:00 local) — the single source of truth shared with APNs prefs.
+///
+/// **NS-128 day-key ADR:** schedule + suppress keys use
+/// ``UserLocalTime.ritualLocalDate`` (IANA civil `YYYY-MM-DD`) — the same
+/// contract as NS-113 Daily and NS-110 widget. Quiet hours evaluate in the
+/// stored IANA zone at schedule time; a fire that would land inside quiet
+/// hours after a TZ jump is **deferred** to the next allowed window (never
+/// fire-through, never silent-drop without reschedule). Travel detection
+/// cancels pending locals and reschedules **once** — no catch-up multi-push.
 enum DailyReminderScheduler {
     static let defaultHour = PushCadenceSettings.defaultMorningHour
     static let defaultMinute = PushCadenceSettings.defaultMorningMinute
@@ -90,31 +98,49 @@ enum DailyReminderScheduler {
                     nextFire = tomorrow
                 }
             }
-            if !skipMorningForCooldown, !PushCadenceSettings.inQuietHours(date: nextFire) {
-                // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
-                let payload = DailyGuidanceLibrary.morningPushPayload(
-                    for: nextFire,
-                    profile: profile,
-                    record: true
-                )
-                let content = UNMutableNotificationContent()
-                content.title = payload.title
-                content.body = payload.body
-                content.sound = .default
-                content.categoryIdentifier = PushCadenceSettings.categoryId
-                content.userInfo = payload.userInfo
-
-                let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: nextFire)
-                let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-                let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
-                try? await center.add(request)
-
-                await MainActor.run {
-                    AnalyticsService.shared.trackPushScheduledAt(
-                        hour: fireHour,
-                        minute: fireMinute,
-                        dayKey: dayKey(nextFire),
-                        slot: "morning"
+            if !skipMorningForCooldown {
+                // NS-128 — evaluate quiet hours in stored IANA; defer (never fire-through).
+                var fireDate = nextFire
+                let deferCheck = UserLocalTime.shouldDeferFire(date: fireDate)
+                if deferCheck.defer {
+                    let deferredDay = dayKey(fireDate)
+                    await MainActor.run {
+                        UserLocalTime.noteDeferredQuietHours(
+                            dayKey: deferredDay,
+                            reason: deferCheck.reason ?? "quiet_hours"
+                        )
+                    }
+                    fireDate = UserLocalTime.nextQuietHoursOpen(after: fireDate)
+                    // Re-anchor to ritual clock on the deferred local day.
+                    let cal = UserLocalTime.calendar(
+                        iana: UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+                    )
+                    var comps = cal.dateComponents([.year, .month, .day], from: fireDate)
+                    comps.hour = fireHour
+                    comps.minute = fireMinute
+                    comps.second = 0
+                    if let anchored = cal.date(from: comps), anchored > .now {
+                        fireDate = anchored
+                    } else if let next = cal.date(byAdding: .day, value: 1, to: cal.date(from: comps) ?? fireDate) {
+                        fireDate = next
+                    }
+                    // Still quiet after defer → do not enqueue; defer marker already logged.
+                    if !UserLocalTime.shouldDeferFire(date: fireDate).defer {
+                        await enqueueMorning(
+                            fireDate: fireDate,
+                            fireHour: fireHour,
+                            fireMinute: fireMinute,
+                            profile: profile,
+                            center: center
+                        )
+                    }
+                } else {
+                    await enqueueMorning(
+                        fireDate: fireDate,
+                        fireHour: fireHour,
+                        fireMinute: fireMinute,
+                        profile: profile,
+                        center: center
                     )
                 }
             }
@@ -356,10 +382,38 @@ enum DailyReminderScheduler {
               let tomorrowFire = cal.date(byAdding: .day, value: 1, to: todayFire)
         else { return }
 
-        if PushCadenceSettings.inQuietHours(date: tomorrowFire) { return }
+        var fireDate = tomorrowFire
+        let deferCheck = UserLocalTime.shouldDeferFire(date: fireDate)
+        if deferCheck.defer {
+            await MainActor.run {
+                UserLocalTime.noteDeferredQuietHours(
+                    dayKey: dayKey(fireDate),
+                    reason: deferCheck.reason ?? "quiet_hours"
+                )
+            }
+            return
+        }
 
+        await enqueueMorning(
+            fireDate: fireDate,
+            fireHour: fireHour,
+            fireMinute: fireMinute,
+            profile: profile,
+            center: UNUserNotificationCenter.current()
+        )
+    }
+
+    /// Enqueue one morning local + emit schedule / ritual-day analytics (NS-128).
+    private static func enqueueMorning(
+        fireDate: Date,
+        fireHour: Int,
+        fireMinute: Int,
+        profile: LocalUserProfile,
+        center: UNUserNotificationCenter
+    ) async {
+        // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
         let payload = DailyGuidanceLibrary.morningPushPayload(
-            for: tomorrowFire,
+            for: fireDate,
             profile: profile,
             record: true
         )
@@ -370,30 +424,35 @@ enum DailyReminderScheduler {
         content.categoryIdentifier = PushCadenceSettings.categoryId
         content.userInfo = payload.userInfo
 
-        let triggerComps = cal.dateComponents(
+        let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+        let cal = UserLocalTime.calendar(iana: iana)
+        let comps = cal.dateComponents(
             [.year, .month, .day, .hour, .minute],
-            from: tomorrowFire
+            from: fireDate
         )
-        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
         let request = UNNotificationRequest(
             identifier: notificationID,
             content: content,
             trigger: trigger
         )
-        try? await UNUserNotificationCenter.current().add(request)
+        try? await center.add(request)
 
+        let key = dayKey(fireDate)
         await MainActor.run {
             AnalyticsService.shared.trackPushScheduledAt(
                 hour: fireHour,
                 minute: fireMinute,
-                dayKey: dayKey(tomorrowFire),
+                dayKey: key,
                 slot: "morning"
             )
+            UserLocalTime.trackRitualDayKey(dayKey: key, iana: iana)
         }
     }
 
     private static func nextMorning(hour: Int, minute: Int, from date: Date = .now) -> Date {
-        let cal = Calendar.current
+        let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+        let cal = UserLocalTime.calendar(iana: iana)
         var comps = cal.dateComponents([.year, .month, .day], from: date)
         comps.hour = hour
         comps.minute = minute
@@ -403,13 +462,44 @@ enum DailyReminderScheduler {
         return cal.date(byAdding: .day, value: 1, to: todayFire) ?? todayFire.addingTimeInterval(86400)
     }
 
+    /// NS-128 — ritual local day key (`YYYY-MM-DD` in stored IANA / device TZ).
     private static func dayKey(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = TimeZone.current
-        f.dateFormat = "yyyy-MM-dd"
-        return f.string(from: date)
+        let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+        let tz = TimeZone(identifier: iana) ?? .current
+        return UserLocalTime.ritualLocalDate(for: date, timeZone: tz)
+    }
+
+    /// NS-128 — on IANA TZ change: cancel pending locals, reschedule once (no catch-up).
+    static func handleTimezoneChangeIfNeeded(
+        profile: LocalUserProfile,
+        apiClient: APIClient? = nil,
+        accessToken: String? = nil
+    ) async {
+        let sync = await MainActor.run {
+            UserLocalTime.syncFromDevice()
+        }
+        guard sync.changed else {
+            if sync.lowConfidenceDefer {
+                // Conservative: cancel morning until a reliable IANA read arrives.
+                UNUserNotificationCenter.current()
+                    .removePendingNotificationRequests(withIdentifiers: [notificationID])
+            }
+            return
+        }
+        // Cancel all pending ritual locals, then schedule the next eligible morning once.
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: [notificationID, eveningNotificationID]
+        )
+        // Sync IANA to server so remote dispatch uses send-time zone (not enrollment).
+        if let apiClient {
+            await PushNotificationService.syncTimezoneIANA(
+                sync.currentIANA,
+                apiClient: apiClient,
+                accessToken: accessToken,
+                dailyPushEnabled: isEnabled
+            )
+        }
+        await scheduleMorningReminder(profile: profile)
     }
 
     /// Disable morning category only (NS-115) — keeps evening pending / prefs.

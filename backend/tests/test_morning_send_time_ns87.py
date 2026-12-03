@@ -217,10 +217,14 @@ def test_master_toggle_and_ns86_recovery():
     profile = _read("ios/NorthStar/Views/ProfileView.swift")
     assert "updateReminders" in profile
     assert "shouldOfferSettingsRecovery" in profile
-    assert "DailyReminderScheduler.disable()" in profile
+    # NS-115 renamed master-off to disableMorningCategory (disable() remains alias).
+    assert (
+        "DailyReminderScheduler.disableMorningCategory()" in profile
+        or "DailyReminderScheduler.disable()" in profile
+    )
     assert "requestAuthorization" in profile
     scheduler = _read("ios/NorthStar/Services/DailyReminderScheduler.swift")
-    assert "guard isEnabled else { return }" in scheduler
+    assert "guard isEnabled else { return }" in scheduler or "guard morningOn || eveningOn else { return }" in scheduler
 
 
 # --- AC: analytics ---

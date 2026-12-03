@@ -547,6 +547,36 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-128 — device IANA timezone updated (travel / first reliable read).
+    ///
+    /// Correlate with `push_opt_out` — bad TZ timing is the failure mode that
+    /// drives permanent OS disable. Properties are IANA ids only (no PII).
+    func trackPushTZUpdated(from previous: String?, to current: String) {
+        var props: [String: String] = [
+            "timezone_iana": current,
+        ]
+        if let previous, !previous.isEmpty {
+            props["previous_iana"] = previous
+        }
+        track(.pushTZUpdated, props)
+    }
+
+    /// NS-128 — morning deferred for quiet hours or low-confidence TZ.
+    func trackPushDeferredQuietHours(dayKey: String, reason: String) {
+        track(.pushDeferredQuietHours, [
+            "day_key": dayKey,
+            "reason": reason,
+        ])
+    }
+
+    /// NS-128 — ritual local day-key used for send idempotency / NS-100.
+    func trackPushRitualDayKey(dayKey: String, timezoneIANA: String) {
+        track(.pushRitualDayKey, [
+            "day_key": dayKey,
+            "timezone_iana": timezoneIANA,
+        ])
+    }
+
     /// NS-88 — user tapped a readable weather domain for the why-line.
     func trackDailyScoreTap(domainId: String, band: String, isFocus: Bool) {
         track(.dailyScoreTap, [

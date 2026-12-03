@@ -20,6 +20,11 @@ from app.services.push_cadence import (
     slot_hour,
 )
 from app.services.push_copy import build_morning_push_copy
+from app.services.user_local_time import (
+    evaluate_send_path,
+    ritual_local_date,
+    ritual_local_date_key,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -120,6 +125,8 @@ class PushDispatchResult:
     skipped: int
     failed: int
     slot: PushSlot = "morning"
+    # NS-128 — quiet-hours / low-confidence TZ deferrals (explicit, not silent-drop).
+    deferred: int = 0
     errors: list[str] = field(default_factory=list)
 
 
@@ -424,8 +431,9 @@ def dispatch_timezone_pushes(
     Idempotent per device + local calendar day + slot (morning / evening).
     """
     tz = normalize_timezone(timezone)
-    reading_date = local_date(tz, when)
-    day_key = reading_date.isoformat()
+    # NS-128 — shared ritual day-key contract (IANA local civil date).
+    reading_date = ritual_local_date(tz, when)
+    day_key = ritual_local_date_key(tz, when)
     targets = devices.list_enabled_for_timezone(tz)
     client = get_apns_client()
     expected_hour = hour if hour is not None else slot_hour(slot)
@@ -434,9 +442,12 @@ def dispatch_timezone_pushes(
     sent = 0
     skipped = 0
     failed = 0
+    deferred = 0
     errors: list[str] = []
 
     for target in targets:
+        # Idempotency key is the ritual local date — one morning send max
+        # even across DST spring-forward / fall-back edges (NS-128).
         allowed, reason = may_send_slot(
             slot=slot,
             day_key=day_key,
@@ -454,16 +465,38 @@ def dispatch_timezone_pushes(
             ritual_done_on=target.ritual_done_on,
             cooldown_active=target.cooldown_active,
         )
+        decision = evaluate_send_path(
+            tz_name=target.timezone,
+            when=when,
+            quiet_start_hour=target.quiet_hours_start,
+            quiet_end_hour=target.quiet_hours_end,
+            base_allowed=allowed,
+            base_reason=reason,
+        )
         # Hour filter: may_send_slot already checks per-user morning hour;
         # if caller passes a custom hour (NS-34 tests), also enforce it.
         if hour is not None and local_hour(target.timezone, when) != expected_hour:
             skipped += 1
             continue
-        if not allowed:
+        if decision.action == "defer":
+            deferred += 1
+            skipped += 1
+            logger.info(
+                "push_deferred_quiet_hours reason=%s user=%s slot=%s "
+                "ritual_day=%s defer_until=%s tz=%s",
+                decision.reason,
+                target.user_id,
+                slot,
+                decision.ritual_day_key,
+                decision.defer_until.isoformat() if decision.defer_until else None,
+                decision.timezone_iana,
+            )
+            continue
+        if decision.action != "send":
             skipped += 1
             logger.info(
                 "push_skip reason=%s user=%s slot=%s date=%s",
-                reason,
+                decision.reason,
                 target.user_id,
                 slot,
                 day_key,
@@ -496,6 +529,8 @@ def dispatch_timezone_pushes(
                     "type": push_type,
                     "slot": slot,
                     "reading_date": day_key,
+                    "ritual_local_date": day_key,
+                    "timezone_iana": decision.timezone_iana,
                     "bazi": copy.bazi_fragment,
                     "ziwei": copy.ziwei_fragment,
                     "category": PUSH_CATEGORY_ID,
@@ -513,9 +548,16 @@ def dispatch_timezone_pushes(
             sent += 1
             if slot == "morning":
                 logger.info(
-                    "push_morning_sent user=%s date=%s",
+                    "push_morning_sent user=%s date=%s ritual_day=%s",
                     target.user_id,
                     day_key,
+                    decision.ritual_day_key,
+                )
+                logger.info(
+                    "push_ritual_day_key user=%s day=%s tz=%s",
+                    target.user_id,
+                    decision.ritual_day_key,
+                    decision.timezone_iana,
                 )
         else:
             failed += 1
@@ -529,5 +571,6 @@ def dispatch_timezone_pushes(
         skipped=skipped,
         failed=failed,
         slot=slot,
+        deferred=deferred,
         errors=errors,
     )

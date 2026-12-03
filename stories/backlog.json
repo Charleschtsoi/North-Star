@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-02T16:03:31Z",
+  "synced_at": "2026-12-03T16:03:24Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
@@ -4657,15 +4657,15 @@
       "title": "Push \u2014 IANA timezone travel-aware quiet hours + ritual day-key (defer, never 3am)",
       "description": "As someone who travels or whose device clock drifts across timezones, I want \u5317\u8fb0\u2019s morning nudge and quiet hours to follow my current local day \u2014 never fire at 3am hotel time, and never double-send on a TZ jump \u2014 so I keep notifications on as a calm ritual.",
       "acceptance": [
-        "Persist timezone_iana (e.g. Asia/Taipei) on client + server \u2014 not raw +08:00 alone; refresh from device on significant change",
-        "Quiet hours (NS-61) and ritual clock (NS-87) evaluate in timezone_iana at send time",
-        "If morning would fire inside quiet hours after TZ shift: defer to next allowed local window \u2014 never silent-drop, never fire through",
-        "Define ritual_local_date = YYYY-MM-DD in timezone_iana; use for morning send idempotency and shared day-key",
-        "On TZ change: cancel pending locals, reschedule next eligible morning once; no catch-up multi-push",
-        "DST: one send max for that ritual local date",
-        "Low-confidence TZ: conservative defer; mark for overwrite on next reliable device read",
-        "Analytics: push_tz_updated, push_deferred_quiet_hours, push_ritual_day_key",
-        "Precedence unchanged: Pause \u2192 mute \u2192 quiet hours \u2192 already-done \u2192 cooldown \u2192 send"
+        "Persist timezone_iana (e.g. Asia/Taipei) on client + server user state \u2014 not raw +08:00 alone; refresh from device on significant change",
+        "Quiet hours (NS-61) and ritual clock (NS-87) evaluate in timezone_iana at send time, not enrollment snapshot / server UTC",
+        "If a scheduled morning would fire inside quiet hours after a TZ shift: defer to next allowed local window (re-check caps, already-done, Pause, cooldown) \u2014 never silent-drop without reschedule, never fire through",
+        "Define ritual_local_date = YYYY-MM-DD in timezone_iana; use it for morning send idempotency, NS-100 suppress, and document handoff for NS-113 Daily + NS-110 widget (one day-key contract)",
+        "On TZ change detection (device TimeZone.current \u2260 stored IANA by \u22651 significant offset / identifier): cancel pending locals, reschedule next eligible morning once; no catch-up multi-push for missed hours",
+        "DST transitions: one send max for that ritual local date; QA around spring-forward / fall-back edges",
+        "Low-confidence TZ (missing/unknown): conservative defer rather than send; mark for overwrite on next reliable device read",
+        "Analytics (NS-50): push_tz_updated, push_deferred_quiet_hours, push_ritual_day_key, correlate with push_opt_out",
+        "Precedence unchanged: Pause \u2192 mute \u2192 quiet hours (this TZ eval) \u2192 already-done \u2192 cooldown \u2192 send"
       ],
       "depends_on": [
         "NS-61",
@@ -4678,7 +4678,23 @@
         "NS-50",
         "NS-114"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/UserLocalTime.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Services/PushCadenceSettings.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/UserLocalTimeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/user_local_time.py",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/tests/test_push_timezone_ns128.py",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4688,7 +4704,7 @@
         "Infra"
       ],
       "notion_url": "https://app.notion.com/p/3d47161f12618107bfc0dc9d17cf9a10",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-129",
@@ -10038,6 +10054,130 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4297161f126181b99e33c2f672435333",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-298",
+      "title": "Daily \u2014 \u300c\u8272\u5916\u4e5f\u5217\u300d Differentiate Without Color + Increase Contrast on \u5b9c\u5fcc columns + weather meters (Daily-tab body \u00b7 no color-only)",
+      "description": "As someone who uses Differentiate Without Color, Increase Contrast, or a grayscale filter, I want Daily-tab \u5b9c\u5fcc columns and domain weather meters to stay meaningful without \u7843\u7d05/\u7da0 alone.",
+      "acceptance": [
+        "Observe accessibilityDifferentiateWithoutColor + Increase Contrast; Daily-tab \u5b9c\u5fcc column headers and row markers use shape+label \u2014 not \u7843\u7d05 vs ink alone",
+        "Domain weather meters show domain label + non-color cue when DWC is on; ban hue-only good/bad rings",
+        "High-contrast \u6c34\u58a8 tokens for Daily-tab body text when Increase Contrast is on",
+        "Empty \u5b9c\u5fcc columns stay honestly empty \u2014 no invented filler icons",
+        "Snapshot / UI tests: default, DWC, Increase Contrast, grayscale smoke",
+        "Analytics: daily_dwc_mode_active, daily_contrast_mode_active booleans only",
+        "Ban: fear-color \u51f6\u65e5 walls; casino score rings; Premium chrome that relies on accent alone"
+      ],
+      "depends_on": [
+        "NS-89",
+        "NS-88",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42a7161f1261816a9297d03e051ae506",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-299",
+      "title": "Daily \u2014 \u300c\u65c1\u767d\u8b80\u5217\u300d VoiceOver \u5b9c\u5fcc columns + weather meters (headers \u00b7 agency labels \u00b7 finite)",
+      "description": "As someone who uses VoiceOver on the Daily tab, I want \u5b9c\u5fcc columns and domain weather meters to speak clear headers and agency wording.",
+      "acceptance": [
+        "\u5b9c\u5fcc column headers expose isHeader traits for Headings rotor",
+        "Each \u5b9c\u5fcc row is one combined accessibility element with column context",
+        "Weather meters: concise label = domain + soft condition; ban spoken percent grades",
+        "Accessibility order: Stage-A \u2192 meters \u2192 \u5b9c\u5fcc \u2192 soft share last",
+        "Empty column: single calm empty announcement",
+        "NS-285 soft-explain: focus moves to explain text on open",
+        "Decorative ink accessibilityHidden",
+        "Analytics optional: daily_voiceover_yi_ji_focused boolean only"
+      ],
+      "depends_on": [
+        "NS-89",
+        "NS-88",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42a7161f1261819e959bd2e61dae1319",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-300",
+      "title": "\u5408\u76e4 \u2014 \u300c\u8272\u5916\u4e5f\u5408\u300d Differentiate Without Color + Increase Contrast on \u76f8\u8655\u7bc0\u594f weather + friend status (no color-only)",
+      "description": "As someone who uses Differentiate Without Color or Increase Contrast, I want \u5408\u76e4 friend-list status and \u76f8\u8655\u7bc0\u594f weather to stay meaningful without hue alone.",
+      "acceptance": [
+        "\u5408\u76e4 list friendship status uses text label + distinct glyph \u2014 not badge-dot hue alone",
+        "Accepted detail + \u4eca\u65e5\u76f8\u8655 weather shows domain labels + non-color cues when DWC is on",
+        "Relationship lens chrome never encodes lens solely by accent color when DWC is on",
+        "High-contrast \u6c34\u58a8 tokens when Increase Contrast is on",
+        "Empty / one-friend framing stays honest under grayscale",
+        "Snapshot / UI tests for list + detail weather",
+        "Analytics: hepan_dwc_mode_active, hepan_contrast_mode_active booleans only",
+        "Ban: fear-color \u4e0d\u5408 walls; fate-% hue meters; unread FOMO badges that are color-only"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-91",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42b7161f12618172ada4fd8437314761",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-301",
+      "title": "\u5408\u76e4 \u2014 \u300c\u65c1\u767d\u5408\u76e4\u300d VoiceOver list \u2192 detail \u2192 \u4eca\u65e5\u76f8\u8655 \u2192 talk line (order \u00b7 labels \u00b7 finite)",
+      "description": "As someone who uses VoiceOver on Tab 3 \u5408\u76e4, I want friend-list status, weather, \u4eca\u65e5\u76f8\u8655, and \u4eca\u5929\u9019\u53e5 to speak clear labels in a finite order.",
+      "acceptance": [
+        "\u5408\u76e4 list rows: one combined element; label includes display name + status value",
+        "Accessibility order: list \u2192 detail header \u2192 weather \u2192 \u4eca\u65e5\u76f8\u8655 \u2192 \u4eca\u5929\u9019\u53e5 \u2192 secondary actions last",
+        "Weather speaks NS-105 agency language \u2014 ban spoken percent grades / \u4e0d\u5408",
+        "Talk line: one combined spoken piece; Copy / \u5e36\u8d70\u9019\u53e5 / \u8df3\u904e labeled",
+        "Invite / accept / decline / withdraw CTAs: verb-first labels",
+        "Empty / one-friend framing: calm empty announcement",
+        "Ban: unread social badge counts as first focus; Premium upsell as first VO on detail",
+        "Analytics optional: hepan_voiceover_detail_focused boolean only"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-118",
+        "NS-174",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42b7161f126181b59ad3c6ddb15ff819",
       "status": "not_started"
     }
   ]
