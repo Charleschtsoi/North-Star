@@ -120,6 +120,16 @@ final class AnalyticsTests: XCTestCase {
             "morning_consecutive_bridge_shown"
         )
         XCTAssertTrue(all.contains("morning_consecutive_bridge_shown"))
+        // NS-128 — IANA TZ travel / quiet-hours defer outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushTZUpdated))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushDeferredQuietHours))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushRitualDayKey))
+        XCTAssertEqual(AnalyticsEvent.pushTZUpdated.rawValue, "push_tz_updated")
+        XCTAssertEqual(AnalyticsEvent.pushDeferredQuietHours.rawValue, "push_deferred_quiet_hours")
+        XCTAssertEqual(AnalyticsEvent.pushRitualDayKey.rawValue, "push_ritual_day_key")
+        XCTAssertTrue(all.contains("push_tz_updated"))
+        XCTAssertTrue(all.contains("push_deferred_quiet_hours"))
+        XCTAssertTrue(all.contains("push_ritual_day_key"))
         XCTAssertEqual(AnalyticsEvent.widgetStaleWaiting.rawValue, "widget_stale_waiting")
         XCTAssertEqual(AnalyticsEvent.widgetDeeplinkMiss.rawValue, "widget_deeplink_miss")
         XCTAssertTrue(all.contains("widget_freshness_ok"))

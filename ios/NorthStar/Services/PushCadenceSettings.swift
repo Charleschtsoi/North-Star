@@ -1,9 +1,11 @@
 import Foundation
 
-/// Ethical push cadence preferences (NS-61 / NS-87).
+/// Ethical push cadence preferences (NS-61 / NS-87 / NS-128).
 ///
 /// Defaults: 1 morning push/day at 08:00 local, quiet hours 22:00–07:00,
 /// evening wind-down opt-in for a second calm push (hard cap 2/day).
+/// NS-128: quiet-hours / ritual clock evaluate in stored IANA via
+/// ``UserLocalTime`` at send/schedule time (not enrollment snapshot alone).
 @MainActor
 enum PushCadenceSettings {
     private enum Keys {

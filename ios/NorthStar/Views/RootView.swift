@@ -57,6 +57,12 @@ struct RootView: View {
                 republishWidgetAfterPause(profile: profile)
             }
             Task {
+                // NS-128 — IANA travel sync before refresh (cancel + reschedule once).
+                await DailyReminderScheduler.handleTimezoneChangeIfNeeded(
+                    profile: profile,
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
                 await DailyReminderScheduler.refreshIfNeeded(profile: profile)
             }
             // NS-65 / NS-71 / NS-124 — re-entry after quiet period or Pause resume.
@@ -72,6 +78,14 @@ struct RootView: View {
                 AnalyticsService.shared.trackPauseEnded(reason: "auto_expiry")
                 republishWidgetAfterPause(profile: profile)
             }
+            // NS-128 — seed / refresh IANA on cold open.
+            Task {
+                await DailyReminderScheduler.handleTimezoneChangeIfNeeded(
+                    profile: profile,
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
+            }
             evaluateReentry(profile: profile)
         }
         // NS-113 — overnight open session rolls without kill-relaunch.
@@ -82,6 +96,16 @@ struct RootView: View {
             NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)
         ) { _ in
             ensureLocalCalendarDayBound(trigger: .calendarDayChanged)
+            // NS-128 — significant time / TZ change → cancel pending + reschedule once.
+            if let profile = onboarded {
+                Task {
+                    await DailyReminderScheduler.handleTimezoneChangeIfNeeded(
+                        profile: profile,
+                        apiClient: environment.apiClient,
+                        accessToken: environment.authSessionStore.bearerToken
+                    )
+                }
+            }
         }
         .sheet(isPresented: $showWelcomeBack, onDismiss: {
             welcomeBackContent = nil

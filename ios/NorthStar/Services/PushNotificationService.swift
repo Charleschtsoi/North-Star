@@ -2,11 +2,13 @@ import Foundation
 import UIKit
 import UserNotifications
 
-/// APNs registration + ethical cadence sync (NS-34 / NS-61 / NS-87).
+/// APNs registration + ethical cadence sync (NS-34 / NS-61 / NS-87 / NS-128).
 ///
 /// Local `DailyReminderScheduler` schedules the user-chosen morning ritual
 /// clock (default 08:00) plus optional evening; this service registers the
 /// device token and notification actions (mute 24h / mute 7d) with the backend.
+/// NS-128 persists IANA `timezone` (not raw offset) on `/push/device` so quiet
+/// hours evaluate at send time in the traveler's current zone.
 @MainActor
 enum PushNotificationService {
     private static let tokenDefaultsKey = "northstar.push.apnsTokenHex"
@@ -138,10 +140,13 @@ enum PushNotificationService {
             registerForRemoteNotifications()
             return
         }
+        // NS-128 — prefer stored high-confidence IANA over a raw device offset.
+        let resolved = UserLocalTime.resolve(timezone)
+        let iana = UserLocalTime.storedIANA() ?? resolved.iana
         let environment = UserDefaults.standard.string(forKey: environmentDefaultsKey) ?? "sandbox"
         let body = DeviceRegistrationRequest(
             apnsToken: apnsToken,
-            timezone: timezone,
+            timezone: iana,
             environment: environment,
             dailyPushEnabled: dailyPushEnabled
         )
@@ -150,6 +155,23 @@ enum PushNotificationService {
         } catch {
             NSLog("PUT /push/device failed: \(error.localizedDescription)")
         }
+    }
+
+    /// NS-128 — refresh server `timezone` after a travel / IANA change.
+    static func syncTimezoneIANA(
+        _ iana: String,
+        apiClient: APIClient,
+        accessToken: String?,
+        dailyPushEnabled: Bool
+    ) async {
+        let resolved = UserLocalTime.resolve(iana)
+        guard resolved.confidence == .high else { return }
+        await syncDeviceRegistration(
+            apiClient: apiClient,
+            accessToken: accessToken,
+            dailyPushEnabled: dailyPushEnabled,
+            timezone: resolved.iana
+        )
     }
 
     /// Sync quiet hours + evening wind-down + morning ritual clock to `PATCH /push/preferences`.

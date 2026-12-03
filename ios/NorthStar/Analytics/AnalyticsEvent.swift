@@ -312,6 +312,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case morningCueHomeTap = "morning_cue_home_tap"
     /// Consecutive-day soft bridge 「昨日已收 · 今日新氣」 shown (NS-127); boolean props only.
     case morningConsecutiveBridgeShown = "morning_consecutive_bridge_shown"
+    /// Device IANA timezone persisted / travel change detected (NS-128).
+    case pushTZUpdated = "push_tz_updated"
+    /// Morning fire deferred for quiet hours / low-confidence TZ (NS-128).
+    case pushDeferredQuietHours = "push_deferred_quiet_hours"
+    /// Ritual local day-key used for morning send idempotency (NS-128).
+    case pushRitualDayKey = "push_ritual_day_key"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -485,6 +491,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningCueCleared: return "清除晨間接續提示"
         case .morningCueHomeTap: return "點擊晨間接續首頁"
         case .morningConsecutiveBridgeShown: return "顯示連續日晨間橋接"
+        case .pushTZUpdated: return "更新推播時區"
+        case .pushDeferredQuietHours: return "安靜時段延後推播"
+        case .pushRitualDayKey: return "記錄儀式日鍵"
         }
     }
 }

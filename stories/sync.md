@@ -1,3 +1,26 @@
+## 2026-12-03T16:10:00Z — Daily sync (NS-128 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-128](https://app.notion.com/p/3d47161f12618107bfc0dc9d17cf9a10) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-128 page last edited:** 2026-09-07T16:06:41.285Z
+- **NS-128 AC vs backlog:** refreshed from Notion (was stub AC) — full ACs now match story page
+  - Persist `timezone_iana` (IANA id, not raw offset); refresh on significant change
+  - Quiet hours + ritual clock evaluate in IANA at **send time**
+  - Quiet-hours after TZ shift → **defer** to next allowed window (never fire-through / silent-drop)
+  - Shared `ritual_local_date = YYYY-MM-DD` for push ↔ Daily ↔ widget
+  - TZ change: cancel pending locals, reschedule once; no catch-up multi-push
+  - DST: one send max per ritual local date
+  - Low-confidence TZ: conservative defer; overwrite on next reliable read
+  - Analytics: `push_tz_updated` / `push_deferred_quiet_hours` / `push_ritual_day_key`
+  - Precedence: Pause → mute → quiet hours → already-done → cooldown → send
+- **Dependencies:** NS-61 ✅, NS-87 ✅, NS-34 ✅, NS-75 ✅, NS-100 ✅, NS-113 ✅, NS-110 ✅, NS-50 ✅, NS-114 ✅
+- **New stories in Notion not in backlog:** **NS-298**, **NS-299**, **NS-300**, **NS-301** appended
+- **Current story:** NS-128
+- **Notion status:** NS-128 → In progress
+- **Inferred files:** UserLocalTime; DailyReminderScheduler; PushNotificationService; PushCadenceSettings; RootView; Analytics; XCTest + Linux smoke; backend user_local_time + push_cadence/dispatch
+
+---
+
 ## 2026-12-02T16:02:59Z — Daily sync (NS-127 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-127](https://app.notion.com/p/3d37161f126181958356d613c45c6f40) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
