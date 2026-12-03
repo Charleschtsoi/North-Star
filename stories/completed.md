@@ -722,3 +722,10 @@
 - Files: MorningConsecutiveBridge.swift, MorningConsecutiveBridgeView.swift, DailyHomeView.swift, RootView.swift, AnalyticsEvent/Service, MorningConsecutiveBridgeTests.swift, AnalyticsTests.swift, test_morning_consecutive_bridge_ns127.py, stories sync/backlog
 - Notes: Soft D1→D2 bridge when yesterday NS-78 complete; exclusive with NS-65/71/98/124; auto-clear ~2s or scroll; analytics morning_consecutive_bridge_shown (no streak length). Synced NS-296–297. Linux smoke **5** green. Next → NS-128.
 
+## NS-128: Push — IANA timezone travel-aware quiet hours + ritual day-key (defer, never 3am)
+- Completed: 2026-12-03T16:06:35Z
+- Branch: feat/NS-128 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/130
+- Files: UserLocalTime.swift; DailyReminderScheduler; PushNotificationService; PushCadenceSettings; RootView; AnalyticsEvent/Service; UserLocalTimeTests; AnalyticsTests; backend user_local_time.py; push_dispatch; test_push_timezone_ns128.py; stories sync/backlog
+- Notes: Persist `timezone_iana` (reject offset-only); quiet hours + ritual clock evaluate in IANA at send/schedule time; quiet-hours after TZ shift **defer** to next open (never fire-through / silent-drop); shared `ritual_local_date` day-key for push↔Daily↔widget; TZ change cancels pending + reschedules once; DST one-send via day-key idempotency; low-confidence TZ conservative defer; analytics push_tz_updated / push_deferred_quiet_hours / push_ritual_day_key. Synced NS-298–301. Linux smoke **12** green. Next → NS-129.
+
