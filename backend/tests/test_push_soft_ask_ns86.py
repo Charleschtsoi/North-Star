@@ -24,7 +24,9 @@ def test_coordinator_gates_on_first_value_and_not_determined():
     assert "minSpacingDays = 3" in coord
     assert "hasSeenFirstValue" in coord
     assert "func shouldShowSoftAsk" in coord
-    assert "osStatus == .notDetermined" in coord
+    # NS-129 — soft-ask also allowed while provisional (upgrade path).
+    assert ".notDetermined" in coord
+    assert ".provisional" in coord
     assert "autoShowCount < maxAutomaticShows" in coord
     assert "gap >= minSpacingDays" in coord
 
@@ -86,9 +88,10 @@ def test_daily_soft_ask_allow_is_only_os_path():
     assert "markFirstValueSeen" in daily
     # Later path must not call OS authorization.
     later_start = daily.index("func handleSoftAskLater")
-    later_body = daily[later_start : later_start + 350]
+    later_body = daily[later_start : later_start + 650]
     assert "DailyReminderScheduler.requestAuthorization" not in later_body
     assert "requestOSAuthorizationFromSoftAsk" not in later_body
+    assert "requestAlertUpgradeFromSoftAsk" not in later_body
     assert "never invoke the OS dialog from Later" in later_body
 
 

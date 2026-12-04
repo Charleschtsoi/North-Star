@@ -1,3 +1,24 @@
+## 2026-12-04T16:10:00Z — Daily sync (NS-129 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-129](https://app.notion.com/p/3d47161f1261816a92c7cb383ffb078d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-129 page last edited:** 2026-09-07T16:06:41.285Z
+- **NS-129 AC vs backlog:** refreshed from Notion — full ACs match story page
+  - After first Daily value + `.notDetermined`: prefer provisional request (no interruptive dialog)
+  - While `.provisional`: ≤1× morning 「今日一句」; no evening / promo / badge FOMO
+  - Soft-ask distinguishes provisional → upgrade / notDetermined → Allow / denied → Settings
+  - Never non-provisional `requestAuthorization` from onboarding (NS-93)
+  - Provisional Turn Off → denied; Settings recovery only (no immediate standard re-prompt)
+  - Profile status: 「通知中心試用中 / 鎖屏提醒已開 / 已關閉」
+  - Analytics: `push_auth_status` / `push_provisional_granted` / `push_upgrade_soft_ask_*`
+  - QA: Reduce Motion; 繁中; NS-101 lint; Pause/mute/quiet hours still apply
+- **Dependencies:** NS-86 ✅, NS-93 ✅, NS-101 ✅, NS-61 ✅, NS-75 ✅, NS-34 ✅, NS-115 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** none (Stories DB count 302 / max Story ID 302 → NS-301 already synced)
+- **Current story:** NS-129
+- **Notion status:** NS-129 → In progress
+- **Inferred files:** NotificationPermissionGateway; Coordinator/SoftAsk/DailyHome/Scheduler/Profile; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-03T16:10:00Z — Daily sync (NS-128 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-128](https://app.notion.com/p/3d47161f12618107bfc0dc9d17cf9a10) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

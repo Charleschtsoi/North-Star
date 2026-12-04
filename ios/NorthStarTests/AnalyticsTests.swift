@@ -130,6 +130,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("push_tz_updated"))
         XCTAssertTrue(all.contains("push_deferred_quiet_hours"))
         XCTAssertTrue(all.contains("push_ritual_day_key"))
+        // NS-129 — provisional quiet trial / upgrade soft-ask outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushAuthStatus))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushProvisionalGranted))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushUpgradeSoftAskShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushUpgradeSoftAskAccepted))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushUpgradeSoftAskDeclined))
+        XCTAssertEqual(AnalyticsEvent.pushAuthStatus.rawValue, "push_auth_status")
+        XCTAssertEqual(AnalyticsEvent.pushProvisionalGranted.rawValue, "push_provisional_granted")
+        XCTAssertEqual(
+            AnalyticsEvent.pushUpgradeSoftAskShown.rawValue,
+            "push_upgrade_soft_ask_shown"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.pushUpgradeSoftAskAccepted.rawValue,
+            "push_upgrade_soft_ask_accepted"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.pushUpgradeSoftAskDeclined.rawValue,
+            "push_upgrade_soft_ask_declined"
+        )
+        XCTAssertTrue(all.contains("push_auth_status"))
+        XCTAssertTrue(all.contains("push_provisional_granted"))
+        XCTAssertTrue(all.contains("push_upgrade_soft_ask_shown"))
+        XCTAssertTrue(all.contains("push_upgrade_soft_ask_accepted"))
+        XCTAssertTrue(all.contains("push_upgrade_soft_ask_declined"))
         XCTAssertEqual(AnalyticsEvent.widgetStaleWaiting.rawValue, "widget_stale_waiting")
         XCTAssertEqual(AnalyticsEvent.widgetDeeplinkMiss.rawValue, "widget_deeplink_miss")
         XCTAssertTrue(all.contains("widget_freshness_ok"))

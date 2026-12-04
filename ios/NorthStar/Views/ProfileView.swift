@@ -34,6 +34,9 @@ struct ProfileView: View {
     @State private var cooldownNotice: String?
     /// NS-86 — Settings recovery when OS notifications are denied.
     @State private var showSettingsRecovery = false
+    /// NS-129 — honest OS auth status (通知中心試用中 / 鎖屏提醒已開 / 已關閉).
+    @State private var pushAuthStatusLabel: String = NotificationPermissionGateway.profileNotDeterminedZh
+    @State private var pushAuthKind: NotificationPermissionGateway.AuthKind = .notDetermined
     /// NS-125 — widget glance-mode face picker (free; no paywall).
     @State private var widgetGlanceMode = WidgetGlanceModeSettings.load()
     /// NS-126 — optional morning cue stack 「接在…之後」.
@@ -116,6 +119,13 @@ struct ProfileView: View {
                             }
 
                             section("通知") {
+                                // NS-129 — honest authorization status (trial / lock-screen / off).
+                                row(
+                                    preferences.language == .en ? "Status" : "狀態",
+                                    pushAuthStatusLabel
+                                )
+                                .accessibilityIdentifier("profile.pushAuthStatus")
+
                                 // NS-115 — purpose-driven categories (not a vague single dump).
                                 // No marketing / 「升級」 category; no unread red-dot FOMO badge.
                                 Toggle(isOn: $remindersOn) {
@@ -673,6 +683,7 @@ struct ProfileView: View {
             }
             .task {
                 await entitlements.refresh()
+                await refreshPushAuthStatus()
             }
         }
     }
@@ -685,6 +696,19 @@ struct ProfileView: View {
         if cooldownNotice == nil {
             cooldownNotice = PushCooldownSettings.consumeCooldownNotice()
         }
+    }
+
+    /// NS-129 — refresh Profile 「通知中心試用中 / 鎖屏提醒已開 / 已關閉」.
+    @MainActor
+    private func refreshPushAuthStatus() async {
+        let status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+        let kind = NotificationPermissionGateway.authKind(from: status)
+        pushAuthKind = kind
+        pushAuthStatusLabel = NotificationPermissionGateway.profileStatusLabel(
+            kind: kind,
+            language: preferences.language
+        )
+        AnalyticsService.shared.trackPushAuthStatus(kind)
     }
 
     /// NS-114 — Profile notifications visit exits cooldown and resumes NS-87 clock once.
@@ -914,12 +938,14 @@ struct ProfileView: View {
     private func updateReminders(_ on: Bool, profile: LocalUserProfile) async {
         if on {
             let status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
-            // NS-86 — denied → Settings deep-link only on intentional Profile toggle (no soft-ask nag).
+            // NS-86 / NS-129 — denied / Turn Off → Settings only (no soft-ask nag, no immediate re-prompt).
             if NotificationPermissionCoordinator.shouldOfferSettingsRecovery(osStatus: status) {
                 remindersOn = false
                 showSettingsRecovery = true
+                await refreshPushAuthStatus()
                 return
             }
+            // Intentional Profile toggle may upgrade provisional → alert (user-initiated).
             let granted = await DailyReminderScheduler.requestAuthorization()
             if granted {
                 // NS-114 — morning category toggle interaction exits cooldown (permission stays).
@@ -949,11 +975,13 @@ struct ProfileView: View {
                 statusMessage = preferences.language == .en
                     ? "Morning guidance on · \(PushCadenceSettings.morningWindowLabelZh)"
                     : "已開啟晨間指引 · \(PushCadenceSettings.morningWindowLabelZh)"
+                await refreshPushAuthStatus()
             } else {
                 remindersOn = false
                 DailyReminderScheduler.disableMorningCategory()
                 // Fresh denial from this intentional request — offer Settings once.
                 let after = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+                await refreshPushAuthStatus()
                 if after == .denied {
                     showSettingsRecovery = true
                 } else {

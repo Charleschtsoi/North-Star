@@ -26,6 +26,12 @@ enum NotificationPermissionCoordinator {
         static let osPermissionGranted = "os_permission_granted"
         static let osPermissionDenied = "os_permission_denied"
         static let settingsRecoveryOpened = "settings_recovery_opened"
+        /// NS-129 — normalized auth status after first Daily value / soft-ask.
+        static let pushAuthStatus = "push_auth_status"
+        static let pushProvisionalGranted = "push_provisional_granted"
+        static let pushUpgradeSoftAskShown = "push_upgrade_soft_ask_shown"
+        static let pushUpgradeSoftAskAccepted = "push_upgrade_soft_ask_accepted"
+        static let pushUpgradeSoftAskDeclined = "push_upgrade_soft_ask_declined"
     }
 
     /// Copy fragments banned on soft-ask (FOMO / streak / paywall).
@@ -100,8 +106,9 @@ enum NotificationPermissionCoordinator {
 
     /// Whether an automatic soft-ask may present.
     ///
-    /// Requires: OS `notDetermined`, first value seen, show count &lt; 2,
-    /// and ≥3 days since last automatic show (if any).
+    /// Requires: OS `notDetermined` **or** `provisional` (NS-129 upgrade),
+    /// first value seen, show count &lt; 2, and ≥3 days since last automatic
+    /// show (if any). Denied → Settings recovery only (never soft-ask Allow).
     static func shouldShowSoftAsk(
         osStatus: UNAuthorizationStatus,
         hasSeenFirstValue: Bool,
@@ -110,7 +117,8 @@ enum NotificationPermissionCoordinator {
         todayKey: String,
         calendar: Calendar = .current
     ) -> Bool {
-        guard osStatus == .notDetermined else { return false }
+        let kind = NotificationPermissionGateway.authKind(from: osStatus)
+        guard kind == .notDetermined || kind == .provisional else { return false }
         guard hasSeenFirstValue else { return false }
         guard autoShowCount < maxAutomaticShows else { return false }
         if let lastShownDayKey, !lastShownDayKey.isEmpty {
@@ -141,9 +149,11 @@ enum NotificationPermissionCoordinator {
         )
     }
 
-    /// Soft-ask must not show when OS already denied (Settings recovery only).
+    /// Soft-ask must not show when OS already denied / Turned Off (Settings only).
+    ///
+    /// NS-129 — provisional Turn Off lands as `.denied`; never re-fire standard prompt.
     static func shouldOfferSettingsRecovery(osStatus: UNAuthorizationStatus) -> Bool {
-        osStatus == .denied
+        NotificationPermissionGateway.shouldOfferSettingsRecovery(osStatus: osStatus)
     }
 
     // MARK: - Side effects
@@ -171,8 +181,16 @@ enum NotificationPermissionCoordinator {
 
     /// Soft-ask Allow → OS dialog. Returns whether permission was granted.
     ///
-    /// This is the **only** automatic path that may call `requestAuthorization`.
+    /// This is the **only** automatic path that may call non-provisional
+    /// `requestAuthorization` (never from onboarding — NS-93).
     static func requestOSAuthorizationFromSoftAsk() async -> Bool {
-        await DailyReminderScheduler.requestAuthorization()
+        await NotificationPermissionGateway.requestFirstAllowFromSoftAsk()
+    }
+
+    /// Soft-ask upgrade CTA while provisional → alert authorization (NS-129).
+    ///
+    /// Requests **without** `.provisional`. Do not call from onboarding.
+    static func requestAlertUpgradeFromSoftAsk() async -> Bool {
+        await NotificationPermissionGateway.requestAlertUpgradeFromSoftAsk()
     }
 }

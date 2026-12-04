@@ -148,6 +148,31 @@ final class NotificationSoftAskTests: XCTestCase {
         )
     }
 
+    /// NS-129 — provisional quiet trial may still receive upgrade soft-ask.
+    func testProvisionalAllowsUpgradeSoftAsk() {
+        XCTAssertTrue(
+            NotificationPermissionCoordinator.shouldShowSoftAsk(
+                osStatus: .provisional,
+                hasSeenFirstValue: true,
+                autoShowCount: 0,
+                lastShownDayKey: nil,
+                todayKey: "2026-10-22"
+            )
+        )
+        XCTAssertEqual(
+            NotificationPermissionGateway.softAskMode(for: .provisional),
+            .upgradeFromProvisional
+        )
+        XCTAssertEqual(
+            NotificationPermissionGateway.softAskMode(for: .notDetermined),
+            .firstAllow
+        )
+        XCTAssertEqual(
+            NotificationPermissionGateway.softAskMode(for: .denied),
+            .settingsRecovery
+        )
+    }
+
     // MARK: - AC: copy — one calm morning line; no FOMO/streak/paywall
 
     func testSoftAskCopyBilingualAndCalm() {
@@ -165,12 +190,27 @@ final class NotificationSoftAskTests: XCTestCase {
         XCTAssertEqual(en.secondaryCTA, "Later")
         XCTAssertEqual(en.promise, NotificationCategorySoftAskPromise.morningOnlyEn)
 
+        // NS-129 — provisional upgrade CTA.
+        let upgradeZh = NotificationSoftAskCopy.resolve(
+            language: .zhHant,
+            mode: .upgradeFromProvisional
+        )
+        XCTAssertEqual(upgradeZh.primaryCTA, "改為在鎖屏輕輕提醒")
+        let upgradeEn = NotificationSoftAskCopy.resolve(
+            language: .en,
+            mode: .upgradeFromProvisional
+        )
+        XCTAssertEqual(upgradeEn.primaryCTA, "Upgrade to lock-screen reminders")
+
         for fragment in NotificationPermissionCoordinator.bannedCopyFragments {
             XCTAssertFalse(zh.title.contains(fragment))
             XCTAssertFalse(zh.subtitle.contains(fragment))
             XCTAssertFalse(zh.promise.contains(fragment))
             XCTAssertFalse(en.title.contains(fragment))
             XCTAssertFalse(en.subtitle.contains(fragment))
+            XCTAssertFalse(upgradeZh.title.contains(fragment))
+            XCTAssertFalse(upgradeZh.subtitle.contains(fragment))
+            XCTAssertFalse(upgradeEn.title.contains(fragment))
         }
         for fragment in NotificationCategorySoftAskPromise.bannedEveningBundleFragments {
             XCTAssertFalse(zh.promise.localizedCaseInsensitiveContains(fragment))

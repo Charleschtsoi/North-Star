@@ -1,14 +1,18 @@
 import SwiftUI
 
-/// In-app pre-permission soft-ask after first 每日 value (NS-86).
+/// In-app pre-permission soft-ask after first 每日 value (NS-86 / NS-129).
 ///
-/// 繁中 primary; mock lock-screen line in agency tone; Allow → OS dialog;
-/// 「稍後」 leaves `notDetermined`. No FOMO / streak / paywall copy.
+/// 繁中 primary; mock lock-screen line in agency tone.
+/// - `.firstAllow` → OS Allow dialog (NS-86)
+/// - `.upgradeFromProvisional` → 「改為在鎖屏輕輕提醒」 (NS-129)
+/// 「稍後」 leaves auth unchanged. No FOMO / streak / paywall copy.
 struct NotificationSoftAskSheet: View {
     let mockTitle: String
     let mockBody: String
     let language: AppPreferencesStore.Language
     let reduceMotion: Bool
+    /// NS-129 — distinguishes first Allow vs provisional upgrade copy.
+    var mode: NotificationPermissionGateway.SoftAskMode = .firstAllow
     let onAllow: () -> Void
     let onLater: () -> Void
 
@@ -49,7 +53,7 @@ struct NotificationSoftAskSheet: View {
                 }
                 .buttonStyle(NorthStarPrimaryButtonStyle())
                 .accessibilityIdentifier("softAsk.primaryCTA")
-                .accessibilityLabel(NotificationSoftAskCopy.primaryCTAEn)
+                .accessibilityLabel(copy.primaryCTAA11yEn)
 
                 Button(action: onLater) {
                     Text(copy.secondaryCTA)
@@ -74,7 +78,7 @@ struct NotificationSoftAskSheet: View {
     }
 
     private var copy: NotificationSoftAskCopy.Resolved {
-        NotificationSoftAskCopy.resolve(language: language)
+        NotificationSoftAskCopy.resolve(language: language, mode: mode)
     }
 
     private var mockLockScreen: some View {
@@ -129,6 +133,17 @@ enum NotificationSoftAskCopy {
     static let mockA11yZh = "晨間提醒預覽"
     static let mockA11yEn = "Morning reminder preview"
 
+    // NS-129 — provisional → lock-screen upgrade copy.
+    static let upgradeTitleZh = "想在鎖屏輕輕提醒嗎？"
+    static let upgradeTitleEn = "Prefer a gentle lock-screen nudge?"
+    static let upgradeSubtitleZh = "通知中心試用過了。若願意，可改為在鎖屏輕輕提醒——仍是每天最多一句，安靜時段不會打擾。"
+    static let upgradeSubtitleEn = "You've tried Notification Center quietly. If you like, switch to a gentle lock-screen reminder — still one line a day, quiet hours stay quiet."
+    static let upgradePromiseZh = "改為鎖屏提醒後，仍只開「晨間指引」；晚間可另外再說。"
+    static let upgradePromiseEn = "Lock-screen upgrade still enables Morning guidance only; evening stays optional."
+    /// Acceptance CTA — provisional upgrade.
+    static let upgradePrimaryCTAZh = "改為在鎖屏輕輕提醒"
+    static let upgradePrimaryCTAEn = "Upgrade to lock-screen reminders"
+
     /// Default mock title when identity is unavailable.
     static let mockTitleFallbackZh = "\(Brand.appName) · 今天這一句"
     static let mockTitleFallbackEn = "\(Brand.appName) · Today's line"
@@ -141,29 +156,36 @@ enum NotificationSoftAskCopy {
         let secondaryCTA: String
         let nowLabel: String
         let mockA11yLabel: String
+        let primaryCTAA11yEn: String
     }
 
-    static func resolve(language: AppPreferencesStore.Language) -> Resolved {
+    static func resolve(
+        language: AppPreferencesStore.Language,
+        mode: NotificationPermissionGateway.SoftAskMode = .firstAllow
+    ) -> Resolved {
+        let upgrade = mode == .upgradeFromProvisional
         switch language {
         case .en:
             return Resolved(
-                title: titleEn,
-                subtitle: subtitleEn,
-                promise: promiseEn,
-                primaryCTA: primaryCTAEn,
+                title: upgrade ? upgradeTitleEn : titleEn,
+                subtitle: upgrade ? upgradeSubtitleEn : subtitleEn,
+                promise: upgrade ? upgradePromiseEn : promiseEn,
+                primaryCTA: upgrade ? upgradePrimaryCTAEn : primaryCTAEn,
                 secondaryCTA: secondaryCTAEn,
                 nowLabel: nowLabelEn,
-                mockA11yLabel: mockA11yEn
+                mockA11yLabel: mockA11yEn,
+                primaryCTAA11yEn: upgrade ? upgradePrimaryCTAEn : primaryCTAEn
             )
         case .zhHant:
             return Resolved(
-                title: titleZh,
-                subtitle: subtitleZh,
-                promise: promiseZh,
-                primaryCTA: primaryCTAZh,
+                title: upgrade ? upgradeTitleZh : titleZh,
+                subtitle: upgrade ? upgradeSubtitleZh : subtitleZh,
+                promise: upgrade ? upgradePromiseZh : promiseZh,
+                primaryCTA: upgrade ? upgradePrimaryCTAZh : primaryCTAZh,
                 secondaryCTA: secondaryCTAZh,
                 nowLabel: nowLabelZh,
-                mockA11yLabel: mockA11yZh
+                mockA11yLabel: mockA11yZh,
+                primaryCTAA11yEn: upgrade ? upgradePrimaryCTAEn : primaryCTAEn
             )
         }
     }

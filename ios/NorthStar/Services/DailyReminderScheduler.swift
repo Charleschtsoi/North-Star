@@ -25,10 +25,25 @@ enum DailyReminderScheduler {
         set { UserDefaults.standard.set(newValue, forKey: enabledKey) }
     }
 
+    /// Standard alert authorization (soft-ask Yes / Profile intentional toggle).
+    ///
+    /// Never call from onboarding (NS-93). Does **not** include `.provisional`.
     static func requestAuthorization() async -> Bool {
         do {
             return try await UNUserNotificationCenter.current()
                 .requestAuthorization(options: [.alert, .sound, .badge])
+        } catch {
+            return false
+        }
+    }
+
+    /// NS-129 — provisional quiet trial (Direct-to-History; no interruptive dialog).
+    ///
+    /// Request only after first Daily value while still `.notDetermined`.
+    static func requestProvisionalAuthorization() async -> Bool {
+        do {
+            return try await UNUserNotificationCenter.current()
+                .requestAuthorization(options: [.alert, .sound, .badge, .provisional])
         } catch {
             return false
         }
@@ -55,7 +70,15 @@ enum DailyReminderScheduler {
         ])
 
         let morningOn = isEnabled
-        let eveningOn = PushCadenceSettings.eveningWindDownEnabled
+        // NS-129 — while provisional, morning 「今日一句」 only (no evening / promo).
+        let authStatus = await UNUserNotificationCenter.current()
+            .notificationSettings().authorizationStatus
+        let provisionalTrial = NotificationPermissionGateway.isProvisionalQuietTrial(
+            osStatus: authStatus
+        )
+        let eveningOn = provisionalTrial
+            ? false
+            : PushCadenceSettings.eveningWindDownEnabled
         guard morningOn || eveningOn else { return }
 
         // NS-61 short mute OR NS-70 intentional Pause — both suppress locals.
@@ -131,7 +154,8 @@ enum DailyReminderScheduler {
                             fireHour: fireHour,
                             fireMinute: fireMinute,
                             profile: profile,
-                            center: center
+                            center: center,
+                            provisionalQuietTrial: provisionalTrial
                         )
                     }
                 } else {
@@ -140,7 +164,8 @@ enum DailyReminderScheduler {
                         fireHour: fireHour,
                         fireMinute: fireMinute,
                         profile: profile,
-                        center: center
+                        center: center,
+                        provisionalQuietTrial: provisionalTrial
                     )
                 }
             }
@@ -301,8 +326,15 @@ enum DailyReminderScheduler {
         // before a full refresh would re-schedule it.
         let cancelled = await cancelTodaysMorningIfRitualDone(profile: profile)
         if cancelled {
-            // Morning path handled; still re-queue evening if that category is on.
-            if PushCadenceSettings.eveningWindDownEnabled,
+            let authStatus = await UNUserNotificationCenter.current()
+                .notificationSettings().authorizationStatus
+            let provisionalTrial = NotificationPermissionGateway.isProvisionalQuietTrial(
+                osStatus: authStatus
+            )
+            // Morning path handled; still re-queue evening if that category is on
+            // (NS-129 — never while provisional quiet trial).
+            if !provisionalTrial,
+               PushCadenceSettings.eveningWindDownEnabled,
                !PushCadenceSettings.isMuted,
                !GuidancePauseSettings.isPaused {
                 let eveningAnchor = Calendar.current.startOfDay(for: .now)
@@ -394,22 +426,29 @@ enum DailyReminderScheduler {
             return
         }
 
+        let authStatus = await UNUserNotificationCenter.current()
+            .notificationSettings().authorizationStatus
+        let provisionalTrial = NotificationPermissionGateway.isProvisionalQuietTrial(
+            osStatus: authStatus
+        )
         await enqueueMorning(
             fireDate: fireDate,
             fireHour: fireHour,
             fireMinute: fireMinute,
             profile: profile,
-            center: UNUserNotificationCenter.current()
+            center: UNUserNotificationCenter.current(),
+            provisionalQuietTrial: provisionalTrial
         )
     }
 
-    /// Enqueue one morning local + emit schedule / ritual-day analytics (NS-128).
+    /// Enqueue one morning local + emit schedule / ritual-day analytics (NS-128 / NS-129).
     private static func enqueueMorning(
         fireDate: Date,
         fireHour: Int,
         fireMinute: Int,
         profile: LocalUserProfile,
-        center: UNUserNotificationCenter
+        center: UNUserNotificationCenter,
+        provisionalQuietTrial: Bool = false
     ) async {
         // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
         let payload = DailyGuidanceLibrary.morningPushPayload(
@@ -420,7 +459,13 @@ enum DailyReminderScheduler {
         let content = UNMutableNotificationContent()
         content.title = payload.title
         content.body = payload.body
-        content.sound = .default
+        // NS-129 — provisional Direct-to-History: no sound / badge FOMO on app icon.
+        if provisionalQuietTrial {
+            content.sound = nil
+            content.badge = nil
+        } else {
+            content.sound = .default
+        }
         content.categoryIdentifier = PushCadenceSettings.categoryId
         content.userInfo = payload.userInfo
 

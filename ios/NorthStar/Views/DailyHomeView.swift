@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 /// Co-Star-style daily surface × 水墨 — unified 八字流日 + 紫微流日 (NS-32).
 struct DailyHomeView: View {
@@ -17,10 +18,11 @@ struct DailyHomeView: View {
     @State private var primaryInsightSeen = false
     @State private var appear = false
     @StateObject private var shareServiceHolder = ShareServiceHolder()
-    /// NS-86 — post-value soft-ask (never on cold launch).
+    /// NS-86 / NS-129 — post-value soft-ask (never on cold launch).
     @State private var showSoftAsk = false
     @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
     @State private var softAskMockBody = ""
+    @State private var softAskMode: NotificationPermissionGateway.SoftAskMode = .firstAllow
     /// NS-109 — soft Sign in with Apple after first Daily value (try-before-account).
     @State private var showAuthSoftAsk = false
     @StateObject private var appleSignIn = AppleSignInCoordinator()
@@ -266,6 +268,7 @@ struct DailyHomeView: View {
                     mockBody: softAskMockBody,
                     language: preferences.language,
                     reduceMotion: accessibilityReduceMotion,
+                    mode: softAskMode,
                     onAllow: { Task { await handleSoftAskAllow() } },
                     onLater: { handleSoftAskLater() }
                 )
@@ -352,7 +355,7 @@ struct DailyHomeView: View {
         }
     }
 
-    /// NS-86 — after identity + Stage-A guidance are on screen, maybe present soft-ask.
+    /// NS-86 / NS-129 — after identity + Stage-A guidance: provisional trial then soft-ask.
     @MainActor
     private func considerSoftAskAfterFirstValue() async {
         guard let profile else { return }
@@ -367,8 +370,37 @@ struct DailyHomeView: View {
         let delayNs: UInt64 = accessibilityReduceMotion ? 300_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
 
-        let status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+        var status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+        // NS-129 — prefer quiet provisional trial before interruptive Allow dialog.
+        if status == .notDetermined {
+            let provisionalGranted = await NotificationPermissionGateway.requestProvisionalIfEligible(
+                osStatus: status
+            )
+            status = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+            AnalyticsService.shared.trackPushAuthStatus(
+                NotificationPermissionGateway.authKind(from: status)
+            )
+            if provisionalGranted || status == .provisional {
+                AnalyticsService.shared.trackPushProvisionalGranted()
+                // Quiet trial: enable morning 「今日一句」 only (scheduler skips evening).
+                DailyReminderScheduler.isEnabled = true
+                await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+            }
+        } else {
+            AnalyticsService.shared.trackPushAuthStatus(
+                NotificationPermissionGateway.authKind(from: status)
+            )
+        }
+
+        // Denied / Turn Off → Settings recovery only (never soft-ask Allow).
+        if NotificationPermissionCoordinator.shouldOfferSettingsRecovery(osStatus: status) {
+            return
+        }
+
         guard NotificationPermissionCoordinator.evaluate(osStatus: status) else { return }
+
+        let mode = NotificationPermissionGateway.softAskMode(for: status)
+        softAskMode = (mode == .upgradeFromProvisional) ? .upgradeFromProvisional : .firstAllow
 
         let identity = DualIdentitySummary.resolve(
             chart: environment.chart,
@@ -385,19 +417,39 @@ struct DailyHomeView: View {
             language: preferences.language
         )
         NotificationPermissionCoordinator.recordSoftAskShown()
-        AnalyticsService.shared.trackSoftAskShown(
-            autoShowCount: NotificationPermissionCoordinator.automaticShowCount()
-        )
+        if softAskMode == .upgradeFromProvisional {
+            AnalyticsService.shared.trackPushUpgradeSoftAskShown(
+                autoShowCount: NotificationPermissionCoordinator.automaticShowCount()
+            )
+        } else {
+            AnalyticsService.shared.trackSoftAskShown(
+                autoShowCount: NotificationPermissionCoordinator.automaticShowCount()
+            )
+        }
         showSoftAsk = true
     }
 
     @MainActor
     private func handleSoftAskAllow() async {
-        AnalyticsService.shared.trackSoftAskAccepted()
         showSoftAsk = false
-        // Soft-ask Allow is the only automatic path to the OS dialog.
-        let granted = await NotificationPermissionCoordinator.requestOSAuthorizationFromSoftAsk()
+        let upgrading = softAskMode == .upgradeFromProvisional
+        if upgrading {
+            AnalyticsService.shared.trackPushUpgradeSoftAskAccepted()
+        } else {
+            AnalyticsService.shared.trackSoftAskAccepted()
+        }
+        // Soft-ask Yes is the only automatic path to non-provisional OS dialog (NS-93/129).
+        let granted: Bool
+        if upgrading {
+            granted = await NotificationPermissionCoordinator.requestAlertUpgradeFromSoftAsk()
+        } else {
+            granted = await NotificationPermissionCoordinator.requestOSAuthorizationFromSoftAsk()
+        }
         AnalyticsService.shared.trackOSPermissionResult(granted: granted)
+        let after = await NotificationPermissionCoordinator.currentAuthorizationStatus()
+        AnalyticsService.shared.trackPushAuthStatus(
+            NotificationPermissionGateway.authKind(from: after)
+        )
         if granted, let profile {
             DailyReminderScheduler.isEnabled = true
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
@@ -414,10 +466,15 @@ struct DailyHomeView: View {
 
     @MainActor
     private func handleSoftAskLater() {
-        AnalyticsService.shared.trackSoftAskDeferred()
+        if softAskMode == .upgradeFromProvisional {
+            AnalyticsService.shared.trackPushUpgradeSoftAskDeclined()
+        } else {
+            AnalyticsService.shared.trackSoftAskDeferred()
+        }
         NotificationPermissionCoordinator.recordDeferred()
         showSoftAsk = false
-        // OS authorization stays notDetermined — never invoke the OS dialog from Later.
+        // Leave auth as-is — never invoke the OS dialog from Later.
+        // OS authorization stays notDetermined / provisional — never invoke the OS dialog from Later.
         // NS-109 → NS-96 — after push soft-ask settles, maybe invite Apple sync.
         if ritualComplete {
             Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
