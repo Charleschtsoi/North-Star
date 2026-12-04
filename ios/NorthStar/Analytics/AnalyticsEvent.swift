@@ -318,6 +318,16 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushDeferredQuietHours = "push_deferred_quiet_hours"
     /// Ritual local day-key used for morning send idempotency (NS-128).
     case pushRitualDayKey = "push_ritual_day_key"
+    /// Normalized notification auth status (NS-129); property `status`.
+    case pushAuthStatus = "push_auth_status"
+    /// Provisional quiet trial granted after first Daily value (NS-129).
+    case pushProvisionalGranted = "push_provisional_granted"
+    /// Soft-ask upgrade sheet shown while provisional (NS-129).
+    case pushUpgradeSoftAskShown = "push_upgrade_soft_ask_shown"
+    /// User accepted provisional → lock-screen upgrade (NS-129).
+    case pushUpgradeSoftAskAccepted = "push_upgrade_soft_ask_accepted"
+    /// User declined provisional upgrade soft-ask (NS-129).
+    case pushUpgradeSoftAskDeclined = "push_upgrade_soft_ask_declined"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -494,6 +504,11 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushTZUpdated: return "更新推播時區"
         case .pushDeferredQuietHours: return "安靜時段延後推播"
         case .pushRitualDayKey: return "記錄儀式日鍵"
+        case .pushAuthStatus: return "推播授權狀態"
+        case .pushProvisionalGranted: return "取得通知中心試用"
+        case .pushUpgradeSoftAskShown: return "顯示鎖屏升級軟詢問"
+        case .pushUpgradeSoftAskAccepted: return "接受鎖屏升級"
+        case .pushUpgradeSoftAskDeclined: return "稍後鎖屏升級"
         }
     }
 }

@@ -476,6 +476,37 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-129 — normalized auth status (`notDetermined|provisional|authorized|denied`).
+    func trackPushAuthStatus(_ kind: NotificationPermissionGateway.AuthKind) {
+        track(.pushAuthStatus, [
+            "status": kind.analyticsValue,
+            "surface": "push",
+        ])
+    }
+
+    /// NS-129 — provisional quiet trial granted (Notification Center Direct-to-History).
+    func trackPushProvisionalGranted() {
+        track(.pushProvisionalGranted, ["surface": "daily"])
+    }
+
+    /// NS-129 — upgrade soft-ask shown while provisional.
+    func trackPushUpgradeSoftAskShown(autoShowCount: Int) {
+        track(.pushUpgradeSoftAskShown, [
+            "auto_show_count": String(autoShowCount),
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-129 — user tapped 「改為在鎖屏輕輕提醒」.
+    func trackPushUpgradeSoftAskAccepted() {
+        track(.pushUpgradeSoftAskAccepted, ["surface": "daily"])
+    }
+
+    /// NS-129 — user deferred provisional upgrade soft-ask.
+    func trackPushUpgradeSoftAskDeclined() {
+        track(.pushUpgradeSoftAskDeclined, ["surface": "daily"])
+    }
+
     /// NS-87 — user chose morning ritual send time (hour bucket for dashboards).
     func trackPushSendTimeSet(hour: Int, minute: Int, clamped: Bool) {
         track(.pushSendTimeSet, [
