@@ -1,4 +1,11 @@
 ## NS-124: Retention — post-Pause 「暫停結束」 agency-affirming resume
+
+## NS-129: Push — provisional quiet trial → soft-ask upgrade (opt-in without cold OS burn)
+- Completed: 2026-12-04
+- Branch: feat/NS-129 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/131
+- Files: NotificationPermissionGateway.swift; NotificationPermissionCoordinator.swift; NotificationSoftAskSheet.swift; DailyHomeView.swift; DailyReminderScheduler.swift; ProfileView.swift; AnalyticsEvent/Service; NotificationProvisionalTests.swift; NotificationSoftAskTests.swift; AnalyticsTests.swift; test_push_provisional_ns129.py; stories sync/backlog
+- Notes: After first Daily value, request provisional once (no interruptive dialog); morning 「今日一句」 only while provisional (no evening/badge FOMO); soft-ask upgrade CTA 「改為在鎖屏輕輕提醒」; Turn Off → Settings only; Profile status 通知中心試用中 / 鎖屏提醒已開 / 已關閉; analytics push_auth_status / push_provisional_granted / push_upgrade_soft_ask_*. Linux smoke 14+9 green.
 - Completed: 2026-11-29
 - Branch: feat/NS-124 → merged to main
 - PR: https://github.com/Charleschtsoi/North-Star/pull/126
