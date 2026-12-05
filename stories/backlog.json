@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-04T16:08:29Z",
+  "synced_at": "2026-12-05T16:04:06Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
@@ -4778,7 +4778,18 @@
         "NS-50",
         "NS-42"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyFocusLens.swift",
+        "ios/NorthStar/Views/DailyFocusLensPicker.swift",
+        "ios/NorthStar/Models/DailyWeatherScore.swift",
+        "ios/NorthStar/Models/DailyAgencyOption.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyFocusLensTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_focus_lens_ns130.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -10191,6 +10202,77 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/42b7161f126181b59ad3c6ddb15ff819",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-302",
+      "title": "Explore \u2014 \u300c\u8272\u5916\u4e5f\u8b58\u300d Differentiate Without Color + Increase Contrast on glossary chips (system lane \u00b7 presence \u00b7 mode \u00b7 no color-only)",
+      "description": "As someone who uses Differentiate Without Color, Increase Contrast, or a grayscale filter (or has color-vision difference), I want Explore glossary/explain chips \u2014 system lane (\u516b\u5b57\uff0f\u7d2b\u5fae), natal presence (\u5728\u4f60\u76e4\uff0f\u4e0d\u5728\u4f60\u76e4), \u767d\u8a71\uff0f\u5b78\u7fd2 mode, and gentle pair sides \u2014 to stay meaningful without \u7843\u7d05/gold/ink hue alone, so I can finish one calm literacy card without guessing which core owns the term.",
+      "acceptance": [
+        "Observe accessibilityDifferentiateWithoutColor + Increase Contrast on Explore explain chrome: system-lane chip (NS-274) shows full text label (\u9019\u5c6c\u516b\u5b57\uff0f\u9019\u5c6c\u7d2b\u5fae\uff0f\u96d9\u6838) + distinct glyph/shape \u2014 not accent hue alone",
+        "Presence chip (NS-260) uses text + icon/pattern when DWC is on; ban green=\u5728\u4f60\u76e4 / muted=\u4e0d\u5728\u4f60\u76e4 as the only cue",
+        "\u767d\u8a71\uff0f\u5b78\u7fd2 mode control (NS-246) never encodes selected mode solely by accent color; selected state uses label + border/check/position",
+        "NS-247 \u6613\u6df7\u4e00\u5c0d sides (if shown) use A/B labels or placement \u2014 not left=good / right=bad hue",
+        "Optional today-mention reason row chrome (NS-275) and fact vs \u8aaa\u6cd5 section markers (NS-232) remain parseable under grayscale (text first)",
+        "High-contrast \u6c34\u58a8 tokens for Explore body text vs parchment/\u58a8\u9ed1 when Increase Contrast is on (cooperate with NS-288 Dynamic Type; no forced shrink)",
+        "Snapshot / UI tests: default, DWC, Increase Contrast, grayscale smoke on glossary explain + pair card; lane + presence + mode still parseable",
+        "Analytics (NS-50): explore_dwc_mode_active, explore_contrast_mode_active booleans only \u2014 no term PII dumps",
+        "Ban: fear-color \u300c\u51f6/\u715e/\u9677\u300d walls; XP/streak color hearts; infinite trending feed chrome; Premium that relies on accent alone; mid-lesson paywall tied to a11y settings"
+      ],
+      "depends_on": [
+        "NS-274",
+        "NS-260",
+        "NS-246",
+        "NS-247",
+        "NS-232",
+        "NS-275",
+        "NS-288",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42c7161f126181b29f83d0ba3bf8e1a5",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-303",
+      "title": "Explore \u2014 \u300c\u7c97\u9ad4\u4e5f\u8b58\u300d Bold Text / legibilityWeight glossary explain (\u601d\u6e90\u5b8b\u9ad4 thickens \u00b7 finite card)",
+      "description": "As someone who enables Bold Text (or needs heavier strokes for dense \u547d\u7406 reading), I want the Explore glossary/explain card \u2014 term title, \u767d\u8a71 line, optional \u300c\u751f\u6d3b\u4e00\u53e5\u300d, and chip labels \u2014 to thicken when system Bold Text is on, including custom \u601d\u6e90\u5b8b\u9ad4, so one finite literacy card stays legible without squinting.",
+      "acceptance": [
+        "Observe @Environment(\\.legibilityWeight) / Bold Text; when .bold, Explore explain term title (\u601d\u6e90\u5b8b\u9ad4) + primary \u767d\u8a71 + optional \u300c\u751f\u6d3b\u4e00\u53e5\u300d (NS-289) use heavier weight (explicit bold/semibold face or weight bump \u2014 not ignored)",
+        "Chip labels (system lane, presence, mode) and close CTA \u300c\u9019\u4e00\u9801\u5920\u4e86\u300d also follow Bold Text (PingFang/body styles inherit or map)",
+        "No clip / single-line ellipsis of the primary \u767d\u8a71 solely because weight increased; wrap within NS-288 Dynamic Type contract",
+        "Decorative \u7bc6\u66f8 / ink flourishes never replace the readable definition; if used, thicken or hide under Bold Text rather than staying hairline over the lead line",
+        "Snapshot / UI tests: Bold Text on/off at default + one AX Dynamic Type size on glossary explain + pair card",
+        "Analytics: explore_bold_text_active boolean only",
+        "Ban: \u201cenable Bold Text to unlock destiny\u201d; bold fear headlines; weight-only paywall chrome; quiz/XP that grades stroke weight"
+      ],
+      "depends_on": [
+        "NS-288",
+        "NS-289",
+        "NS-149",
+        "NS-274",
+        "NS-260",
+        "NS-246",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42c7161f126181a696b8e071f64352e0",
       "status": "not_started"
     }
   ]

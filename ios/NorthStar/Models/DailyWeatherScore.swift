@@ -141,11 +141,19 @@ enum DailyWeatherScoreMapper {
     }
 
     /// Build meters for Daily — focus emphasized; free tier keeps focus readable.
+    ///
+    /// - Parameter focusOverrideID: Optional NS-130 day-bound user lens. When set
+    ///   to a valid domain id, that meter becomes the primary focus (and the free
+    ///   readable domain). Nil / invalid → engine focus from ``focusDomainID``.
     static func meters(
         from guidance: DailyGuidance,
-        isPremium: Bool
+        isPremium: Bool,
+        focusOverrideID: String? = nil
     ) -> [DailyWeatherMeter] {
-        let focusID = focusDomainID(focusTag: guidance.focus, categories: guidance.categories)
+        let focusID = DailyFocusLens.effectiveDomainID(
+            from: guidance,
+            userOverrideID: focusOverrideID
+        )
         let contextPrefix = whyContextPrefix(guidance)
 
         return guidance.categories.map { cat in

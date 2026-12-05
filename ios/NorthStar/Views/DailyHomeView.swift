@@ -58,6 +58,8 @@ struct DailyHomeView: View {
     @State private var dailyAppearAt: Date?
     /// NS-112 — 「今日可做」 outcome for the local day (pending / chosen / skipped).
     @State private var microIntentOutcome = MorningMicroIntentStore.outcome()
+    /// NS-130 — day-bound 「今天我關心」 override (nil = engine focus).
+    @State private var focusLensOverrideID: String? = nil
     /// NS-116 — optional post-「今日已讀」 soft upsell banner (never mid-ritual modal).
     @State private var showRitualSoftUpsell = false
     /// NS-116 — SoftPaywall only after complete soft-ask CTA or Premium depth tap.
@@ -182,6 +184,8 @@ struct DailyHomeView: View {
                 eveningGlanceAnalyticsFired = false
                 // NS-112 — refresh micro-intent outcome for local day (resets after midnight).
                 microIntentOutcome = MorningMicroIntentStore.outcome()
+                // NS-130 — refresh day-bound focus lens (new ritual date → engine default).
+                refreshFocusLensOverride()
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-127 — evaluate consecutive bridge *before* recording today’s open
@@ -255,6 +259,7 @@ struct DailyHomeView: View {
                 ritualComplete = MorningRitualStore.isComplete()
                 eveningComplete = EveningCompleteStore.isComplete()
                 microIntentOutcome = MorningMicroIntentStore.outcome()
+                refreshFocusLensOverride()
                 applySameDayReopenRouting()
                 considerConsecutiveBridge()
             }
@@ -810,6 +815,8 @@ struct DailyHomeView: View {
         ritualComplete = MorningRitualStore.isComplete()
         eveningComplete = EveningCompleteStore.isComplete()
         microIntentOutcome = MorningMicroIntentStore.outcome()
+        // NS-130 — new ritual day key drops yesterday’s lens override.
+        refreshFocusLensOverride()
         dailyExpandedFromGlance = false
         showConsecutiveBridge = false
         if navigation.pendingDailySection == nil {
@@ -978,9 +985,13 @@ struct DailyHomeView: View {
                 .padding(.top, 28)
         }
 
+        // NS-130 — 「今天我關心」 day lens (near weather; never in NS-99 hero).
+        focusLensPicker(guidance)
+            .padding(.top, 36)
+
         // NS-88 — scores as weather / agency (not casino meters) — below fold.
         weatherScores(guidance)
-            .padding(.top, 36)
+            .padding(.top, 16)
 
         // NS-89 — 宜忌 agency options — below fold.
         yiJi(guidance)
@@ -1372,11 +1383,52 @@ struct DailyHomeView: View {
         return "命宮"
     }
 
+    /// NS-130 — compact 「今天我關心」 chips above weather (never in hero).
+    @ViewBuilder
+    private func focusLensPicker(_ guidance: DailyGuidance) -> some View {
+        let dayKey = localCalendarDay.boundDay
+        let selected = DailyFocusLens.effectiveDomainID(
+            from: guidance,
+            userOverrideID: focusLensOverrideID
+        )
+        DailyFocusLensPicker(
+            domains: DailyFocusLens.domains,
+            selectedDomainID: selected,
+            language: preferences.language,
+            reduceMotion: accessibilityReduceMotion,
+            onShown: { domainID in
+                guard DailyFocusLensStore.shouldFireShownAnalytics(dayKey: dayKey) else { return }
+                AnalyticsService.shared.trackDailyFocusLensShown(domainId: domainID)
+            },
+            onChanged: { domainID in
+                let engine = DailyWeatherScoreMapper.focusDomainID(
+                    focusTag: guidance.focus,
+                    categories: guidance.categories
+                )
+                DailyFocusLensStore.setOverrideDomainID(
+                    domainID,
+                    dayKey: dayKey,
+                    engineDomainID: engine
+                )
+                focusLensOverrideID = DailyFocusLensStore.overrideDomainID(dayKey: dayKey)
+                let effective = DailyFocusLens.effectiveDomainID(
+                    from: guidance,
+                    userOverrideID: focusLensOverrideID
+                )
+                AnalyticsService.shared.trackDailyFocusLensChanged(domainId: effective)
+            }
+        )
+        .opacity(appear ? 1 : 0)
+        .offset(y: appear ? 0 : 8)
+        .accessibilityIdentifier("dailyFocusLens.surface.daily")
+    }
+
     /// NS-88 — 「今日氣象」 ink/gold bands; focus free; no casino TabView.
     private func weatherScores(_ guidance: DailyGuidance) -> some View {
         let meters = DailyWeatherScoreMapper.meters(
             from: guidance,
-            isPremium: environment.entitlementStore.isPremium
+            isPremium: environment.entitlementStore.isPremium,
+            focusOverrideID: focusLensOverrideID
         )
         return DailyWeatherScoreStrip(
             meters: meters,
@@ -1407,7 +1459,14 @@ struct DailyHomeView: View {
 
     /// NS-89 — 宜忌 as 「今日可選 / 今日緩一緩」 agency options (not 黃曆 doom).
     private func yiJi(_ guidance: DailyGuidance) -> some View {
-        let pair = DailyAgencyOptionMapper.items(from: guidance)
+        let prefer = DailyFocusLens.effectiveDomainID(
+            from: guidance,
+            userOverrideID: focusLensOverrideID
+        )
+        let pair = DailyAgencyOptionMapper.items(
+            from: guidance,
+            preferDomainID: prefer
+        )
         return DailyAgencyOptionsView(
             chooseItems: pair.choose,
             easeItems: pair.ease,
@@ -1422,6 +1481,13 @@ struct DailyHomeView: View {
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 8)
         .accessibilityIdentifier("dailyAgency.surface.daily")
+    }
+
+    /// Reload NS-130 override for the current ritual day key.
+    private func refreshFocusLensOverride() {
+        focusLensOverrideID = DailyFocusLensStore.overrideDomainID(
+            dayKey: localCalendarDay.boundDay
+        )
     }
 
     /// NS-103 soft share (plain text) + NS-46 Stories card (branded PNG).

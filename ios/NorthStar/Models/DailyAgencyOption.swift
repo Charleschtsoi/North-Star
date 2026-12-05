@@ -71,11 +71,41 @@ enum DailyAgencyOptionMapper {
     ]
 
     /// Build capped choose + ease items from guidance (unified list; free tier both columns).
-    static func items(from guidance: DailyGuidance) -> (choose: [DailyAgencyOptionItem], ease: [DailyAgencyOptionItem]) {
+    ///
+    /// - Parameter preferDomainID: Optional NS-130 focus lens. When soft keyword
+    ///   tags match that domain, prefer those phrases first within each column;
+    ///   otherwise keep NS-89 source order.
+    static func items(
+        from guidance: DailyGuidance,
+        preferDomainID: String? = nil
+    ) -> (choose: [DailyAgencyOptionItem], ease: [DailyAgencyOptionItem]) {
         let why = whyLine(from: guidance)
-        let choose = capped(guidance.doList, column: .choose, why: why)
-        let ease = capped(guidance.dontList, column: .ease, why: why)
+        let chooseSource = preferDomainOrder(guidance.doList, preferDomainID: preferDomainID)
+        let easeSource = preferDomainOrder(guidance.dontList, preferDomainID: preferDomainID)
+        let choose = capped(chooseSource, column: .choose, why: why)
+        let ease = capped(easeSource, column: .ease, why: why)
         return (choose, ease)
+    }
+
+    /// Soft reorder: phrases tagged for `preferDomainID` float first; others keep relative order.
+    static func preferDomainOrder(
+        _ phrases: [String],
+        preferDomainID: String?
+    ) -> [String] {
+        guard let preferDomainID,
+              DailyFocusLens.isValidDomainID(preferDomainID) else {
+            return phrases
+        }
+        var preferred: [String] = []
+        var rest: [String] = []
+        for phrase in phrases {
+            if DailyFocusLens.softDomainID(forPhrase: phrase) == preferDomainID {
+                preferred.append(phrase)
+            } else {
+                rest.append(phrase)
+            }
+        }
+        return preferred + rest
     }
 
     /// Flatten for tests / analytics — choose then ease, each already capped.

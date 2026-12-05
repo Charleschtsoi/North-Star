@@ -328,6 +328,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushUpgradeSoftAskAccepted = "push_upgrade_soft_ask_accepted"
     /// User declined provisional upgrade soft-ask (NS-129).
     case pushUpgradeSoftAskDeclined = "push_upgrade_soft_ask_declined"
+    /// Daily 「今天我關心」 picker painted (NS-130); property `daily_focus_lens_domain`.
+    case dailyFocusLensShown = "daily_focus_lens_shown"
+    /// User changed the day-bound focus lens (NS-130); property `daily_focus_lens_domain`.
+    case dailyFocusLensChanged = "daily_focus_lens_changed"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -509,6 +513,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushUpgradeSoftAskShown: return "顯示鎖屏升級軟詢問"
         case .pushUpgradeSoftAskAccepted: return "接受鎖屏升級"
         case .pushUpgradeSoftAskDeclined: return "稍後鎖屏升級"
+        case .dailyFocusLensShown: return "顯示今天我關心"
+        case .dailyFocusLensChanged: return "切換今天我關心"
         }
     }
 }
