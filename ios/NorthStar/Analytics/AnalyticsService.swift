@@ -977,6 +977,24 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-130 — 「今天我關心」 picker painted (once per ritual day).
+    func trackDailyFocusLensShown(domainId: String) {
+        track(.dailyFocusLensShown, [
+            "surface": "daily",
+            DailyFocusLens.domainPropertyKey: domainId,
+            "domain_id": domainId,
+        ])
+    }
+
+    /// NS-130 — user changed the day-bound focus lens.
+    func trackDailyFocusLensChanged(domainId: String) {
+        track(.dailyFocusLensChanged, [
+            "surface": "daily",
+            DailyFocusLens.domainPropertyKey: domainId,
+            "domain_id": domainId,
+        ])
+    }
+
     /// NS-117 — soft 「兩種天氣」 dual-lens painted (payload `divergence: soft`).
     func trackDailyDivergenceShown() {
         track(.dailyDivergenceShown, [

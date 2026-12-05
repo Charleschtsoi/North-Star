@@ -2020,3 +2020,23 @@
 - **Current story:** NS-121
 - **Notion status:** NS-121 → In progress
 - **Inferred files:** ExploreNextCuriosity + View; ExplorePathModule/Lesson/Home wire; Analytics; XCTest + Linux smoke
+
+## 2026-12-05T16:04:06Z — Daily sync (NS-130 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-130](https://app.notion.com/p/3d57161f12618145aefbea1a60ed220b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-130 page last edited:** 2026-09-08T16:04:47.898Z (unchanged vs prior sync intent)
+- **NS-130 AC vs backlog:** identical — no AC text updates required
+  - Compact 「今天我關心」 picker below lead / near score weather; never blocks 「今日一句」
+  - Domains = shipped meter set (事業/感情/體力/心情); document Spec 財運/健康 mapping
+  - Default = NS-88 engine focus; user override day-keyed (NS-113/NS-128 ritual date)
+  - Override → primary emphasis + why-line + optional 宜忌 reorder; other meters secondary
+  - Does not rewrite 「今日一句」 into FOMO / domain paywall bait
+  - No streak / XP / wrong-focus guilt; no push nag
+  - Free: picker + focus domain readable (NS-116 / NS-42)
+  - Analytics: `daily_focus_lens_shown`, `daily_focus_lens_changed`, `daily_focus_lens_domain={…}`
+- **Dependencies:** NS-88 ✅, NS-89 ✅, NS-99 ✅, NS-113 ✅, NS-128 ✅, NS-50 ✅, NS-42 ✅
+- **New stories in Notion not in backlog:** **NS-302**, **NS-303** appended
+- **Current story:** NS-130
+- **Notion status:** NS-130 → In progress
+- **Inferred files:** DailyFocusLens + Picker; DailyWeatherScore/AgencyOption override hooks; DailyHomeView wire; Analytics; XCTest + Linux smoke
