@@ -736,3 +736,10 @@
 - Files: UserLocalTime.swift; DailyReminderScheduler; PushNotificationService; PushCadenceSettings; RootView; AnalyticsEvent/Service; UserLocalTimeTests; AnalyticsTests; backend user_local_time.py; push_dispatch; test_push_timezone_ns128.py; stories sync/backlog
 - Notes: Persist `timezone_iana` (reject offset-only); quiet hours + ritual clock evaluate in IANA at send/schedule time; quiet-hours after TZ shift **defer** to next open (never fire-through / silent-drop); shared `ritual_local_date` day-key for push↔Daily↔widget; TZ change cancels pending + reschedules once; DST one-send via day-key idempotency; low-confidence TZ conservative defer; analytics push_tz_updated / push_deferred_quiet_hours / push_ritual_day_key. Synced NS-298–301. Linux smoke **12** green. Next → NS-129.
 
+
+## NS-130: Daily — 「今天我關心」 day-bound user focus lens (agency domain pick)
+- Completed: 2026-12-05T16:05:41Z
+- Branch: feat/NS-130 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/132
+- Files: ios/NorthStar/Models/DailyFocusLens.swift, Views/DailyFocusLensPicker.swift, Models/DailyWeatherScore.swift, Models/DailyAgencyOption.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, DailyFocusLensTests.swift, AnalyticsTests.swift, backend/tests/test_daily_focus_lens_ns130.py, stories sync/backlog
+- Notes: Day-keyed 「今天我關心」 chips near weather; domains = 事業/感情/體力/心情; default NS-88 engine focus; override re-emphasizes meter + free readable + optional 宜忌 soft reorder; never rewrites 「今日一句」; analytics daily_focus_lens_shown|changed + daily_focus_lens_domain. Linux smoke **8** NS-130 (+ NS-88/117 → **25**) green. Synced NS-302–303. Next → NS-131.
