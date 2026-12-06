@@ -17,6 +17,7 @@ from app.auth.service import AuthUser
 from app.config import get_settings
 from app.schemas.share import ShareCardRequest, ShareCardResponse
 from app.services.share_card import (
+    ShareCardCompositionError,
     ShareCardPIIError,
     build_payload,
     generate_and_store_share_card,
@@ -47,12 +48,18 @@ def post_share_card(
             body=body.body,
             identity_line=body.identity_line,
             card_kind=body.card_kind,
+            weather_label=body.weather_label or None,
             forbidden_extra=body.extra,
         )
     except ShareCardPIIError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail={"code": "share_card_pii_rejected", "message": str(exc)},
+        ) from exc
+    except ShareCardCompositionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"code": "share_card_composition_rejected", "message": str(exc)},
         ) from exc
 
     result = generate_and_store_share_card(

@@ -160,6 +160,16 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyFocusLensChanged))
         XCTAssertEqual(AnalyticsEvent.dailyFocusLensShown.rawValue, "daily_focus_lens_shown")
         XCTAssertEqual(AnalyticsEvent.dailyFocusLensChanged.rawValue, "daily_focus_lens_changed")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyStoriesShareRender))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyStoriesShareMeterOptIn))
+        XCTAssertEqual(
+            AnalyticsEvent.dailyStoriesShareRender.rawValue,
+            "daily_stories_share_render"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.dailyStoriesShareMeterOptIn.rawValue,
+            "daily_stories_share_meter_opt_in"
+        )
         XCTAssertTrue(all.contains("daily_focus_lens_shown"))
         XCTAssertTrue(all.contains("daily_focus_lens_changed"))
         XCTAssertEqual(DailyFocusLens.domainPropertyKey, "daily_focus_lens_domain")

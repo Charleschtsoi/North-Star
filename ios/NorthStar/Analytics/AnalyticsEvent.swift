@@ -332,6 +332,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyFocusLensShown = "daily_focus_lens_shown"
     /// User changed the day-bound focus lens (NS-130); property `daily_focus_lens_domain`.
     case dailyFocusLensChanged = "daily_focus_lens_changed"
+    /// Stories share composition rendered / handed to sheet (NS-131).
+    case dailyStoriesShareRender = "daily_stories_share_render"
+    /// User opted into optional weather band on Stories card (NS-131; expect rare).
+    case dailyStoriesShareMeterOptIn = "daily_stories_share_meter_opt_in"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -515,6 +519,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushUpgradeSoftAskDeclined: return "稍後鎖屏升級"
         case .dailyFocusLensShown: return "顯示今天我關心"
         case .dailyFocusLensChanged: return "切換今天我關心"
+        case .dailyStoriesShareRender: return "產生限時動態分享卡"
+        case .dailyStoriesShareMeterOptIn: return "附上今日氣象分享"
         }
     }
 }

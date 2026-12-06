@@ -995,6 +995,24 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-131 — Stories composition rasterized / handed to the system share sheet.
+    func trackDailyStoriesShareRender(hasIdentity: Bool, hasWeatherBand: Bool) {
+        track(.dailyStoriesShareRender, [
+            "surface": "daily",
+            "template": "sentence_first",
+            "has_identity": hasIdentity,
+            "has_weather_band": hasWeatherBand,
+        ])
+    }
+
+    /// NS-131 — rare opt-in for 「附上今日氣象」 on the Stories card.
+    func trackDailyStoriesShareMeterOptIn() {
+        track(.dailyStoriesShareMeterOptIn, [
+            "surface": "daily",
+            "template": "sentence_first",
+        ])
+    }
+
     /// NS-117 — soft 「兩種天氣」 dual-lens painted (payload `divergence: soft`).
     func trackDailyDivergenceShown() {
         track(.dailyDivergenceShown, [

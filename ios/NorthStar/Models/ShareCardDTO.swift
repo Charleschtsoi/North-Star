@@ -7,9 +7,12 @@ import CoreGraphics
 struct ShareCardRequestBody: Encodable, Equatable {
     var displayName: String
     var headline: String
+    /// Optional weather band text (NS-131) — empty on the meter-off default.
     var body: String
     var identityLine: String
     var cardKind: String
+    /// Explicit optional agency band; when non-empty preferred over ``body``.
+    var weatherLabel: String = ""
 
     enum CodingKeys: String, CodingKey {
         case displayName = "display_name"
@@ -17,6 +20,7 @@ struct ShareCardRequestBody: Encodable, Equatable {
         case body
         case identityLine = "identity_line"
         case cardKind = "card_kind"
+        case weatherLabel = "weather_label"
     }
 }
 
