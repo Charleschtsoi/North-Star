@@ -60,6 +60,8 @@ struct DailyHomeView: View {
     @State private var microIntentOutcome = MorningMicroIntentStore.outcome()
     /// NS-130 — day-bound 「今天我關心」 override (nil = engine focus).
     @State private var focusLensOverrideID: String? = nil
+    /// NS-131 — Stories 「附上今日氣象」 (off by default; meters/忌 stay hidden).
+    @State private var storiesIncludeWeather = false
     /// NS-116 — optional post-「今日已讀」 soft upsell banner (never mid-ritual modal).
     @State private var showRitualSoftUpsell = false
     /// NS-116 — SoftPaywall only after complete soft-ask CTA or Premium depth tap.
@@ -1494,7 +1496,7 @@ struct DailyHomeView: View {
     ///
     /// Soft share sits below the fold so it never blocks NS-99 first-open skim
     /// and never auto-presents on open / 「今日已讀」. IG Stories templates stay
-    /// on NS-46 only — see `DailySoftShare.storiesHandoffNote`.
+    /// on NS-46 delivery; **composition** (sentence-first / meter-off) is NS-131.
     private func shareSection(_ profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
         let identity: String = {
             if let dual = dualIdentity(for: profile)?.summary, !dual.isEmpty {
@@ -1511,6 +1513,23 @@ struct DailyHomeView: View {
             identityLine: identity.isEmpty ? nil : identity,
             language: preferences.language
         )
+        let storiesComposition = DailyShareComposition.resolve(
+            headline: guidance.headline,
+            identityLine: identity.isEmpty ? nil : identity,
+            includeWeatherBand: storiesIncludeWeather,
+            guidance: guidance,
+            focusOverrideID: focusLensOverrideID,
+            language: preferences.language
+        )
+        let weatherToggleLabel = preferences.language == .en
+            ? DailyShareComposition.SoftCopy.weatherToggleEn
+            : DailyShareComposition.SoftCopy.weatherToggleZh
+        let weatherToggleHint = preferences.language == .en
+            ? DailyShareComposition.SoftCopy.weatherToggleHintEn
+            : DailyShareComposition.SoftCopy.weatherToggleHintZh
+        let storiesCaption = preferences.language == .en
+            ? DailyShareComposition.SoftCopy.storiesCaptionEn
+            : DailyShareComposition.SoftCopy.storiesCaptionZh
 
         return VStack(alignment: .leading, spacing: 18) {
             if let payload = softPayload {
@@ -1537,7 +1556,7 @@ struct DailyHomeView: View {
                 .accessibilityIdentifier("dailySoftShare.surface.daily")
             }
 
-            // NS-46 — shareable IG Stories card (dark 9:16 + native share sheet).
+            // NS-46 delivery + NS-131 sentence-first composition.
             // Keep 「分享今日」 caption for NS-46 source contract; button still says
             // 「分享到限時動態」 inside ShareCardPreviewButton.
             VStack(alignment: .leading, spacing: 10) {
@@ -1545,17 +1564,33 @@ struct DailyHomeView: View {
                     .font(NorthStarType.caption(12))
                     .foregroundStyle(Color.northStarGold.opacity(0.8))
                     .tracking(2)
+
+                // Optional weather band — off by default; never meters / 忌 lists.
+                Toggle(isOn: $storiesIncludeWeather) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(weatherToggleLabel)
+                            .font(NorthStarType.body(14))
+                            .foregroundStyle(Color.northStarParchment)
+                        Text(weatherToggleHint)
+                            .font(NorthStarType.caption(11))
+                            .foregroundStyle(Color.northStarParchment.opacity(0.5))
+                    }
+                }
+                .tint(Color.northStarGold)
+                .accessibilityIdentifier("shareCard.weatherToggle")
+
                 if let service = shareServiceHolder.service {
                     ShareCardPreviewButton(
                         service: service,
                         displayName: profile.displayName,
+                        composition: storiesComposition,
                         headline: guidance.headline,
-                        bodyText: guidance.body,
+                        bodyText: storiesComposition?.weatherLabel ?? "",
                         identityLine: identity,
                         accessToken: environment.authSessionStore.bearerToken
                     )
                 }
-                Text("只帶一句 · 不含出生資料 · IG Stories 卡屬 NS-46")
+                Text(storiesCaption)
                     .font(NorthStarType.caption(11))
                     .foregroundStyle(Color.northStarParchment.opacity(0.45))
             }

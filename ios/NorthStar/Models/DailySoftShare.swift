@@ -45,7 +45,8 @@ enum DailySoftShare {
     /// Explicit product handoff — do not implement Stories cards here.
     static let storiesHandoffNote = """
     NS-103 soft share = plain text via UIActivityViewController / UIPasteboard only.
-    IG Stories layout + branded share card = NS-46 only (ShareCardService / ShareCardPreviewButton).
+    IG Stories delivery (9:16 + share sheet) = NS-46 (ShareCardService / ShareCardPreviewButton).
+    Stories composition ethics (sentence-first / meter-off) = NS-131 (DailyShareComposition).
     """
 
     // MARK: - Types

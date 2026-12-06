@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-05T16:05:41Z",
+  "synced_at": "2026-12-06T16:07:00Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
   "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
   "stories": [
@@ -4822,7 +4822,23 @@
         "NS-63",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyShareComposition.swift",
+        "ios/NorthStar/Views/ActivityShareSheet.swift",
+        "ios/NorthStar/Services/ShareCardService.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Models/DailySoftShare.swift",
+        "ios/NorthStar/Models/ShareCardDTO.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyShareCompositionTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/share_card.py",
+        "backend/app/schemas/share.py",
+        "backend/app/api/share.py",
+        "backend/tests/test_daily_share_composition_ns131.py",
+        "backend/tests/test_share_cards_ns46.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -4831,7 +4847,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d57161f126181e6a3bfd033ac0294c9",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-132",
@@ -10273,6 +10289,79 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/42c7161f126181a696b8e071f64352e0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-304",
+      "title": "Retention \u2014 \u300c\u7c97\u9ad4\u4e5f\u770b\u300d Bold Text / legibilityWeight widget glance (\u601d\u6e90\u5b8b\u9ad4 thickens \u00b7 Home/Lock/StandBy)",
+      "description": "As someone who enables Bold Text (or needs heavier strokes for glance reading), I want the \u5317\u8fb0 Home / Lock / StandBy / Control glance sentence and state chrome to thicken when system Bold Text is on \u2014 including custom \u601d\u6e90\u5b8b\u9ad4 \u2014 so the glance habit stays legible without opening the app.",
+      "acceptance": [
+        "Observe @Environment(\\.legibilityWeight) inside widget views; when .bold, Stage-A sentence + any \u65e5\u4e3b\u00b7\u547d\u5bae crumb + state markers use heavier weight (custom \u601d\u6e90\u5b8b\u9ad4: explicit bold/semibold face or weight bump \u2014 not ignored)",
+        "Applies to Home small/medium, Lock accessoryRectangular/Inline (where text exists), StandBy face, and ControlWidget label text that shows the sentence",
+        "Bold Text must not introduce score/streak meters, unread FOMO badges, or paywall teaser replacing the free sentence",
+        "Heavier weight must not clip the lead sentence into a cliffhanger; prefer wrap / ViewThatFits / slightly smaller size within the same family contract (coordinate with NS-194 / NS-206 anti-meter layouts)",
+        "Snapshot / previews: Bold Text on/off for each family; privacySensitive redacted face (NS-263) still thickens its generic placeholder, never leaks the hidden sentence via a bold ghost",
+        "Analytics optional: widget_bold_text_active boolean only",
+        "Ban: \u201cenable Bold Text to unlock destiny\u201d; bold fear headlines; weight-only Premium chrome"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-194",
+        "NS-206",
+        "NS-207",
+        "NS-234",
+        "NS-263",
+        "NS-277",
+        "NS-290",
+        "NS-291",
+        "NS-295"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42d7161f126181a6b9f6ee2a86c0f4c7",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-305",
+      "title": "Retention \u2014 \u300c\u534a\u900f\u660e\u4e5f\u6e05\u300d Reduce Transparency solid materials on widget glance (opaque \u6c34\u58a8 \u00b7 Lock/Home)",
+      "description": "As someone who enables Reduce Transparency (or glances outdoors / with light sensitivity), I want Home / Lock / StandBy / Control glance faces to sit on solid opaque \u6c34\u58a8 fills instead of blur/vibrancy washes \u2014 so \u300c\u4eca\u65e5\u4e00\u53e5\u300d stays readable without opening the app.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityReduceTransparency) in widget views; when true, replace .ultraThinMaterial / custom blur / translucent washes behind sentence + state chrome with solid \u6c34\u58a8 fills (still via .containerBackground where required)",
+        "Lock accessory + Home small/medium + StandBy + Control faces remain readable under RT; text never sits on live wallpaper bleed alone without opaque field",
+        "Decorative shimmer / ink dissolve under text disabled or flattened under RT \u2014 never leave animated translucent wash behind the lead line",
+        "Combine safely with Increase Contrast / DWC (NS-291) and Bold Text (NS-304) \u2014 solid + high-contrast + heavier weight still calm, not alarm-red",
+        "Privacy redaction (NS-263) still redacts; solid materials must not defeat redaction by revealing sentence through translucent leftovers",
+        "Snapshot / previews: RT on/off (+ optional Increase Contrast combo) per family",
+        "Analytics optional: widget_reduce_transparency_active boolean only",
+        "Ban: RT-gated paywall; \u201cturn off Reduce Transparency to see your fate\u201d; fear-colored opaque walls; Live Activities guilt timers"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-194",
+        "NS-206",
+        "NS-207",
+        "NS-234",
+        "NS-166",
+        "NS-263",
+        "NS-291",
+        "NS-304",
+        "NS-294"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42d7161f126181bc9eb0c26d3c1e9e73",
       "status": "not_started"
     }
   ]

@@ -11,15 +11,26 @@ class ShareCardRequest(BaseModel):
     """Client request to generate a dark Stories share card.
 
     Only ``display_name`` may identify the person — no birth/contact PII.
+    NS-131: ``headline`` is the one calm sentence; ``weather_label`` (or
+    ``body``) is the optional ≤1 agency band when the client opts in.
     """
 
     display_name: str = Field(default="", max_length=24)
     headline: str = Field(..., min_length=1, max_length=80)
-    body: str = Field(default="", max_length=160)
+    body: str = Field(
+        default="",
+        max_length=160,
+        description="Legacy/optional weather band text when weather_label unset",
+    )
     identity_line: str = Field(
         default="",
         max_length=40,
         description="Optional 日主·命宮 identity (not birth PII)",
+    )
+    weather_label: str = Field(
+        default="",
+        max_length=160,
+        description="Optional ≤1 agency band (NS-131 「附上今日氣象」)",
     )
     card_kind: Literal["daily", "chart"] = "daily"
     # Explicitly rejected if clients accidentally send birth fields.
@@ -28,7 +39,14 @@ class ShareCardRequest(BaseModel):
         description="Must not contain birth/contact PII keys",
     )
 
-    @field_validator("display_name", "headline", "body", "identity_line", mode="before")
+    @field_validator(
+        "display_name",
+        "headline",
+        "body",
+        "identity_line",
+        "weather_label",
+        mode="before",
+    )
     @classmethod
     def strip_str(cls, v: object) -> object:
         if isinstance(v, str):

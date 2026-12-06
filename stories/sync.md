@@ -1,3 +1,16 @@
+## 2026-12-06T16:10:00Z — Daily sync (NS-131 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-131](https://app.notion.com/p/3d57161f126181e6a3bfd033ac0294c9) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-131 page last edited:** 2026-09-08T16:04:47.898Z
+- **NS-131 AC vs backlog:** match Notion story page — sentence-first Stories composition; meters/忌 hidden; optional 「附上今日氣象」; ban list; analytics `daily_stories_share_render` / `daily_stories_share_meter_opt_in`; snapshot fixtures
+- **Dependencies:** NS-46 ✅, NS-103 ✅, NS-99 ✅, NS-88 ✅, NS-130 ✅, NS-63 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-304**, **NS-305** appended (Stories DB count 306 / max Story ID 306 → Name NS-305)
+- **Current story:** NS-131
+- **Notion status:** NS-131 → In progress
+- **Inferred files:** DailyShareComposition; ShareCardService/Preview/DTO; DailyHomeView toggle; Analytics; share_card.py composition; XCTest + Linux smoke
+
+---
 ## 2026-12-04T16:10:00Z — Daily sync (NS-129 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-129](https://app.notion.com/p/3d47161f1261816a92c7cb383ffb078d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

@@ -17,25 +17,39 @@ struct ActivityShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
-/// Preview + share CTA for a Stories-format card on Daily.
+/// Preview + share CTA for a Stories-format card on Daily (NS-46 delivery).
+///
+/// Composition (sentence-first / optional weather band) is owned by NS-131 via
+/// ``DailyShareComposition``.
 struct ShareCardPreviewButton: View {
     @ObservedObject var service: ShareCardService
     var displayName: String
-    var headline: String
-    var bodyText: String
-    var identityLine: String
+    /// Preferred path — NS-131 sentence-first payload.
+    var composition: DailyShareComposition.Payload?
+    /// Legacy fields kept for source contracts / fallbacks when composition is nil.
+    var headline: String = ""
+    var bodyText: String = ""
+    var identityLine: String = ""
     var accessToken: String?
 
     var body: some View {
         Button {
             Task {
-                await service.shareDailyCard(
-                    displayName: displayName,
-                    headline: headline,
-                    body: bodyText,
-                    identityLine: identityLine,
-                    accessToken: accessToken
-                )
+                if let composition {
+                    await service.shareDailyComposition(
+                        displayName: displayName,
+                        composition: composition,
+                        accessToken: accessToken
+                    )
+                } else {
+                    await service.shareDailyCard(
+                        displayName: displayName,
+                        headline: headline,
+                        body: bodyText,
+                        identityLine: identityLine,
+                        accessToken: accessToken
+                    )
+                }
             }
         } label: {
             HStack(spacing: 10) {
@@ -54,7 +68,7 @@ struct ShareCardPreviewButton: View {
                     .stroke(Color.northStarGold.opacity(0.35), lineWidth: 1)
             )
         }
-        .disabled(service.isGenerating)
+        .disabled(service.isGenerating || (composition == nil && headline.isEmpty))
         .accessibilityIdentifier("shareCard.cta")
         .sheet(isPresented: $service.showShareSheet) {
             ActivityShareSheet(items: service.shareItems) {
