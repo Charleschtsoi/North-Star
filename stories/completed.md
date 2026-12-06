@@ -743,3 +743,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/132
 - Files: ios/NorthStar/Models/DailyFocusLens.swift, Views/DailyFocusLensPicker.swift, Models/DailyWeatherScore.swift, Models/DailyAgencyOption.swift, Views/DailyHomeView.swift, AnalyticsEvent/Service, DailyFocusLensTests.swift, AnalyticsTests.swift, backend/tests/test_daily_focus_lens_ns130.py, stories sync/backlog
 - Notes: Day-keyed 「今天我關心」 chips near weather; domains = 事業/感情/體力/心情; default NS-88 engine focus; override re-emphasizes meter + free readable + optional 宜忌 soft reorder; never rewrites 「今日一句」; analytics daily_focus_lens_shown|changed + daily_focus_lens_domain. Linux smoke **8** NS-130 (+ NS-88/117 → **25**) green. Synced NS-302–303. Next → NS-131.
+
+## NS-131: Daily — Stories share composition 「只帶一句」 meter-off default (NS-46 ethics)
+- Completed: 2026-12-06T16:07:52Z
+- Branch: feat/NS-131 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/133
+- Files: DailyShareComposition.swift; ShareCardService/Preview/DTO; DailyHomeView weather toggle; DailySoftShare handoff; AnalyticsEvent/Service; share_card.py + schemas/api; DailyShareCompositionTests; test_daily_share_composition_ns131.py; stories sync/backlog
+- Notes: Sentence-first Stories PNG (identity + 「今日一句」); meters/忌 hidden by default; optional 「附上今日氣象」 ≤1 agency band (NS-130 lens); ban list; analytics daily_stories_share_render|meter_opt_in. Linux smoke **11** NS-131 (+ NS-46/103 → **37**) green. Synced NS-304–305. Next → NS-132.
+
