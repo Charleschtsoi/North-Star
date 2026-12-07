@@ -648,6 +648,29 @@ final class AnalyticsService {
         track(.hepanInviteAccepted, ["surface": "hepan"])
     }
 
+    /// NS-132 — invitee calm land opened (token prefix only).
+    func trackHepanInviteeLandOpen(tokenPrefix: String) {
+        track(.hepanInviteeLandOpen, [
+            "token_prefix": tokenPrefix,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-132 — personal 日主·命宮 wow painted before Accept.
+    func trackHepanInviteeWowShown() {
+        track(.hepanInviteeWowShown, ["surface": "hepan"])
+    }
+
+    /// NS-132 — informed accept (also pairs with `hepan_invite_accepted`).
+    func trackHepanInviteeAccept() {
+        track(.hepanInviteeAccept, ["surface": "hepan"])
+    }
+
+    /// NS-132 — Not now / Close without deleting invitee chart.
+    func trackHepanInviteeDefer() {
+        track(.hepanInviteeDefer, ["surface": "hepan"])
+    }
+
     /// NS-90 — quiet expiry signal (no guilt nudge copy in product).
     func trackHepanInviteExpired() {
         track(.hepanInviteExpired, ["surface": "hepan"])

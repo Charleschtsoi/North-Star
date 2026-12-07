@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import CoreImage.CIFilterBuiltins
 
 /// 合盤 tab — add one friend + dual 八字/紫微 compatibility (NS-35 / NS-90 / NS-119).
@@ -6,10 +7,14 @@ import CoreImage.CIFilterBuiltins
 /// Free plan: 1 friend comparison. Default visibility is **摘要** (dual weather);
 /// full interactive 命盤 peek requires mutual 「互相可見命盤」 opt-in (NS-119).
 /// NS-90: consent-first invite (QR / link) before any score is shown.
+/// NS-132: invitee deep link / paste opens calm land → wow → informed accept.
 struct MatchHomeView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var preferences: AppPreferencesStore
     @EnvironmentObject private var navigation: AppNavigationStore
+    @EnvironmentObject private var activeProfileStore: ActiveProfileStore
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Query private var profiles: [LocalUserProfile]
 
     @State private var usernameDraft = ""
     @State private var addUsername = ""
@@ -53,6 +58,12 @@ struct MatchHomeView: View {
     @State private var listTodayHighlight: HepanTodayGlance.ListHighlight?
     /// NS-104 — consume soft-invite → auto-mint composer once per pending flag.
     @State private var didConsumeSoftInviteComposer = false
+    /// NS-132 — invitee land cover (deep link / paste).
+    @State private var showInviteeLand = false
+    /// NS-132 — peeked invite metadata for land (inviter display only).
+    @State private var inviteePeek: HepanInviteDTO?
+    /// NS-132 — hide cover while user finishes birth / draft without clearing token.
+    @State private var inviteeLandSuspendedForBirth = false
 
     var body: some View {
         NavigationStack {
@@ -99,6 +110,7 @@ struct MatchHomeView: View {
             .task {
                 await refresh()
                 await consumePendingSoftInviteComposerIfNeeded()
+                await presentInviteeLandIfNeeded()
             }
             .onAppear {
                 // NS-104 — only seal when 合盤 is the selected tab (avoid TabView preload).
@@ -106,15 +118,23 @@ struct MatchHomeView: View {
                     HepanSoftInvite.markManualMatchVisit()
                 }
                 withAnimation(.easeOut(duration: 0.8)) { appear = true }
+                Task { await presentInviteeLandIfNeeded() }
             }
             .onChange(of: navigation.selectedTab) { _, tab in
                 guard tab == .match else { return }
                 HepanSoftInvite.markManualMatchVisit()
-                Task { await consumePendingSoftInviteComposerIfNeeded() }
+                Task {
+                    await consumePendingSoftInviteComposerIfNeeded()
+                    await presentInviteeLandIfNeeded()
+                }
             }
             .onChange(of: navigation.pendingHepanInviteComposer) { _, pending in
                 guard pending else { return }
                 Task { await consumePendingSoftInviteComposerIfNeeded() }
+            }
+            .onChange(of: navigation.pendingHepanInviteToken) { _, token in
+                guard token != nil else { return }
+                Task { await presentInviteeLandIfNeeded() }
             }
             .sheet(isPresented: $showPaywall) {
                 SoftPaywallView(highlight: .unlimitedFriends)
@@ -137,7 +157,59 @@ struct MatchHomeView: View {
                     .presentationDetents([.medium])
                 }
             }
+            .fullScreenCover(isPresented: $showInviteeLand) {
+                inviteeLandCover
+            }
         }
+    }
+
+    /// NS-132 — invitee land cover (no Contacts / Notification / SoftPaywall).
+    @ViewBuilder
+    private var inviteeLandCover: some View {
+        if let token = navigation.pendingHepanInviteToken {
+            let identity = inviteeIdentitySummary
+            HepanInviteeLandView(
+                token: token,
+                inviterDisplayName: inviteePeek?.inviterDisplayName,
+                inviterUsername: inviteePeek?.inviterUsername,
+                identitySummary: identity,
+                hasChart: identity != nil,
+                hasOnboardingDraft: OnboardingDraftStore.draft() != nil,
+                language: preferences.language,
+                reduceMotion: accessibilityReduceMotion,
+                isFreeFirstFriendship: (bundle?.friends.count ?? 0) < 1,
+                landSeen: HepanInviteeLand.hasSeenLand(token: token),
+                onRequestBirthCapture: {
+                    inviteeLandSuspendedForBirth = true
+                    showInviteeLand = false
+                    navigation.selectedTab = .charts
+                },
+                onResumeDraft: {
+                    inviteeLandSuspendedForBirth = true
+                    showInviteeLand = false
+                    navigation.selectedTab = .charts
+                },
+                onAccept: {
+                    Task { await acceptInviteeLand(token: token) }
+                },
+                onDefer: {
+                    showInviteeLand = false
+                    navigation.clearPendingHepanInviteToken()
+                    inviteePeek = nil
+                    inviteeLandSuspendedForBirth = false
+                    // Chart / draft intentionally untouched.
+                }
+            )
+        }
+    }
+
+    private var inviteeIdentitySummary: String? {
+        guard let profile = activeProfileStore.resolve(from: profiles) else { return nil }
+        return DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
     }
 
     /// Empty 合盤: no accepted friends and no pending outgoing — show calm CTA.
@@ -282,12 +354,14 @@ struct MatchHomeView: View {
                 .padding(12)
                 .background(Color.northStarInkElevated)
                 .foregroundStyle(Color.northStarParchment)
-            Button("接受合盤邀請") {
-                Task { await acceptInvite() }
+            // NS-132 — paste opens invitee land (not a silent one-tap accept).
+            Button("打開邀請") {
+                Task { await openPastedInviteeLand() }
             }
             .buttonStyle(.plain)
             .font(NorthStarType.body(15, weight: .medium))
             .foregroundStyle(Color.northStarGold)
+            .accessibilityIdentifier("hepan.invitee.pasteOpen")
         }
     }
 
@@ -698,24 +772,65 @@ struct MatchHomeView: View {
         }
     }
 
+    /// NS-132 — paste / typed token opens invitee land (informed accept path).
     @MainActor
-    private func acceptInvite() async {
-        guard let token = environment.authSessionStore.bearerToken else { return }
+    private func openPastedInviteeLand() async {
         let raw = inviteTokenDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty else { return }
+        let token = HepanInviteLink.isInviteDeepLink(raw)
+            ? HepanInviteLink.token(from: raw)
+            : raw
+        navigation.openHepanInviteeLand(token: token)
+        inviteTokenDraft = ""
+        await presentInviteeLandIfNeeded()
+    }
+
+    /// NS-132 — present land when a pending token exists and birth suspend is clear.
+    @MainActor
+    private func presentInviteeLandIfNeeded() async {
+        guard let token = navigation.pendingHepanInviteToken, !token.isEmpty else {
+            showInviteeLand = false
+            return
+        }
+        // Resume after birth / draft if identity is ready.
+        if inviteeLandSuspendedForBirth {
+            if inviteeIdentitySummary != nil {
+                inviteeLandSuspendedForBirth = false
+            } else {
+                return
+            }
+        }
+        guard !showInviteeLand else { return }
+        if let access = environment.authSessionStore.bearerToken {
+            do {
+                inviteePeek = try await environment.apiClient.peekHepanInvite(
+                    token: token,
+                    accessToken: access
+                )
+            } catch {
+                // Land still opens with fallback inviter label.
+                inviteePeek = nil
+            }
+        }
+        showInviteeLand = true
+    }
+
+    /// NS-132 — Accept from informed land → NS-90 consent path (no SoftPaywall).
+    @MainActor
+    private func acceptInviteeLand(token: String) async {
+        guard let access = environment.authSessionStore.bearerToken else { return }
+        // Never present SoftPaywall on this Accept path (free first friendship AC).
         busy = true
         defer { busy = false }
         do {
-            let body: AcceptInviteRequestBody
-            if HepanInviteLink.isInviteDeepLink(raw) {
-                body = AcceptInviteRequestBody(token: nil, deepLink: raw)
-            } else {
-                body = AcceptInviteRequestBody(token: raw, deepLink: nil)
-            }
-            _ = try await environment.apiClient.acceptHepanInvite(body, accessToken: token)
+            let body = AcceptInviteRequestBody(token: token, deepLink: nil)
+            _ = try await environment.apiClient.acceptHepanInvite(body, accessToken: access)
             AnalyticsService.shared.trackHepanInviteAccepted()
             AnalyticsService.shared.trackFriendAdd(method: "invite")
-            inviteTokenDraft = ""
+            showInviteeLand = false
+            navigation.clearPendingHepanInviteToken()
+            inviteePeek = nil
+            inviteeLandSuspendedForBirth = false
             await refresh()
             errorMessage = nil
         } catch {

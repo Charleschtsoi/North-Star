@@ -29,8 +29,18 @@ final class AppNavigationStore: ObservableObject {
     /// without requesting Contacts permission.
     @Published var pendingHepanInviteComposer: Bool = false
 
+    /// NS-132 — opaque invite token from deep link / QR / paste → invitee land.
+    ///
+    /// Cleared on accept or defer; birth capture may dismiss the cover temporarily
+    /// while the token remains so wow can resume. Persisted so a mid-onboarding
+    /// deep link survives until MainTab appears.
+    @Published var pendingHepanInviteToken: String? = nil
+
     /// Seconds to suppress NS-77 morning land after a deep-link / widget / notification open.
     static let externalDestinationSuppressionSeconds: TimeInterval = 3
+
+    /// UserDefaults key for durable invitee-land token (NS-132).
+    static let pendingHepanInviteTokenKey = "northstar.hepanInviteeLand.pendingToken"
 
     private let defaults: UserDefaults
     /// Wall-clock deadline while deep-link destinations win over daypart default (NS-77).
@@ -40,6 +50,11 @@ final class AppNavigationStore: ObservableObject {
         self.defaults = defaults
         let raw = defaults.object(forKey: AppTab.persistenceKey) as? Int
         self.selectedTab = AppTab.restored(rawValue: raw)
+        if let stored = defaults.string(forKey: Self.pendingHepanInviteTokenKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !stored.isEmpty {
+            self.pendingHepanInviteToken = stored
+        }
     }
 
     /// Apply a deep-link URL; returns `true` when a tab was selected.
@@ -48,8 +63,14 @@ final class AppNavigationStore: ObservableObject {
     /// notification / widget / universal-link routing. When the URL targets Daily
     /// with a `section` query, stashes it for NS-98 forced expand. When `day=` is
     /// present (NS-110 widget), stashes the calendar day for Daily alignment.
+    /// NS-132 — `northstar://hepan/invite/{token}` opens invitee land on 合盤.
     @discardableResult
     func open(url: URL) -> Bool {
+        let raw = url.absoluteString
+        if HepanInviteLink.isInviteDeepLink(raw) {
+            openHepanInviteeLand(token: HepanInviteLink.token(from: raw))
+            return true
+        }
         guard let tab = AppTab.from(url: url) else { return false }
         selectedTab = tab
         if tab == .daily {
@@ -62,6 +83,22 @@ final class AppNavigationStore: ObservableObject {
         }
         noteExternalDestination()
         return true
+    }
+
+    /// Route invitee into NS-132 calm land (Match tab + pending token).
+    func openHepanInviteeLand(token: String) {
+        let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        pendingHepanInviteToken = trimmed
+        defaults.set(trimmed, forKey: Self.pendingHepanInviteTokenKey)
+        selectedTab = .match
+        noteExternalDestination()
+    }
+
+    /// Clear invitee-land token after accept / defer (keeps chart intact).
+    func clearPendingHepanInviteToken() {
+        pendingHepanInviteToken = nil
+        defaults.removeObject(forKey: Self.pendingHepanInviteTokenKey)
     }
 
     /// Parse `section` query from a Daily deep-link URL (e.g. `?section=lesson`).
@@ -105,6 +142,12 @@ final class AppNavigationStore: ObservableObject {
         let value = pendingHepanInviteComposer
         pendingHepanInviteComposer = false
         return value
+    }
+
+    /// Whether an invitee land cover should present for the pending token.
+    var hasPendingHepanInviteeLand: Bool {
+        guard let token = pendingHepanInviteToken else { return false }
+        return !token.isEmpty
     }
 
     /// Record that this activation arrived via deep link / notification / widget.
