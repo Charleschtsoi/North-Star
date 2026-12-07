@@ -751,3 +751,8 @@
 - Files: DailyShareComposition.swift; ShareCardService/Preview/DTO; DailyHomeView weather toggle; DailySoftShare handoff; AnalyticsEvent/Service; share_card.py + schemas/api; DailyShareCompositionTests; test_daily_share_composition_ns131.py; stories sync/backlog
 - Notes: Sentence-first Stories PNG (identity + 「今日一句」); meters/忌 hidden by default; optional 「附上今日氣象」 ≤1 agency band (NS-130 lens); ban list; analytics daily_stories_share_render|meter_opt_in. Linux smoke **11** NS-131 (+ NS-46/103 → **37**) green. Synced NS-304–305. Next → NS-132.
 
+## NS-132: 合盤 — invitee 「收到合盤邀請」 calm land → personal wow → informed accept
+- Completed: 2026-12-07T16:04:11Z
+- Branch: feat/NS-132 → merged to main
+- Files: ios/NorthStar/Models/HepanInviteeLand.swift, ios/NorthStar/Views/HepanInviteeLandView.swift, ios/NorthStar/Navigation/AppNavigationStore.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanInviteeLandTests.swift, backend/tests/test_hepan_invitee_land_ns132.py, stories/*
+- Notes: Deep link/QR/paste opens invitee land (友情 intent + inviter); chart wow (日主·命宮); 「接受後會怎樣」 summary/full/revoke; NS-90 accept; no Contacts/Notification mid-flow; free first friendship no SoftPaywall; analytics hepan_invitee_*. Synced NS-306–307. Linux smoke **7** NS-132 (+ related hepan → **39**) green. PR #134. Next → NS-133.
