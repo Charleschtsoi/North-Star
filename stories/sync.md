@@ -2053,3 +2053,16 @@
 - **Current story:** NS-130
 - **Notion status:** NS-130 → In progress
 - **Inferred files:** DailyFocusLens + Picker; DailyWeatherScore/AgencyOption override hooks; DailyHomeView wire; Analytics; XCTest + Linux smoke
+## 2026-12-07T16:10:00Z — Daily sync (NS-132 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-132](https://app.notion.com/p/3d67161f1261812abfb7e3604d3d5506) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-132 page last edited:** 2026-09-09T16:17:03.762Z
+- **NS-132 AC vs backlog:** match Notion story page — invitee calm land → personal wow → informed accept; 友情 default; NS-119 summary scope; NS-90 accept; no Contacts/Notification mid-flow; analytics `hepan_invitee_land_open|wow_shown|accept|defer`
+- **Dependencies:** NS-90 ✅, NS-35 ✅, NS-63 ✅, NS-92 ✅, NS-119 ✅, NS-93 ✅, NS-104 ✅
+- **New stories in Notion not in backlog:** **NS-306**, **NS-307** appended (Stories DB count 308 / max Story ID 308 → Name NS-307)
+- **Current story:** NS-132
+- **Notion status:** NS-132 → In progress
+- **Inferred files:** HepanInviteeLand; HepanInviteeLandView; AppNavigationStore deep link; MatchHomeView cover; Analytics; XCTest + Linux smoke
+
+---

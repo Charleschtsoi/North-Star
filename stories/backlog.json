@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-06T16:07:52Z",
+  "synced_at": "2026-12-07T16:03:11Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4871,7 +4871,16 @@
         "NS-93",
         "NS-104"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanInviteeLand.swift",
+        "ios/NorthStar/Views/HepanInviteeLandView.swift",
+        "ios/NorthStar/Navigation/AppNavigationStore.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanInviteeLandTests.swift",
+        "backend/tests/test_hepan_invitee_land_ns132.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4881,7 +4890,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d67161f1261812abfb7e3604d3d5506",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-133",
@@ -10362,6 +10371,74 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/42d7161f126181bc9eb0c26d3c1e9e73",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-306",
+      "title": "Onboarding \u2014 \u300c\u534a\u900f\u660e\u4e5f\u6e05\u300d Reduce Transparency birth\u2192wow (solid parchment \u00b7 readable activation)",
+      "description": "As a first-time user who enables Reduce Transparency (or reads outdoors / with light sensitivity), I want Welcome \u2192 birth capture \u2192 review \u2192 dual-core wow to sit on solid, opaque \u6c34\u58a8 surfaces instead of blur/glass, so I can finish to first wow and \u4eca\u65e5\u6307\u5f15 without squinting through wash.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityReduceTransparency) (and status-change); when true, Welcome \u2192 birth \u2192 review \u2192 wow materials use solid fills (no .ultraThinMaterial / custom blur behind form fields, progress chips, or wow climax)",
+        "Opaque parchment / \u58a8\u9ed1 tokens keep body + identity crumb contrast readable (pair with Increase Contrast tokens from NS-292 when both on)",
+        "Decorative ink-wash / shimmer under \u300c\u6392\u76e4\u4e2d\u300d / wow are disabled or replaced with flat calm fields under RT \u2014 never leave text on animated translucent wash",
+        "Primary CTAs (\u7e7c\u7e8c / \u78ba\u8a8d\u9019\u4efd\u51fa\u751f\u7d00\u9304 / \u9019\u5c31\u662f\u6211 / \u770b\u4eca\u65e5\u6307\u5f15) remain tappable; no glass-only hit targets",
+        "Snapshot / UI tests: Reduce Transparency on/off (+ optional Increase Contrast combo) on birth date step + review + wow \u2014 still completable to Daily",
+        "Analytics: onboarding_reduce_transparency_active boolean only (no birth / sentence PII)",
+        "Ban: RT-gated paywall; \u201cturn off Reduce Transparency to see your fate\u201d; fear-colored opaque walls on wow"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-150",
+        "NS-164",
+        "NS-178",
+        "NS-250",
+        "NS-292"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42e7161f126181df9c00f99f928bd411",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-307",
+      "title": "Onboarding \u2014 \u300c\u7c97\u9ad4\u4e5f\u586b\u300d Bold Text / legibilityWeight birth\u2192wow (\u601d\u6e90\u5b8b\u9ad4 thickens \u00b7 activation)",
+      "description": "As a first-time user who enables Bold Text (or needs heavier strokes for form reading), I want Welcome copy, birth-field labels, progress steps, and the dual-core wow climax (\u65e5\u4e3b\u00b7\u547d\u5bae) to thicken when system Bold Text is on \u2014 including custom \u601d\u6e90\u5b8b\u9ad4 \u2014 so I can complete activation without hairline type.",
+      "acceptance": [
+        "Observe @Environment(\\.legibilityWeight) / Bold Text; when .bold, Welcome\u2192wow headlines + \u65e5\u4e3b\u00b7\u547d\u5bae crumb use heavier weight (custom font: explicit bold/semibold face or weight bump \u2014 not ignored)",
+        "System/PingFang body labels on birth fields also follow Bold Text (prefer text styles that inherit)",
+        "No clip / truncate of wow identity line solely because weight increased; wrap within NS-278 size contract",
+        "Decorative \u7bc6\u66f8 accents never replace readable wow / CTA labels; if used, they thicken or hide under Bold Text rather than staying hairline over the lead line",
+        "Snapshot / UI tests: Bold Text on/off at default + one AX Dynamic Type size on birth step + wow; path still completable",
+        "Analytics: onboarding_bold_text_active boolean only",
+        "Ban: \u201cenable Bold Text to unlock destiny\u201d; bold fear headlines on wow; weight-only paywall chrome"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-136",
+        "NS-250",
+        "NS-278",
+        "NS-292",
+        "NS-306"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42e7161f126181c9a748fb60ecd1bd97",
       "status": "not_started"
     }
   ]

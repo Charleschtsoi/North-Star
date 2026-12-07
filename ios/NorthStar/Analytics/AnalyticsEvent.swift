@@ -336,6 +336,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyStoriesShareRender = "daily_stories_share_render"
     /// User opted into optional weather band on Stories card (NS-131; expect rare).
     case dailyStoriesShareMeterOptIn = "daily_stories_share_meter_opt_in"
+    /// Invitee land opened from deep link / QR / paste (NS-132).
+    case hepanInviteeLandOpen = "hepan_invitee_land_open"
+    /// Invitee personal identity wow shown (NS-132).
+    case hepanInviteeWowShown = "hepan_invitee_wow_shown"
+    /// Invitee accepted after informed 「接受後會怎樣」 (NS-132).
+    case hepanInviteeAccept = "hepan_invitee_accept"
+    /// Invitee deferred / closed without guilt (NS-132).
+    case hepanInviteeDefer = "hepan_invitee_defer"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -521,6 +529,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyFocusLensChanged: return "切換今天我關心"
         case .dailyStoriesShareRender: return "產生限時動態分享卡"
         case .dailyStoriesShareMeterOptIn: return "附上今日氣象分享"
+        case .hepanInviteeLandOpen: return "開啟合盤邀請落地"
+        case .hepanInviteeWowShown: return "顯示邀請身份 wow"
+        case .hepanInviteeAccept: return "接受合盤邀請落地"
+        case .hepanInviteeDefer: return "稍後合盤邀請落地"
         }
     }
 }
