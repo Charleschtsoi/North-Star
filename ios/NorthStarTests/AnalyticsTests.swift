@@ -274,6 +274,16 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("hepan_today_view"))
         XCTAssertTrue(all.contains("hepan_today_complete"))
         XCTAssertTrue(all.contains("hepan_today_list_highlight_dismiss"))
+        // NS-133 — 合盤 「何以如此」 dual provenance outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyDualShown))
+        XCTAssertEqual(AnalyticsEvent.hepanWhyOpen.rawValue, "hepan_why_open")
+        XCTAssertEqual(AnalyticsEvent.hepanWhyComplete.rawValue, "hepan_why_complete")
+        XCTAssertEqual(AnalyticsEvent.hepanWhyDualShown.rawValue, "hepan_why_dual_shown")
+        XCTAssertTrue(all.contains("hepan_why_open"))
+        XCTAssertTrue(all.contains("hepan_why_complete"))
+        XCTAssertTrue(all.contains("hepan_why_dual_shown"))
         // NS-119 — mutual visibility scope outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityDefaultView))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityOptInPending))
@@ -650,6 +660,23 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueSet))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueCleared))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueHomeTap))
+    }
+
+    func testHepanWhyAnalyticsHelpers() {
+        AnalyticsService.shared.trackHepanWhyOpen(friendId: "u1", lens: "友情", dualShown: true)
+        AnalyticsService.shared.trackHepanWhyDualShown(friendId: "u1", lens: "友情")
+        AnalyticsService.shared.trackHepanWhyComplete(friendId: "u1", lens: "友情")
+        XCTAssertEqual(memory.count(of: .hepanWhyOpen), 1)
+        XCTAssertEqual(memory.count(of: .hepanWhyDualShown), 1)
+        XCTAssertEqual(memory.count(of: .hepanWhyComplete), 1)
+        XCTAssertEqual(memory.events.first?.properties["dual_shown"], "1")
+        XCTAssertEqual(memory.events.first?.properties["surface"], "hepan")
+        XCTAssertEqual(AnalyticsEvent.hepanWhyOpen.rawValue, "hepan_why_open")
+        XCTAssertEqual(AnalyticsEvent.hepanWhyComplete.rawValue, "hepan_why_complete")
+        XCTAssertEqual(AnalyticsEvent.hepanWhyDualShown.rawValue, "hepan_why_dual_shown")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyComplete))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyDualShown))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {

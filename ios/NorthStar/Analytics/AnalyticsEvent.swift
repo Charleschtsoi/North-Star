@@ -344,6 +344,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanInviteeAccept = "hepan_invitee_accept"
     /// Invitee deferred / closed without guilt (NS-132).
     case hepanInviteeDefer = "hepan_invitee_defer"
+    /// 合盤 「何以如此」 sheet opened (NS-133).
+    case hepanWhyOpen = "hepan_why_open"
+    /// 合盤 「何以如此」 sheet dismissed / finished (NS-133).
+    case hepanWhyComplete = "hepan_why_complete"
+    /// 合盤 「何以如此」 showed both 八字 + 紫微 bullets (NS-133).
+    case hepanWhyDualShown = "hepan_why_dual_shown"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -533,6 +539,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanInviteeWowShown: return "顯示邀請身份 wow"
         case .hepanInviteeAccept: return "接受合盤邀請落地"
         case .hepanInviteeDefer: return "稍後合盤邀請落地"
+        case .hepanWhyOpen: return "開啟合盤何以如此"
+        case .hepanWhyComplete: return "完成合盤何以如此"
+        case .hepanWhyDualShown: return "顯示合盤雙盤依據"
         }
     }
 }

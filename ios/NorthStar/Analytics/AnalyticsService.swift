@@ -666,6 +666,34 @@ final class AnalyticsService {
         track(.hepanInviteeAccept, ["surface": "hepan"])
     }
 
+    /// NS-133 — 「何以如此」 sheet opened on 合盤 detail.
+    func trackHepanWhyOpen(friendId: String, lens: String, dualShown: Bool) {
+        track(.hepanWhyOpen, [
+            "friend_id": friendId,
+            "lens": lens,
+            "dual_shown": dualShown ? "1" : "0",
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-133 — 「何以如此」 sheet dismissed (finite close).
+    func trackHepanWhyComplete(friendId: String, lens: String) {
+        track(.hepanWhyComplete, [
+            "friend_id": friendId,
+            "lens": lens,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-133 — both 八字 + 紫微 bullets painted in the why sheet.
+    func trackHepanWhyDualShown(friendId: String, lens: String) {
+        track(.hepanWhyDualShown, [
+            "friend_id": friendId,
+            "lens": lens,
+            "surface": "hepan",
+        ])
+    }
+
     /// NS-132 — Not now / Close without deleting invitee chart.
     func trackHepanInviteeDefer() {
         track(.hepanInviteeDefer, ["surface": "hepan"])
