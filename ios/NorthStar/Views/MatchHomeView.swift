@@ -56,6 +56,8 @@ struct MatchHomeView: View {
     @State private var todayExpanded = false
     /// NS-118 — at most one list 「今日可看」 highlight (dismissible).
     @State private var listTodayHighlight: HepanTodayGlance.ListHighlight?
+    /// NS-133 — 「何以如此」 dual provenance for weather / today glance.
+    @State private var whyProvenance: HepanWhyProvenance.Content?
     /// NS-104 — consume soft-invite → auto-mint composer once per pending flag.
     @State private var didConsumeSoftInviteComposer = false
     /// NS-132 — invitee land cover (deep link / paste).
@@ -592,7 +594,7 @@ struct MatchHomeView: View {
 
             // NS-105 — dual weather rhythm (八字 / 紫微) as primary; numerics behind 「細節」.
             // Never SoftPaywall-tease “bad news”; free 1-friend still sees full dual rows.
-            // Composition: NS-105 weather → NS-118 「今日相處」 → NS-67 prompts.
+            // Composition: NS-105 weather → NS-133 「何以如此」 → NS-118 「今日相處」 → NS-67 prompts.
             if compareResult != nil, let rhythmPresentation {
                 HepanRhythmScoreView(
                     presentation: rhythmPresentation,
@@ -613,6 +615,39 @@ struct MatchHomeView: View {
                     }
                 )
                 .accessibilityIdentifier("hepan.lens.detail")
+
+                // NS-133 — calm 「何以如此」 near weather / today glance (finite sheet).
+                if let whyProvenance {
+                    HepanWhyProvenanceView(
+                        content: whyProvenance,
+                        language: preferences.language,
+                        reduceMotion: accessibilityReduceMotion,
+                        onOpenSelfChart: {
+                            // Self chart only (NS-69) — never friend full grid unless NS-119 mutual.
+                            navigation.selectedTab = .charts
+                        },
+                        onOpen: { dualShown in
+                            AnalyticsService.shared.trackHepanWhyOpen(
+                                friendId: whyProvenance.friendId,
+                                lens: selectedLens.analyticsValue,
+                                dualShown: dualShown
+                            )
+                        },
+                        onComplete: {
+                            AnalyticsService.shared.trackHepanWhyComplete(
+                                friendId: whyProvenance.friendId,
+                                lens: selectedLens.analyticsValue
+                            )
+                        },
+                        onDualShown: {
+                            AnalyticsService.shared.trackHepanWhyDualShown(
+                                friendId: whyProvenance.friendId,
+                                lens: selectedLens.analyticsValue
+                            )
+                        }
+                    )
+                    .accessibilityIdentifier("hepan.why.control")
+                }
 
                 // NS-118 — day-bound 「今日相處」 (finite; free full glance).
                 if let todayGlance {
@@ -1052,6 +1087,7 @@ struct MatchHomeView: View {
             rhythmPresentation = nil
             conversationBundle = nil
             todayGlance = nil
+            whyProvenance = nil
             return
         }
         lensPresentation = HepanLensPresentation.make(
@@ -1072,6 +1108,14 @@ struct MatchHomeView: View {
             friendId: friend.userId,
             friendUsername: friend.username,
             lens: lens
+        )
+        // NS-133 — dual 「何以如此」 from summary dynamics (never friend birth dump).
+        whyProvenance = HepanWhyProvenance.resolve(
+            compare: compareResult,
+            friendId: friend.userId,
+            friendUsername: friend.username,
+            lens: lens,
+            allowsSelfChartHop: true
         )
         let dayKey = todayGlance?.dayKey ?? HepanTodayGlance.dayKey()
         todayComplete = HepanTodayGlance.isRead(friendId: friend.userId, dayKey: dayKey)

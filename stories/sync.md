@@ -1,3 +1,16 @@
+## 2026-12-08T16:05:00Z — Daily sync (NS-133 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-133](https://app.notion.com/p/3d67161f126181bdb7b1e7bd0f63518e) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-133 page last edited:** 2026-09-09T16:17:03.762Z
+- **NS-133 AC vs backlog:** match Notion story page — 合盤 「何以如此」 dual provenance near weather / today glance; ≥1 八字 + ≥1 紫微 (or soft-diverge); agency/weather copy; finite sheet; NS-119 summary scope; free MVP; analytics `hepan_why_open` / `hepan_why_complete` / `hepan_why_dual_shown`; self-only 「在命盤看看」
+- **Dependencies:** NS-36 ✅, NS-105 ✅, NS-118 ✅, NS-91 ✅, NS-119 ✅, NS-102 ✅, NS-40 ✅
+- **New stories in Notion not in backlog:** **NS-308**, **NS-309** appended (Stories DB count 310 / max Story ID 310 → Name NS-309)
+- **Current story:** NS-133
+- **Notion status:** NS-133 → In progress
+- **Inferred files:** HepanWhyProvenance; HepanWhyProvenanceView; MatchHomeView wire; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-06T16:10:00Z — Daily sync (NS-131 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-131](https://app.notion.com/p/3d57161f126181e6a3bfd033ac0294c9) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

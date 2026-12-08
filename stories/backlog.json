@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-07T16:04:11Z",
+  "synced_at": "2026-12-08T16:05:08Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -4915,7 +4915,18 @@
         "NS-102",
         "NS-40"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanWhyProvenance.swift",
+        "ios/NorthStar/Views/HepanWhyProvenanceView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanWhyProvenanceTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_hepan_why_provenance_ns133.py",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -4926,7 +4937,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d67161f126181bdb7b1e7bd0f63518e",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-134",
@@ -10439,6 +10450,68 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/42e7161f126181c9a748fb60ecd1bd97",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-308",
+      "title": "Morning \u2014 \u300c\u5916\u6846\u4e5f\u6309\u300d Button Shapes / Show Borders Stage-A CTAs (\u4eca\u65e5\u5df2\u8b80 \u00b7 Home one-tap)",
+      "description": "As someone who enables Button Shapes / Show Borders (or struggles to see which Stage-A chrome is tappable half-awake), I want \u300c\u4eca\u65e5\u5df2\u8b80\u300d, Home \u300c\u4eca\u65e5\u4e00\u53e5\u300d one-tap, and any Stage-A continue control to show clear visible edges \u2014 so finishing the morning ritual never depends on guessing where the button is.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityShowButtonShapes) (and accessibilityShowBorders where available / status-change); when true, Stage-A \u300c\u4eca\u65e5\u5df2\u8b80\u300d, Chart Home Morning one-tap CTA, and Stage-A continue/expand (if shipped) draw a visible border or equivalent edge (\u58a8\u9ed1 / gold stroke on parchment \u2014 never color-only meaning)",
+        "Prefer minWidth / minHeight (+ @ScaledMetric where fixed padding exists) so border + Dynamic Type / Bold Text do not truncate the label (coordinate with NS-215 / NS-295)",
+        "Custom ButtonStyles used on these CTAs must manually honor the preference (do not rely on system overlay after replacing DefaultButtonStyle)",
+        "Decorative ink / non-interactive chrome must not grow fake \u201cbutton\u201d borders; only true controls",
+        "Snapshot / UI tests: Button Shapes on/off (+ optional Bold Text / Larger Text combo); Stage-A sentence remains primary; CTAs remain \u226544pt hit targets",
+        "Analytics: morning_button_shapes_active boolean only (no sentence / PII)",
+        "Ban: border-gated fate unlock; \u201cturn off Button Shapes to see your destiny\u201d; fear \u7843\u7d05 outline walls; casino neon borders"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-78",
+        "NS-99",
+        "NS-215",
+        "NS-295",
+        "NS-280"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42f7161f126181d9b956deaca38276a7",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-309",
+      "title": "Morning \u2014 \u300c\u53cd\u8f49\u4e5f\u8b77\u58a8\u300d Smart Invert Stage-A (ink media ignore \u00b7 text stays readable)",
+      "description": "As someone who enables Smart Invert (or Classic Invert) for light sensitivity, I want Morning Stage-A decorative \u6c34\u58a8 media to keep intended ink tones via accessibilityIgnoresInvertColors, while sentence/CTA chrome still respects invert for readable contrast \u2014 so the first open stays calm, not a neon nightmare.",
+      "acceptance": [
+        "Apply .accessibilityIgnoresInvertColors(true) only to decorative media on Stage-A / Home hero (ink-wash images, illustration layers, non-text brand flourishes) \u2014 never blanket the entire Stage-A root (text must still invert for light-sensitivity users)",
+        "\u300c\u4eca\u65e5\u4e00\u53e5\u300d, \u65e5\u4e3b\u00b7\u547d\u5bae crumb, \u300c\u4eca\u65e5\u5df2\u8b80\u300d / Home CTA labels remain readable under Smart Invert + Classic Invert QA (pair with NS-280 Increase Contrast tokens when both on)",
+        "Do not mark live text or primary buttons as ignore-invert solely to preserve branding aesthetics",
+        "Snapshot / device QA: Smart Invert on/off; Classic Invert smoke; Dark Mode default + Smart Invert (system often leaves dark UI alone \u2014 still verify)",
+        "Analytics: morning_smart_invert_active boolean only (no sentence / PII)",
+        "Ban: invert-gated paywall; \u201cdisable Invert to unlock fate\u201d; weaponizing inverted \u7843\u7d05 as fear FOMO; Classic Invert used as scare aesthetic"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-196",
+        "NS-280",
+        "NS-294",
+        "NS-308"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/42f7161f126181a1af41f4d631a45d51",
       "status": "not_started"
     }
   ]
