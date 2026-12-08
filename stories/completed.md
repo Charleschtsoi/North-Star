@@ -756,3 +756,11 @@
 - Branch: feat/NS-132 → merged to main
 - Files: ios/NorthStar/Models/HepanInviteeLand.swift, ios/NorthStar/Views/HepanInviteeLandView.swift, ios/NorthStar/Navigation/AppNavigationStore.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Analytics/AnalyticsEvent.swift, ios/NorthStar/Analytics/AnalyticsService.swift, ios/NorthStarTests/HepanInviteeLandTests.swift, backend/tests/test_hepan_invitee_land_ns132.py, stories/*
 - Notes: Deep link/QR/paste opens invitee land (友情 intent + inviter); chart wow (日主·命宮); 「接受後會怎樣」 summary/full/revoke; NS-90 accept; no Contacts/Notification mid-flow; free first friendship no SoftPaywall; analytics hepan_invitee_*. Synced NS-306–307. Linux smoke **7** NS-132 (+ related hepan → **39**) green. PR #134. Next → NS-133.
+
+## NS-133: 合盤 — 「何以如此」 dual provenance for 相處節奏 (八字×紫微 why)
+- Completed: 2026-12-08T16:07:30Z
+- Branch: feat/NS-133 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/135
+- Files: HepanWhyProvenance.swift; HepanWhyProvenanceView.swift; MatchHomeView.swift; AnalyticsEvent/Service; HepanWhyProvenanceTests.swift; AnalyticsTests.swift; test_hepan_why_provenance_ns133.py; stories sync/backlog
+- Notes: Finite 「何以如此」 sheet near weather/today glance; dual 八字+紫微 bullets or soft-diverge; agency tip under lens; free MVP; NS-119 summary scope; self-only chart hop; analytics hepan_why_*. Linux smoke **7** NS-133 (+ related hepan/provenance → **27**) green. Synced NS-308–309. Next → NS-134.
+
