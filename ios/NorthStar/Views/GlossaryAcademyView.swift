@@ -146,26 +146,60 @@ struct GlossaryEntryView: View {
     @State private var loading = true
     @State private var activeKey: String = ""
     @State private var dualPartnerKey: String?
+    @ObservedObject private var depthPreference = ProgressiveExplain.DepthPreference.shared
 
     var body: some View {
         ZStack {
             InkWashBackground(accent: .northStarGold)
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text(entry?.titleZh ?? titleHint)
-                        .font(NorthStarType.display(28))
-                        .foregroundStyle(Color.northStarParchment)
                     if loading && entry == nil {
+                        Text(entry?.titleZh ?? titleHint)
+                            .font(NorthStarType.display(28))
+                            .foregroundStyle(Color.northStarParchment)
                         Text("載入詞條…")
                             .font(NorthStarType.body(14))
                             .foregroundStyle(Color.northStarParchment.opacity(0.55))
-                    } else if let body = entry?.bodyMd {
-                        Text(Self.plainBody(from: body))
-                            .font(NorthStarType.body(16))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
-                            .lineSpacing(6)
-                            .fixedSize(horizontal: false, vertical: true)
+                    } else if let entry {
+                        // NS-134 — 白話 first; 「想學再說」 expands 術語 in place.
+                        ProgressiveExplainCard(
+                            content: ProgressiveExplain.fromGlossary(
+                                key: entry.key,
+                                titleZh: entry.titleZh,
+                                bodyPlain: Self.plainBody(from: entry.bodyMd),
+                                systemHint: entry.system,
+                                placementZh: glossaryPlacementHint(for: entry.key),
+                                exploreModuleId: ChartExploreCatalog.term(forKey: entry.key)?.exploreModuleId
+                            ),
+                            language: preferences.language == .en ? .en : .zhHant,
+                            depthPreference: depthPreference,
+                            onExpand: { system in
+                                AnalyticsService.shared.trackExplainExpand(
+                                    surface: "glossary",
+                                    glossaryKey: entry.key,
+                                    system: system?.rawValue
+                                )
+                            },
+                            onOpenGlossary: nil,
+                            onOpenExplorePath: { _ in
+                                // Already on Explore — telemetry only (NS-68 path stays on home).
+                                AnalyticsService.shared.trackExplainReturnExplore24h(
+                                    surface: "glossary",
+                                    glossaryKey: entry.key
+                                )
+                            },
+                            onDisappearCard: { seconds in
+                                AnalyticsService.shared.trackExplainTimeOnCard(
+                                    surface: "glossary",
+                                    seconds: seconds
+                                )
+                            }
+                        )
+                        .accessibilityIdentifier("explore.glossary.progressive")
                     } else {
+                        Text(titleHint)
+                            .font(NorthStarType.display(28))
+                            .foregroundStyle(Color.northStarParchment)
                         // Calm stub — never error spam (NS-69).
                         Text(ChartExploreHandoffL10n.missingStub(language: preferences.language))
                             .font(NorthStarType.body(15))
@@ -223,6 +257,17 @@ struct GlossaryEntryView: View {
         let partner = ChartExploreCatalog.term(forKey: entryKey)?.dualGlossaryKey ?? ""
         if partner.hasPrefix("bazi.") { return ChartExploreCatalog.dualBaziZh }
         return ChartExploreCatalog.dualZiweiZh
+    }
+
+    /// Optional 「在你的盤」 crumb from the chart→Explore return bookmark (NS-69/NS-134).
+    private func glossaryPlacementHint(for key: String) -> String? {
+        guard let ctx = handoff.pendingChartReturn else { return nil }
+        let related = ctx.glossaryKey == key
+            || key.hasPrefix(ctx.glossaryKey)
+            || ctx.glossaryKey.hasPrefix(key)
+        guard related else { return nil }
+        let id = ctx.highlight.id.trimmingCharacters(in: .whitespacesAndNewlines)
+        return id.isEmpty ? nil : id
     }
 
     private func loadEntry(key: String) async {

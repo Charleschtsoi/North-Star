@@ -350,6 +350,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanWhyComplete = "hepan_why_complete"
     /// 合盤 「何以如此」 showed both 八字 + 紫微 bullets (NS-133).
     case hepanWhyDualShown = "hepan_why_dual_shown"
+    /// Progressive explain 「想學再說」 expand (NS-134).
+    case explainExpand = "explain_expand"
+    /// Progressive explain time-on-card seconds (NS-134).
+    case explainTimeOnCard = "explain_time_on_card"
+    /// Return to Explore within 24h after expand (NS-134).
+    case explainReturnExplore24h = "explain_return_explore_24h"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -542,6 +548,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanWhyOpen: return "開啟合盤何以如此"
         case .hepanWhyComplete: return "完成合盤何以如此"
         case .hepanWhyDualShown: return "顯示合盤雙盤依據"
+        case .explainExpand: return "展開白話術語說明"
+        case .explainTimeOnCard: return "白話說明停留時長"
+        case .explainReturnExplore24h: return "二十四小時內回到探索"
         }
     }
 }
