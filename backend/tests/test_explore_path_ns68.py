@@ -59,7 +59,8 @@ def test_my_chart_grounding_not_generic_paste():
     assert "groundingZh" in model
     assert "你的命宮" in model or "命宮主星" in model
     assert "日主" in model
-    assert "ExploreChartFacts.from(identity:" in model or "from(identity:" in model
+    # Factory may be multiline: `from(\n        identity:`
+    assert "static func from(" in model and "identity: DualIdentitySummary" in model
 
 
 # --- AC: ≤3 min session; 學完了 end; no autoplay next ---

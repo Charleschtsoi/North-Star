@@ -66,7 +66,8 @@ def test_morning_off_keeps_evening_independent():
 
 def test_scheduler_still_honors_quiet_pause_cooldown_already_done():
     scheduler = _read("ios/NorthStar/Services/DailyReminderScheduler.swift")
-    assert "inQuietHours" in scheduler
+    # NS-128 — quiet hours via UserLocalTime.shouldDeferFire (IANA), not inline inQuietHours.
+    assert "shouldDeferFire" in scheduler or "UserLocalTime" in scheduler
     assert "GuidancePauseSettings.isPaused" in scheduler
     assert "shouldSkipMorningSend" in scheduler  # NS-114 cooldown
     assert "isRitualDone" in scheduler  # NS-100
