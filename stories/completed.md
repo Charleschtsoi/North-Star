@@ -764,3 +764,9 @@
 - Files: HepanWhyProvenance.swift; HepanWhyProvenanceView.swift; MatchHomeView.swift; AnalyticsEvent/Service; HepanWhyProvenanceTests.swift; AnalyticsTests.swift; test_hepan_why_provenance_ns133.py; stories sync/backlog
 - Notes: Finite 「何以如此」 sheet near weather/today glance; dual 八字+紫微 bullets or soft-diverge; agency tip under lens; free MVP; NS-119 summary scope; self-only chart hop; analytics hepan_why_*. Linux smoke **7** NS-133 (+ related hepan/provenance → **27**) green. Synced NS-308–309. Next → NS-134.
 
+## NS-134: Explore — 「白話先 · 想學再說」 progressive jargon disclosure
+- Completed: 2026-12-09
+- Branch: feat/NS-134 → merged to main
+- Files: ios/NorthStar/Models/ProgressiveExplain.swift, Views/ProgressiveExplainCard.swift, DailyTermExplainSheet.swift, GlossaryAcademyView.swift, InterpretationCardLoader.swift; AnalyticsEvent/Service; ProgressiveExplainTests.swift; backend/tests/test_progressive_explain_ns134.py; stories sync/backlog
+- Notes: Shared ExplainCard — 白話 ≤80 words first; in-place 「想學再說」 術語 + mechanic; 「在你的盤」 or glossary/NS-68 fallback; session DepthPreference (cold open = 白話); dual-system separate 八字/紫微 expands; analytics explain_expand|time_on_card|return_explore_24h. Synced NS-310/311. Linux smoke **8** NS-134 (+ related → **71**) green. Next → NS-135.
+
