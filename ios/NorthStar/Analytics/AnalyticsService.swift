@@ -694,6 +694,35 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-134 — 「想學再說」 expand (no XP / streaks).
+    func trackExplainExpand(surface: String, glossaryKey: String, system: String?) {
+        var props: [String: String] = [
+            "surface": surface,
+            "glossary_key": glossaryKey,
+        ]
+        if let system, !system.isEmpty {
+            props["system"] = system
+        }
+        track(.explainExpand, props)
+    }
+
+    /// NS-134 — time spent on an explain card (seconds).
+    func trackExplainTimeOnCard(surface: String, seconds: Int) {
+        track(.explainTimeOnCard, [
+            "surface": surface,
+            "seconds": String(max(0, seconds)),
+        ])
+    }
+
+    /// NS-134 — handoff / return toward Explore after deepen (24h window analytics).
+    func trackExplainReturnExplore24h(surface: String, glossaryKey: String) {
+        track(.explainReturnExplore24h, [
+            "surface": surface,
+            "glossary_key": glossaryKey,
+            "window": "24h",
+        ])
+    }
+
     /// NS-132 — Not now / Close without deleting invitee chart.
     func trackHepanInviteeDefer() {
         track(.hepanInviteeDefer, ["surface": "hepan"])

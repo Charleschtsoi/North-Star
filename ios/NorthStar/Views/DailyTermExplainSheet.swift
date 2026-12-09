@@ -1,13 +1,20 @@
 import SwiftUI
 
-/// Finite 「這是什麼」 explain sheet opened from a Daily term chip (NS-95).
+/// Finite 「這是什麼」 explain sheet opened from a Daily term chip (NS-95 + NS-134).
 ///
+/// Defaults to 白話 via ``ProgressiveExplainCard``; 「想學再說」 expands in place.
 /// Always dismissible. No auto-chain to the next term. No paywall on first open.
 struct DailyTermExplainSheet: View {
     let explain: DailyTermExplain
     let language: AppPreferencesStore.Language
     let onDismiss: () -> Void
     let onLearnMore: (() -> Void)?
+
+    @ObservedObject private var depthPreference = ProgressiveExplain.DepthPreference.shared
+
+    private var progressive: ProgressiveExplain.Content {
+        ProgressiveExplain.fromDailyTerm(explain)
+    }
 
     var body: some View {
         NavigationStack {
@@ -21,18 +28,31 @@ struct DailyTermExplainSheet: View {
                             .tracking(2)
                             .accessibilityIdentifier("dailyTerm.sheet.prefix")
 
-                        Text(explain.title)
-                            .font(NorthStarType.display(28))
-                            .foregroundStyle(Color.northStarParchment)
-                            .accessibilityIdentifier("dailyTerm.sheet.title")
+                        ProgressiveExplainCard(
+                            content: progressive,
+                            language: language,
+                            depthPreference: depthPreference,
+                            onExpand: { system in
+                                AnalyticsService.shared.trackExplainExpand(
+                                    surface: "daily_term",
+                                    glossaryKey: explain.glossaryKey,
+                                    system: system?.rawValue
+                                )
+                            },
+                            onOpenGlossary: { _ in onLearnMore?() },
+                            onOpenExplorePath: { _ in onLearnMore?() },
+                            onDisappearCard: { seconds in
+                                AnalyticsService.shared.trackExplainTimeOnCard(
+                                    surface: "daily_term",
+                                    seconds: seconds
+                                )
+                            },
+                            titleAccessibilityId: "dailyTerm.sheet.title",
+                            plainAccessibilityId: "dailyTerm.sheet.explain"
+                        )
+                        .accessibilityIdentifier("dailyTerm.sheet.progressive")
 
-                        Text(explain.explain(language: language))
-                            .font(NorthStarType.body(17))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.9))
-                            .lineSpacing(6)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("dailyTerm.sheet.explain")
-
+                        // NS-95 always-visible 「在你盤上」 crumb; NS-134 術語 expand adds mechanic.
                         if let grounding = explain.grounding(language: language) {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(DailyTermChipL10n.string(DailyTermChipKeys.groundingLabel, language: language))
@@ -56,7 +76,13 @@ struct DailyTermExplainSheet: View {
 
                         // Secondary Explore handoff — never a paywall gate.
                         if let onLearnMore {
-                            Button(action: onLearnMore) {
+                            Button(action: {
+                                AnalyticsService.shared.trackExplainReturnExplore24h(
+                                    surface: "daily_term",
+                                    glossaryKey: explain.glossaryKey
+                                )
+                                onLearnMore()
+                            }) {
                                 Text(DailyTermChipL10n.learnMoreCTA(language: language))
                                     .font(NorthStarType.caption(13))
                                     .foregroundStyle(Color.northStarGold.opacity(0.9))

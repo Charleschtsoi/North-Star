@@ -1,3 +1,16 @@
+## 2026-12-09T16:02:00Z — Daily sync (NS-134 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-134](https://app.notion.com/p/3d77161f126181ea8762da97fa7252aa) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-134 page last edited:** 2026-09-10T16:06:43.961Z
+- **NS-134 AC vs backlog:** match Notion story page — 白話 first ≤80 words; 「想學再說」 in-place 術語 + mechanic; 「在你的盤」 or glossary/NS-68 fallback; session depth preference (cold open = 白話); dual-system plain then separate 八字/紫微 terms; telemetry `explain_expand` / `explain_time_on_card` / `explain_return_explore_24h`; ban FOMO/medical/marketplace
+- **Dependencies:** NS-47 ✅, NS-38 ✅, NS-95 ✅, NS-68 ✅
+- **New stories in Notion not in backlog:** **NS-310**, **NS-311** appended (Stories DB Name NS-310/NS-311; Story ID column offset +1)
+- **Current story:** NS-134
+- **Notion status:** NS-134 → In progress
+- **Inferred files:** ProgressiveExplain; ProgressiveExplainCard; DailyTermExplainSheet / GlossaryEntryView / InterpretationCardLoader wire; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-08T16:05:00Z — Daily sync (NS-133 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-133](https://app.notion.com/p/3d67161f126181bdb7b1e7bd0f63518e) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
