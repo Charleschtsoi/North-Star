@@ -15,7 +15,6 @@ from app.main import create_app
 from app.services.friendships import (
     ChartSharePermission,
     MemoryFriendshipRepository,
-    get_friendship_repo,
     reset_friendship_repo,
     visibility_scope_for,
 )
@@ -247,7 +246,6 @@ def test_match_home_wires_visibility_not_legacy_share_toggles():
     assert "HepanVisibilityScopeView" in match
     assert "updateFullChartOptIn" in match
     assert "peekFriendChart" in match
-    code = _code_lines(match)
     # Legacy 分享八字 / 分享紫微 toggles removed from compare section.
     assert 'Toggle("分享八字"' not in match
     assert 'Toggle("分享紫微"' not in match

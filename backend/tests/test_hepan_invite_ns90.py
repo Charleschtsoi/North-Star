@@ -14,7 +14,6 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
@@ -25,7 +24,6 @@ from app.services.friendships import (
     FREE_FRIEND_COMPARISON_LIMIT,
     INVITE_PREFIX,
     INVITE_TTL_DAYS,
-    MemoryFriendshipRepository,
     get_friendship_repo,
     reset_friendship_repo,
 )

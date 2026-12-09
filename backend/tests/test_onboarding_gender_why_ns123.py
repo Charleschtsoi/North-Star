@@ -108,7 +108,6 @@ def test_no_gender_stereotypes_in_copy():
         "錯性別毀一生",
     ):
         assert banned in model  # ban-list entry
-    code = _code_lines(model)
     # Ban-list strings appear only inside bannedFragments array, not as user-facing title/why.
     # Title/why constants must stay clean — check the assigned literals.
     assert 'titleZh = "排盤用性別"' in model

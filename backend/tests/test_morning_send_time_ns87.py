@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.push import get_push_device_repo, reset_push_device_repo
+from app.api.push import reset_push_device_repo
 from app.main import create_app
 from app.services.apns import MemoryAPNsClient, reset_apns_client, set_apns_client
 from app.services.push_cadence import (

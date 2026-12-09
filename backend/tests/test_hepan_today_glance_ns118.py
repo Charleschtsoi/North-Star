@@ -74,7 +74,6 @@ def test_ban_list_no_fomo_free_full():
     assert "免費合盤同樣顯示完整今日相處" in model
 
     match = _read("ios/NorthStar/Views/MatchHomeView.swift")
-    code = _code_lines(match)
     assert "HepanTodayGlanceView" in match
     assert "todayListHighlightSection" in match
     assert "never paint red unread" in match.lower() or "never paint red unread badges" in match

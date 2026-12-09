@@ -148,7 +148,6 @@ def test_match_home_wires_invitee_land_not_silent_accept():
     assert "showInviteeLand" in match
     # Silent one-tap paste accept removed from the section CTA.
     assert 'Button("接受合盤邀請")' not in match
-    code = _code_lines(match)
     # Accept path must not flip SoftPaywall for invitee land.
     accept_idx = match.index("func acceptInviteeLand")
     accept_block = match[accept_idx : accept_idx + 1200]

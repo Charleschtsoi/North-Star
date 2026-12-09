@@ -183,7 +183,11 @@ def test_remote_dispatch_payload_source_and_deep_link(_isolate: MemoryAPNsClient
 
 def test_sample_library_has_ns101_push_lines():
     reset_sample_library_cache()
-    lines = [l for l in load_approved_lines() if l.kind == "push" and "NS-101" in (l.source or "")]
+    lines = [
+        line
+        for line in load_approved_lines()
+        if line.kind == "push" and "NS-101" in (line.source or "")
+    ]
     assert len(lines) >= 10
     for line in load_approved_lines():
         hits = lint_approved_line(line.text)
