@@ -770,3 +770,10 @@
 - Files: ios/NorthStar/Models/ProgressiveExplain.swift, Views/ProgressiveExplainCard.swift, DailyTermExplainSheet.swift, GlossaryAcademyView.swift, InterpretationCardLoader.swift; AnalyticsEvent/Service; ProgressiveExplainTests.swift; backend/tests/test_progressive_explain_ns134.py; stories sync/backlog
 - Notes: Shared ExplainCard — 白話 ≤80 words first; in-place 「想學再說」 術語 + mechanic; 「在你的盤」 or glossary/NS-68 fallback; session DepthPreference (cold open = 白話); dual-system separate 八字/紫微 expands; analytics explain_expand|time_on_card|return_explore_24h. Synced NS-310/311. Linux smoke **8** NS-134 (+ related → **71**) green. Next → NS-135.
 
+## NS-135: Explore — 「溫故」 soft resurfacing when a learned term reappears
+- Completed: 2026-12-10
+- Branch: feat/NS-135 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/137
+- Files: WenGuResurface.swift; WenGuResurfaceView.swift; DailyHomeView; ExploreHome/Lesson; DailyTermExplainSheet; GlossaryAcademyView; InterpretationCardLoader; AnalyticsEvent/Service; WenGuResurfaceTests; AnalyticsTests; test_wengu_resurface_ns135.py; stories sync/backlog
+- Notes: LearnedTermStore from NS-68/95/134/107; ≤1 day-bound 「溫故 · 你學過」 under 今日一句; finite sheet 白話≤60 + 「再看術語」 + 「先回到今日」; mute 「先不用提醒」; analytics wengu_shown|open|return_daily. Synced NS-312/313. Linux smoke **7** NS-135 (+ related → **28**) green. Next → NS-136.
+
