@@ -174,6 +174,8 @@ struct GlossaryEntryView: View {
                             language: preferences.language == .en ? .en : .zhHant,
                             depthPreference: depthPreference,
                             onExpand: { system in
+                                // NS-135 — NS-134 glossary expand marks the term learned.
+                                LearnedTermStore.markLearned(entry.key)
                                 AnalyticsService.shared.trackExplainExpand(
                                     surface: "glossary",
                                     glossaryKey: entry.key,

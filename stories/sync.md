@@ -1,3 +1,16 @@
+## 2026-12-10T16:05:00Z — Daily sync (NS-135 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-135](https://app.notion.com/p/3d77161f1261810ea547ef80e4137a94) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-135 page last edited:** 2026-09-10T16:06:43.961Z
+- **NS-135 AC vs backlog:** match Notion story page — `learned_term_ids` from NS-68/95/134/107; ≤1 day-bound 「溫故 · 你學過」; finite sheet 白話≤60 + 「再看術語」(NS-134) + 「先回到今日」; ≤1/day + suppress opened-today; no push; recognition copy only; empty intersection → nothing; telemetry show→open→return distinct from NS-64/121
+- **Dependencies:** NS-47 ✅, NS-64 ✅, NS-95 ✅, NS-68 ✅, NS-107 ✅, NS-134 ✅
+- **New stories in Notion not in backlog:** **NS-312**, **NS-313** appended (Stories DB Name NS-312/NS-313; Story ID column offset +1)
+- **Current story:** NS-135
+- **Notion status:** NS-135 → In progress
+- **Inferred files:** WenGuResurface; WenGuResurfaceView; DailyHomeView wire; learn hooks (Explore/term/expand/locate); Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-09T16:02:00Z — Daily sync (NS-134 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-134](https://app.notion.com/p/3d77161f126181ea8762da97fa7252aa) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

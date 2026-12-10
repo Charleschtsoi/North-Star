@@ -723,6 +723,30 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-135 — 「溫故」 chip painted (no push; distinct from daily_lesson / explore_curiosity).
+    func trackWenguShown(termId: String, surface: String = "daily") {
+        track(.wenguShown, [
+            "term_id": termId,
+            "surface": surface,
+        ])
+    }
+
+    /// NS-135 — finite 溫故 sheet opened.
+    func trackWenguOpen(termId: String, surface: String = "daily") {
+        track(.wenguOpen, [
+            "term_id": termId,
+            "surface": surface,
+        ])
+    }
+
+    /// NS-135 — 「先回到今日」 from 溫故 sheet.
+    func trackWenguReturnDaily(termId: String, surface: String = "daily") {
+        track(.wenguReturnDaily, [
+            "term_id": termId,
+            "surface": surface,
+        ])
+    }
+
     /// NS-132 — Not now / Close without deleting invitee chart.
     func trackHepanInviteeDefer() {
         track(.hepanInviteeDefer, ["surface": "hepan"])
