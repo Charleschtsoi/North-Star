@@ -129,6 +129,13 @@ struct ExploreLessonView: View {
                                 },
                                 onSuccess: {
                                     markStep(.locate)
+                                    // NS-135 — locate practice marks the term learned.
+                                    LearnedTermStore.markLearned(
+                                        LearnedTermStore.termIdForLocate(
+                                            targetKey: locate.targetKey,
+                                            moduleGlossaryKey: lesson.glossaryKey
+                                        )
+                                    )
                                     AnalyticsService.shared.trackExploreLocateSuccess(
                                         moduleId: lesson.id.rawValue,
                                         targetKey: locate.targetKey

@@ -284,6 +284,18 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("hepan_why_open"))
         XCTAssertTrue(all.contains("hepan_why_complete"))
         XCTAssertTrue(all.contains("hepan_why_dual_shown"))
+        // NS-135 — 「溫故」 outside coreFunnel; distinct from NS-64 / NS-121.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguReturnDaily))
+        XCTAssertEqual(AnalyticsEvent.wenguShown.rawValue, "wengu_shown")
+        XCTAssertEqual(AnalyticsEvent.wenguOpen.rawValue, "wengu_open")
+        XCTAssertEqual(AnalyticsEvent.wenguReturnDaily.rawValue, "wengu_return_daily")
+        XCTAssertTrue(all.contains("wengu_shown"))
+        XCTAssertTrue(all.contains("wengu_open"))
+        XCTAssertTrue(all.contains("wengu_return_daily"))
+        XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "daily_lesson_open")
+        XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "explore_curiosity_shown")
         // NS-119 — mutual visibility scope outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityDefaultView))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityOptInPending))
@@ -677,6 +689,20 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyOpen))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyComplete))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanWhyDualShown))
+    }
+
+    func testWenguAnalyticsHelpers() {
+        AnalyticsService.shared.trackWenguShown(termId: "ziwei.sihua.化忌")
+        AnalyticsService.shared.trackWenguOpen(termId: "ziwei.sihua.化忌")
+        AnalyticsService.shared.trackWenguReturnDaily(termId: "ziwei.sihua.化忌")
+        XCTAssertEqual(memory.count(of: .wenguShown), 1)
+        XCTAssertEqual(memory.count(of: .wenguOpen), 1)
+        XCTAssertEqual(memory.count(of: .wenguReturnDaily), 1)
+        XCTAssertEqual(memory.events.first?.properties["term_id"], "ziwei.sihua.化忌")
+        XCTAssertEqual(memory.events.first?.properties["surface"], "daily")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguReturnDaily))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {

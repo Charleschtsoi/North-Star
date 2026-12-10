@@ -135,6 +135,8 @@ struct ExploreHomeView: View {
                         onComplete: {
                             let dayKey = ExplorePathProgressStore.dayKey()
                             ExplorePathProgressStore.markCompleted(lesson.id)
+                            // NS-135 — path complete marks module glossary term as learned.
+                            LearnedTermStore.markLearned(lesson.glossaryKey)
                             ExploreNextCuriosityStore.clearBookmarkIfCompleted(lesson.id)
                             _ = ExplorePathProgressStore.syncDailyUnlock(on: dayKey)
                             pathRows = ExplorePathProgressStore.rows(on: dayKey)

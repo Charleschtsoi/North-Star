@@ -47,6 +47,8 @@ struct InterpretationCardLoader: View {
                     language: preferences.language == .en ? .en : .zhHant,
                     depthPreference: depthPreference,
                     onExpand: { system in
+                        // NS-135 — chart 「想學再說」 marks the term learned for 溫故.
+                        LearnedTermStore.markLearned(glossaryTerm)
                         AnalyticsService.shared.trackExplainExpand(
                             surface: "chart_tap",
                             glossaryKey: glossaryTerm,

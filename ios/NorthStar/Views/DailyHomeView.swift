@@ -40,6 +40,12 @@ struct DailyHomeView: View {
     @State private var showConsecutiveBridge = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
     @State private var activeTermExplain: DailyTermExplain?
+    /// NS-135 — day-bound 「溫故 · 你學過」 candidate (at most one; never a stack).
+    @State private var wenguCandidate: WenGuResurface.Candidate?
+    /// NS-135 — finite 溫故 refresh sheet.
+    @State private var showWenguSheet = false
+    /// NS-135 — fire `wengu_shown` once per committed surface.
+    @State private var wenguShownAnalyticsFired = false
     /// NS-98 — user tapped 「展開今日」 (session); reset on fresh Daily open without section.
     @State private var dailyExpandedFromGlance = false
     /// NS-98 — deep-link / notification forced a specific Daily section (skip glance).
@@ -188,6 +194,9 @@ struct DailyHomeView: View {
                 microIntentOutcome = MorningMicroIntentStore.outcome()
                 // NS-130 — refresh day-bound focus lens (new ritual date → engine default).
                 refreshFocusLensOverride()
+                // NS-135 — reset analytics latch; chip resolves when depth section appears.
+                wenguShownAnalyticsFired = false
+                wenguCandidate = nil
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-127 — evaluate consecutive bridge *before* recording today’s open
@@ -353,6 +362,18 @@ struct DailyHomeView: View {
                         routeTermExplainToExplore(item.explain)
                     }
                 )
+            }
+            // NS-135 — finite 「溫故」 refresh (no push; return → Daily).
+            .sheet(isPresented: $showWenguSheet) {
+                if let candidate = wenguCandidate {
+                    WenGuResurfaceSheet(
+                        candidate: candidate,
+                        language: preferences.language,
+                        onReturnDaily: { handleWenguReturnDaily() },
+                        onSeeTerms: { handleWenguSeeTerms(candidate) },
+                        onMute: { handleWenguMute(candidate) }
+                    )
+                }
             }
             // NS-116 — SoftPaywall only via after-complete soft ask or Premium depth tap.
             .sheet(isPresented: $showRitualPaywall) {
@@ -961,6 +982,10 @@ struct DailyHomeView: View {
     /// Depth stack below first fold — provenance, body, chips, scores, 宜忌, ritual done banner.
     @ViewBuilder
     private func depthBelowFold(profile: LocalUserProfile, guidance: DailyGuidance) -> some View {
+        // NS-135 — at most one 「溫故 · 你學過」 under 「今日一句」 (never a stack).
+        wenguSection(guidance)
+            .padding(.top, 20)
+
         // NS-102 — 「何以如此」 dual provenance (collapsed; preserves NS-99 skim).
         provenanceSection(guidance)
             .padding(.top, 28)
@@ -1172,7 +1197,89 @@ struct DailyHomeView: View {
             glossaryKey: chip.glossaryKey,
             term: chip.display
         )
+        // NS-135 — NS-95 explain marks the term learned for future 溫故.
+        LearnedTermStore.markLearned(chip.glossaryKey)
         activeTermExplain = explain
+    }
+
+    /// NS-135 — resolve / paint at most one day-bound 溫故 chip.
+    private func refreshWenguCandidate(guidance: DailyGuidance) {
+        // Keep the in-flight sheet payload stable while presented.
+        if showWenguSheet { return }
+        let day = localCalendarDay.boundDay
+        let lesson = DailyLessonLibrary.resolve(
+            dayPillarLabel: guidance.dayPillarLabel,
+            liuriMajorStars: liuriMajorStars(dayPillarLabel: guidance.dayPillarLabel)
+        )
+        let todayIds = WenGuResurfaceResolver.todayTermIds(
+            guidance: guidance,
+            extraTermIds: [lesson.glossaryKey]
+        )
+        guard let candidate = WenGuResurfaceResolver.resolve(
+            todayTermIds: todayIds,
+            dayKey: day
+        ) else {
+            wenguCandidate = nil
+            return
+        }
+        WenGuResurfaceResolver.commitSurface(candidate, dayKey: day)
+        wenguCandidate = candidate
+        if !wenguShownAnalyticsFired,
+           WenGuResurfaceStore.shouldFireShownAnalytics(dayKey: day) {
+            WenGuResurfaceStore.markShownAnalytics(dayKey: day)
+            wenguShownAnalyticsFired = true
+            AnalyticsService.shared.trackWenguShown(termId: candidate.termId)
+        }
+    }
+
+    @ViewBuilder
+    private func wenguSection(_ guidance: DailyGuidance) -> some View {
+        Group {
+            if let candidate = wenguCandidate {
+                WenGuResurfaceChip(
+                    candidate: candidate,
+                    language: preferences.language,
+                    onTap: { openWenguSheet(candidate) }
+                )
+                .opacity(appear ? 1 : 0)
+                .accessibilityIdentifier("wengu.surface.daily")
+            }
+        }
+        .onAppear { refreshWenguCandidate(guidance: guidance) }
+        .onChange(of: guidance.headline) { _, _ in
+            refreshWenguCandidate(guidance: guidance)
+        }
+    }
+
+    private func openWenguSheet(_ candidate: WenGuResurface.Candidate) {
+        let day = localCalendarDay.boundDay
+        WenGuResurfaceStore.markOpened(dayKey: day, termId: candidate.termId)
+        AnalyticsService.shared.trackWenguOpen(termId: candidate.termId)
+        showWenguSheet = true
+    }
+
+    private func handleWenguReturnDaily() {
+        if let termId = wenguCandidate?.termId {
+            AnalyticsService.shared.trackWenguReturnDaily(termId: termId)
+        }
+        showWenguSheet = false
+        // Suppress further 溫故 chrome today after open + return.
+        wenguCandidate = nil
+    }
+
+    private func handleWenguSeeTerms(_ candidate: WenGuResurface.Candidate) {
+        LearnedTermStore.markLearned(candidate.termId)
+        AnalyticsService.shared.trackExplainExpand(
+            surface: "wengu",
+            glossaryKey: candidate.termId,
+            system: nil
+        )
+    }
+
+    private func handleWenguMute(_ candidate: WenGuResurface.Candidate) {
+        LearnedTermStore.mute(candidate.termId)
+        showWenguSheet = false
+        wenguCandidate = nil
     }
 
     private func dismissTermExplainSheet() {

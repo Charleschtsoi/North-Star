@@ -356,6 +356,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case explainTimeOnCard = "explain_time_on_card"
     /// Return to Explore within 24h after expand (NS-134).
     case explainReturnExplore24h = "explain_return_explore_24h"
+    /// 「溫故」 chip/card surfaced on Daily (NS-135; distinct from NS-64 / NS-121).
+    case wenguShown = "wengu_shown"
+    /// 「溫故」 finite sheet opened (NS-135).
+    case wenguOpen = "wengu_open"
+    /// 「溫故」 return-to-Daily CTA (NS-135).
+    case wenguReturnDaily = "wengu_return_daily"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -551,6 +557,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .explainExpand: return "展開白話術語說明"
         case .explainTimeOnCard: return "白話說明停留時長"
         case .explainReturnExplore24h: return "二十四小時內回到探索"
+        case .wenguShown: return "顯示溫故"
+        case .wenguOpen: return "開啟溫故"
+        case .wenguReturnDaily: return "溫故回到今日"
         }
     }
 }

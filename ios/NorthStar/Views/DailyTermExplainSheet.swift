@@ -33,6 +33,8 @@ struct DailyTermExplainSheet: View {
                             language: language,
                             depthPreference: depthPreference,
                             onExpand: { system in
+                                // NS-135 — NS-134 術語 expand marks the term learned.
+                                LearnedTermStore.markLearned(explain.glossaryKey)
                                 AnalyticsService.shared.trackExplainExpand(
                                     surface: "daily_term",
                                     glossaryKey: explain.glossaryKey,
