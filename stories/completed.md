@@ -777,3 +777,10 @@
 - Files: WenGuResurface.swift; WenGuResurfaceView.swift; DailyHomeView; ExploreHome/Lesson; DailyTermExplainSheet; GlossaryAcademyView; InterpretationCardLoader; AnalyticsEvent/Service; WenGuResurfaceTests; AnalyticsTests; test_wengu_resurface_ns135.py; stories sync/backlog
 - Notes: LearnedTermStore from NS-68/95/134/107; ≤1 day-bound 「溫故 · 你學過」 under 今日一句; finite sheet 白話≤60 + 「再看術語」 + 「先回到今日」; mute 「先不用提醒」; analytics wengu_shown|open|return_daily. Synced NS-312/313. Linux smoke **7** NS-135 (+ related → **28**) green. Next → NS-136.
 
+
+## NS-136: Onboarding — dual-core first-wow 「兩種視角」 beat (八字節奏 · 紫微領域)
+- Completed: 2026-12-11
+- Branch: feat/NS-136 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/138
+- Files: OnboardingDualLens.swift; OnboardingDualLensView.swift; OnboardingView.swift; AnalyticsEvent/Service; OnboardingDualLensTests.swift; AnalyticsTests; OnboardingClimaxTests; test_onboarding_dual_lens_ns136.py; test_onboarding_ns22/ns92; stories sync/backlog
+- Notes: Finite post-reveal 「兩種視角」 before NS-92; 八字=時間節奏 / 紫微=人生領域; optional peeks; primary 「看看今日指引」; analytics onboarding_dual_lens_*; totalSteps 10. Linux smoke **6** NS-136 (+ NS-22/92/24 → **31**) green. Synced NS-314–315. Next → NS-137.
