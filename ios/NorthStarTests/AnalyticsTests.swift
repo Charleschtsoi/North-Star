@@ -296,6 +296,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("wengu_return_daily"))
         XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "daily_lesson_open")
         XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "explore_curiosity_shown")
+        // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekZwds))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensContinued))
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingDualLensShown.rawValue,
+            "onboarding_dual_lens_shown"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingDualLensPeekBazi.rawValue,
+            "onboarding_dual_lens_peek_bazi"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingDualLensPeekZwds.rawValue,
+            "onboarding_dual_lens_peek_zwds"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingDualLensContinued.rawValue,
+            "onboarding_dual_lens_continued"
+        )
+        XCTAssertTrue(all.contains("onboarding_dual_lens_shown"))
+        XCTAssertTrue(all.contains("onboarding_dual_lens_peek_bazi"))
+        XCTAssertTrue(all.contains("onboarding_dual_lens_peek_zwds"))
+        XCTAssertTrue(all.contains("onboarding_dual_lens_continued"))
         // NS-119 — mutual visibility scope outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityDefaultView))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanVisibilityOptInPending))

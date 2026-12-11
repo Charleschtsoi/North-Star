@@ -831,6 +831,37 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-136 — 「兩種視角」 beat painted after reveal (before NS-92 climax).
+    func trackOnboardingDualLensShown() {
+        track(.onboardingDualLensShown, [
+            "surface": "onboarding_dual_lens",
+        ])
+    }
+
+    /// NS-136 — optional 「先看八字」 glance.
+    func trackOnboardingDualLensPeekBazi() {
+        track(.onboardingDualLensPeekBazi, [
+            "surface": "onboarding_dual_lens",
+            "peek": "bazi",
+        ])
+    }
+
+    /// NS-136 — optional 「先看紫微」 glance.
+    func trackOnboardingDualLensPeekZwds() {
+        track(.onboardingDualLensPeekZwds, [
+            "surface": "onboarding_dual_lens",
+            "peek": "zwds",
+        ])
+    }
+
+    /// NS-136 — primary continue → NS-92 Daily handoff route.
+    func trackOnboardingDualLensContinued() {
+        track(.onboardingDualLensContinued, [
+            "surface": "onboarding_dual_lens",
+            "destination": "onboarding_climax",
+        ])
+    }
+
     /// NS-93 — friends never forced; skip is first-class.
     func trackOnboardingFriendsSkipped(source: String) {
         track(.onboardingFriendsSkipped, [

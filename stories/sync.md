@@ -1,3 +1,16 @@
+## 2026-12-11T16:03:00Z — Daily sync (NS-136 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-136](https://app.notion.com/p/3d87161f1261811e8e08f8664036f1da) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-136 page last edited:** 2026-09-11T16:04:05.780Z
+- **NS-136 AC vs backlog:** match Notion story page — finite post-reveal 「兩種視角」 before NS-92; 八字=時間節奏 / 紫微=人生領域; optional 「先看八字」/「先看紫微」 peeks; primary 「看看今日指引」; skippable; no OS/Apple/friends/paywall; no 十二宮/十神 dump; analytics onboarding_dual_lens_*; Reduce Motion + VoiceOver
+- **Dependencies:** NS-24 ✅, NS-92 ✅
+- **New stories in Notion not in backlog:** **NS-314**, **NS-315** appended (Stories DB Name NS-314/NS-315; Story ID column offset +1)
+- **Current story:** NS-136
+- **Notion status:** NS-136 → In progress
+- **Inferred files:** OnboardingDualLens; OnboardingDualLensView; OnboardingView wire; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-10T16:05:00Z — Daily sync (NS-135 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-135](https://app.notion.com/p/3d77161f1261810ea547ef80e4137a94) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
