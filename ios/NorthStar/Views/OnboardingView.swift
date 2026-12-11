@@ -34,7 +34,9 @@ struct OnboardingView: View {
     @StateObject private var revealController = DualChartRevealController()
     /// Draft profile held through the dual-chart reveal before marking onboarding complete (NS-24).
     @State private var pendingProfile: LocalUserProfile?
-    /// NS-92 — climax identity payload after dual-chart reveal.
+    /// NS-136 — dual-lens beat payload after reveal (before NS-92 climax).
+    @State private var dualLensContent: OnboardingDualLensContent?
+    /// NS-92 — climax identity payload after dual-lens beat.
     @State private var climaxContent: OnboardingClimaxContent?
     /// NS-93 — optional friends teaser (secondary climax path only; never mandatory).
     @State private var showFriendsTeaser = false
@@ -45,11 +47,12 @@ struct OnboardingView: View {
     /// NS-123 — fire `onboarding_gender_shown` once per visit to the gender step.
     @State private var didTrackGenderShown = false
 
-    /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 今日指引 climax
-    /// NS-123 — birth date precedes 「排盤用性別」.
-    private let totalSteps = 9
+    /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 兩種視角 · 9 今日指引 climax
+    /// NS-123 — birth date precedes 「排盤用性別」; NS-136 inserts dual-lens before climax.
+    private let totalSteps = 10
     private let revealStep = 7
-    private let climaxStep = 8
+    private let dualLensStep = 8
+    private let climaxStep = 9
     private let genderStepIndex = OnboardingGenderWhy.onboardingStepIndex
     private let birthDateStepIndex = OnboardingGenderWhy.birthDateStepIndex
 
@@ -115,7 +118,30 @@ struct OnboardingView: View {
                         DualChartRevealView(
                             controller: revealController,
                             onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
-                            onContinue: { advanceToClimax() }
+                            onContinue: { advanceToDualLens() }
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .transition(.opacity)
+                    } else if step == dualLensStep {
+                        // NS-136 — finite 「兩種視角」 beat; peeks return here; primary → NS-92 climax.
+                        OnboardingDualLensView(
+                            content: dualLensContent ?? OnboardingDualLensBuilder.make(
+                                identitySummary: DualIdentitySummary.productSpecExample
+                            ),
+                            reveal: revealController.content,
+                            reduceMotion: reduceMotion,
+                            onPrimaryContinue: {
+                                AnalyticsService.shared.trackOnboardingDualLensContinued()
+                                advanceToClimax()
+                            },
+                            onPeek: { kind in
+                                switch kind {
+                                case .bazi:
+                                    AnalyticsService.shared.trackOnboardingDualLensPeekBazi()
+                                case .ziwei:
+                                    AnalyticsService.shared.trackOnboardingDualLensPeekZwds()
+                                }
+                            }
                         )
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .transition(.opacity)
@@ -229,7 +255,7 @@ struct OnboardingView: View {
         }
         .frame(height: 2)
         .padding(.horizontal, 24)
-        .opacity((step == revealStep || step == climaxStep) ? 0 : 1)
+        .opacity((step == revealStep || step == dualLensStep || step == climaxStep) ? 0 : 1)
     }
 
     // MARK: - Steps
@@ -785,6 +811,7 @@ struct OnboardingView: View {
         dingpanRequest = nil
         validationHint = nil
         pendingProfile = nil
+        dualLensContent = nil
         climaxContent = nil
     }
 
@@ -878,7 +905,20 @@ struct OnboardingView: View {
         revealController.fail(message)
     }
 
-    /// NS-92 — leave dual-chart reveal for the calm climax (identity + Daily CTA).
+    /// NS-136 — leave dual-chart reveal for the finite 「兩種視角」 beat (before NS-92).
+    @MainActor
+    private func advanceToDualLens() {
+        let reveal = revealController.content
+        dualLensContent = OnboardingDualLensBuilder.make(
+            identitySummary: reveal?.identitySummary
+                ?? DualIdentitySummary.productSpecExample
+        )
+        withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+            step = dualLensStep
+        }
+    }
+
+    /// NS-92 — leave dual-lens beat for the calm climax (identity + Daily CTA).
     @MainActor
     private func advanceToClimax() {
         let reveal = revealController.content

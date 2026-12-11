@@ -93,7 +93,9 @@ def test_reveal_continue_hands_off_to_climax_not_home_dump():
     assert "進入北辰" not in reveal
 
     onboarding = _read("ios/NorthStar/Views/OnboardingView.swift")
-    assert "onContinue: { advanceToClimax() }" in onboarding
+    # NS-136 — reveal → dual-lens beat → climax (NS-92); never dump to Home.
+    assert "onContinue: { advanceToDualLens() }" in onboarding
+    assert "advanceToClimax()" in onboarding
     assert "completeAfterReveal" not in onboarding
 
 

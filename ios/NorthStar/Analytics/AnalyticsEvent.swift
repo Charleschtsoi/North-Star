@@ -116,6 +116,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingToDailyTap = "onboarding_to_daily_tap"
     /// Secondary 「稍後再說」 on climax (NS-92).
     case onboardingWowSkippedSecondary = "onboarding_wow_skipped_secondary"
+    /// Post-reveal 「兩種視角」 dual-lens beat shown (NS-136).
+    case onboardingDualLensShown = "onboarding_dual_lens_shown"
+    /// Optional 「先看八字」 peek from dual-lens beat (NS-136).
+    case onboardingDualLensPeekBazi = "onboarding_dual_lens_peek_bazi"
+    /// Optional 「先看紫微」 peek from dual-lens beat (NS-136).
+    case onboardingDualLensPeekZwds = "onboarding_dual_lens_peek_zwds"
+    /// Primary 「看看今日指引」 continued from dual-lens → NS-92 (NS-136).
+    case onboardingDualLensContinued = "onboarding_dual_lens_continued"
     /// Optional friends teaser skipped / primary path never forced friends (NS-93).
     case onboardingFriendsSkipped = "onboarding_friends_skipped"
     /// User chose 「邀請好友」 on optional teaser — still no contacts auto-ask (NS-93).

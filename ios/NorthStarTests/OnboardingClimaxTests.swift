@@ -124,7 +124,9 @@ final class OnboardingClimaxTests: XCTestCase {
             .deletingLastPathComponent()
             .appendingPathComponent("NorthStar/Views/OnboardingView.swift")
         let onboarding = try String(contentsOf: onboardingPath, encoding: .utf8)
-        XCTAssertTrue(onboarding.contains("onContinue: { advanceToClimax() }"))
+        // NS-136 — reveal continues into dual-lens; dual-lens continues into climax.
+        XCTAssertTrue(onboarding.contains("onContinue: { advanceToDualLens() }"))
+        XCTAssertTrue(onboarding.contains("advanceToClimax()"))
         XCTAssertFalse(onboarding.contains("completeAfterReveal"))
     }
 
