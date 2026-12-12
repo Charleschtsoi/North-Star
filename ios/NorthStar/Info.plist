@@ -53,6 +53,8 @@
 	</dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>可選：用目前位置帶入最近城市，幫助校正真太陽時。可拒絕，不影響繼續排盤。</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

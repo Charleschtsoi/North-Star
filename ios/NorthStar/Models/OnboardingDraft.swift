@@ -23,8 +23,10 @@ struct OnboardingDraft: Equatable, Sendable, Codable {
     var birthMinute: Int
     /// ``Shichen.id`` (0…11).
     var shichenId: Int
-    /// ``BirthCity.id`` preset key.
+    /// ``BirthCity.id`` preset key (or ``unknown``).
     var cityId: String
+    /// ``BirthPlacePrecisionKind`` raw value (NS-137).
+    var placePrecision: String
     /// Last meaningful onboarding step index (2…6 capture; clamped on load).
     var lastStep: Int
     /// When the draft was last written (ISO-8601).
@@ -107,10 +109,62 @@ enum OnboardingDraftStore {
     static func draft(defaults: UserDefaults = .standard) -> OnboardingDraft? {
         guard let data = defaults.data(forKey: draftKey) else { return nil }
         guard var decoded = try? JSONDecoder().decode(OnboardingDraft.self, from: data) else {
-            return nil
+            // NS-137 — tolerate pre-placePrecision drafts via soft decode path.
+            guard var legacy = try? decodeLegacyDraft(data) else { return nil }
+            legacy.lastStep = OnboardingDraft.clampedStep(legacy.lastStep)
+            return legacy
+        }
+        if decoded.placePrecision.isEmpty {
+            decoded.placePrecision = BirthPlacePrecisionKind.unknown.rawValue
         }
         decoded.lastStep = OnboardingDraft.clampedStep(decoded.lastStep)
         return decoded
+    }
+
+    /// Soft-migrate drafts saved before ``placePrecision`` existed.
+    private static func decodeLegacyDraft(_ data: Data) -> OnboardingDraft? {
+        struct Legacy: Codable {
+            var displayName: String
+            var gender: String
+            var calendarKind: String
+            var birthDateEpoch: Double
+            var lunarYear: Int
+            var lunarMonth: Int
+            var lunarDay: Int
+            var isLeapMonth: Bool
+            var timePrecision: String
+            var birthHour: Int
+            var birthMinute: Int
+            var shichenId: Int
+            var cityId: String
+            var lastStep: Int
+            var updatedAt: String
+        }
+        guard let legacy = try? JSONDecoder().decode(Legacy.self, from: data) else { return nil }
+        let precision: String
+        if legacy.cityId == BirthCity.unknown.id || legacy.cityId.isEmpty {
+            precision = BirthPlacePrecisionKind.unknown.rawValue
+        } else {
+            precision = BirthPlacePrecisionKind.exact.rawValue
+        }
+        return OnboardingDraft(
+            displayName: legacy.displayName,
+            gender: legacy.gender,
+            calendarKind: legacy.calendarKind,
+            birthDateEpoch: legacy.birthDateEpoch,
+            lunarYear: legacy.lunarYear,
+            lunarMonth: legacy.lunarMonth,
+            lunarDay: legacy.lunarDay,
+            isLeapMonth: legacy.isLeapMonth,
+            timePrecision: legacy.timePrecision,
+            birthHour: legacy.birthHour,
+            birthMinute: legacy.birthMinute,
+            shichenId: legacy.shichenId,
+            cityId: legacy.cityId.isEmpty ? BirthCity.unknown.id : legacy.cityId,
+            placePrecision: precision,
+            lastStep: legacy.lastStep,
+            updatedAt: legacy.updatedAt
+        )
     }
 
     static func hasDraft(defaults: UserDefaults = .standard) -> Bool {
@@ -154,6 +208,7 @@ enum OnboardingDraftStore {
         birthMinute: Int,
         shichen: Shichen,
         city: BirthCity,
+        placePrecision: BirthPlacePrecisionKind,
         lastStep: Int,
         defaults: UserDefaults = .standard,
         now: Date = Date()
@@ -172,6 +227,7 @@ enum OnboardingDraftStore {
             birthMinute: birthMinute,
             shichenId: shichen.id,
             cityId: city.id,
+            placePrecision: placePrecision.rawValue,
             lastStep: OnboardingDraft.clampedStep(lastStep),
             updatedAt: ISO8601DateFormatter().string(from: now)
         )
@@ -188,9 +244,15 @@ enum OnboardingDraftStore {
         clear(defaults: defaults)
     }
 
-    /// Resolve city preset from draft (falls back to default).
+    /// Resolve city preset from draft (unknown sentinel or curated; never invent a silent city).
     static func resolveCity(id: String) -> BirthCity {
-        BirthCity.presets.first(where: { $0.id == id }) ?? .default
+        if id == BirthCity.unknown.id { return .unknown }
+        return BirthCity.presets.first(where: { $0.id == id }) ?? .unknown
+    }
+
+    /// Resolve place precision from draft (defaults to unknown for honesty).
+    static func resolvePlacePrecision(raw: String?) -> BirthPlacePrecisionKind {
+        BirthPlaceHonestyPolicy.kind(from: raw)
     }
 
     /// Resolve 時辰 from draft id.

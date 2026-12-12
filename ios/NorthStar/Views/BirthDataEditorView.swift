@@ -19,7 +19,8 @@ struct BirthDataEditorView: View {
     @State private var birthDay: Int = 1
     @State private var birthHour: Int = 12
     @State private var birthMinute: Int = 0
-    @State private var city: BirthCity = .default
+    @State private var city: BirthCity = .unknown
+    @State private var placePrecision: BirthPlacePrecisionKind = .unknown
     @State private var isSaving = false
 
     private let relationshipPresets = ["自己", "母親", "父親", "伴侶", "朋友", "家人"]
@@ -124,14 +125,46 @@ struct BirthDataEditorView: View {
                             .foregroundStyle(Color.northStarParchment)
                         }
 
-                        labeled(preferences.text(zh: "出生城市", en: "Birth city")) {
-                            Picker("", selection: $city) {
-                                ForEach(BirthCity.presets) { item in
-                                    Text(item.nameZh).tag(item)
+                        labeled(
+                            preferences.text(
+                                zh: OnboardingCityWhy.titleZh,
+                                en: OnboardingCityWhy.titleEn
+                            )
+                        ) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(
+                                    preferences.text(
+                                        zh: OnboardingCityWhy.whyZh,
+                                        en: OnboardingCityWhy.whyEn
+                                    )
+                                )
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarParchment.opacity(0.7))
+                                .fixedSize(horizontal: false, vertical: true)
+
+                                Picker("", selection: $city) {
+                                    Text(BirthCity.unknown.nameZh).tag(BirthCity.unknown)
+                                    ForEach(BirthCity.presets) { item in
+                                        Text(item.nameZh).tag(item)
+                                    }
+                                }
+                                .pickerStyle(.menu)
+                                .tint(Color.northStarGold)
+                                .onChange(of: city) { _, newValue in
+                                    placePrecision = newValue.isUnknown ? .unknown : .exact
+                                }
+
+                                if BirthPlaceHonestyPolicy.requiresHonesty(placePrecision) {
+                                    Text(
+                                        preferences.text(
+                                            zh: BirthPlaceHonestyCopy.noteZh,
+                                            en: BirthPlaceHonestyCopy.noteEn
+                                        )
+                                    )
+                                    .font(NorthStarType.caption(11))
+                                    .foregroundStyle(Color.northStarGold.opacity(0.85))
                                 }
                             }
-                            .pickerStyle(.menu)
-                            .tint(Color.northStarGold)
                         }
 
                         Button {
@@ -181,7 +214,14 @@ struct BirthDataEditorView: View {
         birthDay = profile.birthDay
         birthHour = profile.birthHour
         birthMinute = profile.birthMinute
-        city = BirthCity.presets.first(where: { $0.id == profile.cityId }) ?? .default
+        placePrecision = BirthPlaceHonestyPolicy.kind(from: profile.birthPlacePrecision)
+        if profile.cityId == BirthCity.unknown.id || placePrecision == .unknown {
+            city = .unknown
+            placePrecision = .unknown
+        } else {
+            city = BirthCity.presets.first(where: { $0.id == profile.cityId }) ?? .unknown
+            if city.isUnknown { placePrecision = .unknown }
+        }
     }
 
     @MainActor
@@ -197,7 +237,7 @@ struct BirthDataEditorView: View {
         profile.birthDay = birthDay
         profile.birthHour = birthHour
         profile.birthMinute = birthMinute
-        profile.apply(city: city)
+        profile.apply(city: city, placePrecision: placePrecision)
         try? modelContext.save()
 
         await environment.applyBirthDataChange(on: profile)

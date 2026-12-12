@@ -312,6 +312,16 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingGenderShown = "onboarding_gender_shown"
     /// Gender choice selected for 大運 (NS-123); properties `step`, `value` (female|male).
     case onboardingGenderSelected = "onboarding_gender_selected"
+    /// Birth-place city step painted (NS-137); property `step`.
+    case onboardingCityShown = "onboarding_city_shown"
+    /// Curated city selected from search or GPS nearest (NS-137); `city_id`, `precision`.
+    case onboardingCitySelected = "onboarding_city_selected"
+    /// Birth place skipped / unknown honesty path (NS-137).
+    case onboardingCitySkipped = "onboarding_city_skipped"
+    /// Optional 「用目前位置填入」 tapped (NS-137).
+    case onboardingCityGPSTapped = "onboarding_city_gps_tapped"
+    /// OS Location denied / unavailable for optional GPS fill (NS-137).
+    case onboardingCityGPSDenied = "onboarding_city_gps_denied"
     /// Optional morning cue set in Settings or soft sheet (NS-126); no raw free-text.
     case morningCueSet = "morning_cue_set"
     /// Morning cue cleared — Home line removed (NS-126).
@@ -539,6 +549,15 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingResumeRestarted: return "重新開始排盤"
         case .onboardingGenderShown: return "顯示排盤用性別"
         case .onboardingGenderSelected: return "選擇排盤用性別"
+        case .onboardingCityShown: return "顯示為何要出生地"
+        case .onboardingCitySelected: return "選擇出生城市"
+        case .onboardingCitySkipped: return "略過出生地"
+        case .onboardingCityGPSTapped: return "點擊目前位置填入"
+        case .onboardingCityGPSDenied: return "拒絕目前位置填入"
+        case .onboardingDualLensShown: return "顯示兩種視角"
+        case .onboardingDualLensPeekBazi: return "先看八字視角"
+        case .onboardingDualLensPeekZwds: return "先看紫微視角"
+        case .onboardingDualLensContinued: return "從雙視角繼續今日指引"
         case .morningCueSet: return "設定晨間接續提示"
         case .morningCueCleared: return "清除晨間接續提示"
         case .morningCueHomeTap: return "點擊晨間接續首頁"

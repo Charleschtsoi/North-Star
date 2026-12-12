@@ -398,6 +398,22 @@ final class AnalyticsTests: XCTestCase {
         )
         XCTAssertTrue(all.contains("onboarding_gender_shown"))
         XCTAssertTrue(all.contains("onboarding_gender_selected"))
+        // NS-137 — birth-place why-first outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingCityShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingCitySelected))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingCitySkipped))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingCityGPSTapped))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingCityGPSDenied))
+        XCTAssertEqual(AnalyticsEvent.onboardingCityShown.rawValue, "onboarding_city_shown")
+        XCTAssertEqual(AnalyticsEvent.onboardingCitySelected.rawValue, "onboarding_city_selected")
+        XCTAssertEqual(AnalyticsEvent.onboardingCitySkipped.rawValue, "onboarding_city_skipped")
+        XCTAssertEqual(AnalyticsEvent.onboardingCityGPSTapped.rawValue, "onboarding_city_gps_tapped")
+        XCTAssertEqual(AnalyticsEvent.onboardingCityGPSDenied.rawValue, "onboarding_city_gps_denied")
+        XCTAssertTrue(all.contains("onboarding_city_shown"))
+        XCTAssertTrue(all.contains("onboarding_city_selected"))
+        XCTAssertTrue(all.contains("onboarding_city_skipped"))
+        XCTAssertTrue(all.contains("onboarding_city_gps_tapped"))
+        XCTAssertTrue(all.contains("onboarding_city_gps_denied"))
     }
 
     func testOnboardingGenderAnalyticsHelpers() {
@@ -411,6 +427,29 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(memory.events[1].properties["step"], "3")
         // No birth PII beyond engine enum.
         XCTAssertNil(memory.events[1].properties["display_name"])
+    }
+
+    func testOnboardingCityAnalyticsHelpers() {
+        AnalyticsService.shared.trackOnboardingCityShown(step: 5)
+        AnalyticsService.shared.trackOnboardingCitySelected(
+            step: 5,
+            cityId: "tp",
+            precision: "exact"
+        )
+        AnalyticsService.shared.trackOnboardingCitySkipped(step: 5)
+        AnalyticsService.shared.trackOnboardingCityGPSTapped(step: 5)
+        AnalyticsService.shared.trackOnboardingCityGPSDenied(step: 5)
+        XCTAssertEqual(memory.count(of: .onboardingCityShown), 1)
+        XCTAssertEqual(memory.count(of: .onboardingCitySelected), 1)
+        XCTAssertEqual(memory.count(of: .onboardingCitySkipped), 1)
+        XCTAssertEqual(memory.count(of: .onboardingCityGPSTapped), 1)
+        XCTAssertEqual(memory.count(of: .onboardingCityGPSDenied), 1)
+        XCTAssertEqual(memory.events[0].properties["step"], "5")
+        XCTAssertEqual(memory.events[1].properties["city_id"], "tp")
+        XCTAssertEqual(memory.events[1].properties["precision"], "exact")
+        // Never dump raw lat/lon into analytics.
+        XCTAssertNil(memory.events[1].properties["latitude"])
+        XCTAssertNil(memory.events[1].properties["longitude"])
     }
 
     func testOnboardingWowAnalyticsHelpers() {

@@ -2118,3 +2118,15 @@
 - **Inferred files:** HepanInviteeLand; HepanInviteeLandView; AppNavigationStore deep link; MatchHomeView cover; Analytics; XCTest + Linux smoke
 
 ---
+
+## 2026-12-12T16:02:31Z — Daily sync (NS-137 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-137](https://app.notion.com/p/3d87161f1261814685b7ff21c3228027) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-137 page last edited:** 2026-09-11T16:04:05.780Z
+- **NS-137 AC vs backlog:** aligned to Notion story page (exact why-copy; CLLocation not required; optional GPS; skip honesty + placePrecision; analytics onboarding_city_*)
+- **Dependencies:** NS-22 ✅, NS-23 ✅, NS-108 ✅, NS-122 ✅, NS-123 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-316**, **NS-317** appended (Stories DB Name NS-316/317; Story ID column offset +1)
+- **Current story:** NS-137
+- **Notion status:** NS-137 → In progress
+- **Inferred files:** OnboardingCityWhy + BirthPlacePrecision; BirthCity unknown/nearest; CitySearchField; OnboardingView city step; draft/profile placePrecision; Analytics; XCTest + Linux smoke

@@ -23,11 +23,14 @@ struct OnboardingView: View {
     @State private var timePrecision: BirthTimePrecisionKind = .shichen
     @State private var birthHour = 12
     @State private var birthMinute = 0
-    @State private var city = BirthCity.default
+    /// NS-137 — start unknown; never silently invent a birth city (HK default removed).
+    @State private var city = BirthCity.unknown
+    @State private var placePrecision: BirthPlacePrecisionKind = .unknown
     @State private var cityQuery = ""
     @State private var step = 0
     @State private var enableReminders = false
     @State private var isSaving = false
+    @State private var isFillingGPS = false
     @State private var appear = false
     @State private var validationHint: String?
     @State private var dingpanRequest: ChartGenerateRequest?
@@ -46,6 +49,10 @@ struct OnboardingView: View {
     @State private var didTrackResumeShown = false
     /// NS-123 — fire `onboarding_gender_shown` once per visit to the gender step.
     @State private var didTrackGenderShown = false
+    /// NS-137 — fire `onboarding_city_shown` once per visit to the city step.
+    @State private var didTrackCityShown = false
+    /// NS-137 — fire `onboarding_city_skipped` at most once per capture.
+    @State private var didTrackCitySkipped = false
 
     /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 兩種視角 · 9 今日指引 climax
     /// NS-123 — birth date precedes 「排盤用性別」; NS-136 inserts dual-lens before climax.
@@ -55,10 +62,7 @@ struct OnboardingView: View {
     private let climaxStep = 9
     private let genderStepIndex = OnboardingGenderWhy.onboardingStepIndex
     private let birthDateStepIndex = OnboardingGenderWhy.birthDateStepIndex
-
-    private var filteredCities: [BirthCity] {
-        BirthCity.search(cityQuery)
-    }
+    private let cityStepIndex = OnboardingCityWhy.onboardingStepIndex
 
     private var canContinueFromGender: Bool {
         OnboardingBirthValidation.isGenderSelected(gender)
@@ -78,6 +82,10 @@ struct OnboardingView: View {
             exactMinute: birthMinute,
             shichen: selectedShichen
         )
+        let coords = BirthPlaceHonestyPolicy.engineCoordinates(
+            precision: placePrecision,
+            city: city
+        )
         return ChartGenerateRequest(
             calendar: calendarKind.rawValue,
             year: ymd.year,
@@ -86,9 +94,9 @@ struct OnboardingView: View {
             hour: clock.hour,
             minute: clock.minute,
             gender: gender.isEmpty ? "female" : gender,
-            latitude: city.latitude,
-            longitude: city.longitude,
-            timezoneName: city.timezoneName,
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+            timezoneName: coords.timezoneName,
             isLeap: calendarKind == .lunar && isLeapMonth,
             sihuaSchool: "zhongzhou",
             displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -503,59 +511,108 @@ struct OnboardingView: View {
 
     private var cityStep: some View {
         VStack(alignment: .leading, spacing: 14) {
-            stepTitle("在哪裡出生？", subtitle: "搜尋城市 · 用於真太陽時經緯度。")
-            TextField(
-                "",
-                text: $cityQuery,
-                prompt: Text("搜尋城市（中／英）").foregroundStyle(Color.northStarParchment.opacity(0.35))
-            )
-            .font(NorthStarType.body(17))
-            .foregroundStyle(Color.northStarParchment)
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .padding(.bottom, 6)
-            .overlay(alignment: .bottom) {
-                Rectangle().fill(Color.northStarGold.opacity(0.35)).frame(height: 1)
-            }
+            stepTitle(OnboardingCityWhy.titleZh, subtitle: OnboardingCityWhy.whyZh)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("\(OnboardingCityWhy.titleZh)。\(OnboardingCityWhy.whyZh)")
+                .accessibilityIdentifier("onboarding.city.why")
 
-            ScrollView {
-                VStack(spacing: 0) {
-                    ForEach(filteredCities) { item in
-                        Button {
-                            city = item
-                        } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(item.nameZh)
-                                        .font(NorthStarType.body(17, weight: .medium))
-                                        .foregroundStyle(Color.northStarParchment)
-                                    Text(String(format: "%@ · %.4f, %.4f", item.nameEn, item.latitude, item.longitude))
-                                        .font(NorthStarType.caption(11))
-                                        .foregroundStyle(Color.northStarGold.opacity(0.7))
-                                }
-                                Spacer()
-                                if city.id == item.id {
-                                    Circle()
-                                        .fill(Color.northStarCinnabar)
-                                        .frame(width: 8, height: 8)
-                                }
-                            }
-                            .padding(.vertical, 12)
-                        }
-                        Rectangle().fill(Color.northStarParchment.opacity(0.08)).frame(height: 1)
-                    }
-                    if filteredCities.isEmpty {
-                        Text("找不到城市，試試「台北」或 Taipei")
-                            .font(NorthStarType.caption(13))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.5))
-                            .padding(.vertical, 20)
-                    }
+            Text(OnboardingCityWhy.whyEn)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                .accessibilityHidden(true)
+
+            // Primary: searchable curated list (offline) — never requires CLLocation.
+            CitySearchField(
+                query: $cityQuery,
+                selected: $city,
+                placePrecision: placePrecision,
+                onSelect: { item in
+                    city = item
+                    placePrecision = .exact
+                    AnalyticsService.shared.trackOnboardingCitySelected(
+                        step: cityStepIndex,
+                        cityId: item.id,
+                        precision: placePrecision.rawValue
+                    )
                 }
-            }
-            .frame(maxHeight: 260)
+            )
 
-            // NS-86 / NS-93 — in-app 「明天提醒我」 interest only; never the OS auth API
-            // (system dialog owned by NS-86 soft-ask after first 每日 value).
+            // Secondary GPS — convenience only; denial never blocks (NS-137).
+            Button {
+                Task { await fillCityFromGPS() }
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 8) {
+                        if isFillingGPS {
+                            ProgressView().tint(Color.northStarGold)
+                        }
+                        Text(OnboardingCityWhy.gpsCTAZh)
+                            .font(NorthStarType.body(15, weight: .medium))
+                            .foregroundStyle(Color.northStarGold)
+                    }
+                    Text(OnboardingCityWhy.gpsHintZh)
+                        .font(NorthStarType.caption(12))
+                        .foregroundStyle(Color.northStarGold.opacity(0.75))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .disabled(isFillingGPS)
+            .accessibilityIdentifier("onboarding.city.gps")
+            .accessibilityLabel(OnboardingCityWhy.gpsCTAZh)
+            .accessibilityHint(OnboardingCityWhy.gpsHintZh)
+
+            Button {
+                skipCityPlace()
+            } label: {
+                Text(BirthPlaceHonestyCopy.skipCTAZh)
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.75))
+            }
+            .accessibilityIdentifier("onboarding.city.skip")
+            .accessibilityLabel(BirthPlaceHonestyCopy.skipCTAZh)
+
+            if BirthPlaceHonestyPolicy.requiresHonesty(placePrecision) {
+                Text(BirthPlaceHonestyCopy.noteZh)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarGold.opacity(0.85))
+                    .lineSpacing(3)
+                    .accessibilityIdentifier("onboarding.city.honesty")
+                    .accessibilityLabel(BirthPlaceHonestyCopy.noteZh)
+            }
+
+            Text(Brand.privacyPromiseZh)
+                .font(NorthStarType.caption(11))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
+                .lineSpacing(3)
+
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 24)
+        .onAppear {
+            guard !didTrackCityShown else { return }
+            didTrackCityShown = true
+            AnalyticsService.shared.trackOnboardingCityShown(step: cityStepIndex)
+        }
+    }
+
+    private var dingpanStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            DingpanAssistView(
+                request: dingpanRequest ?? draftGenerateRequest,
+                initialShichen: selectedShichen,
+                initialHour: timePrecision == .exact ? birthHour : selectedShichen.representativeHour,
+                initialMinute: timePrecision == .exact ? birthMinute : 0,
+                showsConfirmButton: false,
+                onSelect: { hour, minute, shichen in
+                    selectedShichen = shichen
+                    birthHour = hour
+                    birthMinute = minute
+                    timePrecision = minute != 0 ? .exact : .shichen
+                },
+                onConfirm: { _, _, _ in }
+            )
+
+            // NS-86 / NS-93 — interest only; moved off city step (NS-137: no notification chrome there).
             Toggle(isOn: $enableReminders) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("明天提醒我（可略過）")
@@ -568,32 +625,7 @@ struct OnboardingView: View {
             }
             .tint(Color.northStarCinnabar)
             .accessibilityIdentifier("onboarding.remindersInterest")
-
-            Text(Brand.privacyPromiseZh)
-                .font(NorthStarType.caption(11))
-                .foregroundStyle(Color.northStarParchment.opacity(0.45))
-                .lineSpacing(3)
-
-            Spacer(minLength: 0)
         }
-        .padding(.top, 24)
-    }
-
-    private var dingpanStep: some View {
-        DingpanAssistView(
-            request: dingpanRequest ?? draftGenerateRequest,
-            initialShichen: selectedShichen,
-            initialHour: timePrecision == .exact ? birthHour : selectedShichen.representativeHour,
-            initialMinute: timePrecision == .exact ? birthMinute : 0,
-            showsConfirmButton: false,
-            onSelect: { hour, minute, shichen in
-                selectedShichen = shichen
-                birthHour = hour
-                birthMinute = minute
-                timePrecision = minute != 0 ? .exact : .shichen
-            },
-            onConfirm: { _, _, _ in }
-        )
         .padding(.top, 24)
         .onAppear {
             if dingpanRequest == nil {
@@ -709,10 +741,21 @@ struct OnboardingView: View {
             Task { await beginReveal() }
             return
         }
+        // NS-137 — leaving city with unknown precision counts as honest skip (no silent invent).
+        if step == cityStepIndex, BirthPlaceHonestyPolicy.requiresHonesty(placePrecision) {
+            city = .unknown
+            if !didTrackCitySkipped {
+                didTrackCitySkipped = true
+                AnalyticsService.shared.trackOnboardingCitySkipped(step: cityStepIndex)
+            }
+        }
         // NS-108 — unknown time skips 定盤 (soft refine later via Profile).
         // City remains step 5 after NS-123 reorder (Date=2 · Gender=3 · Time=4 · City=5).
-        if step == 5, BirthTimeHonestyPolicy.shouldSkipOnboardingDingpan(timePrecision) {
+        if step == cityStepIndex, BirthTimeHonestyPolicy.shouldSkipOnboardingDingpan(timePrecision) {
             validationHint = nil
+            if cityStepIndex >= OnboardingDraft.minResumeStep {
+                persistInProgressDraft(at: cityStepIndex)
+            }
             Task { await beginReveal() }
             return
         }
@@ -729,6 +772,45 @@ struct OnboardingView: View {
             }
             return
         }
+    }
+
+    /// Explicit 「暫時略過」 — reduced precision honesty (NS-137).
+    private func skipCityPlace() {
+        city = .unknown
+        placePrecision = .unknown
+        cityQuery = ""
+        if !didTrackCitySkipped {
+            didTrackCitySkipped = true
+            AnalyticsService.shared.trackOnboardingCitySkipped(step: cityStepIndex)
+        }
+    }
+
+    /// Optional one-shot GPS → nearest curated city (NS-137); denial never blocks.
+    @MainActor
+    private func fillCityFromGPS() async {
+        AnalyticsService.shared.trackOnboardingCityGPSTapped(step: cityStepIndex)
+        isFillingGPS = true
+        defer { isFillingGPS = false }
+        #if canImport(CoreLocation)
+        let filler = BirthPlaceGPSFiller()
+        switch await filler.fillNearestCity() {
+        case .city(let nearest):
+            city = nearest
+            placePrecision = .approx
+            cityQuery = nearest.nameZh
+            AnalyticsService.shared.trackOnboardingCitySelected(
+                step: cityStepIndex,
+                cityId: nearest.id,
+                precision: placePrecision.rawValue
+            )
+        case .denied:
+            AnalyticsService.shared.trackOnboardingCityGPSDenied(step: cityStepIndex)
+        case .failed:
+            break
+        }
+        #else
+        AnalyticsService.shared.trackOnboardingCityGPSDenied(step: cityStepIndex)
+        #endif
     }
 
     // MARK: - NS-122 draft resume
@@ -766,6 +848,8 @@ struct OnboardingView: View {
         AnalyticsService.shared.trackOnboardingResumeRestarted()
         resetCaptureFieldsToDefaults()
         didTrackGenderShown = false
+        didTrackCityShown = false
+        didTrackCitySkipped = false
         withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
             showDraftResume = false
             step = 0
@@ -787,7 +871,8 @@ struct OnboardingView: View {
         birthMinute = draft.birthMinute
         selectedShichen = OnboardingDraftStore.resolveShichen(id: draft.shichenId)
         city = OnboardingDraftStore.resolveCity(id: draft.cityId)
-        cityQuery = ""
+        placePrecision = OnboardingDraftStore.resolvePlacePrecision(raw: draft.placePrecision)
+        cityQuery = city.isUnknown ? "" : city.nameZh
         dingpanRequest = nil
         validationHint = nil
     }
@@ -805,7 +890,8 @@ struct OnboardingView: View {
         timePrecision = .shichen
         birthHour = 12
         birthMinute = 0
-        city = .default
+        city = .unknown
+        placePrecision = .unknown
         cityQuery = ""
         enableReminders = false
         dingpanRequest = nil
@@ -831,6 +917,7 @@ struct OnboardingView: View {
             birthMinute: birthMinute,
             shichen: selectedShichen,
             city: city,
+            placePrecision: placePrecision,
             lastStep: stepIndex
         )
         AnalyticsService.shared.trackOnboardingDraftSaved(step: stepIndex)
@@ -1025,7 +1112,7 @@ struct OnboardingView: View {
             isLeapMonth: calendarKind == .lunar && isLeapMonth,
             birthTimePrecision: timePrecision.rawValue
         )
-        profile.apply(city: city)
+        profile.apply(city: city, placePrecision: placePrecision)
         profile.hasCompletedOnboarding = markComplete
         profile.isPrimary = true
         profile.relationshipLabel = "自己"
@@ -1048,6 +1135,7 @@ struct OnboardingView: View {
         target.latitude = source.latitude
         target.longitude = source.longitude
         target.timezoneName = source.timezoneName
+        target.birthPlacePrecision = source.birthPlacePrecision
     }
 }
 

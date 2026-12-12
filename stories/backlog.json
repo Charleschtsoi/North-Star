@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-11T16:05:04Z",
+  "synced_at": "2026-12-12T16:04:06Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5073,11 +5073,11 @@
       "title": "Onboarding \u2014 birth place \u300c\u70ba\u4f55\u8981\u51fa\u751f\u5730\u300d why-first + searchable city (no forced GPS)",
       "description": "As a new user entering birth data, I want birth place asked with a clear why, via searchable city \u2014 so I can improve \u771f\u592a\u967d\u6642 accuracy without surrendering live location.",
       "acceptance": [
-        "City step copy is why-first for \u771f\u592a\u967d\u6642 / \u6642\u8fb0\u6821\u6b63 \u2014 \u7e41\u4e2d primary / EN secondary; calm, not fear",
-        "Primary input = searchable city / region list; do not require OS Location to continue",
-        "Optional \u300c\u7528\u76ee\u524d\u4f4d\u7f6e\u586b\u5165\u300d is secondary; denial never blocks onboarding",
-        "If user skips / unknown place: show honest reduced-precision note; never invent coordinates silently",
-        "Persist chosen place name + lat/lon (if known) into profile / draft",
+        "City step copy is why-first: \u300c\u51fa\u751f\u5730\u5e6b\u52a9\u6821\u6b63\u771f\u592a\u967d\u6642\uff0c\u8b93\u9760\u8fd1\u6642\u8fb0\u4ea4\u754c\u7684\u6392\u76e4\u66f4\u7a69\u300d \u2014 \u7e41\u4e2d primary / EN secondary; calm, not fear (\"wrong place ruins fate\")",
+        "Primary input = searchable city / region list (offline-capable curated list OK for MVP); do not require CLLocation / OS Location to continue",
+        "Optional \u300c\u7528\u76ee\u524d\u4f4d\u7f6e\u586b\u5165\u300d is secondary, one-shot, explained as convenience only; denial never blocks onboarding",
+        "If user skips / unknown place: show honest reduced-precision note (pairs with NS-108 ethos); still allow finish toward wow \u2014 never invent coordinates silently",
+        "Persist chosen place name + lat/lon (if known) into profile / draft (NS-122 step index aware)",
         "No notification, Apple, friends, or paywall on this step",
         "Analytics: onboarding_city_shown, onboarding_city_selected, onboarding_city_skipped, onboarding_city_gps_tapped, onboarding_city_gps_denied",
         "QA: VoiceOver reads why-copy; search works offline for top cities; Reduce Motion OK"
@@ -5087,9 +5087,28 @@
         "NS-23",
         "NS-108",
         "NS-122",
-        "NS-123"
+        "NS-123",
+        "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/OnboardingCityWhy.swift",
+        "ios/NorthStar/Models/BirthPlacePrecision.swift",
+        "ios/NorthStar/Models/BirthCity.swift",
+        "ios/NorthStar/Models/OnboardingDraft.swift",
+        "ios/NorthStar/Models/LocalUserProfile.swift",
+        "ios/NorthStar/Views/CitySearchField.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Views/BirthDataEditorView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingCityWhyTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_city_why_ns137.py",
+        "ios/NorthStar/Info.plist",
+        "backend/tests/test_onboarding_ns22.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -5099,7 +5118,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3d87161f1261814685b7ff21c3228027",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-138",
@@ -10751,6 +10770,81 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4327161f1261817da560d25d5a187c1f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-316",
+      "title": "Explore \u2014 \u300c\u534a\u900f\u660e\u4e5f\u8b58\u300d Reduce Transparency glossary/explain cards (solid parchment \u00b7 readable literacy)",
+      "description": "As someone who enables Reduce Transparency (or reads Explore outdoors / with light sensitivity), I want finite Explore glossary and micro-lesson cards to sit on solid, opaque \u6c34\u58a8 parchment instead of blur/glass washes, so I can finish one calm literacy piece without squinting through atmospheric ink.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityReduceTransparency) (and status-change); when true, Explore explain / glossary / path micro-page materials use solid fills (no .ultraThinMaterial / custom blur behind term body, chips, or vignette)",
+        "Opaque parchment / \u58a8\u9ed1 tokens keep title + body + NS-289 life-vignette contrast readable (pair with Increase Contrast from NS-302 when both on)",
+        "Decorative ink-wash / shimmer behind explain cards disabled or replaced with flat calm fields under RT \u2014 never leave text on animated translucent wash",
+        "Primary literacy CTAs (\u9019\u4e00\u9801\u5920\u4e86 / \u60f3\u5b78\u518d\u8aaa / \u627e\u627e\u4f60\u7684\u76e4 / \u6536\u9032\u5c0f\u5323 / \u6211\u6703\u4e86) remain tappable; no glass-only hit targets",
+        "Snapshot / UI tests: Reduce Transparency on/off (+ optional Increase Contrast combo) on glossary explain + path micro-page \u2014 still completable with finite close",
+        "Analytics (NS-50): explore_reduce_transparency_active boolean only \u2014 no term / chart PII dumps",
+        "Ban: RT-gated Premium lesson unlock; \u201cturn off Reduce Transparency to read your \u547d\u7406\u201d; fear-colored opaque \u300c\u51f6/\u715e\u300d walls; infinite trending glass feed"
+      ],
+      "depends_on": [
+        "NS-95",
+        "NS-205",
+        "NS-191",
+        "NS-68",
+        "NS-149",
+        "NS-288",
+        "NS-302",
+        "NS-289",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4337161f126181e68eb0d97027d7f7cd",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-317",
+      "title": "Explore \u2014 \u300c\u5916\u6846\u4e5f\u8b58\u300d Button Shapes / Show Borders literacy CTAs (\u9019\u4e00\u9801\u5920\u4e86 \u00b7 \u60f3\u5b78\u518d\u8aaa \u00b7 \u627e\u76e4 \u00b7 \u5c0f\u5323)",
+      "description": "As someone who enables Button Shapes / Show Borders (or struggles to see which Explore chrome is tappable while finishing one micro-lesson), I want finite literacy CTAs \u2014 \u9019\u4e00\u9801\u5920\u4e86, \u60f3\u5b78\u518d\u8aaa / \u767d\u8a71\u5148, \u627e\u627e\u4f60\u7684\u76e4, \u6536\u9032\u5c0f\u5323, \u6211\u6703\u4e86, lookup/doorway actions \u2014 to show clear visible edges, so closing or deepening one calm card never depends on guessing where the button is.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityShowButtonShapes) (and accessibilityShowBorders where available / status-change); when true, Explore literacy CTAs listed above draw a visible border or equivalent edge (\u58a8\u9ed1 / gold stroke on parchment \u2014 never color-only meaning)",
+        "Prefer minWidth / minHeight (+ @ScaledMetric where fixed padding exists) so border + Dynamic Type / Bold Text do not truncate labels",
+        "Custom ButtonStyles on these CTAs must manually honor the preference (do not rely on system overlay after replacing DefaultButtonStyle)",
+        "Decorative chips / non-interactive glossary body / system-lane labels must not grow fake \u201cbutton\u201d borders; only true controls",
+        "Borders never promote infinite feed \u201cnext lesson forever\u201d, quiz-shame retry rings, or mid-card Premium unlock",
+        "Snapshot / UI tests: Button Shapes on/off (+ optional Larger Text combo) on glossary explain + path micro-page; CTAs \u226544pt; finite close still one tap",
+        "Analytics: explore_button_shapes_active boolean only (no term PII)",
+        "Ban: border-gated Premium lessons; \u201cturn off Button Shapes to learn your fate\u201d; fear \u7843\u7d05 outline walls; casino neon borders; streak hearts dressed as bordered CTAs"
+      ],
+      "depends_on": [
+        "NS-149",
+        "NS-134",
+        "NS-107",
+        "NS-219",
+        "NS-233",
+        "NS-205",
+        "NS-191",
+        "NS-121",
+        "NS-246",
+        "NS-288",
+        "NS-302",
+        "NS-316"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4337161f126181c5be43e93ef31fd4f6",
       "status": "not_started"
     }
   ]
