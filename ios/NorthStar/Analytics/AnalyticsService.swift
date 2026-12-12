@@ -1634,6 +1634,49 @@ final class AnalyticsService {
             "value": value,
         ])
     }
+
+    /// NS-137 — 「為何要出生地」 step shown (step index only; no lat/lon PII).
+    func trackOnboardingCityShown(step: Int) {
+        track(.onboardingCityShown, [
+            "surface": "onboarding",
+            "step": "\(step)",
+        ])
+    }
+
+    /// NS-137 — curated city id + precision only (never raw coordinates).
+    func trackOnboardingCitySelected(step: Int, cityId: String, precision: String) {
+        track(.onboardingCitySelected, [
+            "surface": "onboarding",
+            "step": "\(step)",
+            "city_id": cityId,
+            "precision": precision,
+        ])
+    }
+
+    /// NS-137 — skipped / unknown place honesty path.
+    func trackOnboardingCitySkipped(step: Int) {
+        track(.onboardingCitySkipped, [
+            "surface": "onboarding",
+            "step": "\(step)",
+            "precision": BirthPlacePrecisionKind.unknown.rawValue,
+        ])
+    }
+
+    /// NS-137 — optional GPS convenience tapped.
+    func trackOnboardingCityGPSTapped(step: Int) {
+        track(.onboardingCityGPSTapped, [
+            "surface": "onboarding",
+            "step": "\(step)",
+        ])
+    }
+
+    /// NS-137 — OS Location denied; onboarding continues.
+    func trackOnboardingCityGPSDenied(step: Int) {
+        track(.onboardingCityGPSDenied, [
+            "surface": "onboarding",
+            "step": "\(step)",
+        ])
+    }
 }
 
 extension Bundle {

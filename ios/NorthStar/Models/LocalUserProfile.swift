@@ -24,6 +24,8 @@ final class LocalUserProfile {
     var latitude: Double
     var longitude: Double
     var timezoneName: String
+    /// ``exact`` | ``approx`` | ``unknown`` — birth place precision for 真太陽時 (NS-137).
+    var birthPlacePrecision: String
     var hasCompletedOnboarding: Bool
     /// Primary "self" chart vs additional saved people (NS-37).
     var isPrimary: Bool
@@ -47,11 +49,12 @@ final class LocalUserProfile {
         calendarKind: String = BirthCalendarKind.solar.rawValue,
         isLeapMonth: Bool = false,
         birthTimePrecision: String = BirthTimePrecisionKind.shichen.rawValue,
-        cityId: String = BirthCity.default.id,
-        cityNameZh: String = BirthCity.default.nameZh,
-        latitude: Double = BirthCity.default.latitude,
-        longitude: Double = BirthCity.default.longitude,
-        timezoneName: String = BirthCity.default.timezoneName,
+        cityId: String = BirthCity.unknown.id,
+        cityNameZh: String = BirthCity.unknown.nameZh,
+        latitude: Double = BirthPlaceHonestyPolicy.enginePlaceholderLatitude,
+        longitude: Double = BirthPlaceHonestyPolicy.enginePlaceholderLongitude,
+        timezoneName: String = BirthPlaceHonestyPolicy.enginePlaceholderTimezone,
+        birthPlacePrecision: String = BirthPlacePrecisionKind.unknown.rawValue,
         hasCompletedOnboarding: Bool = false,
         isPrimary: Bool = true,
         relationshipLabel: String = "自己",
@@ -75,6 +78,7 @@ final class LocalUserProfile {
         self.latitude = latitude
         self.longitude = longitude
         self.timezoneName = timezoneName
+        self.birthPlacePrecision = birthPlacePrecision
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.isPrimary = isPrimary
         self.relationshipLabel = relationshipLabel
@@ -94,12 +98,21 @@ final class LocalUserProfile {
         return "\(relationshipLabel) · \(name)"
     }
 
-    func apply(city: BirthCity) {
+    func apply(city: BirthCity, placePrecision: BirthPlacePrecisionKind = .exact) {
         cityId = city.id
         cityNameZh = city.nameZh
-        latitude = city.latitude
-        longitude = city.longitude
-        timezoneName = city.timezoneName
+        let coords = BirthPlaceHonestyPolicy.engineCoordinates(
+            precision: placePrecision,
+            city: city
+        )
+        latitude = coords.latitude
+        longitude = coords.longitude
+        timezoneName = coords.timezoneName
+        birthPlacePrecision = placePrecision.rawValue
+        if placePrecision == .unknown {
+            cityId = BirthCity.unknown.id
+            cityNameZh = BirthCity.unknown.nameZh
+        }
     }
 
     /// Build chart generate payload using the user's 四化派別 preference (NS-48).

@@ -41,6 +41,7 @@ final class OnboardingDraftTests: XCTestCase {
             birthMinute: 0,
             shichen: Shichen.containing(hour: 11),
             city: BirthCity.presets.first(where: { $0.id == "tp" }) ?? .default,
+            placePrecision: .exact,
             lastStep: 5,
             defaults: defaults
         )
@@ -77,6 +78,7 @@ final class OnboardingDraftTests: XCTestCase {
             birthMinute: 30,
             shichen: Shichen.containing(hour: 9),
             city: .default,
+            placePrecision: .exact,
             lastStep: 99,
             defaults: defaults
         )
@@ -131,6 +133,7 @@ final class OnboardingDraftTests: XCTestCase {
             birthMinute: 0,
             shichen: Shichen.containing(hour: 12),
             city: .default,
+            placePrecision: .exact,
             lastStep: 4,
             defaults: defaults
         )
@@ -166,6 +169,7 @@ final class OnboardingDraftTests: XCTestCase {
             birthMinute: 0,
             shichen: Shichen.containing(hour: 12),
             city: .default,
+            placePrecision: .exact,
             lastStep: 3,
             defaults: defaults
         )
@@ -189,6 +193,7 @@ final class OnboardingDraftTests: XCTestCase {
             birthMinute: 15,
             shichen: Shichen.containing(hour: 8),
             city: .default,
+            placePrecision: .exact,
             lastStep: 6,
             defaults: defaults
         )

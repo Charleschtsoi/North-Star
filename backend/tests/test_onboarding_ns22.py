@@ -76,11 +76,14 @@ def test_shichen_visual_selector_exact_optional() -> None:
 def test_birth_city_search_lat_lng() -> None:
     city = _read(CITY)
     onboarding = _read(ONBOARDING)
+    field = _read(IOS / "Views" / "CitySearchField.swift")
+    why = _read(IOS / "Models" / "OnboardingCityWhy.swift")
     assert "static func search" in city
     assert "latitude" in city and "longitude" in city
     assert "cityQuery" in onboarding
-    assert "搜尋城市" in onboarding
-    assert "BirthCity.search" in onboarding
+    assert "CitySearchField" in onboarding
+    assert "BirthCity.search" in field
+    assert "搜尋城市" in why or "搜尋城市" in field
 
 
 def test_gender_required() -> None:
