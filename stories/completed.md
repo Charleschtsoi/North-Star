@@ -784,3 +784,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/138
 - Files: OnboardingDualLens.swift; OnboardingDualLensView.swift; OnboardingView.swift; AnalyticsEvent/Service; OnboardingDualLensTests.swift; AnalyticsTests; OnboardingClimaxTests; test_onboarding_dual_lens_ns136.py; test_onboarding_ns22/ns92; stories sync/backlog
 - Notes: Finite post-reveal 「兩種視角」 before NS-92; 八字=時間節奏 / 紫微=人生領域; optional peeks; primary 「看看今日指引」; analytics onboarding_dual_lens_*; totalSteps 10. Linux smoke **6** NS-136 (+ NS-22/92/24 → **31**) green. Synced NS-314–315. Next → NS-137.
+
+
+## NS-137: Onboarding — birth place 「為何要出生地」 why-first + searchable city (no forced GPS)
+- Completed: 2026-12-12T16:04:23Z
+- Branch: feat/NS-137 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/139
+- Files: OnboardingCityWhy; BirthPlacePrecision; BirthCity unknown/nearest; CitySearchField; OnboardingView city step; OnboardingDraft/LocalUserProfile placePrecision; BirthDataEditorView; Analytics; Info.plist location usage; OnboardingCityWhyTests; test_onboarding_city_why_ns137.py; stories sync/backlog
+- Notes: Why-first 真太陽時 copy; offline searchable curated cities; optional GPS secondary (denial never blocks); skip honesty + placePrecision; reminders interest moved off city step; analytics onboarding_city_*. Linux smoke **9** NS-137 (+ NS-22/93/136 → **32**) green. Synced NS-316–317. Next → NS-138.
