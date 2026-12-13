@@ -792,3 +792,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/139
 - Files: OnboardingCityWhy; BirthPlacePrecision; BirthCity unknown/nearest; CitySearchField; OnboardingView city step; OnboardingDraft/LocalUserProfile placePrecision; BirthDataEditorView; Analytics; Info.plist location usage; OnboardingCityWhyTests; test_onboarding_city_why_ns137.py; stories sync/backlog
 - Notes: Why-first 真太陽時 copy; offline searchable curated cities; optional GPS secondary (denial never blocks); skip honesty + placePrecision; reminders interest moved off city step; analytics onboarding_city_*. Linux smoke **9** NS-137 (+ NS-22/93/136 → **32**) green. Synced NS-316–317. Next → NS-138.
+
+## NS-138: Retention — interactive widget 「今日已收」 App Intent (finite, no open)
+- Completed: 2026-12-13T16:06:53Z
+- Branch: feat/NS-138 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/140
+- Files: WidgetMarkReceived.swift; MarkDailyReceivedIntent.swift; DailyGuidanceWidget.swift; MorningRitualComplete.swift; WidgetDailyPayload.swift; AnalyticsEvent/Service; RootView.swift; WidgetMarkReceivedTests.swift; AnalyticsTests.swift; test_widget_mark_received_ns138.py; stories sync/backlog
+- Notes: Medium widget AppIntent marks day-bound received via App Group (same SoT as NS-78); openAppWhenRun=false; finite done face; analytics widget_mark_received*; no streak/paywall. Linux smoke **8** NS-138 (+ related widget → **44**) green. Synced NS-318–319. Next → NS-139.
