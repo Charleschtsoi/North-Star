@@ -223,6 +223,37 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-138 — widget 「今日已收」 App Intent succeeded (first mark for day-key).
+    func trackWidgetMarkReceived(calendarDay: String) {
+        track(.widgetMarkReceived, [
+            "calendar_day": calendarDay,
+            "surface": "widget",
+        ])
+    }
+
+    /// NS-138 — widget receipt control tapped when already done for the day-key.
+    func trackWidgetMarkReceivedAlreadyDone(calendarDay: String) {
+        track(.widgetMarkReceivedAlreadyDone, [
+            "calendar_day": calendarDay,
+            "surface": "widget",
+        ])
+    }
+
+    /// NS-138 — drain App Group pending widget-mark analytics queued by the extension.
+    @discardableResult
+    func flushWidgetMarkReceivedPending() -> Int {
+        WidgetMarkReceived.flushPendingAnalytics { event, calendarDay in
+            switch event {
+            case WidgetMarkReceived.markReceivedEvent:
+                trackWidgetMarkReceived(calendarDay: calendarDay)
+            case WidgetMarkReceived.alreadyDoneEvent:
+                trackWidgetMarkReceivedAlreadyDone(calendarDay: calendarDay)
+            default:
+                break
+            }
+        }
+    }
+
     /// NS-64 — 「今日一識」 card surfaced / opened on Daily.
     func trackDailyLessonOpen(lessonId: String, kind: String, term: String) {
         track(.dailyLessonOpen, [

@@ -1,11 +1,13 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// Home / Lock Screen daily glance — identity + one-liner (NS-62 / NS-110 / NS-125).
+/// Home / Lock Screen daily glance — identity + one-liner (NS-62 / NS-110 / NS-125 / NS-138).
 ///
 /// Families: `systemSmall` (Home + Lock) and `systemMedium` (score strip when premium
-/// and mode allows). Day-bound: TimelineProvider ignores non-today cache; glance
-/// modes switch hierarchy without changing deep-link routing.
+/// and mode allows; interactive 「今日已收」 App Intent on medium). Day-bound:
+/// TimelineProvider ignores non-today cache; glance modes switch hierarchy without
+/// changing deep-link routing. Control tap never opens the app (NS-138).
 struct DailyGuidanceWidget: Widget {
     let kind: String = DailyGuidanceWidgetKind.id
 
@@ -17,7 +19,7 @@ struct DailyGuidanceWidget: Widget {
                 }
         }
         .configurationDisplayName("今日指引")
-        .description("日主·命宮與今日一句 — 輕觸打開每日。")
+        .description("日主·命宮與今日一句 — 可標為已收，或輕觸打開每日。")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }
@@ -151,14 +153,16 @@ struct DailyGuidanceWidgetView: View {
     }
 
     private func smallFace(_ face: WidgetDailyBridge.Face) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        // Small / Lock may omit the interactive control (NS-138 MVP = medium).
+        let received = face.payload?.isRead == true || face.kind == .readComplete
+        return VStack(alignment: .leading, spacing: 8) {
             if face.kind == .paused {
                 Text(WidgetDailyCopy.pausedBadgeZh)
                     .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                     .lineLimit(1)
-            } else if face.kind == .readComplete {
-                Text(WidgetDailyCopy.readCompleteBadgeZh)
+            } else if received {
+                Text(WidgetMarkReceived.Copy.doneZh)
                     .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                     .lineLimit(1)
@@ -167,7 +171,7 @@ struct DailyGuidanceWidgetView: View {
                 .font(.system(size: 12, weight: .medium, design: .serif))
                 .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                 .lineLimit(1)
-            Text(face.oneLiner)
+            Text(received ? WidgetMarkReceived.Copy.doneOneLinerZh : face.oneLiner)
                 .font(.system(size: 15, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(3)
@@ -179,8 +183,10 @@ struct DailyGuidanceWidgetView: View {
     }
 
     private func mediumFace(_ payload: WidgetDailyPayload, face: WidgetDailyBridge.Face) -> some View {
-        // Score strip only on fresh 「今日一句」 / readPrefer teaser — never identity / complete.
-        let showScores = face.kind == .fresh
+        let received = payload.isRead || face.kind == .readComplete
+        // Score strip only on fresh unread 「今日一句」 — never identity / complete / after 已收.
+        let showScores = !received
+            && face.kind == .fresh
             && face.glanceMode != .identity
             && WidgetScorePolicy.showsScoreStrip(
                 isPremium: payload.isPremium,
@@ -190,9 +196,13 @@ struct DailyGuidanceWidgetView: View {
             from: payload.scoreCategories,
             isPremium: payload.isPremium
         )
+        let showMarkControl = !received
+            && face.kind != .paused
+            && face.kind != .waiting
+            && face.kind != .identityOnly
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(badgeTitle(for: face.kind))
+                Text(badgeTitle(for: face.kind, received: received))
                     .font(.system(size: 13, weight: .semibold, design: .serif))
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216))
                 Spacer()
@@ -201,7 +211,7 @@ struct DailyGuidanceWidgetView: View {
                     .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.9))
                     .lineLimit(1)
             }
-            Text(face.oneLiner)
+            Text(received ? WidgetMarkReceived.Copy.doneOneLinerZh : face.oneLiner)
                 .font(.system(size: 17, weight: .regular, design: .serif))
                 .foregroundStyle(Color(red: 0.961, green: 0.941, blue: 0.910))
                 .lineLimit(2)
@@ -220,13 +230,35 @@ struct DailyGuidanceWidgetView: View {
                     Spacer(minLength: 0)
                 }
             }
+            // NS-138 — one primary interactive receipt control (medium MVP).
+            // Button(intent:) consumes the tap; surrounding chrome keeps widgetURL → Daily.
+            if showMarkControl {
+                Button(intent: MarkDailyReceivedIntent()) {
+                    Text(WidgetMarkReceived.Copy.ctaZh)
+                        .font(.system(size: 13, weight: .medium, design: .serif))
+                        .foregroundStyle(Color(red: 0.102, green: 0.102, blue: 0.102))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(
+                            Capsule()
+                                .fill(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.95))
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(WidgetMarkReceived.Copy.ctaZh)
+            } else if received {
+                Text(WidgetMarkReceived.Copy.doneZh)
+                    .font(.system(size: 12, weight: .medium, design: .serif))
+                    .foregroundStyle(Color(red: 0.831, green: 0.686, blue: 0.216).opacity(0.9))
+            }
             Spacer(minLength: 0)
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func badgeTitle(for kind: WidgetDailyBridge.FaceKind) -> String {
+    private func badgeTitle(for kind: WidgetDailyBridge.FaceKind, received: Bool = false) -> String {
+        if received { return WidgetMarkReceived.Copy.doneZh }
         switch kind {
         case .paused: return WidgetDailyCopy.pausedBadgeZh
         case .readComplete: return WidgetDailyCopy.readCompleteBadgeZh
