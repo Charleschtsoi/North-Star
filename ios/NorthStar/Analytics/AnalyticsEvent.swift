@@ -246,6 +246,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case widgetGlanceModeSet = "widget_glance_mode_set"
     /// Widget face rendered with mode dimension (NS-125); props `mode`, `face`.
     case widgetFaceRendered = "widget_face_rendered"
+    /// Widget App Intent marked today’s guidance received (NS-138).
+    case widgetMarkReceived = "widget_mark_received"
+    /// Widget App Intent tapped when already received today (NS-138).
+    case widgetMarkReceivedAlreadyDone = "widget_mark_received_already_done"
     /// In-app Daily rebound to a new local calendar day (NS-113).
     case dailyDayRollover = "daily_day_rollover"
     /// Consecutive morning ignores toward auto-cooldown (NS-114); property `streak`.
@@ -516,6 +520,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .widgetDeeplinkMiss: return "小組件深連結未達每日"
         case .widgetGlanceModeSet: return "設定小組件樣式"
         case .widgetFaceRendered: return "渲染小組件樣式"
+        case .widgetMarkReceived: return "小組件標為今日已收"
+        case .widgetMarkReceivedAlreadyDone: return "小組件已收再點"
         case .dailyDayRollover: return "每日日界刷新"
         case .pushIgnoreStreak: return "晨間忽略連續次數"
         case .pushCooldownEntered: return "進入晨間提醒休息"

@@ -45,6 +45,9 @@ struct RootView: View {
                 didApplyColdOpenThisActivation = false
                 return
             }
+            // NS-138 — flush widget mark analytics + adopt shared received on foreground.
+            _ = AnalyticsService.shared.flushWidgetMarkReceivedPending()
+            _ = MorningRitualStore.adoptSharedReceived(dayKey: MorningRitualStore.dayKey())
             // NS-113 — rebind Daily when the local calendar day advanced while backgrounded.
             ensureLocalCalendarDayBound(trigger: didBindLocalDayThisProcess ? .foreground : .coldOpen)
             guard let profile = onboarded else { return }
@@ -69,6 +72,11 @@ struct RootView: View {
             evaluateReentry(profile: profile)
         }
         .onAppear {
+            // NS-138 — flush widget App Intent analytics queued in App Group.
+            _ = AnalyticsService.shared.flushWidgetMarkReceivedPending()
+            // Adopt widget 「今日已收」 into local ritual store if App Group is ahead.
+            let day = MorningRitualStore.dayKey()
+            _ = MorningRitualStore.adoptSharedReceived(dayKey: day)
             // NS-113 — cold open day bind before first Daily paint.
             ensureLocalCalendarDayBound(trigger: .coldOpen)
             guard let profile = onboarded else { return }

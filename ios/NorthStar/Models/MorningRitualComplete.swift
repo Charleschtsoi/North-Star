@@ -52,6 +52,8 @@ struct MorningRitualCompleteCondition: Equatable, Sendable {
 /// Day-keyed UserDefaults store for morning ritual completion (NS-78).
 ///
 /// Works offline with the NS-73/74 Daily content path — no network required.
+/// NS-138 — App Group mirrors the complete flag so WidgetKit App Intent and
+/// in-app 「今日已讀」 share one source of truth (`WidgetMarkReceived`).
 enum MorningRitualStore {
     private static let completePrefix = "northstar.morningRitual.complete."
     private static let sessionStartPrefix = "northstar.morningRitual.sessionStart."
@@ -72,6 +74,11 @@ enum MorningRitualStore {
         "火焰",
     ]
 
+    /// App Group suite shared with the widget extension (NS-138).
+    private static var appGroupDefaults: UserDefaults? {
+        UserDefaults(suiteName: WidgetDailyStore.appGroupID)
+    }
+
     /// Local calendar day key `yyyy-MM-dd` (aligns with NS-74 date refresh).
     static func dayKey(for date: Date = .now, calendar: Calendar = .current) -> String {
         let comps = calendar.dateComponents([.year, .month, .day], from: date)
@@ -82,11 +89,27 @@ enum MorningRitualStore {
     }
 
     /// Whether the morning ritual is complete for `dayKey`.
+    ///
+    /// Reads the injected suite first, then the App Group SoT so a widget
+    /// 「今日已收」 is visible in-app without disagreement (NS-138).
     static func isComplete(
         dayKey: String,
         defaults: UserDefaults = .standard
     ) -> Bool {
-        defaults.bool(forKey: completePrefix + dayKey)
+        if defaults.bool(forKey: completePrefix + dayKey) {
+            return true
+        }
+        if let shared = appGroupDefaults,
+           !isSameSuite(defaults, shared),
+           shared.bool(forKey: completePrefix + dayKey) {
+            return true
+        }
+        return false
+    }
+
+    private static func isSameSuite(_ a: UserDefaults, _ b: UserDefaults) -> Bool {
+        // Pointer equality is enough for suite instances created the same way.
+        a === b
     }
 
     /// Convenience: complete for the caller's local calendar day.
@@ -125,7 +148,8 @@ enum MorningRitualStore {
     /// Persist complete for the local day. Idempotent.
     ///
     /// Also mirrors into ``DailyCheckInStore`` so legacy check-in readers stay aligned,
-    /// without exposing streak chrome (NS-78 bans streak UI).
+    /// without exposing streak chrome (NS-78 bans streak UI). Mirrors the complete
+    /// flag into the App Group suite so the widget SoT stays aligned (NS-138).
     @discardableResult
     static func markComplete(
         condition: MorningRitualCompleteCondition,
@@ -136,12 +160,37 @@ enum MorningRitualStore {
         guard condition.canComplete else { return false }
         let key = dayKey(for: date, calendar: calendar)
         if isComplete(dayKey: key, defaults: defaults) {
+            // Still ensure App Group mirror is set (widget may have marked first).
+            mirrorCompleteToAppGroup(dayKey: key)
             return true
         }
         defaults.set(true, forKey: completePrefix + key)
+        mirrorCompleteToAppGroup(dayKey: key)
         // Keep day-scoped check-in flag in sync for offline readers; ignore streak return.
         _ = DailyCheckInStore.checkIn(on: date)
         return true
+    }
+
+    /// NS-138 — adopt a widget (or other App Group) mark into local defaults without
+    /// re-checking skim conditions. Idempotent; returns whether newly recorded locally.
+    @discardableResult
+    static func adoptSharedReceived(
+        dayKey: String,
+        defaults: UserDefaults = .standard
+    ) -> Bool {
+        let storageKey = completePrefix + dayKey
+        if defaults.bool(forKey: storageKey) {
+            return false
+        }
+        guard let shared = appGroupDefaults, shared.bool(forKey: storageKey) else {
+            return false
+        }
+        defaults.set(true, forKey: storageKey)
+        return true
+    }
+
+    private static func mirrorCompleteToAppGroup(dayKey: String) {
+        appGroupDefaults?.set(true, forKey: completePrefix + dayKey)
     }
 
     /// Whether analytics for this day have already been emitted (fire once).

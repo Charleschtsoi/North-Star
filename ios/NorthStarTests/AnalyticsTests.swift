@@ -103,6 +103,16 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetFaceRendered))
         XCTAssertEqual(AnalyticsEvent.widgetGlanceModeSet.rawValue, "widget_glance_mode_set")
         XCTAssertEqual(AnalyticsEvent.widgetFaceRendered.rawValue, "widget_face_rendered")
+        // NS-138 — widget mark-received App Intent outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetMarkReceived))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.widgetMarkReceivedAlreadyDone))
+        XCTAssertEqual(AnalyticsEvent.widgetMarkReceived.rawValue, "widget_mark_received")
+        XCTAssertEqual(
+            AnalyticsEvent.widgetMarkReceivedAlreadyDone.rawValue,
+            "widget_mark_received_already_done"
+        )
+        XCTAssertTrue(all.contains("widget_mark_received"))
+        XCTAssertTrue(all.contains("widget_mark_received_already_done"))
         // NS-126 — morning cue stack outside coreFunnel (no raw free-text PII).
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueSet))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningCueCleared))

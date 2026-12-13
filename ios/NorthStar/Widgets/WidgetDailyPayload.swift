@@ -120,6 +120,9 @@ enum WidgetDailyCopy {
     static let readCompleteOneLinerZh = "已收到 · 明日再候"
     static let readCompleteOneLinerEn = "Received — see you tomorrow"
     static let readCompleteBadgeZh = "已讀"
+    /// NS-138 — widget receipt control / done face (aliases WidgetMarkReceived.Copy).
+    static let markReceivedCTAZh = "今日已收"
+    static let markReceivedDoneZh = "今日已收"
 }
 
 /// Widget kind string shared by host publisher + WidgetKit extension (NS-62).

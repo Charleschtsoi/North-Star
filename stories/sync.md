@@ -1,4 +1,18 @@
+## 2026-12-13T16:05:00Z — Daily sync (NS-138 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-138](https://app.notion.com/p/3d97161f12618181bdcbda980da42763) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-138 page last edited:** 2026-09-12T16:04:21.240Z
+- **NS-138 AC vs backlog:** match Notion story page — WidgetKit AppIntent marks day-bound received; perform() App Group + reload, no openAppWhenRun; medium interactive 「今日已收」; same SoT as NS-78; non-control tap → Daily; no streak/flame; free (no paywall); analytics widget_mark_received*
+- **Dependencies:** NS-62 ✅, NS-78 ✅
+- **New stories in Notion not in backlog:** **NS-318**, **NS-319** appended (Stories DB Name NS-318/NS-319; Story ID column offset +1)
+- **Current story:** NS-138
+- **Notion status:** NS-138 → In progress
+- **Inferred files:** WidgetMarkReceived; MarkDailyReceivedIntent; DailyGuidanceWidget; MorningRitualStore App Group mirror; Analytics; RootView flush; XCTest + Linux smoke
+
+---
 ## 2026-12-11T16:03:00Z — Daily sync (NS-136 run)
+
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-136](https://app.notion.com/p/3d87161f1261811e8e08f8664036f1da) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
 - **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
