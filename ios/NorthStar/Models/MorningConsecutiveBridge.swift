@@ -3,7 +3,7 @@ import Foundation
 /// NS-127 — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (no streak).
 ///
 /// On the first open of local day N, when day N−1 completed the morning ritual
-/// (NS-78) and no NS-65 / NS-71 / NS-98 / NS-124 surface claims the open, show a
+/// (NS-78) and no NS-65 / NS-139 / NS-71 / NS-98 / NS-124 surface claims the open, show a
 /// one-breath acknowledgment then today’s Daily. Continuity is acknowledgment,
 /// never a breakable chain.
 enum MorningConsecutiveBridge {
@@ -13,7 +13,7 @@ enum MorningConsecutiveBridge {
     /// Persist the local day the bridge already painted (avoid same-day repeat).
     static let shownDayKey = "northstar.morningBridge.shownDay"
 
-    /// Day claimed by NS-65 / NS-71 / NS-124 re-entry sheets — bridge must not also fire.
+    /// Day claimed by NS-65 / NS-139 / NS-71 / NS-124 re-entry sheets — bridge must not also fire.
     static let reentryClaimedDayKey = "northstar.morningBridge.reentryClaimedDay"
 
     /// Auto-clear duration (seconds) when the user does not scroll away first.
@@ -66,7 +66,7 @@ enum MorningConsecutiveBridge {
     ///   - todayComplete: NS-78 complete for day N — if true, NS-98 owns the path.
     ///   - todayKey: Bound local day (`LocalCalendarDayStore` / NS-113).
     ///   - lastOpenDayKey: Last `daily_open` day before or including today.
-    ///   - reentryClaimedDay: Day already claimed by NS-65 / NS-71 / NS-124.
+    ///   - reentryClaimedDay: Day already claimed by NS-65 / NS-139 / NS-71 / NS-124.
     ///   - pendingPauseWelcome: NS-124 one-shot pending — Pause resume wins.
     ///   - bridgeShownDay: Day the bridge already painted (once per day).
     static func shouldShow(
@@ -91,7 +91,7 @@ enum MorningConsecutiveBridge {
         // Gap sheets already claimed this return day.
         if reentryClaimedDay == todayKey { return false }
 
-        // Gap ≥2 days → NS-65 / NS-71 win (even if somehow yesterday were complete).
+        // Gap ≥2 days → NS-65 / NS-139 / NS-71 win (even if somehow yesterday were complete).
         if let last = lastOpenDayKey, last != todayKey,
            let gap = WelcomeBackPolicy.daysBetween(
                lastOpenDayKey: last,
@@ -144,7 +144,7 @@ enum MorningConsecutiveBridge {
         defaults.string(forKey: reentryClaimedDayKey)
     }
 
-    /// Called when NS-65 / NS-71 / NS-124 present — suppresses the bridge for that day.
+    /// Called when NS-65 / NS-139 / NS-71 / NS-124 present — suppresses the bridge for that day.
     static func markReentryClaimed(forDay todayKey: String, defaults: UserDefaults = .standard) {
         defaults.set(todayKey, forKey: reentryClaimedDayKey)
     }

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-13T16:06:56Z",
+  "synced_at": "2026-12-14T16:05:58Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5184,7 +5184,21 @@
         "NS-63",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/ReentryPolicy.swift",
+        "ios/NorthStar/Models/MidQuietReentry.swift",
+        "ios/NorthStar/Views/MidQuietReentrySheet.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStar/Models/MorningConsecutiveBridge.swift",
+        "ios/NorthStarTests/MidQuietReentryTests.swift",
+        "ios/NorthStarTests/LongGapReentryTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_mid_quiet_reentry_ns139.py",
+        "stories/sync.md",
+        "stories/backlog.json"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -5193,7 +5207,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3d97161f126181a88286d877b9e3c431",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-140",
@@ -10913,6 +10927,121 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4347161f12618193b80fc3b9b51bce50",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-320",
+      "title": "Onboarding \u2014 \u300c\u5916\u6846\u4e5f\u586b\u300d Button Shapes / Show Borders birth\u2192wow CTAs (\u7e7c\u7e8c \u00b7 \u78ba\u8a8d \u00b7 \u9019\u5c31\u662f\u6211 \u00b7 \u770b\u4eca\u65e5\u6307\u5f15)",
+      "description": "As a first-time user who enables Button Shapes / Show Borders (or struggles to see which \u6c34\u58a8 chrome is tappable during birth capture), I want Welcome \u2192 birth \u2192 review \u2192 wow primary CTAs to show clear visible edges \u2014 so I can finish to first wow and \u4eca\u65e5\u6307\u5f15 without guessing where to tap.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityShowButtonShapes) (and accessibilityShowBorders where available / status-change); when true, Welcome \u2192 birth \u2192 review \u2192 wow primary CTAs draw a visible border or equivalent edge (\u58a8\u9ed1 / gold stroke on parchment \u2014 never color-only meaning)",
+        "Prefer minWidth / minHeight (+ @ScaledMetric where fixed padding exists) so border + Dynamic Type / Bold Text do not truncate labels (coordinate with NS-278 / NS-307)",
+        "Custom ButtonStyles on these CTAs must manually honor the preference (do not rely on system overlay after replacing DefaultButtonStyle)",
+        "Decorative ink / progress chips / non-interactive chrome must not grow fake \u201cbutton\u201d borders; only true controls",
+        "Soft-ask Allow/Later chrome remains Push-owned (NS-310) \u2014 do not duplicate borders here unless the same shared helper is reused without expanding onboarding soft-ask scope",
+        "Snapshot / UI tests: Button Shapes on/off (+ optional Bold Text / Larger Text combo) on birth date step + review + wow \u2014 still completable to Daily",
+        "Analytics: onboarding_button_shapes_active boolean only (no birth / sentence PII)",
+        "Ban: border-gated fate unlock; \u201cturn off Button Shapes to see your destiny\u201d; fear \u7843\u7d05 outline walls; casino neon borders; mid-flow OS permission burn"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-92"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4357161f12618171818cf35d81920141",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-321",
+      "title": "Onboarding \u2014 \u300c\u53cd\u8f49\u4e5f\u8b77\u76e4\u300d Smart Invert birth\u2192wow (decorative \u6c34\u58a8 ignore \u00b7 copy stays readable)",
+      "description": "As a first-time user who enables Smart Invert (or Classic Invert) for light sensitivity, I want Welcome \u2192 birth \u2192 dual-core wow decorative \u6c34\u58a8 media to keep intended ink tones via accessibilityIgnoresInvertColors, while form copy / identity / CTAs still respect invert for readable contrast \u2014 so first wow feels calm, not a neon nightmare.",
+      "acceptance": [
+        "Apply .accessibilityIgnoresInvertColors(true) only to decorative media on Welcome \u2192 birth chrome \u2192 anticipation wait \u2192 wow (ink-wash images, illustration layers, non-text brand flourishes) \u2014 never blanket the entire onboarding root (text must still invert for light-sensitivity users)",
+        "Form labels, \u65e5\u4e3b\u00b7\u547d\u5bae crumb, progress map copy, and primary CTAs remain readable under Smart Invert + Classic Invert QA (pair with NS-292 Increase Contrast tokens when both on)",
+        "Do not mark live text or primary buttons as ignore-invert solely to preserve branding aesthetics",
+        "App Switcher privacy face (NS-264) remains distinct \u2014 Invert media flags \u2260 snapshot privacy overlay",
+        "Snapshot / device QA: Smart Invert on/off; Classic Invert smoke; Dark Mode default + Smart Invert on birth step + wow",
+        "Analytics: onboarding_smart_invert_active boolean only (no birth / sentence PII)",
+        "Ban: invert-gated paywall; \u201cdisable Invert to unlock fate\u201d; weaponizing inverted \u7843\u7d05 as fear FOMO on wow; Classic Invert as scare aesthetic; mid-flow OS permission burn"
+      ],
+      "depends_on": [
+        "NS-24",
+        "NS-92"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4357161f126181d6bde1c3f18428275e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-322",
+      "title": "Morning \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights Stage-A (no shimmer/strobe on first-open)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights (photosensitivity, migraine, vestibular sensitivity), I want Morning Stage-A / Home first-open \u6c34\u58a8 shimmer, \u592a\u6975 spinner pulses, and star-glimmer loops to stay calm and non-strobing \u2014 so opening \u5317\u8fb0 for today\u2019s sentence never feels physically unsafe.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+); when true, Morning Stage-A / Chart Home hero must not run rapid luminance loops: ink shimmer, star twinkle, \u592a\u6975 spinner strobe, or any animation that flashes bright/dark >3\u00d7/sec on the first-open path",
+        "Prefer a static ink plate / single soft dissolve (or freeze on first frame) rather than deleting the illustration \u2014 sentence hierarchy unchanged (NS-99)",
+        "Coexist with NS-211: Reduce Motion already quiet \u2192 Dim Flashing must still suppress flashy loops even if some non-flashing motion remains allowed under RM-off",
+        "Do not blanket-disable all animation app-wide in this story \u2014 Morning first-open decorative loops only",
+        "Snapshot / UI tests: Dim Flashing on/off (+ optional Reduce Motion combo); Stage-A sentence remains primary; no fear chrome when loops stop",
+        "Analytics: morning_dim_flashing_active boolean only (no sentence / PII)",
+        "Ban: flash-gated fate unlock; \u201cturn off Dim Flashing to see your destiny\u201d; fear \u7843\u7d05 strobe walls; casino neon pulses as engagement bait"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-78",
+        "NS-211"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4367161f12618140b0ffe56643b65e8f",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-323",
+      "title": "Morning \u2014 \u300c\u8f15\u89f8\u6536\u675f\u300d soft haptic on \u300c\u4eca\u65e5\u5df2\u8b80\u300d (one calm close \u00b7 no FOMO buzz)",
+      "description": "As someone finishing the morning ritual half-awake, I want a single soft haptic when I mark \u300c\u4eca\u65e5\u5df2\u8b80\u300d / reach \u300c\u4eca\u65e5\u5df2\u6536\u300d \u2014 so my body knows the loop closed without needing sound, streaks, or another screen of homework.",
+      "acceptance": [
+        "On successful \u300c\u4eca\u65e5\u5df2\u8b80\u300d (and equivalent Home complete paths that set the same day-key complete), fire one soft haptic tied to the visual transition to \u300c\u4eca\u65e5\u5df2\u6536\u300d / calm complete face",
+        "Prefer SwiftUI .sensoryFeedback(.impact(flexibility: .soft, intensity: \u22640.7), trigger:) (iOS 17+) bound to complete-state change \u2014 not per-tap spam on the button if complete fails / is already done",
+        "Already-complete same-day re-open (NS-98 / NS-182 glance) must not re-fire haptic",
+        "Pair always with visible complete chrome; haptic never sole channel of meaning",
+        "Respect system Haptics setting (API no-ops when off); Low Power Mode may soften/skip \u2014 do not add custom battery-guilt copy",
+        "Unit / UI test: complete transition triggers once; re-entry same day = 0; analytics morning_complete_haptic_fired boolean only (no PII)",
+        "Ban: success-haptic spam for upsells; error/warning haptics as fear FOMO; night FOMO buzz from background; streak-milestone buzz trains; haptic-gated fate unlock"
+      ],
+      "depends_on": [
+        "NS-78",
+        "NS-182",
+        "NS-98"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4367161f1261810397cbffe96111754c",
       "status": "not_started"
     }
   ]

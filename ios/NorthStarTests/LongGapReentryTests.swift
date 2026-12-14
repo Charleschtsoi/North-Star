@@ -34,12 +34,16 @@ final class LongGapReentryTests: XCTestCase {
     func testBandShortVsLongGap() {
         XCTAssertEqual(ReentryPolicy.band(gapDays: 1), .none)
         XCTAssertEqual(ReentryPolicy.band(gapDays: 2), .shortGap)
-        XCTAssertEqual(ReentryPolicy.band(gapDays: 13), .shortGap)
+        XCTAssertEqual(ReentryPolicy.band(gapDays: 6), .shortGap)
+        // NS-139 — mid-quiet occupies default [7, 13] between short and long.
+        XCTAssertEqual(ReentryPolicy.band(gapDays: 7), .midQuiet)
+        XCTAssertEqual(ReentryPolicy.band(gapDays: 13), .midQuiet)
         XCTAssertEqual(ReentryPolicy.band(gapDays: 14), .longGap)
         XCTAssertEqual(ReentryPolicy.band(gapDays: 40), .longGap)
     }
 
     func testConfigurableLongGapThreshold() {
+        // With default midQuietMin=7, an 11-day gap is mid-quiet until long fires.
         XCTAssertEqual(
             ReentryPolicy.shouldShow(
                 lastOpenDayKey: "2026-09-20",
@@ -47,8 +51,8 @@ final class LongGapReentryTests: XCTestCase {
                 alreadyShownForReturnDay: nil,
                 longGapDays: 20
             ),
-            .shortGap,
-            "11-day gap with long threshold 20 stays short"
+            .midQuiet,
+            "11-day gap with long threshold 20 is mid-quiet (NS-139)"
         )
         XCTAssertEqual(
             ReentryPolicy.shouldShow(

@@ -522,6 +522,21 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.longGapReentryContinue.rawValue, "long_gap_reentry_continue")
     }
 
+    func testMidQuietReentryAnalyticsHelpers() {
+        AnalyticsService.shared.trackMidQuietReentryShown(silenceDays: 10)
+        AnalyticsService.shared.trackMidQuietReentryContinue(silenceDays: 10)
+        AnalyticsService.shared.trackMidQuietReentryDismiss()
+        XCTAssertEqual(memory.count(of: .midQuietReentryShown), 1)
+        XCTAssertEqual(memory.count(of: .midQuietReentryContinue), 1)
+        XCTAssertEqual(memory.count(of: .midQuietReentryDismiss), 1)
+        XCTAssertEqual(memory.events.first?.properties["silence_days"], "10")
+        XCTAssertEqual(memory.events[1].properties["destination"], "daily")
+        XCTAssertEqual(AnalyticsEvent.midQuietReentryShown.rawValue, "mid_quiet_reentry_shown")
+        XCTAssertEqual(AnalyticsEvent.midQuietReentryContinue.rawValue, "mid_quiet_reentry_continue")
+        XCTAssertEqual(AnalyticsEvent.midQuietReentryDismiss.rawValue, "mid_quiet_reentry_dismiss")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.midQuietReentryShown))
+    }
+
     func testPauseResumeAnalyticsHelpers() {
         AnalyticsService.shared.trackPauseResumeShown()
         AnalyticsService.shared.trackPauseResumeContinue()
