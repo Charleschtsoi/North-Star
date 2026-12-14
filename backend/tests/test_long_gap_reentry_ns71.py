@@ -36,13 +36,15 @@ def test_reentry_policy_long_gap_default_fourteen():
 
 def test_long_gap_band_routing():
     policy = _read("ios/NorthStar/Models/ReentryPolicy.swift")
-    # Accidental quiet ≥14 → longGap; intentional Pause → pauseResume (NS-124).
+    # Accidental quiet ≥14 → longGap; mid-quiet (NS-139) sits below; Pause → pauseResume.
     assert "gapDays >= longGapDays" in policy or "gap >= longGapDays" in policy
     assert "pendingPauseWelcome" in policy
     assert "return .longGap" in policy
+    assert "return .midQuiet" in policy
     assert "return .shortGap" in policy
     assert "return .pauseResume" in policy
     assert "case pauseResume" in policy
+    assert "case midQuiet" in policy
 
 
 # --- AC: Episodic sheet — identity + welcome + CTA; omit catch-up bullets ---

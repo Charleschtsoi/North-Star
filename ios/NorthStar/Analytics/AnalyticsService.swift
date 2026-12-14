@@ -453,6 +453,30 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-139 — mid-quiet 「今天就好」 sheet (default 7–13 quiet `daily_open` days).
+    func trackMidQuietReentryShown(silenceDays: Int) {
+        track(.midQuietReentryShown, [
+            "silence_days": String(silenceDays),
+            "band_min": String(ReentryPolicy.midQuietMinDays),
+            "band_max": String(ReentryPolicy.midQuietMaxDays),
+        ])
+    }
+
+    /// NS-139 — primary CTA 「今日指引」 → Daily (today only; no catch-up).
+    func trackMidQuietReentryContinue(silenceDays: Int) {
+        track(.midQuietReentryContinue, [
+            "silence_days": String(silenceDays),
+            "destination": "daily",
+        ])
+    }
+
+    /// NS-139 — dismiss / 「稍後」 (still lands on Daily without nag).
+    func trackMidQuietReentryDismiss() {
+        track(.midQuietReentryDismiss, [
+            "surface": "root",
+        ])
+    }
+
     /// NS-77 — cold/warm open daypart landed on 每日 (not via notification).
     func trackColdOpenLandedDaily(daypart: String, viaNotification: Bool = false) {
         track(.coldOpenLandedDaily, [

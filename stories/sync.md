@@ -1,3 +1,16 @@
+## 2026-12-14T16:05:00Z — Daily sync (NS-139 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-139](https://app.notion.com/p/3d97161f126181a88286d877b9e3c431) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-139 page last edited:** 2026-09-12T16:04:21.240Z
+- **NS-139 AC vs backlog:** match Notion story page — `ReentryPolicy` mid-quiet band default `daysSilent ∈ [7, 13]`; one-shot welcome 繁中/EN; CTA → Daily; omit NS-65 catch-up + NS-71 long-chapter; Pause (NS-124) wins; analytics `mid_quiet_reentry_*`; once per return episode
+- **Dependencies:** NS-65 ✅, NS-71 ✅, NS-124 ✅, NS-70 ✅, NS-63 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-320**, **NS-321**, **NS-322**, **NS-323** appended (Stories DB Name NS-320…323; Story ID column offset +1)
+- **Current story:** NS-139
+- **Notion status:** NS-139 → In progress
+- **Inferred files:** ReentryPolicy midQuiet; MidQuietReentry + Sheet; RootView; Analytics; MorningConsecutiveBridge comments; XCTest + Linux smoke
+
+---
 ## 2026-12-13T16:05:00Z — Daily sync (NS-138 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-138](https://app.notion.com/p/3d97161f12618181bdcbda980da42763) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

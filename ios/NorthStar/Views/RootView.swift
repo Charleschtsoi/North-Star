@@ -15,6 +15,10 @@ struct RootView: View {
     @State private var showWelcomeBack = false
     @State private var longGapContent: LongGapReentryContent?
     @State private var showLongGap = false
+    @State private var midQuietContent: MidQuietReentryContent?
+    @State private var showMidQuiet = false
+    /// Tracks whether the mid-quiet primary CTA already fired (avoid double dismiss analytics).
+    @State private var midQuietDidContinue = false
     @State private var pauseResumeContent: PauseResumeContent?
     @State private var showPauseResume = false
     /// Tracks whether the Pause-resume primary CTA already fired (avoid double dismiss analytics).
@@ -68,7 +72,7 @@ struct RootView: View {
                 )
                 await DailyReminderScheduler.refreshIfNeeded(profile: profile)
             }
-            // NS-65 / NS-71 / NS-124 — re-entry after quiet period or Pause resume.
+            // NS-65 / NS-139 / NS-71 / NS-124 — re-entry after quiet period or Pause resume.
             evaluateReentry(profile: profile)
         }
         .onAppear {
@@ -152,6 +156,30 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
             }
         }
+        .sheet(isPresented: $showMidQuiet, onDismiss: {
+            if !midQuietDidContinue {
+                AnalyticsService.shared.trackMidQuietReentryDismiss()
+                // 「稍後」 / drag-dismiss still lands on Daily without nag.
+                navigation.selectedTab = .daily
+            }
+            midQuietContent = nil
+            midQuietDidContinue = false
+        }) {
+            if let content = midQuietContent {
+                MidQuietReentrySheet(
+                    content: content,
+                    language: preferences.language,
+                    onContinue: {
+                        handleMidQuietContinue()
+                    },
+                    onDismissLater: {
+                        handleMidQuietDismissLater()
+                    }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
+        }
         .sheet(isPresented: $showPauseResume, onDismiss: {
             if !pauseResumeDidContinue {
                 AnalyticsService.shared.trackPauseResumeDismiss()
@@ -204,7 +232,7 @@ struct RootView: View {
         }
     }
 
-    /// NS-65 / NS-71 / NS-124 — route Pause-resume vs quiet-gap re-entry (never broken-streak chrome).
+    /// NS-65 / NS-139 / NS-71 / NS-124 — route Pause-resume vs quiet-gap re-entry (never broken-streak chrome).
     ///
     /// While Pause is still active (`isPaused`), do not present a resume sheet.
     private func evaluateReentry(profile: LocalUserProfile) {
@@ -222,8 +250,13 @@ struct RootView: View {
 
         let todayKey = WelcomeBackPolicy.dayKey()
         let lastOpen = WelcomeBackPolicy.lastDailyOpenDay()
-        let silence = ReentryPolicy.silenceDays()
-            ?? (band == .longGap ? ReentryPolicy.longGapDays : ReentryPolicy.shortGapDays)
+        let silence = ReentryPolicy.silenceDays() ?? {
+            switch band {
+            case .longGap: return ReentryPolicy.longGapDays
+            case .midQuiet: return ReentryPolicy.midQuietMinDays
+            default: return ReentryPolicy.shortGapDays
+            }
+        }()
 
         let guidance = DailyGuidanceLibrary.guidance(
             profile: profile,
@@ -244,6 +277,15 @@ struct RootView: View {
                 silenceDays: silence,
                 returnDayKey: todayKey,
                 lastOpenDayKey: lastOpen
+            )
+        case .midQuiet:
+            WelcomeBackPolicy.markShown(forReturnDay: todayKey)
+            MorningConsecutiveBridge.markReentryClaimed(forDay: todayKey)
+            presentMidQuiet(
+                profile: profile,
+                guidance: guidance,
+                silenceDays: silence,
+                returnDayKey: todayKey
             )
         case .shortGap:
             WelcomeBackPolicy.markShown(forReturnDay: todayKey)
@@ -371,6 +413,46 @@ struct RootView: View {
         AnalyticsService.shared.trackLongGapReentryContinue(silenceDays: silence)
         showLongGap = false
         navigation.selectedTab = .daily
+    }
+
+    private func presentMidQuiet(
+        profile: LocalUserProfile,
+        guidance: DailyGuidance,
+        silenceDays: Int,
+        returnDayKey: String
+    ) {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+            ?? guidance.dayMasterLabelZh
+            ?? Brand.appName
+
+        let content = MidQuietReentryCopy.build(
+            identityLine: identity,
+            guidance: guidance,
+            silenceDays: silenceDays,
+            returnDayKey: returnDayKey,
+            language: preferences.language
+        )
+        midQuietDidContinue = false
+        midQuietContent = content
+        showMidQuiet = true
+        AnalyticsService.shared.trackMidQuietReentryShown(silenceDays: silenceDays)
+    }
+
+    private func handleMidQuietContinue() {
+        midQuietDidContinue = true
+        let silence = midQuietContent?.silenceDays ?? ReentryPolicy.midQuietMinDays
+        AnalyticsService.shared.trackMidQuietReentryContinue(silenceDays: silence)
+        showMidQuiet = false
+        navigation.selectedTab = .daily
+    }
+
+    private func handleMidQuietDismissLater() {
+        // onDismiss will emit mid_quiet_reentry_dismiss once.
+        showMidQuiet = false
     }
 
     private func handlePauseResumeContinue() {

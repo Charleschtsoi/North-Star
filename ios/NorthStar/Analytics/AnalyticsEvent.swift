@@ -72,6 +72,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case longGapReentryShown = "long_gap_reentry_shown"
     /// Long-gap primary CTA → today's Daily (NS-71).
     case longGapReentryContinue = "long_gap_reentry_continue"
+    /// Mid-quiet 「今天就好」 re-entry sheet shown (~7–13 quiet days) (NS-139).
+    case midQuietReentryShown = "mid_quiet_reentry_shown"
+    /// Mid-quiet primary CTA → today's Daily (NS-139).
+    case midQuietReentryContinue = "mid_quiet_reentry_continue"
+    /// Mid-quiet sheet dismissed / 「稍後」 (NS-139).
+    case midQuietReentryDismiss = "mid_quiet_reentry_dismiss"
     /// Morning cold/warm open landed on 每日 via daypart default (NS-77).
     case coldOpenLandedDaily = "cold_open_landed_daily"
     /// Morning ritual marked 「今日已讀」 for the local day (NS-78).
@@ -437,6 +443,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pauseResumeDismiss: return "關閉暫停結束歡迎"
         case .longGapReentryShown: return "顯示長間隔回歸"
         case .longGapReentryContinue: return "繼續今日長間隔指引"
+        case .midQuietReentryShown: return "顯示中安靜回歸"
+        case .midQuietReentryContinue: return "繼續今日中安靜指引"
+        case .midQuietReentryDismiss: return "關閉中安靜回歸"
         case .coldOpenLandedDaily: return "早晨開啟落在每日"
         case .morningRitualComplete: return "完成今日已讀"
         case .softAskShown: return "顯示推播軟詢問"
