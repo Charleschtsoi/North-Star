@@ -799,3 +799,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/140
 - Files: WidgetMarkReceived.swift; MarkDailyReceivedIntent.swift; DailyGuidanceWidget.swift; MorningRitualComplete.swift; WidgetDailyPayload.swift; AnalyticsEvent/Service; RootView.swift; WidgetMarkReceivedTests.swift; AnalyticsTests.swift; test_widget_mark_received_ns138.py; stories sync/backlog
 - Notes: Medium widget AppIntent marks day-bound received via App Group (same SoT as NS-78); openAppWhenRun=false; finite done face; analytics widget_mark_received*; no streak/paywall. Linux smoke **8** NS-138 (+ related widget → **44**) green. Synced NS-318–319. Next → NS-139.
+
+## NS-139: Retention — mid-quiet 「今天就好」 return (≈7–13 days, no catch-up homework)
+- Completed: 2026-12-14T16:07:25Z
+- Branch: feat/NS-139 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/141
+- Files: ReentryPolicy.swift; MidQuietReentry.swift; MidQuietReentrySheet.swift; RootView.swift; MorningConsecutiveBridge.swift; AnalyticsEvent/Service; MidQuietReentryTests.swift; AnalyticsTests/LongGapReentryTests updates; test_mid_quiet_reentry_ns139.py; stories sync/backlog
+- Notes: Mid-quiet band default [7,13] between NS-65 catch-up and NS-71 long-gap; one-shot welcome without left-N-days; Pause (NS-124) wins; analytics mid_quiet_reentry_*; synced NS-320–323. Linux smoke **7** NS-139 (+ neighbors → **28**) green. Next → NS-140.
+
