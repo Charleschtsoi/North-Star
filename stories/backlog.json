@@ -5232,7 +5232,20 @@
         "NS-66",
         "NS-111"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningSeed.swift",
+        "ios/NorthStar/Views/MorningSeedBanner.swift",
+        "ios/NorthStar/Views/MorningSeedSheet.swift",
+        "ios/NorthStar/Views/MorningSeedEditor.swift",
+        "ios/NorthStar/Views/EveningWindDownCard.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningSeedTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_seed_ns140.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -5241,7 +5254,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3da7161f12618138a7c0f12c4cab4327",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-141",

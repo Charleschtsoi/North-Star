@@ -306,6 +306,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("wengu_return_daily"))
         XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "daily_lesson_open")
         XCTAssertNotEqual(AnalyticsEvent.wenguShown.rawValue, "explore_curiosity_shown")
+        // NS-140 — 「昨夜所念」 outside coreFunnel; length bucket only.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedDismissed))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedCleared))
+        XCTAssertEqual(AnalyticsEvent.morningSeedSet.rawValue, "morning_seed_set")
+        XCTAssertEqual(AnalyticsEvent.morningSeedShown.rawValue, "morning_seed_shown")
+        XCTAssertEqual(AnalyticsEvent.morningSeedDismissed.rawValue, "morning_seed_dismissed")
+        XCTAssertEqual(AnalyticsEvent.morningSeedCleared.rawValue, "morning_seed_cleared")
+        XCTAssertTrue(all.contains("morning_seed_set"))
+        XCTAssertTrue(all.contains("morning_seed_shown"))
+        XCTAssertTrue(all.contains("morning_seed_dismissed"))
+        XCTAssertTrue(all.contains("morning_seed_cleared"))
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
@@ -792,6 +805,25 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguOpen))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.wenguReturnDaily))
+    }
+
+    func testMorningSeedAnalyticsHelpers() {
+        AnalyticsService.shared.trackMorningSeedSet(text: "明天想慢一點", surface: "evening")
+        AnalyticsService.shared.trackMorningSeedShown(lengthBucket: "1-10")
+        AnalyticsService.shared.trackMorningSeedDismissed(lengthBucket: "1-10")
+        AnalyticsService.shared.trackMorningSeedCleared(surface: "settings")
+        XCTAssertEqual(memory.count(of: .morningSeedSet), 1)
+        XCTAssertEqual(memory.count(of: .morningSeedShown), 1)
+        XCTAssertEqual(memory.count(of: .morningSeedDismissed), 1)
+        XCTAssertEqual(memory.count(of: .morningSeedCleared), 1)
+        let setEvent = memory.events.first { $0.name == AnalyticsEvent.morningSeedSet.rawValue }
+        XCTAssertEqual(setEvent?.properties["length_bucket"], "1-10")
+        XCTAssertEqual(setEvent?.properties["surface"], "evening")
+        XCTAssertNil(setEvent?.properties["text"])
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedDismissed))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedCleared))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {

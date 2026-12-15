@@ -390,6 +390,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case wenguOpen = "wengu_open"
     /// 「溫故」 return-to-Daily CTA (NS-135).
     case wenguReturnDaily = "wengu_return_daily"
+    /// Optional 「昨夜所念」 seed parked for tomorrow (NS-140); length bucket only.
+    case morningSeedSet = "morning_seed_set"
+    /// Morning seed painted once on unread Daily first-open (NS-140).
+    case morningSeedShown = "morning_seed_shown"
+    /// User tapped to dismiss morning seed (NS-140).
+    case morningSeedDismissed = "morning_seed_dismissed"
+    /// Pending seed cleared from Settings → 晨間儀式 (NS-140).
+    case morningSeedCleared = "morning_seed_cleared"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -602,6 +610,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .wenguShown: return "顯示溫故"
         case .wenguOpen: return "開啟溫故"
         case .wenguReturnDaily: return "溫故回到今日"
+        case .morningSeedSet: return "設定昨夜所念"
+        case .morningSeedShown: return "顯示昨夜所念"
+        case .morningSeedDismissed: return "關閉昨夜所念"
+        case .morningSeedCleared: return "清除昨夜所念"
         }
     }
 }
