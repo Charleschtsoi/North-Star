@@ -807,3 +807,10 @@
 - Files: ReentryPolicy.swift; MidQuietReentry.swift; MidQuietReentrySheet.swift; RootView.swift; MorningConsecutiveBridge.swift; AnalyticsEvent/Service; MidQuietReentryTests.swift; AnalyticsTests/LongGapReentryTests updates; test_mid_quiet_reentry_ns139.py; stories sync/backlog
 - Notes: Mid-quiet band default [7,13] between NS-65 catch-up and NS-71 long-gap; one-shot welcome without left-N-days; Pause (NS-124) wins; analytics mid_quiet_reentry_*; synced NS-320–323. Linux smoke **7** NS-139 (+ neighbors → **28**) green. Next → NS-140.
 
+
+## NS-140: Morning — 「昨夜所念」 optional evening→morning anticipation handoff
+- Completed: 2026-12-15T16:30:00Z
+- Branch: feat/NS-140 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/142
+- Files: MorningSeed.swift; MorningSeedBanner/Sheet/Editor; EveningWindDownCard; DailyHomeView; ProfileView; AnalyticsEvent/Service; MorningSeedTests; AnalyticsTests; test_morning_seed_ns140.py; stories sync/backlog
+- Notes: Optional ≤40字/≤80EN seed via evening card or post-NS-78 soft sheet; one-shot morning 「昨夜所念」 banner; Settings clear; analytics length-bucket only. Linux smoke **9** NS-140 (+ NS-66/111 → **23**) green. Next → NS-141.
