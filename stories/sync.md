@@ -2157,3 +2157,15 @@
 - **Current story:** NS-137
 - **Notion status:** NS-137 → In progress
 - **Inferred files:** OnboardingCityWhy + BirthPlacePrecision; BirthCity unknown/nearest; CitySearchField; OnboardingView city step; draft/profile placePrecision; Analytics; XCTest + Linux smoke
+
+## 2026-12-15T16:02:01Z — Daily sync (NS-140 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-140](https://app.notion.com/p/3da7161f12618138a7c0f12c4cab4327) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-140 page last edited:** 2026-09-13T16:05:21.015Z
+- **NS-140 AC vs backlog:** match Notion story page — optional ≤40字/≤80EN seed; evening + soft-sheet entry; one-shot 「昨夜所念」 morning line; settings clear; analytics length bucket only
+- **Dependencies:** NS-60 ✅, NS-77 ✅, NS-99 ✅, NS-63 ✅, NS-78 ✅, NS-66 ✅, NS-111 ✅
+- **New stories in Notion not in backlog:** none (Stories DB max Name NS-323 / Story ID 324)
+- **Current story:** NS-140
+- **Notion status:** NS-140 → In progress
+- **Inferred files:** MorningSeed + Banner/Sheet/Editor; EveningWindDownCard seed field; DailyHomeView/ProfileView wire; Analytics; XCTest + Linux smoke

@@ -36,6 +36,10 @@ struct DailyHomeView: View {
     @State private var showHepanSoftInvite = false
     /// NS-126 — optional 「接在…之後」 cue soft offer after first 「今日已讀」.
     @State private var showMorningStackCue = false
+    /// NS-140 — optional 「昨夜所念」 soft offer after first 「今日已讀」.
+    @State private var showMorningSeedSheet = false
+    /// NS-140 — visible seed text for unread morning first-open (nil = no chrome).
+    @State private var morningSeedText: String? = nil
     /// NS-127 — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (once per fresh day).
     @State private var showConsecutiveBridge = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
@@ -197,6 +201,8 @@ struct DailyHomeView: View {
                 // NS-135 — reset analytics latch; chip resolves when depth section appears.
                 wenguShownAnalyticsFired = false
                 wenguCandidate = nil
+                // NS-140 — resolve optional 「昨夜所念」 for unread first-open.
+                refreshMorningSeed()
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-127 — evaluate consecutive bridge *before* recording today’s open
@@ -320,6 +326,16 @@ struct DailyHomeView: View {
                     reduceMotion: accessibilityReduceMotion,
                     onSave: { handleMorningStackCueSave($0) },
                     onDismiss: { handleMorningStackCueDismiss() }
+                )
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showMorningSeedSheet) {
+                MorningSeedSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    onSave: { handleMorningSeedSheetSave($0) },
+                    onDismiss: { handleMorningSeedSheetDismiss() }
                 )
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -756,19 +772,28 @@ struct DailyHomeView: View {
     @MainActor
     private func considerMorningStackCueOffer(trigger: String) async {
         guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
-              !showEveningSoftEnable, !showHepanSoftInvite, !showMorningStackCue else {
+              !showEveningSoftEnable, !showHepanSoftInvite,
+              !showMorningStackCue, !showMorningSeedSheet else {
             return
         }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
-        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else {
+            // Cue path sealed/unset — still allow NS-140 seed soft offer.
+            await considerMorningSeedOffer(trigger: trigger)
+            return
+        }
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
         guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
-              !showEveningSoftEnable, !showHepanSoftInvite, !showMorningStackCue else {
+              !showEveningSoftEnable, !showHepanSoftInvite,
+              !showMorningStackCue, !showMorningSeedSheet else {
             return
         }
-        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+        guard MorningStackCue.evaluateOffer(ritualCompleteToday: ritualDone) else {
+            await considerMorningSeedOffer(trigger: trigger)
+            return
+        }
 
         MorningStackCue.markOfferShown()
         showMorningStackCue = true
@@ -780,12 +805,85 @@ struct DailyHomeView: View {
         _ = MorningStackCue.set(stem)
         AnalyticsService.shared.trackMorningCueSet(cue: stem, surface: "soft_sheet")
         showMorningStackCue = false
+        Task { await considerMorningSeedOffer(trigger: "after_cue_set") }
     }
 
     @MainActor
     private func handleMorningStackCueDismiss() {
         MorningStackCue.dismissOffer()
         showMorningStackCue = false
+        Task { await considerMorningSeedOffer(trigger: "after_cue_dismiss") }
+    }
+
+    /// NS-140 — one-time soft 「昨夜所念」 offer after first 「今日已讀」.
+    @MainActor
+    private func considerMorningSeedOffer(trigger: String) async {
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+              !showEveningSoftEnable, !showHepanSoftInvite,
+              !showMorningStackCue, !showMorningSeedSheet else {
+            return
+        }
+        let ritualDone = MorningRitualStore.isComplete() || ritualComplete
+        guard MorningSeed.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+
+        let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
+        try? await Task.sleep(nanoseconds: delayNs)
+        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+              !showEveningSoftEnable, !showHepanSoftInvite,
+              !showMorningStackCue, !showMorningSeedSheet else {
+            return
+        }
+        guard MorningSeed.evaluateOffer(ritualCompleteToday: ritualDone) else { return }
+
+        MorningSeed.markOfferShown()
+        showMorningSeedSheet = true
+        _ = trigger
+    }
+
+    @MainActor
+    private func handleMorningSeedSheetSave(_ text: String) {
+        _ = MorningSeed.setForTomorrow(text, language: preferences.language)
+        AnalyticsService.shared.trackMorningSeedSet(text: text, surface: "soft_sheet")
+        showMorningSeedSheet = false
+        refreshMorningSeed()
+    }
+
+    @MainActor
+    private func handleMorningSeedSheetDismiss() {
+        MorningSeed.dismissOffer()
+        showMorningSeedSheet = false
+    }
+
+    /// NS-140 — evening card parks seed for tomorrow.
+    private func handleEveningMorningSeedSet(_ text: String) {
+        _ = MorningSeed.setForTomorrow(text, language: preferences.language)
+        AnalyticsService.shared.trackMorningSeedSet(text: text, surface: "evening")
+        // Seal soft offer — user already has a path via evening.
+        MorningSeed.markOfferShown()
+        MorningSeed.markEverCompleted()
+    }
+
+    /// NS-140 — resolve visible seed for unread first-open (zero chrome when unset).
+    private func refreshMorningSeed() {
+        let day = localCalendarDay.boundDay
+        let done = MorningRitualStore.isComplete(dayKey: day) || ritualComplete
+        morningSeedText = MorningSeed.visibleText(today: day, ritualComplete: done)
+    }
+
+    private func handleMorningSeedShown(text: String, dayKey: String) {
+        AnalyticsService.shared.trackMorningSeedShown(
+            lengthBucket: MorningSeed.lengthBucket(text)
+        )
+        MorningSeed.markShown(today: dayKey)
+        // Keep painted text for this session until dismiss; storage already cleared.
+    }
+
+    private func handleMorningSeedDismiss(text: String, dayKey: String) {
+        AnalyticsService.shared.trackMorningSeedDismissed(
+            lengthBucket: MorningSeed.lengthBucket(text)
+        )
+        MorningSeed.dismiss(today: dayKey)
+        morningSeedText = nil
     }
 
     /// Lightweight friendship count for NS-104 gating (0 on guest / error).
@@ -970,6 +1068,18 @@ struct DailyHomeView: View {
                     handleMorningLeadAppeared(content: content)
                 }
             )
+
+            // NS-140 — 「昨夜所念」 secondary calm line (only when seed present).
+            if let seed = morningSeedText, !seed.isEmpty {
+                MorningSeedBanner(
+                    text: seed,
+                    language: preferences.language,
+                    onAppearShown: { handleMorningSeedShown(text: seed, dayKey: day) },
+                    onDismiss: { handleMorningSeedDismiss(text: seed, dayKey: day) }
+                )
+                .padding(.top, 4)
+                .accessibilityIdentifier("morningSeed.surface.daily")
+            }
         }
         .accessibilityIdentifier("morningLead.hero")
         .onAppear {
@@ -1369,6 +1479,9 @@ struct DailyHomeView: View {
                 },
                 onCloseTonight: {
                     completeEveningWindDown(content: content, via: "close_tonight")
+                },
+                onMorningSeedSet: { text in
+                    handleEveningMorningSeedSet(text)
                 }
             )
             .opacity(appear ? 1 : 0)
@@ -1963,8 +2076,12 @@ struct DailyHomeView: View {
 
         // NS-126 — lifetime gate for optional cue soft offer.
         MorningStackCue.markEverCompleted()
+        // NS-140 — lifetime gate for optional 「昨夜所念」 soft offer.
+        MorningSeed.markEverCompleted()
+        // Completed day never re-shows a pending morning seed.
+        morningSeedText = nil
 
-        // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤 → NS-126.
+        // NS-109 → NS-96 / NS-97 — auth soft-ask, then widget edu / evening / 合盤 → NS-126 → NS-140.
         Task { await considerAuthSoftAsk(trigger: "ritual_complete") }
     }
 

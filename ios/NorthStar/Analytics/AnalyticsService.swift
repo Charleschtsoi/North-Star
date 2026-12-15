@@ -1342,6 +1342,32 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-140 — seed parked for tomorrow (length bucket only — never raw free-text).
+    func trackMorningSeedSet(text: String, surface: String) {
+        track(.morningSeedSet, MorningSeed.analyticsProps(text: text, surface: surface))
+    }
+
+    /// NS-140 — seed painted on unread Daily first-open.
+    func trackMorningSeedShown(lengthBucket: String) {
+        track(.morningSeedShown, [
+            "surface": "daily",
+            "length_bucket": lengthBucket,
+        ])
+    }
+
+    /// NS-140 — user tapped to dismiss the morning seed line.
+    func trackMorningSeedDismissed(lengthBucket: String) {
+        track(.morningSeedDismissed, [
+            "surface": "daily",
+            "length_bucket": lengthBucket,
+        ])
+    }
+
+    /// NS-140 — Settings cleared pending seed.
+    func trackMorningSeedCleared(surface: String = "settings") {
+        track(.morningSeedCleared, MorningSeed.analyticsProps(text: nil, surface: surface))
+    }
+
     /// NS-126 — cue set (preset id or custom length/hash only — never raw free-text).
     func trackMorningCueSet(cue: String, surface: String) {
         track(.morningCueSet, MorningStackCue.analyticsProps(cue: cue, surface: surface))

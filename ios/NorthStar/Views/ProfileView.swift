@@ -41,6 +41,8 @@ struct ProfileView: View {
     @State private var widgetGlanceMode = WidgetGlanceModeSettings.load()
     /// NS-126 — optional morning cue stack 「接在…之後」.
     @State private var morningStackCue: String? = MorningStackCue.load()
+    /// NS-140 — pending 「昨夜所念」 preview line (nil when unset).
+    @State private var morningSeedPreview: String? = ProfileView.morningSeedPreviewLine()
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -435,7 +437,7 @@ struct ProfileView: View {
                                 }
                             }
 
-                            // NS-126 — optional habit-anchor cue (not a push schedule).
+                            // NS-126 / NS-140 — optional habit cue + clear pending 「昨夜所念」.
                             section(preferences.text(
                                 zh: MorningStackCue.Copy.settingsTitleZh,
                                 en: MorningStackCue.Copy.settingsTitleEn
@@ -458,6 +460,20 @@ struct ProfileView: View {
                                     }
                                 )
                                 .accessibilityIdentifier("profile.morningStackCue")
+
+                                MorningSeedEditor(
+                                    language: preferences.language,
+                                    pendingPreview: $morningSeedPreview,
+                                    onClear: {
+                                        MorningSeed.clear()
+                                        morningSeedPreview = nil
+                                        AnalyticsService.shared.trackMorningSeedCleared(
+                                            surface: "settings"
+                                        )
+                                    }
+                                )
+                                .padding(.top, 16)
+                                .accessibilityIdentifier("profile.morningSeed")
                             }
 
                             // NS-125 — widget face picker; free basic glance (no SoftPaywall).
@@ -678,6 +694,10 @@ struct ProfileView: View {
             }
             .onAppear {
                 refreshPauseStatus()
+                morningStackCue = MorningStackCue.load()
+                morningSeedPreview = ProfileView.morningSeedPreviewLine(
+                    language: preferences.language
+                )
                 // NS-114 — visiting Profile notifications/habits is a meaningful open.
                 noteProfileNotificationsVisit(profile: profile)
             }
@@ -1088,6 +1108,26 @@ struct ProfileView: View {
         comps.minute = minutes % 60
         comps.second = 0
         return Calendar.current.date(from: comps) ?? Date()
+    }
+
+    /// NS-140 — Settings preview for a pending seed (no empty dashed nag).
+    private static func morningSeedPreviewLine(
+        language: AppPreferencesStore.Language = .zhHant,
+        defaults: UserDefaults = .standard
+    ) -> String? {
+        guard let pending = MorningSeed.loadPending(defaults: defaults) else { return nil }
+        if language == .en {
+            return MorningSeed.Copy.pendingPreviewPrefixEn
+                + pending.forDay
+                + MorningSeed.Copy.pendingPreviewSuffixEn
+                + " · "
+                + pending.text
+        }
+        return MorningSeed.Copy.pendingPreviewPrefixZh
+            + pending.forDay
+            + MorningSeed.Copy.pendingPreviewSuffixZh
+            + " · "
+            + pending.text
     }
 
     @MainActor
