@@ -13,6 +13,8 @@ struct MorningLeadView: View {
     let reduceMotion: Bool
     /// When false, parent already rendered `Text(guidance.headline)` (NS-95 prose path).
     var showsLead: Bool = true
+    /// NS-141 Stage A — hide 「八字 · 紫微」 peek until Stage B.
+    var showsDualPeek: Bool = true
     /// NS-112 — at most one soft micro-intent adjacent to 「今日已讀」.
     var microIntent: MorningMicroIntentCandidate? = nil
     var microIntentOutcome: MorningMicroIntentOutcome = .pending
@@ -36,10 +38,12 @@ struct MorningLeadView: View {
                 leadBlock
             }
             supportingBlock
-            dualPeekControl
-            if peekOpen {
-                dualPeekReveal
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            if showsDualPeek {
+                dualPeekControl
+                if peekOpen {
+                    dualPeekReveal
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
             }
             if showsMicroIntent, let microIntent {
                 MorningMicroIntentView(

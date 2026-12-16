@@ -398,6 +398,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case morningSeedDismissed = "morning_seed_dismissed"
     /// Pending seed cleared from Settings → 晨間儀式 (NS-140).
     case morningSeedCleared = "morning_seed_cleared"
+    /// Morning 「醒神漸顯」 Stage A first paint (NS-141).
+    case morningStagedOpen = "morning_staged_open"
+    /// User tapped 「展開今日」 to enter Stage B (NS-141).
+    case morningStageBExpand = "morning_stage_b_expand"
+    /// User scrolled ~50% past Stage A into Stage B (NS-141).
+    case morningStageBScroll = "morning_stage_b_scroll"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -614,6 +620,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningSeedShown: return "顯示昨夜所念"
         case .morningSeedDismissed: return "關閉昨夜所念"
         case .morningSeedCleared: return "清除昨夜所念"
+        case .morningStagedOpen: return "醒神漸顯開場"
+        case .morningStageBExpand: return "展開今日（點擊）"
+        case .morningStageBScroll: return "展開今日（捲動）"
         }
     }
 }

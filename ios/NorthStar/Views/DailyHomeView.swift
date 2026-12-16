@@ -40,6 +40,16 @@ struct DailyHomeView: View {
     @State private var showMorningSeedSheet = false
     /// NS-140 — visible seed text for unread morning first-open (nil = no chrome).
     @State private var morningSeedText: String? = nil
+    /// NS-141 — 「醒神漸顯」 active Stage A session (unread first morning open).
+    @State private var morningStagingActive = false
+    /// NS-141 — Stage B revealed (tap or scroll); false keeps Stage A chrome only.
+    @State private var morningStageBExpanded = false
+    /// NS-141 — fire `morning_staged_open` once per staged session.
+    @State private var morningStagedOpenFired = false
+    /// NS-141 — optional ink settle opacity (1 immediately when Reduce Motion).
+    @State private var morningInkSettled = true
+    /// NS-141 — Stage A height for scroll-threshold expand.
+    @State private var morningStageAHeight: CGFloat = 0
     /// NS-127 — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (once per fresh day).
     @State private var showConsecutiveBridge = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
@@ -103,6 +113,7 @@ struct DailyHomeView: View {
                         ScrollView(showsIndicators: false) {
                             // NS-99 — first viewport = brand + identity + 「今日一句」 skim;
                             // scores / 宜忌 / depth start below the fold.
+                            // NS-141 — Stage A may hide depth until expand/scroll.
                             LazyVStack(alignment: .leading, spacing: 0) {
                                 if ritualComplete && (dailyExpandedFromGlance || forcedSectionActive) {
                                     sameDayCollapseBar
@@ -118,58 +129,93 @@ struct DailyHomeView: View {
                                     )
                                     .padding(.bottom, 4)
                                 }
-                                topBar(profile, guidance: guidance)
-                                // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
-                                IdentityGreetingView(
-                                    model: IdentityGreetingModel.resolve(
-                                        identity: dualIdentity(for: profile)
-                                    ),
-                                    animateOnAppear: false
-                                )
-                                .padding(.top, 18)
-                                .opacity(appear ? 1 : 0)
-                                .offset(y: appear ? 0 : 6)
-                                .accessibilityIdentifier("identityGreeting.surface.daily")
-                                .onAppear { identityVisible = true }
-                                .simultaneousGesture(
-                                    DragGesture(minimumDistance: 12)
-                                        .onChanged { _ in
-                                            clearConsecutiveBridgeOnScroll()
-                                        }
-                                )
-
-                                // NS-108 — confidence note when 時辰不詳 (日主-led day guidance still shown).
-                                if let honesty = BirthTimeConfidenceBannerModel.from(
-                                    precisionRaw: profile.birthTimePrecision,
-                                    showsRefineCTA: true
-                                ) {
-                                    BirthTimeConfidenceBanner(
-                                        model: honesty,
-                                        onSoftRefine: {
-                                            AnalyticsService.shared.trackOnboardingDingpanInviteTap(
-                                                source: "daily"
-                                            )
-                                            navigation.selectedTab = .profile
-                                        }
+                                // NS-141 Stage A cluster — measured for scroll expand threshold.
+                                VStack(alignment: .leading, spacing: 0) {
+                                    topBar(profile, guidance: guidance)
+                                    // NS-63 — reusable 日主·命宮 daypart greeting (Daily surface).
+                                    IdentityGreetingView(
+                                        model: IdentityGreetingModel.resolve(
+                                            identity: dualIdentity(for: profile)
+                                        ),
+                                        animateOnAppear: false
                                     )
-                                    .padding(.top, 14)
-                                    .accessibilityIdentifier("daily.birthTime.confidence")
-                                }
+                                    .padding(.top, 18)
+                                    .opacity(appear ? 1 : 0)
+                                    .offset(y: appear ? 0 : 6)
+                                    .accessibilityIdentifier("identityGreeting.surface.daily")
+                                    .onAppear { identityVisible = true }
+                                    .simultaneousGesture(
+                                        DragGesture(minimumDistance: 12)
+                                            .onChanged { _ in
+                                                clearConsecutiveBridgeOnScroll()
+                                            }
+                                    )
 
-                                // NS-99 — MorningLead owns unread first-viewport hierarchy
-                                // (`hero` keeps NS-77 first-paint ordering contract).
-                                hero(guidance)
-                                    .padding(.top, 28)
-                                    .onAppear {
-                                        primaryInsightSeen = !guidance.headline.isEmpty
+                                    // NS-108 — confidence note when 時辰不詳 (日主-led day guidance still shown).
+                                    if let honesty = BirthTimeConfidenceBannerModel.from(
+                                        precisionRaw: profile.birthTimePrecision,
+                                        showsRefineCTA: true
+                                    ) {
+                                        BirthTimeConfidenceBanner(
+                                            model: honesty,
+                                            onSoftRefine: {
+                                                AnalyticsService.shared.trackOnboardingDingpanInviteTap(
+                                                    source: "daily"
+                                                )
+                                                navigation.selectedTab = .profile
+                                            }
+                                        )
+                                        .padding(.top, 14)
+                                        .accessibilityIdentifier("daily.birthTime.confidence")
                                     }
 
+                                    // NS-99 — MorningLead owns unread first-viewport hierarchy
+                                    // (`hero` keeps NS-77 first-paint ordering contract).
+                                    hero(guidance)
+                                        .padding(.top, 28)
+                                        .onAppear {
+                                            primaryInsightSeen = !guidance.headline.isEmpty
+                                        }
+
+                                    // NS-141 — soft 「展開今日」 only while Stage A is locked.
+                                    if morningStagingActive && !morningStageBExpanded {
+                                        morningStageAExpandCluster
+                                            .padding(.top, 20)
+                                    }
+                                }
+                                .opacity(morningInkSettled ? 1 : 0)
+                                .background(
+                                    GeometryReader { geo in
+                                        Color.clear
+                                            .preference(
+                                                key: MorningStageAHeightKey.self,
+                                                value: geo.size.height
+                                            )
+                                            .onChange(of: geo.frame(in: .named("dailyScroll")).minY) { _, minY in
+                                                handleMorningStageAScroll(
+                                                    minY: minY,
+                                                    height: geo.size.height
+                                                )
+                                            }
+                                    }
+                                )
+                                .onPreferenceChange(MorningStageAHeightKey.self) { height in
+                                    if height > 0 {
+                                        morningStageAHeight = height
+                                    }
+                                }
+
                                 // —— Below first fold (optional depth) ——
-                                depthBelowFold(profile: profile, guidance: guidance)
+                                // NS-141 Stage B — scores / 宜忌 / depth after expand.
+                                if !morningStagingActive || morningStageBExpanded {
+                                    depthBelowFold(profile: profile, guidance: guidance)
+                                        .transition(.opacity)
+                                }
                             }
                             .padding(.horizontal, 22)
                             .padding(.top, 12)
                         }
+                        .coordinateSpace(name: "dailyScroll")
                     }
                 }
             }
@@ -203,6 +249,8 @@ struct DailyHomeView: View {
                 wenguCandidate = nil
                 // NS-140 — resolve optional 「昨夜所念」 for unread first-open.
                 refreshMorningSeed()
+                // NS-141 — evaluate 「醒神漸顯」 before other morning chrome.
+                beginMorningStagedReveal()
                 MorningRitualStore.markSessionStarted()
                 applySameDayReopenRouting()
                 // NS-127 — evaluate consecutive bridge *before* recording today’s open
@@ -460,6 +508,10 @@ struct DailyHomeView: View {
             cachedChart: environment.chart,
             language: preferences.language
         )
+        // NS-141 — Stage A first paint stays free of promo / opt-in sheets.
+        if morningStagingActive && !morningStageBExpanded {
+            return
+        }
         NotificationPermissionCoordinator.recordSoftAskShown()
         if softAskMode == .upgradeFromProvisional {
             AnalyticsService.shared.trackPushUpgradeSoftAskShown(
@@ -870,6 +922,105 @@ struct DailyHomeView: View {
         morningSeedText = MorningSeed.visibleText(today: day, ritualComplete: done)
     }
 
+    /// NS-141 — gate 「醒神漸顯」 Stage A for first unread morning open.
+    private func beginMorningStagedReveal() {
+        let day = localCalendarDay.boundDay
+        let done = MorningRitualStore.isComplete(dayKey: day) || ritualComplete
+        let hour = MorningRevealCoordinator.localHour()
+        let stage = MorningRevealCoordinator.beginSession(
+            ritualComplete: done,
+            hour: hour,
+            dayKey: day
+        )
+        morningStagingActive = stage
+        morningStageBExpanded = !stage
+        morningStagedOpenFired = false
+        if stage {
+            let settle = MorningRevealCoordinator.inkSettleDuration(
+                reduceMotion: accessibilityReduceMotion
+            )
+            if settle <= 0 {
+                morningInkSettled = true
+            } else {
+                morningInkSettled = false
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: UInt64(settle * 1_000_000_000))
+                    withAnimation(accessibilityReduceMotion ? nil : .easeOut(duration: 0.35)) {
+                        morningInkSettled = true
+                    }
+                }
+            }
+            if !morningStagedOpenFired {
+                morningStagedOpenFired = true
+                AnalyticsService.shared.trackMorningStagedOpen(dayKey: day)
+            }
+        } else {
+            morningInkSettled = true
+        }
+    }
+
+    /// NS-141 Stage A soft CTA — 「展開今日」 (one control, not a feed).
+    private var morningStageAExpandCluster: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(MorningRevealCoordinator.Copy.softClusterHint(language: preferences.language))
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarGold.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("morningReveal.stageA.hint")
+
+            Button {
+                expandMorningStageB(via: .tap)
+            } label: {
+                Text(MorningRevealCoordinator.Copy.expandCTA(language: preferences.language))
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .overlay(
+                        Rectangle()
+                            .stroke(Color.northStarGold.opacity(0.45), lineWidth: 1)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("morningReveal.stageA.expand")
+            .accessibilityLabel(MorningRevealCoordinator.Copy.expandEn)
+        }
+        .accessibilityIdentifier("morningReveal.stageA.cluster")
+    }
+
+    private enum MorningStageBVia {
+        case tap
+        case scroll
+    }
+
+    /// Expand Stage B once; records day latch + analytics.
+    private func expandMorningStageB(via: MorningStageBVia) {
+        guard morningStagingActive, !morningStageBExpanded else { return }
+        let day = localCalendarDay.boundDay
+        MorningRevealCoordinator.markExpanded(dayKey: day)
+        withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.35)) {
+            morningStageBExpanded = true
+        }
+        switch via {
+        case .tap:
+            AnalyticsService.shared.trackMorningStageBExpand(dayKey: day)
+        case .scroll:
+            AnalyticsService.shared.trackMorningStageBScroll(dayKey: day)
+        }
+    }
+
+    /// Scroll ~50% past Stage A → Stage B (NS-141).
+    private func handleMorningStageAScroll(minY: CGFloat, height: CGFloat) {
+        guard morningStagingActive, !morningStageBExpanded else { return }
+        let h = max(height, morningStageAHeight)
+        guard h > 0 else { return }
+        // When Stage A top leaves the viewport, minY becomes negative.
+        let scrolledAway = max(0, -minY) / h
+        if MorningRevealCoordinator.shouldExpandFromScroll(scrolledAwayFraction: scrolledAway) {
+            expandMorningStageB(via: .scroll)
+        }
+    }
+
     private func handleMorningSeedShown(text: String, dayKey: String) {
         AnalyticsService.shared.trackMorningSeedShown(
             lengthBucket: MorningSeed.lengthBucket(text)
@@ -951,6 +1102,9 @@ struct DailyHomeView: View {
         showRitualSoftUpsell = false
         showRitualPaywall = false
         dailyAppearAt = Date()
+        refreshMorningSeed()
+        // NS-141 — new local day may re-qualify for Stage A.
+        beginMorningStagedReveal()
         MorningRitualStore.markSessionStarted()
         applySameDayReopenRouting()
         considerConsecutiveBridge()
@@ -1027,7 +1181,9 @@ struct DailyHomeView: View {
         let skimReady = identityVisible && !content.lead.isEmpty && !content.isSkeleton
         let microCandidate = MorningMicroIntentPicker.resolve(from: guidance)
         let day = localCalendarDay.boundDay
-        let showMicro = MorningMicroIntentStore.shouldPresent(
+        // NS-141 Stage A — dual peek + micro-intent wait for Stage B.
+        let stageBReady = !morningStagingActive || morningStageBExpanded
+        let showMicro = stageBReady && MorningMicroIntentStore.shouldPresent(
             ritualComplete: ritualComplete,
             candidate: microCandidate,
             dayKey: day
@@ -1052,6 +1208,7 @@ struct DailyHomeView: View {
                 ritualComplete: ritualComplete,
                 reduceMotion: accessibilityReduceMotion,
                 showsLead: false,
+                showsDualPeek: stageBReady,
                 microIntent: microCandidate,
                 microIntentOutcome: microIntentOutcome,
                 showsMicroIntent: showMicro,
@@ -2103,6 +2260,16 @@ struct DailyHomeView: View {
         highlight: PremiumFeature,
         surface: String
     ) {
+        // NS-141 — Stage A never presents paywall sheets.
+        if morningStagingActive && !morningStageBExpanded {
+            AnalyticsService.shared.trackDailyPaywallBlockedMidRitual(
+                reason: "morning_stage_a",
+                phase: currentRitualPhase().rawValue,
+                intent: intent.rawValue,
+                surface: surface
+            )
+            return
+        }
         let phase = currentRitualPhase()
         let isPremium = environment.entitlementStore.isPremium
         switch DailyRitualPaywallPolicy.requestPresent(
@@ -2167,6 +2334,14 @@ struct DailyHomeView: View {
 private struct DailyTermExplainSheetItem: Identifiable {
     let explain: DailyTermExplain
     var id: String { "\(explain.glossaryKey)|\(explain.title)" }
+}
+
+/// NS-141 — PreferenceKey for Stage A cluster height (scroll expand threshold).
+private struct MorningStageAHeightKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
 }
 
 /// Holds ``ShareCardService`` so Daily can bind the live ``APIClient`` on appear.
