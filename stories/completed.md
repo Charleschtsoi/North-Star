@@ -814,3 +814,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/142
 - Files: MorningSeed.swift; MorningSeedBanner/Sheet/Editor; EveningWindDownCard; DailyHomeView; ProfileView; AnalyticsEvent/Service; MorningSeedTests; AnalyticsTests; test_morning_seed_ns140.py; stories sync/backlog
 - Notes: Optional ≤40字/≤80EN seed via evening card or post-NS-78 soft sheet; one-shot morning 「昨夜所念」 banner; Settings clear; analytics length-bucket only. Linux smoke **9** NS-140 (+ NS-66/111 → **23**) green. Next → NS-141.
+
+
+## NS-141: Morning — 「醒神漸顯」 half-awake staged first-open
+- Completed: 2026-12-16T16:05:51Z
+- Branch: feat/NS-141 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/143
+- Files: MorningRevealCoordinator.swift; MorningRevealSettingsToggle.swift; DailyHomeView.swift; MorningLeadView.swift; ProfileView.swift; AnalyticsEvent/Service; MorningRevealCoordinatorTests.swift; AnalyticsTests.swift; test_morning_reveal_ns141.py; stories sync/backlog
+- Notes: Stage A on first unread morning open (05:00–10:59); Stage B via 「展開今日」 or ~50% scroll; Settings 「醒神漸顯」 default ON; analytics morning_staged_*; completed day keeps NS-98 glance. Linux smoke **7** NS-141 (+ NS-140 → **16**) green. Synced NS-324–325. Next → NS-142.
