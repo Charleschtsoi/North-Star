@@ -319,6 +319,16 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("morning_seed_shown"))
         XCTAssertTrue(all.contains("morning_seed_dismissed"))
         XCTAssertTrue(all.contains("morning_seed_cleared"))
+        // NS-141 — 「醒神漸顯」 staging outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStagedOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBExpand))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBScroll))
+        XCTAssertEqual(AnalyticsEvent.morningStagedOpen.rawValue, "morning_staged_open")
+        XCTAssertEqual(AnalyticsEvent.morningStageBExpand.rawValue, "morning_stage_b_expand")
+        XCTAssertEqual(AnalyticsEvent.morningStageBScroll.rawValue, "morning_stage_b_scroll")
+        XCTAssertTrue(all.contains("morning_staged_open"))
+        XCTAssertTrue(all.contains("morning_stage_b_expand"))
+        XCTAssertTrue(all.contains("morning_stage_b_scroll"))
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
@@ -824,6 +834,21 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedDismissed))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningSeedCleared))
+    }
+
+    func testMorningRevealStagedAnalyticsHelpers() {
+        AnalyticsService.shared.trackMorningStagedOpen(dayKey: "2026-12-16")
+        AnalyticsService.shared.trackMorningStageBExpand(dayKey: "2026-12-16")
+        AnalyticsService.shared.trackMorningStageBScroll(dayKey: "2026-12-16")
+        XCTAssertEqual(memory.count(of: .morningStagedOpen), 1)
+        XCTAssertEqual(memory.count(of: .morningStageBExpand), 1)
+        XCTAssertEqual(memory.count(of: .morningStageBScroll), 1)
+        let open = memory.events.first { $0.name == AnalyticsEvent.morningStagedOpen.rawValue }
+        XCTAssertEqual(open?.properties["day_key"], "2026-12-16")
+        XCTAssertEqual(open?.properties["surface"], "daily")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStagedOpen))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBExpand))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBScroll))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {

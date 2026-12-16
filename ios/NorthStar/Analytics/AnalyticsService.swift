@@ -1368,6 +1368,32 @@ final class AnalyticsService {
         track(.morningSeedCleared, MorningSeed.analyticsProps(text: nil, surface: surface))
     }
 
+    /// NS-141 — Stage A staged first-open painted.
+    func trackMorningStagedOpen(dayKey: String) {
+        track(.morningStagedOpen, [
+            "surface": "daily",
+            "day_key": dayKey,
+        ])
+    }
+
+    /// NS-141 — Stage B via 「展開今日」 tap.
+    func trackMorningStageBExpand(dayKey: String) {
+        track(.morningStageBExpand, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "via": "tap",
+        ])
+    }
+
+    /// NS-141 — Stage B via scroll past Stage A fold.
+    func trackMorningStageBScroll(dayKey: String) {
+        track(.morningStageBScroll, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "via": "scroll",
+        ])
+    }
+
     /// NS-126 — cue set (preset id or custom length/hash only — never raw free-text).
     func trackMorningCueSet(cue: String, surface: String) {
         track(.morningCueSet, MorningStackCue.analyticsProps(cue: cue, surface: surface))

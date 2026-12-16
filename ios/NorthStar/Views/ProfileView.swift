@@ -43,6 +43,8 @@ struct ProfileView: View {
     @State private var morningStackCue: String? = MorningStackCue.load()
     /// NS-140 — pending 「昨夜所念」 preview line (nil when unset).
     @State private var morningSeedPreview: String? = ProfileView.morningSeedPreviewLine()
+    /// NS-141 — 「醒神漸顯」 staging toggle (default ON).
+    @State private var morningRevealEnabled = MorningRevealCoordinator.isEnabled()
 
     private var savedCharts: [LocalUserProfile] {
         profiles.filter(\.hasCompletedOnboarding)
@@ -437,11 +439,20 @@ struct ProfileView: View {
                                 }
                             }
 
-                            // NS-126 / NS-140 — optional habit cue + clear pending 「昨夜所念」.
+                            // NS-126 / NS-140 / NS-141 — cue + seed + 醒神漸顯.
                             section(preferences.text(
                                 zh: MorningStackCue.Copy.settingsTitleZh,
                                 en: MorningStackCue.Copy.settingsTitleEn
                             )) {
+                                MorningRevealSettingsToggle(
+                                    language: preferences.language,
+                                    isOn: $morningRevealEnabled
+                                )
+                                .onChange(of: morningRevealEnabled) { _, on in
+                                    MorningRevealCoordinator.setEnabled(on)
+                                }
+                                .accessibilityIdentifier("profile.morningReveal")
+
                                 MorningStackCueEditor(
                                     language: preferences.language,
                                     cue: $morningStackCue,
@@ -459,6 +470,7 @@ struct ProfileView: View {
                                         )
                                     }
                                 )
+                                .padding(.top, 16)
                                 .accessibilityIdentifier("profile.morningStackCue")
 
                                 MorningSeedEditor(
@@ -695,6 +707,7 @@ struct ProfileView: View {
             .onAppear {
                 refreshPauseStatus()
                 morningStackCue = MorningStackCue.load()
+                morningRevealEnabled = MorningRevealCoordinator.isEnabled()
                 morningSeedPreview = ProfileView.morningSeedPreviewLine(
                     language: preferences.language
                 )

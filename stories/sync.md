@@ -1,4 +1,18 @@
+## 2026-12-16T16:05:00Z — Daily sync (NS-141 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-141](https://app.notion.com/p/3da7161f1261817e90b8e45254cf55a2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-141 page last edited:** 2026-09-13T16:05:21.015Z
+- **NS-141 AC vs backlog:** match Notion story page — Stage A only when unread + first open of local day + morning window 05:00–10:59; Stage A = identity + 「今日一句」 + soft CTAs; Stage B after scroll ~50% or 「展開今日」; ink settle ≤1.5s respects Reduce Motion; Settings 「醒神漸顯」 default ON; completed day → NS-98 glance never restarts staging; analytics `morning_staged_open` / `morning_stage_b_expand` / `morning_stage_b_scroll`
+- **Dependencies:** NS-99 ✅, NS-63 ✅, NS-88 ✅, NS-89 ✅, NS-78 ✅, NS-98 ✅, NS-113 ✅
+- **New stories in Notion not in backlog:** **NS-324**, **NS-325** appended (Stories DB Name NS-324/NS-325; Story ID column offset +1)
+- **Current story:** NS-141
+- **Notion status:** NS-141 → In progress
+- **Inferred files:** MorningRevealCoordinator; MorningRevealSettingsToggle; DailyHomeView Stage A/B; MorningLeadView showsDualPeek; Profile 晨間儀式 toggle; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-14T16:05:00Z — Daily sync (NS-139 run)
+
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-139](https://app.notion.com/p/3d97161f126181a88286d877b9e3c431) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
 - **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
