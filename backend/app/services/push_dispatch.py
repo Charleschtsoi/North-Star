@@ -20,6 +20,7 @@ from app.services.push_cadence import (
     slot_hour,
 )
 from app.services.push_copy import build_morning_push_copy
+from app.services.push_interruption import PushInterruptionPolicy
 from app.services.user_local_time import (
     evaluate_send_path,
     ritual_local_date,
@@ -520,6 +521,20 @@ def dispatch_timezone_pushes(
             day_key=day_key,
         )
         push_type = "daily_morning" if slot == "morning" else "daily_evening"
+        # NS-142 — guidance always ships with explicit Passive interruption level.
+        interruption_level = PushInterruptionPolicy.assert_guidance_safe(
+            PushInterruptionPolicy.level_for(
+                category=PUSH_CATEGORY_ID,
+                slot=slot,
+                push_type=push_type,
+            )
+        )
+        aps_fields = PushInterruptionPolicy.build_aps_alert_fields(
+            category=PUSH_CATEGORY_ID,
+            slot=slot,
+            push_type=push_type,
+            requested=interruption_level,
+        )
         result = client.send(
             APNsMessage(
                 device_token=target.apns_token,
@@ -538,20 +553,33 @@ def dispatch_timezone_pushes(
                     # NS-101 — 「今日一句」 contract + Daily deep link (no paywall).
                     "payload_source": copy.payload_source,
                     "deep_link": copy.deep_link,
+                    # NS-142 — mirror aps.interruption-level for analytics / local parity.
+                    "interruption_level": interruption_level,
+                    "aps": aps_fields,
                 },
                 environment=target.environment,
                 category=PUSH_CATEGORY_ID,
+                interruption_level=interruption_level,
             )
+        )
+        logger.info(
+            "push_interruption_level level=%s user=%s slot=%s date=%s",
+            interruption_level,
+            target.user_id,
+            slot,
+            day_key,
         )
         if result.ok:
             devices.mark_sent(target.device_id, day_key, slot=slot)
             sent += 1
             if slot == "morning":
                 logger.info(
-                    "push_morning_sent user=%s date=%s ritual_day=%s",
+                    "push_morning_sent user=%s date=%s ritual_day=%s "
+                    "push_interruption_level=%s",
                     target.user_id,
                     day_key,
                     decision.ritual_day_key,
+                    interruption_level,
                 )
                 logger.info(
                     "push_ritual_day_key user=%s day=%s tz=%s",
