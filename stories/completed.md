@@ -1,3 +1,10 @@
+## NS-142: Push — interruption level Passive default · never Time Sensitive / Critical for Daily
+- Completed: 2026-12-17
+- Branch: feat/NS-142 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/144
+- Files: backend/app/services/push_interruption.py; apns.py; push_dispatch.py; test_push_interruption_ns142.py; ios PushInterruptionPolicy.swift; DailyReminderScheduler.swift; ProfileView.swift; AnalyticsEvent/Service; entitlements; PushInterruptionPolicyTests.swift; stories sync/backlog
+- Notes: Guidance morning/evening always Passive interruption; APNs + local UN content aligned; Settings 「不會用緊急通知打斷你」; analytics push_interruption_level + alert; no TS/Critical entitlements; regress NS-101/61/128. Linux 10/10 + related 54 green.
+
 ## NS-124: Retention — post-Pause 「暫停結束」 agency-affirming resume
 
 ## NS-129: Push — provisional quiet trial → soft-ask upgrade (opt-in without cold OS burn)
