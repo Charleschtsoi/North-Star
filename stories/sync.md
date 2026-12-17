@@ -1,3 +1,16 @@
+## 2026-12-17T16:05:00Z — Daily sync (NS-142 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-142](https://app.notion.com/p/3db7161f126181c78bfbe4eacbc193fc) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-142 page last edited:** 2026-09-14T16:03:52.612Z
+- **NS-142 AC vs backlog:** match Notion story page — `PushInterruptionPolicy` Passive default for Daily morning + evening; APNs `interruption-level` always explicit; local `UNMutableNotificationContent.interruptionLevel` matches; no Time Sensitive / Critical entitlements; Settings 「不會用緊急通知打斷你」; analytics `push_interruption_level` + alert; regress NS-101/61/128
+- **Dependencies:** NS-34 ✅, NS-61 ✅, NS-75 ✅, NS-101 ✅, NS-128 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-326**, **NS-327** appended (Stories DB Name NS-326/NS-327; Story ID column offset +1)
+- **Current story:** NS-142
+- **Notion status:** NS-142 → In progress
+- **Inferred files:** PushInterruptionPolicy (backend + iOS); APNsMessage.interruption_level; push_dispatch; DailyReminderScheduler; Profile 通知 note; Analytics; entitlements comments; XCTest + Linux smoke
+
+---
 ## 2026-12-16T16:05:00Z — Daily sync (NS-141 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-141](https://app.notion.com/p/3da7161f1261817e90b8e45254cf55a2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

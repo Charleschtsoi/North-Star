@@ -15,7 +15,11 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True, slots=True)
 class APNsMessage:
-    """One alert push destined for a device token."""
+    """One alert push destined for a device token.
+
+    NS-142: ``interruption_level`` always maps to APNs ``aps.interruption-level``
+    (default ``passive`` for Daily / evening guidance — never omit).
+    """
 
     device_token: str
     title: str
@@ -23,6 +27,7 @@ class APNsMessage:
     payload: dict[str, Any] = field(default_factory=dict)
     environment: str = "sandbox"
     category: str | None = None
+    interruption_level: str = "passive"
 
 
 @dataclass(frozen=True, slots=True)

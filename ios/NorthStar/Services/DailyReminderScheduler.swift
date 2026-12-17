@@ -302,6 +302,12 @@ enum DailyReminderScheduler {
             "slot": "evening",
             "surface": "evening_wind_down",
         ]
+        // NS-142 — Passive interruption; never Time Sensitive / Critical.
+        let interruption = PushInterruptionPolicy.apply(
+            to: content,
+            category: PushCadenceSettings.eveningCategoryId,
+            slot: "evening"
+        )
 
         let triggerComps = calendar.dateComponents(
             [.year, .month, .day, .hour, .minute],
@@ -314,6 +320,19 @@ enum DailyReminderScheduler {
             trigger: trigger
         )
         try? await UNUserNotificationCenter.current().add(request)
+
+        let key = dayKey(fireDate)
+        let fireHour = calendar.component(.hour, from: fireDate)
+        let fireMinute = calendar.component(.minute, from: fireDate)
+        await MainActor.run {
+            AnalyticsService.shared.trackPushScheduledAt(
+                hour: fireHour,
+                minute: fireMinute,
+                dayKey: key,
+                slot: "evening",
+                interruptionLevel: interruption.rawValue
+            )
+        }
     }
 
     /// Call on app foreground so the pending body tracks 流日.
@@ -468,6 +487,12 @@ enum DailyReminderScheduler {
         }
         content.categoryIdentifier = PushCadenceSettings.categoryId
         content.userInfo = payload.userInfo
+        // NS-142 — Passive interruption; never Time Sensitive / Critical.
+        let interruption = PushInterruptionPolicy.apply(
+            to: content,
+            category: PushCadenceSettings.categoryId,
+            slot: "morning"
+        )
 
         let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
         let cal = UserLocalTime.calendar(iana: iana)
@@ -489,7 +514,8 @@ enum DailyReminderScheduler {
                 hour: fireHour,
                 minute: fireMinute,
                 dayKey: key,
-                slot: "morning"
+                slot: "morning",
+                interruptionLevel: interruption.rawValue
             )
             UserLocalTime.trackRitualDayKey(dayKey: key, iana: iana)
         }

@@ -573,14 +573,35 @@ final class AnalyticsService {
     }
 
     /// NS-87 — schedule refresh sanity (local notification / future APNs).
-    func trackPushScheduledAt(hour: Int, minute: Int, dayKey: String, slot: String = "morning") {
+    /// NS-142 — always attaches ``push_interruption_level`` (Passive for guidance).
+    func trackPushScheduledAt(
+        hour: Int,
+        minute: Int,
+        dayKey: String,
+        slot: String = "morning",
+        interruptionLevel: String = PushInterruptionPolicy.defaultGuidance.rawValue
+    ) {
+        let level = PushInterruptionPolicy.assertGuidanceSafe(
+            PushInterruptionPolicy.Level(rawValue: interruptionLevel)
+                ?? PushInterruptionPolicy.defaultGuidance
+        ).rawValue
         track(.pushScheduledAt, [
             "hour_bucket": String(format: "%02d", max(0, min(23, hour))),
             "minute": String(format: "%02d", max(0, min(59, minute))),
             "day_key": dayKey,
             "slot": slot,
             "timezone": TimeZone.current.identifier,
+            "push_interruption_level": level,
         ])
+        if PushInterruptionPolicy.bannedForGuidance.contains(
+            PushInterruptionPolicy.Level(rawValue: interruptionLevel) ?? .passive
+        ) {
+            trackPushInterruptionLevelAlert(
+                level: interruptionLevel,
+                slot: slot,
+                dayKey: dayKey
+            )
+        }
     }
 
     /// NS-100 — pending morning cancelled because Daily ritual already done.
@@ -600,14 +621,40 @@ final class AnalyticsService {
     }
 
     /// NS-100 — morning Daily nudge actually delivered / presented.
-    func trackPushMorningSent(dayKey: String, channel: String = "local") {
+    /// NS-142 — always attaches ``push_interruption_level``; alerts on ban.
+    func trackPushMorningSent(
+        dayKey: String,
+        channel: String = "local",
+        interruptionLevel: String = PushInterruptionPolicy.defaultGuidance.rawValue
+    ) {
+        let requested = PushInterruptionPolicy.Level(rawValue: interruptionLevel)
+            ?? PushInterruptionPolicy.defaultGuidance
+        let level = PushInterruptionPolicy.assertGuidanceSafe(requested).rawValue
         track(.pushMorningSent, [
             "day_key": dayKey,
             "channel": channel,
             "timezone": TimeZone.current.identifier,
+            "push_interruption_level": level,
         ])
+        if PushInterruptionPolicy.bannedForGuidance.contains(requested) {
+            trackPushInterruptionLevelAlert(
+                level: interruptionLevel,
+                slot: "morning",
+                dayKey: dayKey
+            )
+        }
         // NS-114 — remember delivery day for ignore-without-open evaluation.
         PushCooldownSettings.noteMorningDelivered()
+    }
+
+    /// NS-142 — ops alert when guidance is tagged time-sensitive / critical.
+    func trackPushInterruptionLevelAlert(level: String, slot: String, dayKey: String) {
+        track(.pushInterruptionLevelAlert, [
+            "push_interruption_level": level,
+            "slot": slot,
+            "day_key": dayKey,
+            "action": "coerce_to_passive",
+        ])
     }
 
     /// NS-114 — consecutive morning ignore streak (toward auto-cooldown).

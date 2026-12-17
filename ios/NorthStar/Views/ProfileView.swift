@@ -130,6 +130,18 @@ struct ProfileView: View {
                                 )
                                 .accessibilityIdentifier("profile.pushAuthStatus")
 
+                                // NS-142 — calm interruption promise next to notification prefs.
+                                Text(
+                                    preferences.language == .en
+                                        ? PushInterruptionPolicy.settingsNoteEn
+                                        : PushInterruptionPolicy.settingsNoteZh
+                                )
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarGold.opacity(0.75))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("profile.pushInterruptionNote")
+                                .accessibilityLabel(PushInterruptionPolicy.settingsNoteZh)
+
                                 // NS-115 — purpose-driven categories (not a vague single dump).
                                 // No marketing / 「升級」 category; no unread red-dot FOMO badge.
                                 Toggle(isOn: $remindersOn) {
