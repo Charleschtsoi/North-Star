@@ -45,6 +45,8 @@ enum PushCadenceSettings {
     static let categoryId = "northstar.daily.ethical"
     static let mute24hActionId = "MUTE_24H"
     static let mute7dActionId = "MUTE_7D"
+    /// NS-143 — morning 「稍後再看」 same-day calm-window snooze (not mute).
+    static let morningSnoozeActionId = "MORNING_SNOOZE"
 
     /// NS-111 — evening wind-down notification category (open / snooze / skip).
     static let eveningCategoryId = "northstar.daily.evening"

@@ -142,6 +142,18 @@ struct ProfileView: View {
                                 .accessibilityIdentifier("profile.pushInterruptionNote")
                                 .accessibilityLabel(PushInterruptionPolicy.settingsNoteZh)
 
+                                // NS-143 — 「稍後再看」 explanation (no new OS permission).
+                                Text(
+                                    preferences.language == .en
+                                        ? MorningSnoozeCopy.settingsNoteEn
+                                        : MorningSnoozeCopy.settingsNoteZh
+                                )
+                                .font(NorthStarType.caption(12))
+                                .foregroundStyle(Color.northStarGold.opacity(0.7))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("profile.pushSnoozeNote")
+                                .accessibilityLabel(MorningSnoozeCopy.settingsNoteZh)
+
                                 // NS-115 — purpose-driven categories (not a vague single dump).
                                 // No marketing / 「升級」 category; no unread red-dot FOMO badge.
                                 Toggle(isOn: $remindersOn) {
