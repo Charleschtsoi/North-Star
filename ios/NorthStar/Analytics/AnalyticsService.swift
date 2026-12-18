@@ -647,6 +647,30 @@ final class AnalyticsService {
         PushCooldownSettings.noteMorningDelivered()
     }
 
+    /// NS-143 — user tapped 「稍後再看」 (notification action or in-app).
+    func trackPushSnoozeTapped(dayKey: String, surface: String = "notification") {
+        track(.pushSnoozeTapped, [
+            "day_key": dayKey,
+            "surface": surface,
+            "slot": "morning",
+        ])
+    }
+
+    /// NS-143 — snooze follow-up delivered (still Passive / NS-101).
+    func trackPushSnoozeDelivered(
+        dayKey: String,
+        interruptionLevel: String = PushInterruptionPolicy.defaultGuidance.rawValue
+    ) {
+        let requested = PushInterruptionPolicy.Level(rawValue: interruptionLevel)
+            ?? PushInterruptionPolicy.defaultGuidance
+        let level = PushInterruptionPolicy.assertGuidanceSafe(requested).rawValue
+        track(.pushSnoozeDelivered, [
+            "day_key": dayKey,
+            "slot": "morning",
+            "push_interruption_level": level,
+        ])
+    }
+
     /// NS-142 — ops alert when guidance is tagged time-sensitive / critical.
     func trackPushInterruptionLevelAlert(level: String, slot: String, dayKey: String) {
         track(.pushInterruptionLevelAlert, [

@@ -5376,7 +5376,22 @@
         "NS-50",
         "NS-78"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningSnooze.swift",
+        "ios/NorthStar/Views/MorningSnoozeBanner.swift",
+        "ios/NorthStar/Services/PushCadenceSettings.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningSnoozeTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/morning_snooze.py",
+        "backend/tests/test_morning_snooze_ns143.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P2",
@@ -5385,7 +5400,7 @@
         "Backend"
       ],
       "notion_url": "https://app.notion.com/p/3db7161f126181e88e2bded9c056e664",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-144",
@@ -11208,6 +11223,133 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4387161f126181c69790c3a26b65aa65",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-328",
+      "title": "\u5408\u76e4 \u2014 \u300c\u534a\u900f\u660e\u4e5f\u5408\u300d Reduce Transparency \u5408\u76e4 body (solid parchment \u00b7 \u76f8\u8655\u7bc0\u594f / talk / invite)",
+      "description": "As someone who enables Reduce Transparency (or reads \u5408\u76e4 outdoors / with light sensitivity), I want \u76f8\u8655\u7bc0\u594f weather, \u300c\u4eca\u65e5\u76f8\u8655\u300d / talk-starter lines, invite / consent chrome, and soft friend doorways to sit on solid, opaque \u6c34\u58a8 parchment \u2014 so the finite friend ritual stays calm and readable, never squinting through glass wash before I can talk offline.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityReduceTransparency) (and status-change); when true, \u5408\u76e4 body materials (list empty/one-friend plate, invite sheets, weather + talk plate, soft-invite doorway, \u76f8\u8655\u5361 share sheet) use solid fills (no .ultraThinMaterial / custom blur behind copy or meters)",
+        "Opaque parchment / \u58a8\u9ed1 tokens keep \u76f8\u8655\u7bc0\u594f soft-labels + talk line + accept/decline/withdraw/revoke contrast readable (pair safely with Increase Contrast / Button Shapes when those prefs are also on)",
+        "Weather meter artwork never leaves the talk line on animated translucent wash under RT \u2014 flatten decorative wash to a calm solid plate (cooperate with NS-105 weather ethics + NS-315 Invert + NS-272 pair hash)",
+        "Invite / talk / lens / \u76f8\u8655\u5361 CTAs remain \u226544pt and equally discoverable; no glass-only hit targets; Later/\u300c\u5148\u4e0d\u8981\u300d equal clarity to Accept",
+        "Snapshot / UI tests: Reduce Transparency on/off (+ optional Larger Text / Button Shapes combo) on \u5408\u76e4 list empty, pending invite, accepted detail / \u4eca\u65e5\u76f8\u8655 \u2014 talk line still primary; offline path (NS-216) still obvious",
+        "Analytics: hepan_reduce_transparency_active boolean only (no friend names / PII)",
+        "Ban: RT-gated Premium friend slots; \u201cturn off Reduce Transparency to invite destiny\u201d; fear \u7843\u7d05 opaque \u4e0d\u5408 walls; casino glass\u2192solid FOMO reveal; network-FOMO empty solids; in-app DM entry"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-216",
+        "NS-300",
+        "NS-314",
+        "NS-315"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4397161f1261819aadb0c3589e1286d8",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-329",
+      "title": "\u5408\u76e4 \u2014 \u300c\u7c97\u9ad4\u4e5f\u5408\u300d Bold Text / legibilityWeight \u5408\u76e4 (\u601d\u6e90\u5b8b\u9ad4 thickens \u00b7 weather / talk / invite)",
+      "description": "As someone who enables Bold Text (or needs heavier weight for low vision), I want \u5408\u76e4 \u76f8\u8655\u7bc0\u594f labels, \u300c\u4eca\u65e5\u76f8\u8655\u300d / talk-starter lines, invite / consent chrome, and soft friend doorways to thicken under Bold Text / legibilityWeight \u2014 including custom \u601d\u6e90\u5b8b\u9ad4 \u2014 so the friend ritual stays legible without clipping into fate-% cliffhangers or guilt copy.",
+      "acceptance": [
+        "Observe @Environment(\\.legibilityWeight) (and Bold Text status-change); when .bold, \u5408\u76e4 headlines + weather soft-labels + talk line + invite/consent/talk/lens/share chrome use heavier weight (including custom \u601d\u6e90\u5b8b\u9ad4 / any fixed-weight styles)",
+        "Heavier weight must not clip talk lines into cliffhangers or hide \u300c\u5148\u4e0d\u8981\u300d / pass under Bold while Accept stays bold-only pressure; prefer wrap / ScrollView",
+        "Agency framing stays visible \u2014 never thin secondary that disappears under Bold while \u201c\u4e0d\u5408\u201d-adjacent copy stays bold-only scare",
+        "Combine safely with Reduce Transparency solids (NS-328), Button Shapes (NS-314), DWC (NS-300) without overlapping labels or <44pt hit targets",
+        "Snapshot / UI tests: Bold Text on/off (+ optional AX XXL size) on \u5408\u76e4 list empty, pending invite, accepted detail / \u4eca\u65e5\u76f8\u8655; talk line still primary; offline copy still works",
+        "Analytics: hepan_bold_text_active boolean only (no friend names / PII)",
+        "Ban: Bold-gated Premium friend slots; \u201cturn off Bold Text to invite destiny\u201d; FOMO cliffhanger truncation; hiding decline / pass under Bold; fate-% weight tricks; network-FOMO empty bold walls"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-216",
+        "NS-300",
+        "NS-314",
+        "NS-328"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4397161f12618121ab74df1ee433d2c7",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-330",
+      "title": "Explore \u2014 \u300c\u53cd\u8f49\u4e5f\u8b77\u8b58\u300d Smart Invert glossary/explain decorative \u6c34\u58a8 (ink ignore \u00b7 literacy text stays readable)",
+      "description": "As someone who enables Smart Invert (or Classic Invert) for light sensitivity, I want Explore decorative \u6c34\u58a8 flourishes / star-lane art on glossary and micro-lesson cards to keep intended ink tones via accessibilityIgnoresInvertColors, while term titles, plain-language bodies, lane/presence chips, and finite CTAs still respect invert for readable contrast \u2014 so one calm literacy piece stays teachable, not a neon \u300c\u51f6\u715e\u300d doom wall.",
+      "acceptance": [
+        "Apply .accessibilityIgnoresInvertColors(true) only to decorative media / ink flourishes / non-text lane art on Explore glossary explain, path micro-page, \u300c\u9019\u662f\u4ec0\u9ebc\u300d chip explain, \u4eca\u65e5\u76e4\u8a9e doorway, \u6613\u6df7 pair art \u2014 never blanket the entire Explore root (text must still invert for light-sensitivity users)",
+        "Term titles, bodies, vignettes, chip text, and CTA labels remain readable under Smart Invert + Classic Invert QA (pair with NS-302 Increase Contrast / DWC tokens when both on)",
+        "Do not mark live text, chip labels, or primary literacy buttons as ignore-invert solely to preserve branding aesthetics",
+        "System-lane / presence meaning still obeys NS-302 non-color cues when Invert + DWC combine (do not rely on inverted hue alone)",
+        "Snapshot / device QA: Smart Invert on/off; Classic Invert smoke; Dark Mode default + Smart Invert on glossary explain + path micro-page",
+        "Analytics: explore_smart_invert_active boolean only (no term / chart PII)",
+        "Ban: invert-gated paywall; \u201cdisable Invert to unlock \u547d\u7406\u201d; weaponizing inverted \u7843\u7d05 as fear FOMO / \u715e; Classic Invert used as scare aesthetic; infinite trending feed under Invert"
+      ],
+      "depends_on": [
+        "NS-95",
+        "NS-149",
+        "NS-302",
+        "NS-316",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43a7161f126181c0b31ffc8f6e863cf0",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-331",
+      "title": "Explore \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights glossary/path micro-pages (no shimmer/strobe on literacy)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights (photosensitivity, migraine, vestibular sensitivity), I want Explore glossary cards, path micro-pages, and decorative \u6c34\u58a8 / star-glimmer literacy loops to stay calm and non-strobing \u2014 so opening \u300c\u5b78\u9019\u4e00\u5c0f\u6b65\u300d never feels physically unsafe.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+); when true, Explore glossary explain / path micro-page / chip-explain hero decorative loops must not run rapid luminance cycles: ink shimmer, star twinkle, \u592a\u6975 spinner strobe, or any animation that flashes bright/dark >3\u00d7/sec on literacy surfaces",
+        "Prefer a static ink plate / single soft dissolve (or freeze on first frame) rather than deleting the illustration \u2014 term hierarchy + NS-149 close unchanged",
+        "Coexist with Reduce Motion if present on Explore: Dim Flashing must still suppress flashy loops even if some non-flashing motion remains allowed under RM-off",
+        "Do not blanket-disable all animation app-wide in this story \u2014 Explore literacy decorative loops only",
+        "Snapshot / UI tests: Dim Flashing on/off (+ optional Reduce Motion combo); explain still completable; no fear chrome when loops stop",
+        "Analytics: explore_dim_flashing_active boolean only (no term / chart PII)",
+        "Ban: flash-gated fate unlock; \u201cturn off Dim Flashing to see your \u547d\u7406\u201d; fear \u7843\u7d05 strobe walls; casino neon pulses / streak flash as engagement bait; infinite feed autoplay flash"
+      ],
+      "depends_on": [
+        "NS-94",
+        "NS-68",
+        "NS-149",
+        "NS-322",
+        "NS-330",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43a7161f126181cc9f72c06b29a72ce6",
       "status": "not_started"
     }
   ]

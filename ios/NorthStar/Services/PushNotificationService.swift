@@ -20,7 +20,7 @@ enum PushNotificationService {
         set { UserDefaults.standard.set(newValue, forKey: tokenDefaultsKey) }
     }
 
-    /// Register UNNotificationCategory for mute + evening exits (call at launch).
+    /// Register UNNotificationCategory for mute + morning snooze + evening exits (call at launch).
     static func registerEthicalCategories() {
         let mute24 = UNNotificationAction(
             identifier: PushCadenceSettings.mute24hActionId,
@@ -32,9 +32,15 @@ enum PushNotificationService {
             title: "靜音 7 天",
             options: []
         )
+        // NS-143 — agency same-day defer (not mute / not Pause).
+        let morningSnooze = UNNotificationAction(
+            identifier: PushCadenceSettings.morningSnoozeActionId,
+            title: MorningSnoozeCopy.actionZh,
+            options: []
+        )
         let category = UNNotificationCategory(
             identifier: PushCadenceSettings.categoryId,
-            actions: [mute24, mute7],
+            actions: [morningSnooze, mute24, mute7],
             intentIdentifiers: [],
             options: []
         )
@@ -197,7 +203,7 @@ enum PushNotificationService {
         }
     }
 
-    /// Handle mute (NS-61) + evening snooze/skip (NS-111) notification actions.
+    /// Handle mute (NS-61) + morning snooze (NS-143) + evening snooze/skip (NS-111).
     static func handleNotificationAction(
         identifier: String,
         apiClient: APIClient,
@@ -214,6 +220,12 @@ enum PushNotificationService {
             PushCadenceSettings.applyMute7d()
             AnalyticsService.shared.trackPushMute(duration: "7d")
             await postMute(duration: "7d", apiClient: apiClient, accessToken: accessToken)
+        case PushCadenceSettings.morningSnoozeActionId:
+            // NS-143 — quiet exit; no Daily open forced.
+            _ = await DailyReminderScheduler.snoozeMorningOnce(
+                profile: profile,
+                bodyFallback: notificationBody
+            )
         case PushCadenceSettings.eveningSnoozeActionId:
             await DailyReminderScheduler.snoozeEveningWindDownOnce(
                 profile: profile,

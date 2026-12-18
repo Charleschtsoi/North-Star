@@ -274,6 +274,130 @@ enum DailyReminderScheduler {
         return true
     }
 
+    /// NS-143 — morning 「稍後再看」 once to next calm window (same ritual day).
+    ///
+    /// Replaces the pending morning id (still ≤2 attempts/day: original + snooze).
+    /// No-ops when ritual already done (NS-100/78) or snooze already used.
+    @discardableResult
+    static func snoozeMorningOnce(
+        profile: LocalUserProfile?,
+        bodyFallback: String? = nil,
+        now: Date = .now,
+        defaults: UserDefaults = .standard,
+        analyticsSurface: String = "notification"
+    ) async -> Bool {
+        // 「今日已讀」 → suppress / no-op (no “finish later” guilt).
+        let ritualComplete = MorningRitualStore.isComplete(on: now, defaults: defaults)
+        if ritualComplete {
+            let key = MorningSnoozeStore.dayKey(for: now, defaults: defaults)
+            MorningSnoozeStore.markSuppressed(dayKey: key, defaults: defaults)
+            return false
+        }
+
+        guard let fire = MorningSnoozeStore.calmWindowFireDate(
+            from: now,
+            defaults: defaults,
+            ritualDone: false
+        ) else { return false }
+
+        guard MorningSnoozeStore.markSnoozed(
+            on: now,
+            defaults: defaults,
+            fireDate: fire
+        ) else { return false }
+
+        let day = MorningSnoozeStore.dayKey(for: now, defaults: defaults)
+        await MainActor.run {
+            AnalyticsService.shared.trackPushSnoozeTapped(
+                dayKey: day,
+                surface: analyticsSurface
+            )
+        }
+
+        // Replace pending morning with the calm-window fire (same id → one nudge).
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [notificationID])
+
+        let iana = UserLocalTime.storedIANA(defaults: defaults) ?? TimeZone.current.identifier
+        let cal = UserLocalTime.calendar(iana: iana)
+        let fireHour = cal.component(.hour, from: fire)
+        let fireMinute = cal.component(.minute, from: fire)
+
+        if let profile {
+            await enqueueMorning(
+                fireDate: fire,
+                fireHour: fireHour,
+                fireMinute: fireMinute,
+                profile: profile,
+                center: UNUserNotificationCenter.current(),
+                provisionalQuietTrial: false,
+                isSnoozeFollowUp: true
+            )
+        } else {
+            // Offline / no profile — keep NS-101-safe body from the original nudge.
+            let trimmed = (bodyFallback ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let body = trimmed.isEmpty
+                ? "今天的指引還在——有空再打開即可。"
+                : trimmed
+            await enqueueMorningSnoozeFallback(
+                fireDate: fire,
+                fireHour: fireHour,
+                fireMinute: fireMinute,
+                body: body,
+                calendar: cal
+            )
+        }
+        return true
+    }
+
+    /// Fallback enqueue when profile is unavailable (still Passive + NS-101 markers).
+    private static func enqueueMorningSnoozeFallback(
+        fireDate: Date,
+        fireHour: Int,
+        fireMinute: Int,
+        body: String,
+        calendar: Calendar
+    ) async {
+        let content = UNMutableNotificationContent()
+        content.title = "\(Brand.appName)"
+        content.body = body
+        content.sound = .default
+        content.categoryIdentifier = PushCadenceSettings.categoryId
+        content.userInfo = [
+            "northstar_day": dayKey(fireDate),
+            "slot": MorningPushSuppression.morningSlot,
+            "type": "daily_morning",
+            "payload_source": PushPayloadBuilder.payloadSource,
+            MorningSnoozeStore.userInfoSnoozeKey: MorningSnoozeStore.userInfoSnoozeValue,
+        ]
+        let interruption = PushInterruptionPolicy.apply(
+            to: content,
+            category: PushCadenceSettings.categoryId,
+            slot: "morning"
+        )
+        let comps = calendar.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: fireDate
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: notificationID,
+            content: content,
+            trigger: trigger
+        )
+        try? await UNUserNotificationCenter.current().add(request)
+        let key = dayKey(fireDate)
+        await MainActor.run {
+            AnalyticsService.shared.trackPushScheduledAt(
+                hour: fireHour,
+                minute: fireMinute,
+                dayKey: key,
+                slot: "morning",
+                interruptionLevel: interruption.rawValue
+            )
+        }
+    }
+
     private static func enqueueEveningNotification(
         fireDate: Date,
         reflection: EveningWindDownContent,
@@ -467,7 +591,8 @@ enum DailyReminderScheduler {
         fireMinute: Int,
         profile: LocalUserProfile,
         center: UNUserNotificationCenter,
-        provisionalQuietTrial: Bool = false
+        provisionalQuietTrial: Bool = false,
+        isSnoozeFollowUp: Bool = false
     ) async {
         // NS-101 — body = 「今日一句」 (same lead as NS-99); never upsell/FOMO teaser.
         let payload = DailyGuidanceLibrary.morningPushPayload(
@@ -486,7 +611,12 @@ enum DailyReminderScheduler {
             content.sound = .default
         }
         content.categoryIdentifier = PushCadenceSettings.categoryId
-        content.userInfo = payload.userInfo
+        var info = payload.userInfo
+        // NS-143 — mark snooze follow-up for delivered analytics + Passive (NS-142).
+        if isSnoozeFollowUp {
+            info[MorningSnoozeStore.userInfoSnoozeKey] = MorningSnoozeStore.userInfoSnoozeValue
+        }
+        content.userInfo = info
         // NS-142 — Passive interruption; never Time Sensitive / Critical.
         let interruption = PushInterruptionPolicy.apply(
             to: content,

@@ -40,6 +40,8 @@ struct DailyHomeView: View {
     @State private var showMorningSeedSheet = false
     /// NS-140 — visible seed text for unread morning first-open (nil = no chrome).
     @State private var morningSeedText: String? = nil
+    /// NS-143 — soft 「稍後再看」 after open-from-push (hidden when ritual-done / already snoozed).
+    @State private var showMorningSnoozeOffer = false
     /// NS-141 — 「醒神漸顯」 active Stage A session (unread first morning open).
     @State private var morningStagingActive = false
     /// NS-141 — Stage B revealed (tap or scroll); false keeps Stage A chrome only.
@@ -258,11 +260,13 @@ struct DailyHomeView: View {
                 considerConsecutiveBridge()
                 // NS-50 — daily habit open (D7 / DAU retention signal).
                 // NS-101 — when arriving from push, attach payload_source=jin_yi_ju.
+                // NS-143 — offer matching in-app 「稍後再看」 after open-from-push.
                 if let pushSource = PushPayloadBuilder.PendingOpen.consumePayloadSource() {
                     AnalyticsService.shared.trackDailyOpen(
                         source: "push",
                         payloadSource: pushSource
                     )
+                    showMorningSnoozeOffer = MorningSnoozeStore.isAvailable()
                 } else {
                     AnalyticsService.shared.trackDailyOpen(source: "tab")
                 }
@@ -1037,6 +1041,27 @@ struct DailyHomeView: View {
         morningSeedText = nil
     }
 
+    /// NS-143 — in-app 「稍後再看」 (same path as notification action).
+    @MainActor
+    private func handleMorningSnoozeFromDaily() {
+        guard showMorningSnoozeOffer, !ritualComplete else {
+            showMorningSnoozeOffer = false
+            return
+        }
+        guard MorningSnoozeStore.isAvailable() else {
+            showMorningSnoozeOffer = false
+            return
+        }
+        let profileSnapshot = profile
+        showMorningSnoozeOffer = false
+        Task {
+            _ = await DailyReminderScheduler.snoozeMorningOnce(
+                profile: profileSnapshot,
+                analyticsSurface: "daily_banner"
+            )
+        }
+    }
+
     /// Lightweight friendship count for NS-104 gating (0 on guest / error).
     @MainActor
     private func fetchAcceptedFriendshipCount() async -> Int {
@@ -1236,6 +1261,15 @@ struct DailyHomeView: View {
                 )
                 .padding(.top, 4)
                 .accessibilityIdentifier("morningSeed.surface.daily")
+            }
+
+            // NS-143 — in-app 「稍後再看」 after open-from-push (agency defer).
+            if showMorningSnoozeOffer, !ritualComplete {
+                MorningSnoozeBanner(
+                    language: preferences.language,
+                    onSnooze: { handleMorningSnoozeFromDaily() }
+                )
+                .padding(.top, 8)
             }
         }
         .accessibilityIdentifier("morningLead.hero")
@@ -2191,6 +2225,7 @@ struct DailyHomeView: View {
             handleMicroIntentSkip(dayKey: day, via: "mark_done")
         }
 
+        showMorningSnoozeOffer = false
         withAnimation(.easeInOut(duration: 0.45)) {
             ritualComplete = true
         }

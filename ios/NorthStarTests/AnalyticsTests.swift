@@ -329,6 +329,14 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("morning_staged_open"))
         XCTAssertTrue(all.contains("morning_stage_b_expand"))
         XCTAssertTrue(all.contains("morning_stage_b_scroll"))
+        // NS-143 — 「稍後再看」 snooze outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushSnoozeTapped))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushSnoozeDelivered))
+        XCTAssertEqual(AnalyticsEvent.pushSnoozeTapped.rawValue, "push_snooze_tapped")
+        XCTAssertEqual(AnalyticsEvent.pushSnoozeDelivered.rawValue, "push_snooze_delivered")
+        XCTAssertTrue(all.contains("push_snooze_tapped"))
+        XCTAssertTrue(all.contains("push_snooze_delivered"))
+        XCTAssertEqual(AnalyticsEvent.pushSnoozeTapped.titleZh, "稍後再看")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))

@@ -1,3 +1,16 @@
+## 2026-12-18T16:05:00Z — Daily sync (NS-143 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-143](https://app.notion.com/p/3db7161f126181e88e2bded9c056e664) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-143 page last edited:** 2026-09-14T16:03:52.612Z
+- **NS-143 AC vs backlog:** match Notion story page — notification + in-app 「稍後再看」; one snooze / ritual day; calm window `max(now+offset, quietHoursEnd, ritualClock)` in IANA; hide when 「今日已讀」; 繁中 no FOMO; Passive (NS-142) + NS-101 on re-fire; analytics `push_snooze_tapped` / `push_snooze_delivered`; Settings note; no new OS permission
+- **Dependencies:** NS-34 ✅, NS-61 ✅, NS-87 ✅, NS-100 ✅, NS-101 ✅, NS-114 ✅, NS-128 ✅, NS-142 ✅, NS-50 ✅, NS-78 ✅
+- **New stories in Notion not in backlog:** **NS-328**, **NS-329**, **NS-330**, **NS-331** appended (Stories DB Name NS-328…331; Story ID column offset +1)
+- **Current story:** NS-143
+- **Notion status:** NS-143 → In progress
+- **Inferred files:** MorningSnooze (+ banner); PushCadenceSettings morningSnoozeActionId; PushNotificationService category; DailyReminderScheduler.snoozeMorningOnce; NorthStarApp quiet exit + delivered; DailyHomeView open-from-push offer; Profile 通知 note; Analytics; morning_snooze.py; XCTest + Linux smoke
+
+---
 ## 2026-12-17T16:05:00Z — Daily sync (NS-142 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-142](https://app.notion.com/p/3db7161f126181c78bfbe4eacbc193fc) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

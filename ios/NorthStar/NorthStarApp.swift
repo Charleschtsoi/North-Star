@@ -80,13 +80,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                 profile: nil,
                 notificationBody: response.notification.request.content.body
             )
-            // Mute / evening skip / snooze stay quiet — no Daily open forced.
+            // Mute / morning snooze / evening skip / snooze stay quiet — no Daily open forced.
             let isMute = action == PushCadenceSettings.mute24hActionId
                 || action == PushCadenceSettings.mute7dActionId
+            let isMorningSnooze = action == PushCadenceSettings.morningSnoozeActionId
             let isEveningExit = action == PushCadenceSettings.eveningSnoozeActionId
                 || action == PushCadenceSettings.eveningSkipActionId
             // Default tap or evening open → Daily with jin_yi_ju contract.
-            if !isMute, !isEveningExit {
+            if !isMute, !isMorningSnooze, !isEveningExit {
                 let day = (userInfo["northstar_day"] as? String)
                     ?? (userInfo["reading_date"] as? String)
                 let source = (userInfo["payload_source"] as? String)
@@ -152,6 +153,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             categoryIdentifier: content.categoryIdentifier
         ) {
             AnalyticsService.shared.trackPushMorningSent(dayKey: day, channel: "foreground_present")
+            // NS-143 — snooze follow-up delivered (Passive; same ritual day).
+            if MorningSnoozeStore.isSnoozePayload(userInfo: content.userInfo) {
+                MorningSnoozeStore.markDelivered(dayKey: day)
+                AnalyticsService.shared.trackPushSnoozeDelivered(dayKey: day)
+            }
         }
         if #available(iOS 14.0, *) {
             completionHandler([.banner, .sound])

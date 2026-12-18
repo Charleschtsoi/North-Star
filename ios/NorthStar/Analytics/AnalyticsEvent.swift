@@ -192,6 +192,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushMorningSuppressedForeground = "push_morning_suppressed_foreground"
     /// Morning Daily nudge actually sent / presented (NS-100).
     case pushMorningSent = "push_morning_sent"
+    /// Morning 「稍後再看」 snooze tapped (NS-143).
+    case pushSnoozeTapped = "push_snooze_tapped"
+    /// Morning snooze follow-up delivered (NS-143).
+    case pushSnoozeDelivered = "push_snooze_delivered"
     /// Guidance send attempted Time Sensitive / Critical (NS-142 ops alert).
     case pushInterruptionLevelAlert = "push_interruption_level_alert"
     /// User tapped a morning / evening ritual push (NS-101).
@@ -515,6 +519,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushMorningSuppressedAlreadyDone: return "晨間推播因已讀略過"
         case .pushMorningSuppressedForeground: return "前景略過晨間推播"
         case .pushMorningSent: return "晨間推播已送出"
+        case .pushSnoozeTapped: return "稍後再看"
+        case .pushSnoozeDelivered: return "稍後提醒已送達"
         case .pushInterruptionLevelAlert: return "推播緊急等級告警"
         case .pushTapped: return "點擊推播"
         case .dailyProvenanceOpen: return "開啟何以如此"

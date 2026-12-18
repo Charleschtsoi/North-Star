@@ -49,6 +49,8 @@ PAUSE_DURATIONS: dict[str, timedelta] = {
 # Notification action identifiers (iOS UNNotificationAction) — keep in sync with Swift.
 MUTE_24H_ACTION = "MUTE_24H"
 MUTE_7D_ACTION = "MUTE_7D"
+# NS-143 — morning 「稍後再看」 same-day calm-window snooze.
+MORNING_SNOOZE_ACTION = "MORNING_SNOOZE"
 PUSH_CATEGORY_ID = "northstar.daily.ethical"
 
 
