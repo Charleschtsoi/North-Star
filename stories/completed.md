@@ -829,3 +829,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/143
 - Files: MorningRevealCoordinator.swift; MorningRevealSettingsToggle.swift; DailyHomeView.swift; MorningLeadView.swift; ProfileView.swift; AnalyticsEvent/Service; MorningRevealCoordinatorTests.swift; AnalyticsTests.swift; test_morning_reveal_ns141.py; stories sync/backlog
 - Notes: Stage A on first unread morning open (05:00–10:59); Stage B via 「展開今日」 or ~50% scroll; Settings 「醒神漸顯」 default ON; analytics morning_staged_*; completed day keeps NS-98 glance. Linux smoke **7** NS-141 (+ NS-140 → **16**) green. Synced NS-324–325. Next → NS-142.
+
+## NS-143: Push — 「稍後再看」 snooze to next calm window (agency defer, not mute guilt)
+- Completed: 2026-12-18T16:30:00Z
+- Branch: feat/NS-143 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/145
+- Files: MorningSnooze.swift; MorningSnoozeBanner.swift; PushCadenceSettings; PushNotificationService; DailyReminderScheduler.snoozeMorningOnce; NorthStarApp; DailyHomeView; ProfileView; AnalyticsEvent/Service; morning_snooze.py; MorningSnoozeTests; test_morning_snooze_ns143.py; stories sync/backlog
+- Notes: One snooze/ritual day to max(now+offset, quietHoursEnd, ritualClock); hide when 「今日已讀」; Passive + NS-101 on re-fire; analytics push_snooze_*; Settings note. Linux smoke **8** NS-143 (+ NS-142/111 → **26**) green. Synced NS-328–331. Next → NS-144.
