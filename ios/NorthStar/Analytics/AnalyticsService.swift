@@ -761,6 +761,24 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-144 — hard-day 「難日天氣」 composition painted (outside coreFunnel).
+    func trackDailyHardDayShown(trigger: String, lowMeterCount: Int, hasPrimaryJi: Bool) {
+        track(.dailyHardDayShown, [
+            "trigger": trigger,
+            "low_meter_count": String(lowMeterCount),
+            "has_primary_ji": hasPrimaryJi ? "true" : "false",
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-144 — user tapped the single hard-day 「可選」 gentle move.
+    func trackDailyHardDayOptionalMoveTapped(trigger: String) {
+        track(.dailyHardDayOptionalMoveTapped, [
+            "trigger": trigger,
+            "surface": "daily",
+        ])
+    }
+
     /// NS-90 — opaque invite minted / shared (token prefix only; never birth data).
     func trackHepanInviteSent(tokenPrefix: String) {
         track(.hepanInviteSent, [
