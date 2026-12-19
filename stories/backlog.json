@@ -5426,7 +5426,19 @@
         "NS-50",
         "NS-51"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HardDaySignal.swift",
+        "ios/NorthStar/Views/HardDayCompositionView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/DailyWeatherScoreStrip.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HardDaySignalTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/hard_day.py",
+        "backend/app/ai/data/approved_daily_lines.json",
+        "backend/tests/test_hard_day_ns144.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -5436,7 +5448,7 @@
         "AI"
       ],
       "notion_url": "https://app.notion.com/p/3dc7161f12618111a5f4dd332d4ddfdf",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-145",

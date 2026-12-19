@@ -410,6 +410,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case morningStageBExpand = "morning_stage_b_expand"
     /// User scrolled ~50% past Stage A into Stage B (NS-141).
     case morningStageBScroll = "morning_stage_b_scroll"
+    /// Daily 「難日天氣」 hard-day composition shown (NS-144).
+    case dailyHardDayShown = "daily_hard_day_shown"
+    /// User tapped the hard-day 「可選」 gentle move (NS-144).
+    case dailyHardDayOptionalMoveTapped = "daily_hard_day_optional_move_tapped"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -632,6 +636,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningStagedOpen: return "醒神漸顯開場"
         case .morningStageBExpand: return "展開今日（點擊）"
         case .morningStageBScroll: return "展開今日（捲動）"
+        case .dailyHardDayShown: return "顯示難日天氣"
+        case .dailyHardDayOptionalMoveTapped: return "點擊難日可選"
         }
     }
 }

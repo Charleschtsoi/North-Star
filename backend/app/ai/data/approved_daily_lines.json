@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "description": "QA sample library of approved push/daily lines (NS-40 + NS-61 + NS-101). Tone: modern, philosophical, agency-first; Traditional Chinese primary. NS-101 extends ≥10 push-ready 「今日一句」 lines; CI fails on banned phrases.",
+  "version": 4,
+  "description": "QA sample library of approved push/daily lines (NS-40 + NS-61 + NS-101 + NS-144). Tone: modern, philosophical, agency-first; Traditional Chinese primary. NS-101 extends ≥10 push-ready 「今日一句」 lines; NS-144 adds hard-day friction-not-cruelty samples; CI fails on banned phrases.",
   "lines": [
     {
       "id": "spec-bazi-01",
@@ -348,6 +348,96 @@
       "text": "安靜也是一種節奏。若你需要停一下，明天再輕輕開始。",
       "approved": true,
       "source": "NS-101 QA"
+    },
+    {
+      "id": "ns144-hard-01",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "今天偏慢——把力氣留給一件真正重要的事就好。",
+      "approved": true,
+      "source": "NS-144 QA"
+    },
+    {
+      "id": "ns144-hard-02",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "節奏在拉扯：先安頓自己，再決定要不要回應。",
+      "approved": true,
+      "source": "NS-144 QA"
+    },
+    {
+      "id": "ns144-hard-03",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "外面催得緊的日子，內在可以慢半拍。",
+      "approved": true,
+      "source": "NS-144 QA"
+    },
+    {
+      "id": "ns144-hard-04",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "摩擦不是判決——選一個可選的小步就夠了。",
+      "approved": true,
+      "source": "NS-144 QA"
+    },
+    {
+      "id": "ns144-hard-05",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "今天適合收斂：少推進一點，多看清楚一點。",
+      "approved": true,
+      "source": "NS-144 QA"
+    },
+    {
+      "id": "ns144-hard-06",
+      "kind": "daily",
+      "locale": "zh-TW",
+      "systems": [
+        "bazi",
+        "ziwei"
+      ],
+      "tags": [
+        "hard_day"
+      ],
+      "text": "難日天氣：給自己一個具體的界線，而不是空白的恐懼。",
+      "approved": true,
+      "source": "NS-144 QA"
     }
   ]
 }

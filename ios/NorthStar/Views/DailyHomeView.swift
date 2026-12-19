@@ -1317,11 +1317,15 @@ struct DailyHomeView: View {
         focusLensPicker(guidance)
             .padding(.top, 36)
 
+        // NS-144 — 「難日天氣」 composition when hard; soft days omit entirely.
+        hardDaySection(guidance)
+            .padding(.top, 28)
+
         // NS-88 — scores as weather / agency (not casino meters) — below fold.
         weatherScores(guidance)
             .padding(.top, 16)
 
-        // NS-89 — 宜忌 agency options — below fold.
+        // NS-89 — 宜忌 agency options — below fold (忌 → 「緩一緩」 only).
         yiJi(guidance)
             .padding(.top, 32)
 
@@ -1836,6 +1840,37 @@ struct DailyHomeView: View {
         .accessibilityIdentifier("dailyFocusLens.surface.daily")
     }
 
+    /// NS-144 — calm hard-day framing + one lead + one 「可選」 move (never cruelty).
+    @ViewBuilder
+    private func hardDaySection(_ guidance: DailyGuidance) -> some View {
+        if let composition = HardDaySignal.composition(from: guidance) {
+            // NS-102 provenance stays available via provenanceSection (above fold);
+            // hop omitted here so we never ship a dead button.
+            HardDayCompositionView(
+                composition: composition,
+                language: preferences.language,
+                reduceMotion: accessibilityReduceMotion,
+                onOpenProvenance: nil,
+                onShown: {
+                    AnalyticsService.shared.trackDailyHardDayShown(
+                        trigger: composition.trigger.rawValue,
+                        lowMeterCount: composition.lowMeterCount,
+                        hasPrimaryJi: composition.hasPrimaryJi
+                    )
+                },
+                onOptionalMoveTapped: {
+                    AnalyticsService.shared.trackDailyHardDayOptionalMoveTapped(
+                        trigger: composition.trigger.rawValue
+                    )
+                }
+            )
+            .opacity(appear ? 1 : 0)
+            .accessibilityIdentifier("hardDay.surface.daily")
+        } else {
+            EmptyView()
+        }
+    }
+
     /// NS-88 — 「今日氣象」 ink/gold bands; focus free; no casino TabView.
     private func weatherScores(_ guidance: DailyGuidance) -> some View {
         let meters = DailyWeatherScoreMapper.meters(
@@ -1843,6 +1878,7 @@ struct DailyHomeView: View {
             isPremium: environment.entitlementStore.isPremium,
             focusOverrideID: focusLensOverrideID
         )
+        let hard = HardDaySignal.isHardDay(guidance)
         return DailyWeatherScoreStrip(
             meters: meters,
             language: preferences.language,
@@ -1863,7 +1899,8 @@ struct DailyHomeView: View {
                     highlight: .fullTimelines,
                     surface: meter.id
                 )
-            }
+            },
+            isHardDay: hard
         )
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 8)

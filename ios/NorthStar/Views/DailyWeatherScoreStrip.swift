@@ -12,6 +12,8 @@ struct DailyWeatherScoreStrip: View {
     let onTap: (_ meter: DailyWeatherMeter) -> Void
     /// NS-116 — user-initiated Premium depth (locked meter); never auto mid-ritual.
     var onPremiumDepthTap: ((_ meter: DailyWeatherMeter) -> Void)? = nil
+    /// NS-144 — mute low-band chrome on hard days (never red-alert / strobe).
+    var isHardDay: Bool = false
 
     @State private var selected: DailyWeatherMeter?
     @State private var didTrackFocus = false
@@ -96,12 +98,21 @@ struct DailyWeatherScoreStrip: View {
 
                     if meter.isReadable {
                         // Quiet ink track + gold fill — never cinnabar "danger" for low bands.
+                        // NS-144 hard days further mute ease/rest chrome (no strobe / countdown).
+                        let barGold = HardDaySignal.lowBands.contains(meter.band) && isHardDay
+                            ? (meter.isFocus ? 0.32 : 0.16)
+                            : (meter.isFocus ? 0.55 : 0.28)
+                        let labelOpacity = HardDaySignal.meterOpacity(
+                            for: meter.band,
+                            isHardDay: isHardDay,
+                            isFocus: meter.isFocus
+                        ) * (meter.isFocus ? 0.75 : 0.5)
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
                                 Capsule()
                                     .fill(Color.northStarParchment.opacity(0.08))
                                 Capsule()
-                                    .fill(Color.northStarGold.opacity(meter.isFocus ? 0.55 : 0.28))
+                                    .fill(Color.northStarGold.opacity(barGold))
                                     .frame(width: max(8, geo.size.width * meter.band.barFill))
                             }
                         }
@@ -111,7 +122,7 @@ struct DailyWeatherScoreStrip: View {
                         Text(meter.band.labelZh)
                             .font(NorthStarType.caption(11))
                             .foregroundStyle(
-                                Color.northStarParchment.opacity(meter.isFocus ? 0.75 : 0.42)
+                                Color.northStarParchment.opacity(labelOpacity)
                             )
                     } else {
                         // Soft Premium hint — calm unlock line, never fear teaser.

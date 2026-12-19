@@ -1,3 +1,16 @@
+## 2026-12-19T16:05:00Z — Daily sync (NS-144 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-144](https://app.notion.com/p/3dc7161f12618111a5f4dd332d4ddfdf) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-144 page last edited:** 2026-09-15T16:16:41.954Z
+- **NS-144 AC vs backlog:** match Notion story page — `HardDaySignal` from Daily payload (≥2 low-band meters or primary 忌); hard-day layout = calm weather + lead + 「可選」 move; ban 「今天什麼都別做」「大凶」「你注定」; muted NS-88 chrome; 忌 via NS-89 「緩一緩」; optional NS-102; free readable (NS-116); ≥5 hard + ≥5 soft fixtures; moderation rejects cruelty; analytics `daily_hard_day_shown` / `daily_hard_day_optional_move_tapped`
+- **Dependencies:** NS-40 ✅, NS-88 ✅, NS-89 ✅, NS-102 ✅, NS-99 ✅, NS-116 ✅, NS-50 ✅, NS-51 ✅
+- **New stories in Notion not in backlog:** none (latest still NS-331 from 2026-12-18)
+- **Current story:** NS-144
+- **Notion status:** NS-144 → In progress
+- **Inferred files:** HardDaySignal; HardDayCompositionView; DailyHomeView; DailyWeatherScoreStrip muted; Analytics; hard_day.py; approved_daily_lines hard_day tags; XCTest + Linux smoke
+
+---
 ## 2026-12-18T16:05:00Z — Daily sync (NS-143 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-143](https://app.notion.com/p/3db7161f126181e88e2bded9c056e664) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

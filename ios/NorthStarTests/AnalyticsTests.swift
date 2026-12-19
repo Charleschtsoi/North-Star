@@ -337,6 +337,18 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("push_snooze_tapped"))
         XCTAssertTrue(all.contains("push_snooze_delivered"))
         XCTAssertEqual(AnalyticsEvent.pushSnoozeTapped.titleZh, "稍後再看")
+        // NS-144 — 「難日天氣」 hard-day composition outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyHardDayShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyHardDayOptionalMoveTapped))
+        XCTAssertEqual(AnalyticsEvent.dailyHardDayShown.rawValue, "daily_hard_day_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.dailyHardDayOptionalMoveTapped.rawValue,
+            "daily_hard_day_optional_move_tapped"
+        )
+        XCTAssertTrue(all.contains("daily_hard_day_shown"))
+        XCTAssertTrue(all.contains("daily_hard_day_optional_move_tapped"))
+        XCTAssertEqual(AnalyticsEvent.dailyHardDayShown.titleZh, "顯示難日天氣")
+        XCTAssertEqual(AnalyticsEvent.dailyHardDayOptionalMoveTapped.titleZh, "點擊難日可選")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
