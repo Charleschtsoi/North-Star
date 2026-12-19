@@ -836,3 +836,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/145
 - Files: MorningSnooze.swift; MorningSnoozeBanner.swift; PushCadenceSettings; PushNotificationService; DailyReminderScheduler.snoozeMorningOnce; NorthStarApp; DailyHomeView; ProfileView; AnalyticsEvent/Service; morning_snooze.py; MorningSnoozeTests; test_morning_snooze_ns143.py; stories sync/backlog
 - Notes: One snooze/ritual day to max(now+offset, quietHoursEnd, ritualClock); hide when 「今日已讀」; Passive + NS-101 on re-fire; analytics push_snooze_*; Settings note. Linux smoke **8** NS-143 (+ NS-142/111 → **26**) green. Synced NS-328–331. Next → NS-144.
+
+## NS-144: Daily — 「難日天氣」 hard-day composition (useful friction, never cruelty)
+- Completed: 2026-12-19
+- Branch: feat/NS-144 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/146
+- Files: HardDaySignal.swift; HardDayCompositionView.swift; DailyHomeView.swift; DailyWeatherScoreStrip.swift; AnalyticsEvent/Service; HardDaySignalTests.swift; AnalyticsTests; hard_day.py; approved_daily_lines.json; test_hard_day_ns144.py; stories sync/backlog
+- Notes: HardDaySignal (≥2 low-band meters or primary 忌); calm 「難日天氣」 + lead + 「可選」 move; muted NS-88 chrome; 忌 via NS-89 「緩一緩」; free readable; ≥5 hard/soft fixtures; moderation rejects cruelty; analytics daily_hard_day_*. Linux smoke **11** NS-144 green. Next → NS-145.
