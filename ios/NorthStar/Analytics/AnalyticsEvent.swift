@@ -414,6 +414,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyHardDayShown = "daily_hard_day_shown"
     /// User tapped the hard-day 「可選」 gentle move (NS-144).
     case dailyHardDayOptionalMoveTapped = "daily_hard_day_optional_move_tapped"
+    /// User privately kept 「今日一句」 (NS-145).
+    case dailyLineBookmarkSet = "daily_line_bookmark_set"
+    /// User cleared the private daily-line bookmark (NS-145).
+    case dailyLineBookmarkCleared = "daily_line_bookmark_cleared"
+    /// Kept line painted once on same-day calm glance (NS-145).
+    case dailyLineBookmarkReshown = "daily_line_bookmark_reshown"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -638,6 +644,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningStageBScroll: return "展開今日（捲動）"
         case .dailyHardDayShown: return "顯示難日天氣"
         case .dailyHardDayOptionalMoveTapped: return "點擊難日可選"
+        case .dailyLineBookmarkSet: return "留下今日一句"
+        case .dailyLineBookmarkCleared: return "清除留下的一句"
+        case .dailyLineBookmarkReshown: return "再看留下的一句"
         }
     }
 }

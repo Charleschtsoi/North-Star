@@ -2222,3 +2222,15 @@
 - **Current story:** NS-140
 - **Notion status:** NS-140 → In progress
 - **Inferred files:** MorningSeed + Banner/Sheet/Editor; EveningWindDownCard seed field; DailyHomeView/ProfileView wire; Analytics; XCTest + Linux smoke
+
+## 2026-12-20T16:07:44Z — Daily sync (NS-145 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-145](https://app.notion.com/p/3dc7161f1261816f982be0b06838f2f2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-145 page last edited:** 2026-09-15T16:16:41.954Z
+- **NS-145 AC vs backlog:** match Notion story page — 「這句留下」/「已留下」; bookmarkedDailyLine + day-key; private local; same-day glance once; no streak/XP/FOMO push; evening optional context ≠ NS-140 seed; free tier; analytics daily_line_bookmark_set|cleared|reshown
+- **Dependencies:** NS-99 ✅, NS-98 ✅, NS-113 ✅, NS-66 ✅, NS-140 ✅, NS-103 ✅, NS-50 ✅, NS-78 ✅
+- **New stories in Notion not in backlog:** **NS-332**, **NS-333**, **NS-334**, **NS-335** appended (Stories DB Name NS-332–335; Story ID column offset +1)
+- **Current story:** NS-145
+- **Notion status:** NS-145 → In progress
+- **Inferred files:** DailyLineBookmark + Control/Crumb; SameDayReopenGlanceView kept line; EveningWindDownCard context; DailyHomeView wire; Analytics; XCTest + Linux smoke

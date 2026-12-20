@@ -17,6 +17,9 @@ struct EveningWindDownCard: View {
     let onCloseTonight: () -> Void
     /// NS-140 — optional park of 「昨夜所念」 for tomorrow (before close).
     let onMorningSeedSet: (String) -> Void
+    /// NS-145 — optional private kept 「今日一句」 context (never replaces seed).
+    var keptDailyLine: String? = nil
+    var onKeptLineDismiss: (() -> Void)? = nil
 
     @Environment(\.modelContext) private var modelContext
     @Query private var journalEntries: [EveningJournalEntry]
@@ -26,6 +29,7 @@ struct EveningWindDownCard: View {
     @State private var savedFlash = false
     @State private var seedSavedFlash = false
     @State private var didTrackShown = false
+    @State private var keptLineDismissedLocally = false
 
     init(
         content: EveningWindDownContent,
@@ -34,7 +38,9 @@ struct EveningWindDownCard: View {
         onShown: @escaping () -> Void = {},
         onJournalSaved: @escaping () -> Void = {},
         onCloseTonight: @escaping () -> Void = {},
-        onMorningSeedSet: @escaping (String) -> Void = { _ in }
+        onMorningSeedSet: @escaping (String) -> Void = { _ in },
+        keptDailyLine: String? = nil,
+        onKeptLineDismiss: (() -> Void)? = nil
     ) {
         self.content = content
         self.language = language
@@ -43,6 +49,8 @@ struct EveningWindDownCard: View {
         self.onJournalSaved = onJournalSaved
         self.onCloseTonight = onCloseTonight
         self.onMorningSeedSet = onMorningSeedSet
+        self.keptDailyLine = keptDailyLine
+        self.onKeptLineDismiss = onKeptLineDismiss
     }
 
     var body: some View {
@@ -65,6 +73,20 @@ struct EveningWindDownCard: View {
                 .lineSpacing(5)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("eveningWindDown.dualSentence")
+
+            // NS-145 — soft kept-line context; dismissible; does not replace NS-140 seed.
+            if let kept = keptDailyLine, !kept.isEmpty, !keptLineDismissedLocally {
+                DailyLineBookmarkCrumb(
+                    line: kept,
+                    language: language,
+                    onDismiss: {
+                        keptLineDismissedLocally = true
+                        onKeptLineDismiss?()
+                    },
+                    onAppearReshown: {}
+                )
+                .accessibilityIdentifier("eveningWindDown.keptLine")
+            }
 
             Text(EveningWindDownL10n.string(EveningWindDownKeys.privateNote, language: language))
                 .font(NorthStarType.caption(11))

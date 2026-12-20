@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-19T16:04:41Z",
+  "synced_at": "2026-12-20T16:07:44Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5474,7 +5474,18 @@
         "NS-50",
         "NS-78"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyLineBookmark.swift",
+        "ios/NorthStar/Views/DailyLineBookmarkControl.swift",
+        "ios/NorthStar/Views/SameDayReopenGlanceView.swift",
+        "ios/NorthStar/Views/EveningWindDownCard.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyLineBookmarkTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_line_bookmark_ns145.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P2",
@@ -5483,7 +5494,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3dc7161f1261816f982be0b06838f2f2",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-146",
@@ -11362,6 +11373,137 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/43a7161f126181cc9f72c06b29a72ce6",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-332",
+      "title": "Retention \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights widget glance (no shimmer/strobe on Home/Lock)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights (photosensitivity, migraine, vestibular sensitivity), I want Home/Lock/StandBy glance widgets \u2014 and any decorative \u6c34\u58a8 / star-glimmer loops on those faces \u2014 to stay calm and non-strobing, so the daily \u300c\u4eca\u65e5\u4e00\u53e5\u300d habit never feels physically unsafe at a glance.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+) inside the widget extension; when true, glance decorative loops must not run rapid luminance cycles: ink shimmer, star twinkle, \u592a\u6975 spinner strobe, or any animation that flashes bright/dark >3\u00d7/sec on Home/Lock/StandBy faces",
+        "Prefer a static ink plate / freeze on first frame rather than deleting the illustration \u2014 sentence hierarchy + NS-138 \u300c\u4eca\u65e5\u5df2\u6536\u300d unchanged",
+        "Coexist with Reduce Motion (sibling NS-333): Dim Flashing must still suppress flashy loops even if some non-flashing cross-fades remain allowed under RM-off",
+        "Do not blanket-disable all animation app-wide \u2014 WidgetKit glance decorative loops only",
+        "Snapshot / previews: Dim Flashing on/off per family (+ optional Reduce Motion combo); privacySensitive redacted face (NS-263) must not introduce flash to \u201chint\u201d hidden content",
+        "Analytics optional: widget_dim_flashing_active boolean only (no sentence / PII)",
+        "Ban: flash-gated fate unlock; \u201cturn off Dim Flashing to see your destiny\u201d; fear \u7843\u7d05 strobe walls; casino neon pulses / streak flash as engagement bait; Live Activities guilt timers"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-138",
+        "NS-263",
+        "NS-322",
+        "NS-331",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43b7161f126181d09edcd0e8d846ed70",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-333",
+      "title": "Retention \u2014 \u300c\u5c11\u52d5\u4e5f\u770b\u300d Reduce Motion quiet widget transitions (\u22642s HIG \u00b7 static swap when RM on)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Reduce Motion (vestibular sensitivity, migraine, distraction preference), I want WidgetKit timeline updates and day-phase face swaps to use calm cross-fades or instant swaps \u2014 never large scale/spin/parallax \u2014 so \u300c\u4eca\u65e5\u4e00\u53e5\u300d stays glanceable without motion sickness.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityReduceMotion) in the widget extension; when true, disable large/decorative motion: scale, spin, \u592a\u6975 rotation, parallax/depth blur, looping ink drift on Home/Lock/StandBy faces",
+        "Content updates that convey meaning (new sentence, day-phase swap NS-277, ritual-complete NS-138) may use opacity / cross-fade / instant swap \u2014 never remove the state change itself",
+        "Cap any remaining non-RM animations at \u22642 seconds per Apple WidgetKit guidance; check isLuminanceReduced and skip animation on Always On",
+        "Coexist with Dim Flashing (NS-332): RM-off must still honor Dim Flashing for strobe loops; RM-on must still suppress flash if Dim Flashing also on",
+        "Snapshot / previews: Reduce Motion on/off per family (+ Dim Flashing combo); privacy redacted face (NS-263) must not use motion as a \u201csecret reveal\u201d tease",
+        "Analytics optional: widget_reduce_motion_active boolean only (no sentence / PII)",
+        "Ban: motion-gated fate unlock; \u201cturn off Reduce Motion to see your destiny\u201d; fear FOMO spin-ins; casino vortex; Live Activities guilt timers; streak celebration spins on the widget"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-277",
+        "NS-138",
+        "NS-262",
+        "NS-263",
+        "NS-211",
+        "NS-332",
+        "NS-50",
+        "NS-51"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43b7161f12618163b07cdcf85885b906",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-334",
+      "title": "Onboarding \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights Welcome\u2192wow (no shimmer/strobe on birth\u00b7\u6392\u76e4\u00b7dual reveal)",
+      "description": "As a first-time user who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights (photosensitivity, migraine, vestibular sensitivity), I want Welcome \u2192 birth \u2192 \u6392\u76e4\u4e2d anticipation \u2192 dual-core wow decorative \u6c34\u58a8 shimmer / star-glimmer / \u592a\u6975 pulses to stay calm and non-strobing \u2014 so reaching first wow and \u4eca\u65e5\u6307\u5f15 never feels physically unsafe.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+); when true, Welcome hero / \u6392\u76e4\u4e2d anticipation / dual-core wow decorative media must not run rapid luminance loops: ink shimmer, star twinkle, \u592a\u6975 spinner strobe, or any animation that flashes bright/dark >3\u00d7/sec on the activation path",
+        "Prefer a static ink plate / single soft dissolve (or freeze on first frame) rather than deleting the illustration \u2014 identity + dual-lens hierarchy unchanged (NS-136 / NS-250)",
+        "Coexist with NS-24: Reduce Motion already quiet on reveal \u2192 Dim Flashing must still suppress flashy loops even if some non-flashing motion remains allowed under RM-off",
+        "Do not blanket-disable all animation app-wide \u2014 Onboarding Welcome\u2192wow decorative loops only",
+        "Snapshot / UI tests: Dim Flashing on/off (+ optional Reduce Motion combo) on \u6392\u76e4\u4e2d + wow \u2014 still completable to Daily; no fear chrome when loops stop",
+        "Analytics: onboarding_dim_flashing_active boolean only (no birth / sentence PII)",
+        "Ban: flash-gated fate unlock; \u201cturn off Dim Flashing to see your destiny\u201d; fear \u7843\u7d05 strobe walls; casino neon pulses as engagement bait; mid-flow OS permission burn"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-136",
+        "NS-150",
+        "NS-250",
+        "NS-321"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43c7161f12618179b722d97358372519",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-335",
+      "title": "Onboarding \u2014 \u300c\u8f15\u89f8\u8a8d\u76e4\u300d soft haptic on \u300c\u9019\u5c31\u662f\u6211\u300d (one calm identity claim \u00b7 no casino buzz)",
+      "description": "As someone finishing first dual-core wow, I want a single soft haptic when I claim \u300c\u9019\u5c31\u662f\u6211\u300d \u2014 so my body knows the chart is mine and activation closed, without sound, streaks, or another screen of homework before \u4eca\u65e5\u6307\u5f15.",
+      "acceptance": [
+        "On successful \u300c\u9019\u5c31\u662f\u6211\u300d (NS-250 identity claim that advances past wow toward Daily), fire one soft haptic tied to the visual identity-settled transition",
+        "Prefer SwiftUI .sensoryFeedback(.impact(flexibility: .soft, intensity: \u22640.7), trigger:) (iOS 17+) bound to claim-state change \u2014 not per-tap spam if claim fails / is already done",
+        "Already-claimed re-entry / mid-flow draft resume that skips claim must not re-fire haptic",
+        "Pair always with visible claim chrome; haptic never sole channel of meaning",
+        "Respect system Haptics setting (API no-ops when off); Low Power Mode may soften/skip \u2014 do not add custom battery-guilt copy",
+        "Unit / UI test: claim transition triggers once; re-entry = 0; analytics onboarding_identity_haptic_fired boolean only (no birth PII)",
+        "Ban: success-haptic spam for upsells; error/warning haptics as fear FOMO; fate-seal buzz trains; haptic-gated unlock; mid-flow OS permission haptic burn"
+      ],
+      "depends_on": [
+        "NS-250",
+        "NS-92",
+        "NS-136",
+        "NS-24"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43c7161f126181058754c0af82ef2c83",
       "status": "not_started"
     }
   ]
