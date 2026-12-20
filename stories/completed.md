@@ -843,3 +843,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/146
 - Files: HardDaySignal.swift; HardDayCompositionView.swift; DailyHomeView.swift; DailyWeatherScoreStrip.swift; AnalyticsEvent/Service; HardDaySignalTests.swift; AnalyticsTests; hard_day.py; approved_daily_lines.json; test_hard_day_ns144.py; stories sync/backlog
 - Notes: HardDaySignal (≥2 low-band meters or primary 忌); calm 「難日天氣」 + lead + 「可選」 move; muted NS-88 chrome; 忌 via NS-89 「緩一緩」; free readable; ≥5 hard/soft fixtures; moderation rejects cruelty; analytics daily_hard_day_*. Linux smoke **11** NS-144 green. Next → NS-145.
+
+## NS-145: Daily — 「這句留下」 private bookmark of 今日一句 (same-day return)
+- Completed: 2026-12-20T16:08:18Z
+- Branch: feat/NS-145 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/147
+- Files: DailyLineBookmark.swift; DailyLineBookmarkControl.swift; SameDayReopenGlanceView; EveningWindDownCard; DailyHomeView; AnalyticsEvent/Service; DailyLineBookmarkTests; AnalyticsTests; test_daily_line_bookmark_ns145.py; stories sync/backlog
+- Notes: Day-keyed private keep of 「今日一句」; 「這句留下」/「已留下」 near lead; NS-98 glance 「你留下的一句」 once; optional evening context ≠ NS-140 seed; free; no share/合盤/FOMO; analytics daily_line_bookmark_*. Linux smoke **8** NS-145 (+ related → **35**) green. Synced NS-332–335. Next → NS-146.
