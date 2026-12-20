@@ -13,6 +13,9 @@ struct SameDayReopenGlanceView: View {
     let onExpand: () -> Void
     /// NS-112 — optional “today’s chosen line” when a micro-intent was picked.
     var chosenMicroIntentLine: String? = nil
+    /// NS-145 — optional private kept 「今日一句」 crumb (same-day calm glance).
+    var keptDailyLine: String? = nil
+    var onKeptLineAppeared: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -38,6 +41,16 @@ struct SameDayReopenGlanceView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, identityLine == nil || identityLine?.isEmpty == true ? 14 : 12)
                     .accessibilityIdentifier("sameDayGlance.takeaway")
+            }
+
+            if let keptDailyLine, !keptDailyLine.isEmpty {
+                DailyLineBookmarkCrumb(
+                    line: keptDailyLine,
+                    language: language,
+                    onAppearReshown: { onKeptLineAppeared?() }
+                )
+                .padding(.top, 12)
+                .accessibilityIdentifier("sameDayGlance.keptLine")
             }
 
             if let chosenMicroIntentLine, !chosenMicroIntentLine.isEmpty {

@@ -779,6 +779,30 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-145 — private 「這句留下」 set (length bucket only; never raw line).
+    func trackDailyLineBookmarkSet(line: String, dayKey: String, surface: String = "daily") {
+        track(
+            .dailyLineBookmarkSet,
+            DailyLineBookmark.analyticsProps(line: line, dayKey: dayKey, surface: surface)
+        )
+    }
+
+    /// NS-145 — bookmark cleared.
+    func trackDailyLineBookmarkCleared(dayKey: String, surface: String = "daily") {
+        track(
+            .dailyLineBookmarkCleared,
+            DailyLineBookmark.analyticsProps(line: nil, dayKey: dayKey, surface: surface)
+        )
+    }
+
+    /// NS-145 — kept line painted once on NS-98 calm glance.
+    func trackDailyLineBookmarkReshown(line: String, dayKey: String, surface: String = "glance") {
+        track(
+            .dailyLineBookmarkReshown,
+            DailyLineBookmark.analyticsProps(line: line, dayKey: dayKey, surface: surface)
+        )
+    }
+
     /// NS-90 — opaque invite minted / shared (token prefix only; never birth data).
     func trackHepanInviteSent(tokenPrefix: String) {
         track(.hepanInviteSent, [

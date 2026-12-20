@@ -40,6 +40,8 @@ struct DailyHomeView: View {
     @State private var showMorningSeedSheet = false
     /// NS-140 — visible seed text for unread morning first-open (nil = no chrome).
     @State private var morningSeedText: String? = nil
+    /// NS-145 — whether today’s 「今日一句」 is privately kept.
+    @State private var dailyLineBookmarked = false
     /// NS-143 — soft 「稍後再看」 after open-from-push (hidden when ritual-done / already snoozed).
     @State private var showMorningSnoozeOffer = false
     /// NS-141 — 「醒神漸顯」 active Stage A session (unread first morning open).
@@ -251,6 +253,8 @@ struct DailyHomeView: View {
                 wenguCandidate = nil
                 // NS-140 — resolve optional 「昨夜所念」 for unread first-open.
                 refreshMorningSeed()
+                // NS-145 — sync private 「這句留下」 chrome for bound day.
+                refreshDailyLineBookmark()
                 // NS-141 — evaluate 「醒神漸顯」 before other morning chrome.
                 beginMorningStagedReveal()
                 MorningRitualStore.markSessionStarted()
@@ -926,6 +930,32 @@ struct DailyHomeView: View {
         morningSeedText = MorningSeed.visibleText(today: day, ritualComplete: done)
     }
 
+    /// NS-145 — sync bookmark chrome with day-keyed private keep.
+    private func refreshDailyLineBookmark() {
+        let day = localCalendarDay.boundDay
+        DailyLineBookmark.purgeIfRolledOver(today: day)
+        dailyLineBookmarked = DailyLineBookmark.isBookmarked(today: day)
+    }
+
+    /// NS-145 — toggle private keep of today’s lead snapshot.
+    private func handleDailyLineBookmarkToggle(lead: String, dayKey: String) {
+        let nowKept = DailyLineBookmark.toggle(lead: lead, dayKey: dayKey)
+        dailyLineBookmarked = nowKept
+        if nowKept {
+            AnalyticsService.shared.trackDailyLineBookmarkSet(line: lead, dayKey: dayKey)
+        } else {
+            AnalyticsService.shared.trackDailyLineBookmarkCleared(dayKey: dayKey)
+        }
+    }
+
+    /// NS-145 — one calm glance impression of the kept line.
+    private func handleDailyLineBookmarkReshown(dayKey: String) {
+        guard DailyLineBookmark.shouldReshowOnGlance(today: dayKey) else { return }
+        guard let line = DailyLineBookmark.keptLine(today: dayKey) else { return }
+        DailyLineBookmark.markReshown(today: dayKey)
+        AnalyticsService.shared.trackDailyLineBookmarkReshown(line: line, dayKey: dayKey)
+    }
+
     /// NS-141 — gate 「醒神漸顯」 Stage A for first unread morning open.
     private func beginMorningStagedReveal() {
         let day = localCalendarDay.boundDay
@@ -1128,6 +1158,7 @@ struct DailyHomeView: View {
         showRitualPaywall = false
         dailyAppearAt = Date()
         refreshMorningSeed()
+        refreshDailyLineBookmark()
         // NS-141 — new local day may re-qualify for Stage A.
         beginMorningStagedReveal()
         MorningRitualStore.markSessionStarted()
@@ -1225,6 +1256,19 @@ struct DailyHomeView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("daily.insight.headline")
                     .accessibilityAddTraits(.isHeader)
+
+                // NS-145 — private 「這句留下」 near lead; does not block first paint.
+                if !guidance.headline.isEmpty {
+                    DailyLineBookmarkControl(
+                        isBookmarked: dailyLineBookmarked,
+                        language: preferences.language,
+                        onToggle: {
+                            handleDailyLineBookmarkToggle(lead: guidance.headline, dayKey: day)
+                        }
+                    )
+                    .padding(.top, 2)
+                    .accessibilityIdentifier("dailyLineBookmark.surface.hero")
+                }
             }
             MorningLeadView(
                 content: content,
@@ -1677,6 +1721,10 @@ struct DailyHomeView: View {
                 },
                 onMorningSeedSet: { text in
                     handleEveningMorningSeedSet(text)
+                },
+                keptDailyLine: DailyLineBookmark.eveningContextLine(today: content.dayKey),
+                onKeptLineDismiss: {
+                    DailyLineBookmark.dismissEveningContext(today: content.dayKey)
                 }
             )
             .opacity(appear ? 1 : 0)
@@ -2141,13 +2189,17 @@ struct DailyHomeView: View {
             dayKey: day,
             language: preferences.language
         )
+        // NS-145 — private kept line on calm glance (not a second Daily gen).
+        let keptLine = DailyLineBookmark.keptLine(today: day)
         SameDayReopenGlanceView(
             identityLine: identity,
             takeaway: takeaway,
             language: preferences.language,
             reduceMotion: accessibilityReduceMotion,
             onExpand: { expandSameDayGlance() },
-            chosenMicroIntentLine: chosenLine
+            chosenMicroIntentLine: chosenLine,
+            keptDailyLine: keptLine,
+            onKeptLineAppeared: { handleDailyLineBookmarkReshown(dayKey: day) }
         )
         .opacity(appear ? 1 : 0)
         .onAppear { trackSameDayGlanceShownIfNeeded() }

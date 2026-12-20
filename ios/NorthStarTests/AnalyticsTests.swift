@@ -349,6 +349,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("daily_hard_day_optional_move_tapped"))
         XCTAssertEqual(AnalyticsEvent.dailyHardDayShown.titleZh, "顯示難日天氣")
         XCTAssertEqual(AnalyticsEvent.dailyHardDayOptionalMoveTapped.titleZh, "點擊難日可選")
+        // NS-145 — 「這句留下」 private bookmark outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkReshown))
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkSet.rawValue, "daily_line_bookmark_set")
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkCleared.rawValue, "daily_line_bookmark_cleared")
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkReshown.rawValue, "daily_line_bookmark_reshown")
+        XCTAssertTrue(all.contains("daily_line_bookmark_set"))
+        XCTAssertTrue(all.contains("daily_line_bookmark_cleared"))
+        XCTAssertTrue(all.contains("daily_line_bookmark_reshown"))
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkSet.titleZh, "留下今日一句")
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkCleared.titleZh, "清除留下的一句")
+        XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkReshown.titleZh, "再看留下的一句")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
@@ -869,6 +882,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStagedOpen))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBExpand))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningStageBScroll))
+    }
+
+    func testDailyLineBookmarkAnalyticsHelpers() {
+        AnalyticsService.shared.trackDailyLineBookmarkSet(
+            line: "今天先慢一點。",
+            dayKey: "2026-12-20"
+        )
+        AnalyticsService.shared.trackDailyLineBookmarkCleared(dayKey: "2026-12-20")
+        AnalyticsService.shared.trackDailyLineBookmarkReshown(
+            line: "今天先慢一點。",
+            dayKey: "2026-12-20"
+        )
+        XCTAssertEqual(memory.count(of: .dailyLineBookmarkSet), 1)
+        XCTAssertEqual(memory.count(of: .dailyLineBookmarkCleared), 1)
+        XCTAssertEqual(memory.count(of: .dailyLineBookmarkReshown), 1)
+        let setEvent = memory.events.first {
+            $0.name == AnalyticsEvent.dailyLineBookmarkSet.rawValue
+        }
+        XCTAssertEqual(setEvent?.properties["length_bucket"], "1-20")
+        XCTAssertEqual(setEvent?.properties["day_key"], "2026-12-20")
+        XCTAssertEqual(setEvent?.properties["surface"], "daily")
+        XCTAssertNil(setEvent?.properties["text"])
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkSet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkReshown))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {
