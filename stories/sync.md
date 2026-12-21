@@ -1,3 +1,16 @@
+## 2026-12-21T16:05:00Z — Daily sync (NS-146 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-146](https://app.notion.com/p/3dd7161f126181d09da2e7bb688722c5) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-146 page last edited:** 2026-09-16T16:06:19.553Z
+- **NS-146 AC vs backlog:** match Notion — calm 「解除合盤」 exit; equal-weight confirm; idempotent `/friends/{id}/revoke`; birth never in exit UI; no FOMO win-back; free always; analytics `hepan_revoke_opened` / `hepan_revoke_confirmed`
+- **Dependencies:** NS-35 ✅, NS-90 ✅ (soft: NS-119, NS-132, NS-03, NS-50)
+- **New stories in Notion not in backlog:** **NS-336**, **NS-337** appended (Stories DB Name NS-336/NS-337; Story ID column offset +1)
+- **Current story:** NS-146
+- **Notion status:** NS-146 → In progress
+- **Inferred files:** HepanRevoke + ConfirmSheet; MatchHomeView friend-detail primary; APIClient `/friends/{id}/revoke`; idempotent revoke_friend; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-19T16:05:00Z — Daily sync (NS-144 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-144](https://app.notion.com/p/3dc7161f12618111a5f4dd332d4ddfdf) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

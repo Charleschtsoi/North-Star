@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-20T16:08:18Z",
+  "synced_at": "2026-12-21T16:05:49Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5501,18 +5501,33 @@
       "title": "\u5408\u76e4 \u2014 \u300c\u89e3\u9664\u5408\u76e4\u300d soft revoke / unfriend (agency exit, no guilt)",
       "description": "As someone who shared \u5408\u76e4 with a friend, I want a calm \u89e3\u9664\u5408\u76e4 path that ends mutual visibility immediately \u2014 without guilt or drama copy.",
       "acceptance": [
-        "Friend detail / \u5408\u76e4 settings exposes \u89e3\u9664\u5408\u76e4 with plain-language effect list",
-        "Confirm sheet equal-weight Cancel/Confirm; no dark pre-checked \u4e5f\u5c01\u9396",
-        "On confirm: friendship ended; mutual visibility revoked same session",
+        "Friend detail / \u5408\u76e4 settings exposes \u89e3\u9664\u5408\u76e4 with plain-language effect list (\u6458\u8981 \u00b7 \u4eca\u65e5\u76f8\u8655 \u00b7 full \u547d\u76e4 opt-in)",
+        "Confirm sheet equal-weight Cancel/Confirm; no dark pre-checked \u4e5f\u5c01\u9396; optional \u4e0d\u518d\u63a5\u6536\u9080\u8acb secondary off by default",
+        "On confirm: friendship ended; mutual visibility revoked same session (idempotent DELETE/POST /friends/{id}/revoke)",
         "Birth details never shown in exit UI or leftover caches",
         "No push/badge/FOMO win-back after revoke; free tier always available",
-        "Analytics: hepan_revoke_opened, hepan_revoke_confirmed \u2014 no PII"
+        "Analytics: hepan_revoke_opened, hepan_revoke_confirmed \u2014 no PII",
+        "QA: A\u2194B connected \u2192 A revokes \u2192 B opens \u5408\u76e4 \u2192 empty/disconnected, no stale \u4eca\u65e5\u76f8\u8655"
       ],
       "depends_on": [
         "NS-35",
         "NS-90"
       ],
-      "files": [],
+      "files": [
+        "backend/app/api/friendships.py",
+        "backend/app/services/friendships.py",
+        "backend/tests/test_hepan_revoke_ns146.py",
+        "ios/NorthStar/Models/HepanRevoke.swift",
+        "ios/NorthStar/Views/HepanRevokeConfirmSheet.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanRevokeTests.swift",
+        "ios/NorthStarTests/HepanInviteTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_hepan_invite_ns90.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -11504,6 +11519,67 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/43c7161f126181058754c0af82ef2c83",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-336",
+      "title": "Morning \u2014 \u300c\u8072\u63a7\u4e5f\u6536\u300d Voice Control Stage-A (Show Names \u00b7 input labels \u00b7 finite ritual)",
+      "description": "As someone who uses Accessibility \u2192 Voice Control, I want Morning Stage-A / Home first-open CTAs to expose clear spoken names and short input-label aliases so I can finish \u300c\u4eca\u65e5\u4e00\u53e5\u300d \u2192 \u300c\u4eca\u65e5\u5df2\u8b80\u300d by voice alone.",
+      "acceptance": [
+        "Stage-A / Chart Home first-open interactive controls expose Voice Control\u2013usable names; icon-only get .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short \u7e41\u4e2d (+ EN) aliases \u2014 e.g. \u300c\u4eca\u65e5\u5df2\u8b80\u300d/\u300c\u5df2\u8b80\u300d/\u300c\u6536\u675f\u300d; Home \u300c\u4eca\u65e5\u300d/\u300c\u770b\u4eca\u65e5\u300d",
+        "Voice Control Show Names lists every tappable on Stage-A path; decorative \u6c34\u58a8 not numbered",
+        "Common task completable by voice only: Stage-A \u2192 sentence \u2192 \u300c\u4eca\u65e5\u5df2\u8b80\u300d \u2192 \u300c\u4eca\u65e5\u5df2\u6536\u300d without touch",
+        "Distinct from NS-253 VoiceOver; this owns Show Names + input-label QA",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: morning_voice_control_complete boolean only (no transcript / PII)",
+        "Ban: voice-gated fate unlock; numbered FOMO teasers; missed-day guilt spoken commands"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-78",
+        "NS-60",
+        "NS-253"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43d7161f1261812da08df5eb269c3222",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-337",
+      "title": "Morning \u2014 \u300c\u807d\u5c4f\u5148\u53e5\u300d Speak Screen Stage-A reading order (Spoken Content \u00b7 sentence first)",
+      "description": "As someone who uses Speak Screen, I want Morning Stage-A first-open to read \u300c\u4eca\u65e5\u4e00\u53e5\u300d first in a calm order \u2014 without decorative chrome, tab noise, or fear teasers hijacking the listen.",
+      "acceptance": [
+        "Stage-A a11y tree ordered so Speak Screen\u2019s first spoken content is the day\u2019s sentence (or identity crumb + sentence)",
+        "Decorative \u6c34\u58a8 / shimmer / \u592a\u6975: accessibilityHidden(true) or empty label",
+        "Secondary chips deferred or hidden until expand \u2014 no meter dump before sentence",
+        "Coexist with NS-253 VO focus; this owns Speak Screen order QA",
+        "Manual Speak Screen cold-open: first ~5s calm guidance, not chrome",
+        "Ban: Speak Screen reading fear FOMO / missed-day / paywall teaser before sentence"
+      ],
+      "depends_on": [
+        "NS-99",
+        "NS-63",
+        "NS-78",
+        "NS-253",
+        "NS-336"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43d7161f12618149a82fe7b819432949",
       "status": "not_started"
     }
   ]

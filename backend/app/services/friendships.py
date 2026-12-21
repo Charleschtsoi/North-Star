@@ -712,41 +712,41 @@ class MemoryFriendshipRepository:
             rows.sort(key=lambda r: r["created_at"], reverse=True)
             return rows
 
-    def revoke_friend(self, user_id: UUID, friend_id: UUID) -> None:
-        """Remove friendship and clear shared chart access / cached scores."""
+    def revoke_friend(self, user_id: UUID, friend_id: UUID) -> bool:
+        """Remove friendship and clear shared chart access / cached scores.
+
+        NS-146: idempotent — returns ``True`` when an edge was removed,
+        ``False`` when the pair was already disconnected (still a success).
+        """
         with self._lock:
             key = (user_id, friend_id)
             reverse = (friend_id, user_id)
             edge = self._edges.get(key) or self._edges.get(reverse)
             if edge is None:
-                raise FriendshipError("not_friends", "Friendship not found")
+                # Already ended — clear any leftover caches / permissions anyway.
+                self._permissions.pop(key, None)
+                self._permissions.pop(reverse, None)
+                self._comparisons.pop(_pair_key(user_id, friend_id), None)
+                return False
             self._edges.pop(key, None)
             self._edges.pop(reverse, None)
             self._permissions.pop(key, None)
             self._permissions.pop(reverse, None)
             self._comparisons.pop(_pair_key(user_id, friend_id), None)
-            # Revoke any still-pending invites between the pair.
-            for invite in self._invites.values():
-                if invite.status != "pending":
-                    continue
-                if invite.inviter_id == user_id and invite.accepted_by is None:
-                    # Only revoke invites owned by the acting user that target
-                    # this relationship path; open invites stay unless owned.
-                    pass
             for invite in list(self._invites.values()):
-                if (
-                    invite.inviter_id == user_id
-                    and invite.status == "pending"
-                ):
-                    # Keep open invites to *other* people; revoke only if this
-                    # invite was already accepted by friend_id.
-                    continue
                 if (
                     invite.accepted_by == friend_id
                     and invite.inviter_id == user_id
                     and invite.status == "accepted"
                 ):
                     invite.status = "revoked"
+                elif (
+                    invite.accepted_by == user_id
+                    and invite.inviter_id == friend_id
+                    and invite.status == "accepted"
+                ):
+                    invite.status = "revoked"
+            return True
 
     def get_contacts_preference(self, user_id: UUID) -> ContactsSyncPreference:
         with self._lock:

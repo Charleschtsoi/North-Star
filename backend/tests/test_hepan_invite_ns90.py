@@ -358,13 +358,16 @@ class TestRevokeAndAnalytics:
             "hepan_invite_sent",
             "hepan_invite_accepted",
             "hepan_invite_expired",
-            "hepan_share_revoked",
+            "hepan_revoke_opened",
+            "hepan_revoke_confirmed",
         ):
             assert name in events
         # Outside coreFunnel list.
         core = events.split("static let coreFunnel")[1].split("]")[0]
         assert "hepanInviteSent" not in core
         assert "hepanInviteAccepted" not in core
+        assert "hepanRevokeOpened" not in core
+        assert "hepanRevokeConfirmed" not in core
 
 
 # --- AC7: contacts sync ---------------------------------------------------
@@ -426,7 +429,8 @@ class TestHepanInviteIOSContracts:
         assert "createHepanInvite" in match or "createInvite" in match
         assert "trackHepanInviteSent" in match
         assert "trackHepanInviteAccepted" in match
-        assert "trackHepanShareRevoked" in match
+        assert "trackHepanRevokeConfirmed" in match
+        assert "HepanRevokeConfirmSheet" in match
         assert "contactsNeverAutoZh" in match or "ContactsSync" in match or "contactsSync" in match
 
     def test_api_client_invite_endpoints(self):
@@ -436,6 +440,7 @@ class TestHepanInviteIOSContracts:
         assert "acceptHepanInvite" in api
         assert "resendHepanInvite" in api
         assert "revokeFriend" in api
+        assert "friends/" in api and "/revoke" in api
 
     def test_xctest_file_present(self):
         assert (IOS_TESTS / "HepanInviteTests.swift").is_file()

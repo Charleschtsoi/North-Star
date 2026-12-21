@@ -405,9 +405,31 @@ def resend_hepan_invite(
 
 
 @router.delete(
+    "/{friend_id}/revoke",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="解除合盤 — soft revoke (idempotent; clears shared access)",
+    response_class=Response,
+)
+@router.post(
+    "/{friend_id}/revoke",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="解除合盤 — soft revoke via POST (idempotent)",
+    response_class=Response,
+)
+def revoke_friend_soft(
+    friend_id: UUID,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
+) -> Response:
+    """NS-146: agency exit — always 204, even when already disconnected."""
+    repo.revoke_friend(user.id, friend_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.delete(
     "/{friend_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    summary="Revoke / remove friend — clears shared chart access",
+    summary="Revoke / remove friend — clears shared chart access (alias of /revoke)",
     response_class=Response,
 )
 def revoke_friend(
@@ -415,12 +437,9 @@ def revoke_friend(
     user: Annotated[AuthUser, Depends(require_user)],
     repo: Annotated[MemoryFriendshipRepository, Depends(get_friendship_repo)],
 ) -> Response:
-    try:
-        repo.revoke_friend(user.id, friend_id)
-        return Response(status_code=status.HTTP_204_NO_CONTENT)
-    except FriendshipError as exc:
-        _raise(exc)
-        raise  # pragma: no cover
+    """Legacy DELETE path — same idempotent soft revoke as ``/{id}/revoke``."""
+    repo.revoke_friend(user.id, friend_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.put(
