@@ -925,9 +925,14 @@ final class AnalyticsService {
         track(.hepanInviteExpired, ["surface": "hepan"])
     }
 
-    /// NS-90 — revoke / remove friend clears shared chart access.
-    func trackHepanShareRevoked() {
-        track(.hepanShareRevoked, ["surface": "hepan"])
+    /// NS-146 — 解除合盤 confirm sheet opened (no friend PII).
+    func trackHepanRevokeOpened() {
+        track(.hepanRevokeOpened, ["surface": "hepan"])
+    }
+
+    /// NS-146 — 解除合盤 confirmed; friendship + shared access cleared (no PII).
+    func trackHepanRevokeConfirmed() {
+        track(.hepanRevokeConfirmed, ["surface": "hepan"])
     }
 
     /// NS-91 — 合盤 detail shown with active relationship lens.

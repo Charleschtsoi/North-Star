@@ -66,6 +66,12 @@ struct MatchHomeView: View {
     @State private var inviteePeek: HepanInviteDTO?
     /// NS-132 — hide cover while user finishes birth / draft without clearing token.
     @State private var inviteeLandSuspendedForBirth = false
+    /// NS-146 — calm 解除合盤 confirm sheet.
+    @State private var showRevokeConfirm = false
+    /// NS-146 — friend pending revoke (sheet target).
+    @State private var revokeTarget: FriendListItemDTO?
+    /// NS-146 — one-line 「已解除」 toast after success.
+    @State private var revokeToast: String?
 
     var body: some View {
         NavigationStack {
@@ -157,6 +163,37 @@ struct MatchHomeView: View {
                         onDismiss: { showChartPeek = false }
                     )
                     .presentationDetents([.medium])
+                }
+            }
+            .sheet(isPresented: $showRevokeConfirm, onDismiss: {
+                revokeTarget = nil
+            }) {
+                if let target = revokeTarget {
+                    HepanRevokeConfirmSheet(
+                        friendUsername: target.username,
+                        language: preferences.language,
+                        reduceMotion: accessibilityReduceMotion,
+                        onCancel: { showRevokeConfirm = false },
+                        onConfirm: { muteInvites in
+                            showRevokeConfirm = false
+                            Task { await revoke(target, muteInvites: muteInvites) }
+                        }
+                    )
+                    .presentationDetents([.medium])
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if let revokeToast {
+                    Text(revokeToast)
+                        .font(NorthStarType.body(14, weight: .medium))
+                        .foregroundStyle(Color.northStarInk)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(Color.northStarGold.opacity(0.92))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .padding(.bottom, 28)
+                        .accessibilityIdentifier("hepanRevoke.toast")
+                        .transition(.opacity)
                 }
             }
             .fullScreenCover(isPresented: $showInviteeLand) {
@@ -480,35 +517,27 @@ struct MatchHomeView: View {
                     EmptyView()
                 } else {
                     ForEach(listed) { friend in
-                        HStack {
-                            Button {
-                                selectFriend(friend)
-                            } label: {
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text("@\(friend.username)")
-                                            .font(NorthStarType.body(16, weight: .medium))
-                                        Text(friend.canCompare ? "可合盤（摘要）" : "需雙方開啟摘要分享")
-                                            .font(NorthStarType.caption(12))
-                                            .foregroundStyle(Color.northStarGold.opacity(0.85))
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .foregroundStyle(Color.northStarParchment.opacity(0.4))
+                        Button {
+                            selectFriend(friend)
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("@\(friend.username)")
+                                        .font(NorthStarType.body(16, weight: .medium))
+                                    Text(friend.canCompare ? "可合盤（摘要）" : "需雙方開啟摘要分享")
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarGold.opacity(0.85))
                                 }
-                                .foregroundStyle(Color.northStarParchment)
-                                .padding(.vertical, 6)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(Color.northStarParchment.opacity(0.4))
                             }
-                            .buttonStyle(.plain)
-                            // NS-118 — never paint red unread badges on friend rows.
-
-                            Button(HepanInviteCopy.revokeZh) {
-                                Task { await revoke(friend) }
-                            }
-                            .font(NorthStarType.caption(12))
-                            .foregroundStyle(Color.northStarParchment.opacity(0.55))
-                            .accessibilityHint(HepanInviteCopy.revokeConfirmZh)
+                            .foregroundStyle(Color.northStarParchment)
+                            .padding(.vertical, 6)
                         }
+                        .buttonStyle(.plain)
+                        // NS-118 — never paint red unread badges on friend rows.
+                        // NS-146 — 解除合盤 lives on friend detail (confirm sheet), not a naked list tap.
                     }
                 }
             }
@@ -570,6 +599,24 @@ struct MatchHomeView: View {
                 }
             )
             .accessibilityIdentifier("hepan.visibility.card")
+
+            // NS-146 — primary 解除合盤 in friend detail / settings (free; never SoftPaywall).
+            Button {
+                openRevokeConfirm(for: friend)
+            } label: {
+                Text(HepanRevoke.actionZh)
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.75))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10)
+                            .stroke(Color.northStarParchment.opacity(0.3), lineWidth: 1)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("hepanRevoke.open")
+            .accessibilityHint(HepanRevoke.agencyLeadZh)
 
             // NS-91 — segmented lens (友情 default). Switching after compare
             // retargets headline / factors / 「今日可聊」 in-session — no reload.
@@ -894,15 +941,26 @@ struct MatchHomeView: View {
         }
     }
 
+    /// NS-146 — open equal-weight confirm sheet (analytics opened; no SoftPaywall).
+    private func openRevokeConfirm(for friend: FriendListItemDTO) {
+        revokeTarget = friend
+        showRevokeConfirm = true
+        AnalyticsService.shared.trackHepanRevokeOpened()
+    }
+
     @MainActor
-    private func revoke(_ friend: FriendListItemDTO) async {
+    private func revoke(_ friend: FriendListItemDTO, muteInvites: Bool = false) async {
         guard let token = environment.authSessionStore.bearerToken else { return }
         do {
             try await environment.apiClient.revokeFriend(
                 friendId: friend.userId,
                 accessToken: token
             )
-            AnalyticsService.shared.trackHepanShareRevoked()
+            if muteInvites {
+                HepanRevoke.InviteMuteStore.mute(friendId: friend.userId)
+            }
+            AnalyticsService.shared.trackHepanRevokeConfirmed()
+            // Clear local peer caches same session — no stale 今日相處 / compare.
             if selectedFriend?.userId == friend.userId {
                 selectedFriend = nil
                 compareResult = nil
@@ -910,13 +968,34 @@ struct MatchHomeView: View {
                 lensPresentation = nil
                 rhythmPresentation = nil
                 todayGlance = nil
+                whyProvenance = nil
+                chartPeek = nil
+                showChartPeek = false
                 didTrackLensView = false
                 didTrackRhythmView = false
                 didTrackTodayView = false
+                didTrackVisibilityDefault = false
                 todayComplete = false
                 todayExpanded = false
             }
+            if listTodayHighlight?.friendId == friend.userId {
+                listTodayHighlight = nil
+            }
             await refresh()
+            let toast = preferences.language == .en
+                ? HepanRevoke.toastDoneEn
+                : HepanRevoke.toastDoneZh
+            withAnimation(.easeOut(duration: accessibilityReduceMotion ? 0 : 0.25)) {
+                revokeToast = toast
+            }
+            Task {
+                try? await Task.sleep(nanoseconds: 1_800_000_000)
+                await MainActor.run {
+                    withAnimation(.easeOut(duration: accessibilityReduceMotion ? 0 : 0.2)) {
+                        revokeToast = nil
+                    }
+                }
+            }
         } catch {
             errorMessage = error.localizedDescription
         }

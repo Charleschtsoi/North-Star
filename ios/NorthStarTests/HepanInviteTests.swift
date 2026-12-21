@@ -80,11 +80,13 @@ final class HepanInviteTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.hepanInviteSent.rawValue, "hepan_invite_sent")
         XCTAssertEqual(AnalyticsEvent.hepanInviteAccepted.rawValue, "hepan_invite_accepted")
         XCTAssertEqual(AnalyticsEvent.hepanInviteExpired.rawValue, "hepan_invite_expired")
-        XCTAssertEqual(AnalyticsEvent.hepanShareRevoked.rawValue, "hepan_share_revoked")
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeOpened.rawValue, "hepan_revoke_opened")
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeConfirmed.rawValue, "hepan_revoke_confirmed")
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanInviteSent))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanInviteAccepted))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanInviteExpired))
-        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanShareRevoked))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeOpened))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeConfirmed))
     }
 
     func testExpiredCopyIsQuietNoGuilt() {

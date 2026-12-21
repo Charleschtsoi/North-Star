@@ -726,8 +726,9 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// NS-146 — soft revoke via idempotent ``DELETE /friends/{id}/revoke``.
     func revokeFriend(friendId: String, accessToken: String) async throws {
-        let url = baseURL.appending(path: "friends/\(friendId)")
+        let url = baseURL.appending(path: "friends/\(friendId)/revoke")
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
         request.setValue("application/json", forHTTPHeaderField: "Accept")

@@ -362,6 +362,15 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkSet.titleZh, "留下今日一句")
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkCleared.titleZh, "清除留下的一句")
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkReshown.titleZh, "再看留下的一句")
+        // NS-146 — 解除合盤 soft revoke outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeOpened))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeConfirmed))
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeOpened.rawValue, "hepan_revoke_opened")
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeConfirmed.rawValue, "hepan_revoke_confirmed")
+        XCTAssertTrue(all.contains("hepan_revoke_opened"))
+        XCTAssertTrue(all.contains("hepan_revoke_confirmed"))
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeOpened.titleZh, "開啟解除合盤")
+        XCTAssertEqual(AnalyticsEvent.hepanRevokeConfirmed.titleZh, "確認解除合盤")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))
