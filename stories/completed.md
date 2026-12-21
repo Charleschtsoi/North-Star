@@ -850,3 +850,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/147
 - Files: DailyLineBookmark.swift; DailyLineBookmarkControl.swift; SameDayReopenGlanceView; EveningWindDownCard; DailyHomeView; AnalyticsEvent/Service; DailyLineBookmarkTests; AnalyticsTests; test_daily_line_bookmark_ns145.py; stories sync/backlog
 - Notes: Day-keyed private keep of 「今日一句」; 「這句留下」/「已留下」 near lead; NS-98 glance 「你留下的一句」 once; optional evening context ≠ NS-140 seed; free; no share/合盤/FOMO; analytics daily_line_bookmark_*. Linux smoke **8** NS-145 (+ related → **35**) green. Synced NS-332–335. Next → NS-146.
+
+## NS-146: 合盤 — 「解除合盤」 soft revoke / unfriend (agency exit, no guilt)
+- Completed: 2026-12-21
+- Branch: feat/NS-146 → merged to main
+- Files: backend/app/api/friendships.py, backend/app/services/friendships.py, backend/tests/test_hepan_revoke_ns146.py, ios/NorthStar/Models/HepanRevoke.swift, ios/NorthStar/Views/HepanRevokeConfirmSheet.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Networking/APIClient.swift, AnalyticsEvent/Service, HepanRevokeTests, HepanInviteTests, AnalyticsTests, test_hepan_invite_ns90.py
+- Notes: Idempotent DELETE/POST /friends/{id}/revoke; friend-detail confirm sheet (equal-weight Cancel/Confirm, effect list, optional mute off by default); clear peer caches + 「已解除」 toast; analytics hepan_revoke_opened|confirmed (no PII); free exit. Linux smoke **11** NS-146 (+ related hepan → **50**) green. Synced NS-336–337. Next → NS-147.
+
