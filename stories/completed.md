@@ -857,3 +857,10 @@
 - Files: backend/app/api/friendships.py, backend/app/services/friendships.py, backend/tests/test_hepan_revoke_ns146.py, ios/NorthStar/Models/HepanRevoke.swift, ios/NorthStar/Views/HepanRevokeConfirmSheet.swift, ios/NorthStar/Views/MatchHomeView.swift, ios/NorthStar/Networking/APIClient.swift, AnalyticsEvent/Service, HepanRevokeTests, HepanInviteTests, AnalyticsTests, test_hepan_invite_ns90.py
 - Notes: Idempotent DELETE/POST /friends/{id}/revoke; friend-detail confirm sheet (equal-weight Cancel/Confirm, effect list, optional mute off by default); clear peer caches + 「已解除」 toast; analytics hepan_revoke_opened|confirmed (no PII); free exit. Linux smoke **11** NS-146 (+ related hepan → **50**) green. Synced NS-336–337. Next → NS-147.
 
+## NS-147: 合盤 — 「難處天氣」 friction composition (useful friction, never doom / fate %)
+- Completed: 2026-12-22T16:06:03Z
+- Branch: feat/NS-147 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/149
+- Files: HepanFrictionSignal.swift; HepanFrictionCompositionView.swift; HepanRhythmScoreView; MatchHomeView; AnalyticsEvent/Service; HepanFrictionSignalTests; AnalyticsTests; hepan_friction.py; test_hepan_friction_ns147.py; stories sync/backlog
+- Notes: HepanFrictionSignal (≥2 low rhythm meters or practice-band 沖/刑 proxy); calm 「難處天氣」 + lead + 「可選」 care move; muted NS-105 meters; ban 不合/注定分手/soulmate %; lens-aware; 「何以如此」+NS-67 remain; birth/忌 hidden; free readable; analytics hepan_friction_*. Linux smoke **10** NS-147 (+ related → **27**) green. Synced NS-338–339. Next → NS-148.
+
