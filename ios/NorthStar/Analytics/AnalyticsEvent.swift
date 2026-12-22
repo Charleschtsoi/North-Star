@@ -114,6 +114,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case hepanRevokeOpened = "hepan_revoke_opened"
     /// 解除合盤 confirmed — friendship ended (NS-146).
     case hepanRevokeConfirmed = "hepan_revoke_confirmed"
+    /// 合盤 「難處天氣」 friction composition shown (NS-147).
+    case hepanFrictionShown = "hepan_friction_shown"
+    /// User tapped the friction 「可選」 care move (NS-147).
+    case hepanFrictionOptionalMoveTapped = "hepan_friction_optional_move_tapped"
     /// 合盤 detail opened with a relationship lens (NS-91); property `lens`.
     case hepanLensView = "hepan_lens_view"
     /// User switched relationship lens in-session (NS-91); property `lens`.
@@ -496,6 +500,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .hepanInviteExpired: return "合盤邀請過期"
         case .hepanRevokeOpened: return "開啟解除合盤"
         case .hepanRevokeConfirmed: return "確認解除合盤"
+        case .hepanFrictionShown: return "顯示難處天氣"
+        case .hepanFrictionOptionalMoveTapped: return "點擊難處可選"
         case .hepanLensView: return "查看合盤鏡頭"
         case .hepanLensSwitch: return "切換合盤鏡頭"
         case .onboardingWowShown: return "顯示首次雙盤高潮"

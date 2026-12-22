@@ -935,6 +935,31 @@ final class AnalyticsService {
         track(.hepanRevokeConfirmed, ["surface": "hepan"])
     }
 
+    /// NS-147 — 「難處天氣」 friction composition painted (outside coreFunnel).
+    func trackHepanFrictionShown(
+        trigger: String,
+        lowMeterCount: Int,
+        hasPrimaryChongXing: Bool,
+        lens: String
+    ) {
+        track(.hepanFrictionShown, [
+            "trigger": trigger,
+            "low_meter_count": String(lowMeterCount),
+            "has_primary_chong_xing": hasPrimaryChongXing ? "true" : "false",
+            "lens": lens,
+            "surface": "hepan",
+        ])
+    }
+
+    /// NS-147 — user tapped the single friction 「可選」 care move.
+    func trackHepanFrictionOptionalMoveTapped(trigger: String, lens: String) {
+        track(.hepanFrictionOptionalMoveTapped, [
+            "trigger": trigger,
+            "lens": lens,
+            "surface": "hepan",
+        ])
+    }
+
     /// NS-91 — 合盤 detail shown with active relationship lens.
     func trackHepanLensView(lens: String, friendId: String) {
         track(.hepanLensView, [

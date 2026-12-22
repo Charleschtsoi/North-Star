@@ -641,8 +641,41 @@ struct MatchHomeView: View {
 
             // NS-105 — dual weather rhythm (八字 / 紫微) as primary; numerics behind 「細節」.
             // Never SoftPaywall-tease “bad news”; free 1-friend still sees full dual rows.
-            // Composition: NS-105 weather → NS-133 「何以如此」 → NS-118 「今日相處」 → NS-67 prompts.
-            if compareResult != nil, let rhythmPresentation {
+            // Composition: NS-147 friction (when hard) → NS-105 weather → NS-133 「何以如此」
+            // → NS-118 「今日相處」 → NS-67 prompts.
+            if let compare = compareResult, let rhythmPresentation {
+                let friction = HepanFrictionSignal.composition(
+                    from: compare,
+                    lens: selectedLens,
+                    friendUsername: friend.username
+                )
+                if let friction {
+                    // NS-147 — 「難處天氣」: one lead + one 「可選」 care move; never doom %.
+                    // Provenance stays on the NS-133 control below — hop omitted so we
+                    // never ship a dead button. Birth / peer 忌 never appear here.
+                    HepanFrictionCompositionView(
+                        composition: friction,
+                        language: preferences.language,
+                        reduceMotion: accessibilityReduceMotion,
+                        onOpenProvenance: nil,
+                        onShown: {
+                            AnalyticsService.shared.trackHepanFrictionShown(
+                                trigger: friction.trigger.rawValue,
+                                lowMeterCount: friction.lowMeterCount,
+                                hasPrimaryChongXing: friction.hasPrimaryChongXing,
+                                lens: selectedLens.analyticsValue
+                            )
+                        },
+                        onOptionalMoveTapped: {
+                            AnalyticsService.shared.trackHepanFrictionOptionalMoveTapped(
+                                trigger: friction.trigger.rawValue,
+                                lens: selectedLens.analyticsValue
+                            )
+                        }
+                    )
+                    .accessibilityIdentifier("hepanFriction.surface.match")
+                }
+
                 HepanRhythmScoreView(
                     presentation: rhythmPresentation,
                     language: preferences.language,
@@ -659,7 +692,8 @@ struct MatchHomeView: View {
                             lens: selectedLens.analyticsValue,
                             friendId: friend.userId
                         )
-                    }
+                    },
+                    isFriction: friction != nil
                 )
                 .accessibilityIdentifier("hepan.lens.detail")
 
