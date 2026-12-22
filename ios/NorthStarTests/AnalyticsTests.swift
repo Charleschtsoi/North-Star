@@ -371,6 +371,18 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("hepan_revoke_confirmed"))
         XCTAssertEqual(AnalyticsEvent.hepanRevokeOpened.titleZh, "開啟解除合盤")
         XCTAssertEqual(AnalyticsEvent.hepanRevokeConfirmed.titleZh, "確認解除合盤")
+        // NS-147 — 「難處天氣」 friction composition outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanFrictionShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanFrictionOptionalMoveTapped))
+        XCTAssertEqual(AnalyticsEvent.hepanFrictionShown.rawValue, "hepan_friction_shown")
+        XCTAssertEqual(
+            AnalyticsEvent.hepanFrictionOptionalMoveTapped.rawValue,
+            "hepan_friction_optional_move_tapped"
+        )
+        XCTAssertTrue(all.contains("hepan_friction_shown"))
+        XCTAssertTrue(all.contains("hepan_friction_optional_move_tapped"))
+        XCTAssertEqual(AnalyticsEvent.hepanFrictionShown.titleZh, "顯示難處天氣")
+        XCTAssertEqual(AnalyticsEvent.hepanFrictionOptionalMoveTapped.titleZh, "點擊難處可選")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))

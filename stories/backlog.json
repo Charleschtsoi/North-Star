@@ -5542,13 +5542,16 @@
     {
       "id": "NS-147",
       "title": "\u5408\u76e4 \u2014 \u300c\u96e3\u8655\u5929\u6c23\u300d friction composition (useful friction, never doom / fate %)",
-      "description": "As someone opening \u5408\u76e4 when \u76f8\u8655\u7bc0\u594f leans challenging, I want \u96e3\u8655\u5929\u6c23 \u2014 one honest friction frame + one agency move \u2014 not a doomed-relationship verdict.",
+      "description": "As someone opening \u5408\u76e4 on a day/period when \u76f8\u8655\u7bc0\u594f leans challenging, I want a \u96e3\u8655\u5929\u6c23 composition \u2014 one honest friction frame + one agency move + optional conversation starter \u2014 so I feel guided toward care, not told the relationship is doomed.",
       "acceptance": [
-        "Define HepanFrictionSignal from existing \u5408\u76e4 payload; document thresholds",
-        "Friction layout: calm weather + lead sentence + \u53ef\u9078 care move; ban \u4e0d\u5408/\u6ce8\u5b9a\u5206\u624b/soulmate %",
-        "Relationship lens respected; optional \u4f55\u4ee5\u5982\u6b64 + starter never weaponize fear",
-        "Birth details remain hidden; free 1-friend path fully readable",
-        "QA fixtures \u22655 friction + \u22655 ease; analytics hepan_friction_shown / optional_move_tapped"
+        "Define HepanFrictionSignal from existing \u5408\u76e4 payload (e.g. \u22652 rhythm meters in low band or primary \u6c96/\u5211-class friction flag) \u2014 document thresholds; no new fate % UI",
+        "Friction layout: calm weather chrome (NS-105) + one concrete lead sentence + one \u300c\u53ef\u9078\u300d care move; ban \u300c\u4e0d\u5408\u300d\u300c\u5927\u51f6\u300d\u300c\u6ce8\u5b9a\u5206\u624b\u300d\u300csoulmate %\u300d and totalizing doom",
+        "Relationship lens (NS-91) respected: \u53cb\u60c5 vs \u611b\u60c5 framing never upgrades friction into romantic fatalism",
+        "Optional \u300c\u4f55\u4ee5\u5982\u6b64\u300d (NS-133) and one NS-67 starter chip remain available; starters never weaponize fear",
+        "Birth details remain hidden (NS-119); friction card never becomes sharebait of the other person\u2019s \u5fcc",
+        "Free 1-friend MVP: friction path fully readable",
+        "QA fixture pack: \u22655 friction + \u22655 ease golden screens; moderation rejects doom samples",
+        "Analytics (NS-50): hepan_friction_shown, hepan_friction_optional_move_tapped"
       ],
       "depends_on": [
         "NS-105",
@@ -5556,7 +5559,18 @@
         "NS-50",
         "NS-51"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/HepanFrictionSignal.swift",
+        "ios/NorthStar/Views/HepanFrictionCompositionView.swift",
+        "ios/NorthStar/Views/HepanRhythmScoreView.swift",
+        "ios/NorthStar/Views/MatchHomeView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/HepanFrictionSignalTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/services/hepan_friction.py",
+        "backend/tests/test_hepan_friction_ns147.py"
+      ],
       "epic": "7-Compatibility",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -11580,6 +11594,69 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/43d7161f12618149a82fe7b819432949",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-338",
+      "title": "Push \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights soft-ask (no shimmer/strobe on opt-in education)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights, I want the notification soft-ask sheet, post-Allow confirm, and Profile \u2192 \u901a\u77e5 decorative \u6c34\u58a8 shimmer / mock lock-screen glimmer to stay calm and non-strobing.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+); when true, soft-ask decorative media / mock lock-screen shimmer / post-Allow celebration pulses must not run rapid luminance loops (>3\u00d7/sec bright/dark)",
+        "Prefer static parchment/ink plate or freeze on first frame \u2014 value copy + Allow/Later hierarchy unchanged (NS-86 / NS-156 / NS-212)",
+        "Later remains equal-clarity (no dim-flashing \u201cpunish\u201d by hiding Later)",
+        "Do not blanket-disable all animation app-wide \u2014 Push soft-ask + Profile \u901a\u77e5 decorative loops only",
+        "Snapshot / UI tests: Dim Flashing on/off on soft-ask + Profile \u901a\u77e5 \u2014 still completable; no fear chrome when loops stop",
+        "Analytics: push_soft_ask_dim_flashing_active boolean only (no sentence / PII)",
+        "Ban: flash-gated reminder unlock; \u201cturn off Dim Flashing to enable reminders\u201d; fear \u7843\u7d05 strobe walls; casino neon \u201cAllow now\u201d pulses; FOMO shimmer that implies missed destiny"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-156",
+        "NS-212",
+        "NS-324"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43e7161f126181478ef2d5b4a1d529db",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-339",
+      "title": "Push \u2014 \u300c\u8072\u63a7\u4e5f\u554f\u300d Voice Control soft-ask Allow/Later (Show Names \u00b7 input labels \u00b7 opt-in)",
+      "description": "As someone who uses Accessibility \u2192 Voice Control, I want soft-ask \u300c\u958b\u555f\u63d0\u9192\u300d / \u300c\u7a0d\u5f8c\u300d and Profile \u2192 \u901a\u77e5 CTAs to expose clear spoken names and short input-label aliases so I can complete the opt-in decision by voice alone.",
+      "acceptance": [
+        "Soft-ask + post-Allow + Profile \u2192 \u901a\u77e5 interactive controls expose Voice Control\u2013usable names; visible \u7e41\u4e2d title matches spoken name where possible; icon-only controls get explicit .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short \u7e41\u4e2d (+ English where shipped) aliases \u2014 e.g. \u300c\u958b\u555f\u63d0\u9192\u300d / \u300c\u958b\u555f\u300d / \u300c\u63d0\u9192\u300d; \u300c\u7a0d\u5f8c\u300d / \u300c\u5148\u4e0d\u8981\u300d; Profile deep-link \u300c\u901a\u77e5\u8a2d\u5b9a\u300d",
+        "Voice Control Show Names lists every tappable on the soft-ask path; decorative mock lock-screen / \u6c34\u58a8 plates are not numbered as false targets",
+        "Common task completable by voice only: soft-ask appears \u2192 activate Allow or Later \u2192 reach OS dialog or dismiss without touch; Profile \u2192 \u901a\u77e5 toggles also named",
+        "Distinct from NS-297 VoiceOver; this owns Voice Control Show Names + input-label QA",
+        "Distinct from NS-336 Morning Stage-A Voice Control \u2260 Push soft-ask surface",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: push_soft_ask_voice_control_action enum allow|later|profile only (no transcript / PII)",
+        "Ban: voice-gated reminder unlock; \u201csay Allow to unlock destiny\u201d; numbered FOMO teasers; casino \u201csay the magic word\u201d; Spoken commands that imply mute guilt or missed-day shame"
+      ],
+      "depends_on": [
+        "NS-86",
+        "NS-156",
+        "NS-212",
+        "NS-297",
+        "NS-336"
+      ],
+      "files": [],
+      "epic": "9-Notifications",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/43e7161f1261810b900bf513e989000d",
       "status": "not_started"
     }
   ]

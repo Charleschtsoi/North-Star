@@ -9,6 +9,8 @@ struct HepanRhythmScoreView: View {
     let language: AppPreferencesStore.Language
     let onView: () -> Void
     let onDetailExpand: () -> Void
+    /// NS-147 — when true, mute low-band meter chrome (never cinnabar / fate %).
+    var isFriction: Bool = false
 
     @State private var detailExpanded = false
     @State private var didTrackView = false
@@ -27,6 +29,7 @@ struct HepanRhythmScoreView: View {
                 }
             }
             .accessibilityIdentifier("hepan.rhythm.meters")
+            .opacity(isFriction ? 0.9 : 1.0)
 
             Text(presentation.headline(language: language))
                 .font(NorthStarType.display(20))
@@ -88,7 +91,14 @@ struct HepanRhythmScoreView: View {
 
                 Text(meter.band.label(language: language))
                     .font(NorthStarType.caption(11))
-                    .foregroundStyle(Color.northStarParchment.opacity(0.72))
+                    .foregroundStyle(
+                        Color.northStarParchment.opacity(
+                            0.72 * HepanFrictionSignal.meterOpacity(
+                                for: meter.band,
+                                isFriction: isFriction
+                            )
+                        )
+                    )
             }
 
             // Quiet ink track + gold fill — never cinnabar "danger" / fate ring.
@@ -97,7 +107,14 @@ struct HepanRhythmScoreView: View {
                     Capsule()
                         .fill(Color.northStarParchment.opacity(0.08))
                     Capsule()
-                        .fill(Color.northStarGold.opacity(0.42))
+                        .fill(
+                            Color.northStarGold.opacity(
+                                0.42 * HepanFrictionSignal.meterOpacity(
+                                    for: meter.band,
+                                    isFriction: isFriction
+                                )
+                            )
+                        )
                         .frame(width: max(8, geo.size.width * meter.band.barFill))
                 }
             }
@@ -107,6 +124,9 @@ struct HepanRhythmScoreView: View {
         .padding(.vertical, 8)
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .opacity(
+            HepanFrictionSignal.meterOpacity(for: meter.band, isFriction: isFriction)
+        )
         .overlay(
             Rectangle()
                 .stroke(Color.northStarParchment.opacity(0.08), lineWidth: 1)

@@ -1,3 +1,16 @@
+## 2026-12-22T16:05:00Z — Daily sync (NS-147 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-147](https://app.notion.com/p/3dd7161f1261812bbd5ddcd0ede704a2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-147 page last edited:** 2026-09-16T16:06:19.553Z
+- **NS-147 AC vs backlog:** match Notion — `HepanFrictionSignal` (≥2 low rhythm meters or primary 沖/刑-class); calm 「難處天氣」 + lead + 「可選」 care move; ban 「不合」/「注定分手」/soulmate %; lens-respecting; 「何以如此」 + NS-67 starter; birth hidden; free readable; ≥5 friction + ≥5 ease fixtures; analytics `hepan_friction_shown` / `hepan_friction_optional_move_tapped`
+- **Dependencies:** NS-105 ✅, NS-36 ✅, NS-50 ✅, NS-51 ✅ (soft: NS-91, NS-118, NS-133, NS-67, NS-119, NS-144 pattern)
+- **New stories in Notion not in backlog:** **NS-338**, **NS-339** appended (Stories DB Name NS-338/NS-339; Story ID column offset +1)
+- **Current story:** NS-147
+- **Notion status:** NS-147 → In progress
+- **Inferred files:** HepanFrictionSignal; HepanFrictionCompositionView; HepanRhythmScoreView mute; MatchHomeView; Analytics; hepan_friction.py; XCTest + Linux smoke
+
+---
 ## 2026-12-21T16:05:00Z — Daily sync (NS-146 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-146](https://app.notion.com/p/3dd7161f126181d09da2e7bb688722c5) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
