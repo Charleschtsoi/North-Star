@@ -35,6 +35,11 @@ struct ExploreHomeView: View {
     @State private var showHandoffEntry = false
     @State private var didTrackFirstOpen = false
     @State private var didTrackResumeShown = false
+    /// NS-148 — 「同一件事 · 兩種說法」 bridge detail.
+    @State private var activeBridgeCard: DualThemeBridge.Card?
+    @State private var showBridgeDetail = false
+    @State private var bridgeNudgeCard: DualThemeBridge.Card?
+    @State private var showBridgeNudge = false
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -100,6 +105,27 @@ struct ExploreHomeView: View {
                                 )
                                 .opacity(appear ? 1 : 0)
                                 .offset(y: appear ? 0 : 10)
+                                // NS-148 — after personal path, before ask/glossary.
+                                DualThemeBridgeSection(
+                                    language: preferences.language,
+                                    onOpen: openBridgeCard
+                                )
+                                .opacity(appear ? 1 : 0)
+                                if showBridgeNudge, let nudge = bridgeNudgeCard {
+                                    DualThemeBridgeNudgeView(
+                                        next: nudge,
+                                        language: preferences.language,
+                                        onOpen: {
+                                            showBridgeNudge = false
+                                            openBridgeCard(nudge)
+                                        },
+                                        onDismiss: {
+                                            showBridgeNudge = false
+                                            bridgeNudgeCard = nil
+                                        }
+                                    )
+                                    .opacity(appear ? 1 : 0)
+                                }
                                 askCard
                                 academyCard
                                 // Secondary Phase 3 stub — below first-viewport composition.
@@ -188,6 +214,31 @@ struct ExploreHomeView: View {
                     .environmentObject(environment)
                     .environmentObject(preferences)
                     .environmentObject(handoff)
+                }
+            }
+            .navigationDestination(isPresented: $showBridgeDetail) {
+                if let card = activeBridgeCard {
+                    DualThemeBridgeView(
+                        card: card,
+                        language: preferences.language,
+                        natal: bridgeNatalTerms(for: card),
+                        onOpenChart: { openBridgeChart(card) },
+                        onReturnDaily: { returnBridgeToDaily(card) },
+                        onClose: { _ in closeBridgeCard(card) },
+                        onOpen: {
+                            AnalyticsService.shared.trackExploreBridgeOpen(themeId: card.themeId.rawValue)
+                        },
+                        onComplete: {
+                            AnalyticsService.shared.trackExploreBridgeComplete(themeId: card.themeId.rawValue)
+                        },
+                        onExpandTerms: {
+                            AnalyticsService.shared.trackExplainExpand(
+                                surface: "explore_bridge",
+                                glossaryKey: card.ziweiTermKeys.first ?? card.themeId.rawValue,
+                                system: nil
+                            )
+                        }
+                    )
                 }
             }
             .onAppear {
@@ -290,6 +341,65 @@ struct ExploreHomeView: View {
         lessonResumeScroll = max(scrollOffset, 0)
         activeLesson = ExplorePathLibrary.lesson(for: id, facts: chartFacts)
         showLesson = true
+    }
+
+    // MARK: - NS-148 dual-theme bridge
+
+    private func openBridgeCard(_ card: DualThemeBridge.Card) {
+        showBridgeNudge = false
+        bridgeNudgeCard = nil
+        activeBridgeCard = card
+        showBridgeDetail = true
+    }
+
+    private func bridgeNatalTerms(for card: DualThemeBridge.Card) -> DualThemeBridge.NatalTerms {
+        DualThemeBridge.resolveNatalTerms(
+            card: card,
+            dayMaster: resolvedIdentity?.dayMaster ?? environment.chart?.identity.dayMaster,
+            ziweiPalaces: environment.chart?.ziwei.palaces
+        )
+    }
+
+    private func openBridgeChart(_ card: DualThemeBridge.Card) {
+        let handoffTarget = card.chartHandoff
+        AnalyticsService.shared.trackExploreBridgeChartToggle(
+            themeId: card.themeId.rawValue,
+            chartSystem: handoffTarget.chartSystem.rawValue
+        )
+        handoff.prepareChartReturn(
+            glossaryKey: handoffTarget.glossaryKey,
+            chartSystem: handoffTarget.chartSystem,
+            highlight: handoffTarget.highlight
+        )
+        chartSystems.select(handoffTarget.chartSystem)
+        showBridgeDetail = false
+        navigation.selectedTab = .charts
+    }
+
+    private func returnBridgeToDaily(_ card: DualThemeBridge.Card) {
+        AnalyticsService.shared.trackExploreBridgeDailyReturn(themeId: card.themeId.rawValue)
+        showBridgeDetail = false
+        activeBridgeCard = nil
+        navigation.selectedTab = .daily
+    }
+
+    /// Explicit close only — optional adjacent nudge; never opens the next theme by itself.
+    private func closeBridgeCard(_ card: DualThemeBridge.Card) {
+        showBridgeDetail = false
+        activeBridgeCard = nil
+        if let nextId = DualThemeBridge.adjacentTheme(after: card.themeId),
+           let next = DualThemeBridge.card(for: nextId)
+        {
+            bridgeNudgeCard = next
+            showBridgeNudge = true
+            AnalyticsService.shared.trackExploreBridgeNudgeShown(
+                themeId: card.themeId.rawValue,
+                nextThemeId: nextId.rawValue
+            )
+        } else {
+            bridgeNudgeCard = nil
+            showBridgeNudge = false
+        }
     }
 
     private var header: some View {

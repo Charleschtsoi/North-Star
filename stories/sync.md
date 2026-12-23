@@ -2260,3 +2260,15 @@
 - **Current story:** NS-145
 - **Notion status:** NS-145 → In progress
 - **Inferred files:** DailyLineBookmark + Control/Crumb; SameDayReopenGlanceView kept line; EveningWindDownCard context; DailyHomeView wire; Analytics; XCTest + Linux smoke
+## 2026-12-23T16:05:00Z — Daily sync (NS-148 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-148](https://app.notion.com/p/3df7161f12618153804bfa94a0117ec2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-148 page last edited:** 2026-09-18T16:21:30.343Z
+- **NS-148 AC vs backlog:** aligned to Notion — finite 4 theme cards (事業/財運/感情/身心); 白話 question + 八字怎麼說 · 紫微怎麼說 ≤60 words; 「想學再說」 NS-134 natal-tied 術語; primary 「在你的盤上看看」 NS-69 handoff; secondary Daily; no ranking systems; finite session + optional post-close nudge; telemetry bridge open → complete → chart toggle; ban fear FOMO / 不合注定 / guarantees
+- **Dependencies:** NS-47 ✅, NS-134 ✅, NS-69 ✅, NS-68 ✅ (soft: NS-102, NS-94)
+- **New stories in Notion not in backlog:** **NS-340**, **NS-341** appended (Stories DB Name NS-340/NS-341; Story ID column offset +1)
+- **Current story:** NS-148
+- **Notion status:** NS-148 → In progress
+- **Inferred files:** DualThemeBridge; DualThemeBridgeView; ExploreHomeView entry; ChartExploreHandoffStore prepare; Analytics; XCTest + Linux smoke
+

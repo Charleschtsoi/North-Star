@@ -1835,6 +1835,48 @@ final class AnalyticsService {
         track(.exploreCuriosityDismiss, props)
     }
 
+    /// NS-148 — dual-theme bridge card opened (`theme_id` only; no PII).
+    func trackExploreBridgeOpen(themeId: String) {
+        track(.exploreBridgeOpen, [
+            "surface": "explore",
+            "theme_id": themeId,
+        ])
+    }
+
+    /// NS-148 — both 八字 / 紫微 白話 panels painted (finite complete).
+    func trackExploreBridgeComplete(themeId: String) {
+        track(.exploreBridgeComplete, [
+            "surface": "explore",
+            "theme_id": themeId,
+        ])
+    }
+
+    /// NS-148 — primary 「在你的盤上看看」 chart system handoff.
+    func trackExploreBridgeChartToggle(themeId: String, chartSystem: String) {
+        track(.exploreBridgeChartToggle, [
+            "surface": "explore",
+            "theme_id": themeId,
+            "chart_system": chartSystem,
+        ])
+    }
+
+    /// NS-148 — optional adjacent nudge after explicit close (never autoplay).
+    func trackExploreBridgeNudgeShown(themeId: String, nextThemeId: String) {
+        track(.exploreBridgeNudgeShown, [
+            "surface": "explore",
+            "theme_id": themeId,
+            "next_theme_id": nextThemeId,
+        ])
+    }
+
+    /// NS-148 — secondary soft return to Daily.
+    func trackExploreBridgeDailyReturn(themeId: String) {
+        track(.exploreBridgeDailyReturn, [
+            "surface": "explore",
+            "theme_id": themeId,
+        ])
+    }
+
     /// NS-122 — draft written after advancing past Welcome (step bucket only; no birth PII).
     func trackOnboardingDraftSaved(step: Int) {
         track(.onboardingDraftSaved, [
