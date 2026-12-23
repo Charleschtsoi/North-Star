@@ -864,3 +864,11 @@
 - Files: HepanFrictionSignal.swift; HepanFrictionCompositionView.swift; HepanRhythmScoreView; MatchHomeView; AnalyticsEvent/Service; HepanFrictionSignalTests; AnalyticsTests; hepan_friction.py; test_hepan_friction_ns147.py; stories sync/backlog
 - Notes: HepanFrictionSignal (≥2 low rhythm meters or practice-band 沖/刑 proxy); calm 「難處天氣」 + lead + 「可選」 care move; muted NS-105 meters; ban 不合/注定分手/soulmate %; lens-aware; 「何以如此」+NS-67 remain; birth/忌 hidden; free readable; analytics hepan_friction_*. Linux smoke **10** NS-147 (+ related → **27**) green. Synced NS-338–339. Next → NS-148.
 
+
+## NS-148: Explore — 「同一件事 · 兩種說法」 dual-system life-theme bridge
+- Completed: 2026-12-23T16:10:31Z
+- Branch: feat/NS-148 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/150
+- Files: DualThemeBridge.swift; DualThemeBridgeView.swift; ExploreHomeView; ChartExploreHandoffStore.prepareChartReturn; AnalyticsEvent/Service; DualThemeBridgeTests; AnalyticsTests; test_dual_theme_bridge_ns148.py; stories sync/backlog
+- Notes: Finite 4 theme cards (事業/財運/感情/身心); 白話 dual panels ≤60 words; 「想學再說」 natal-tied 術語 (NS-134); primary 「在你的盤上看看」 NS-69 handoff; secondary Daily; post-close optional nudge; analytics explore_bridge_*; ban ranking/FOMO/不合注定. Linux smoke **7** NS-148 (+ related Explore → **22**) green. Synced NS-340–341. Next → NS-149.
+
