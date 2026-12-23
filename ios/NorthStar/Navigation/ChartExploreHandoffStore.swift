@@ -130,6 +130,31 @@ final class ChartExploreHandoffStore: ObservableObject {
         return partnerKey
     }
 
+    /// Explore → 命盤 handoff with system + highlight (NS-148 bridge / NS-69).
+    ///
+    /// Sets the return bookmark then mirrors ``returnToChart()`` analytics so
+    /// Chart Home can restore highlight after the tab switch.
+    func prepareChartReturn(
+        glossaryKey: String,
+        chartSystem: ChartSystem,
+        highlight: ChartHighlightTarget
+    ) {
+        pendingLearn = nil
+        pendingChartReturn = ChartExploreReturnContext(
+            glossaryKey: glossaryKey,
+            chartSystem: chartSystem,
+            highlight: highlight
+        )
+        activeGlossaryKey = nil
+        dualExplainSide = nil
+        AnalyticsService.shared.trackExploreToChart(
+            glossaryKey: glossaryKey,
+            chartSystem: chartSystem.rawValue,
+            highlightKind: highlight.kind.rawValue,
+            highlightId: highlight.id
+        )
+    }
+
     /// 「回到我的盤」 — restore prior chart mode + highlight (user-initiated only).
     func returnToChart() {
         guard let context = pendingChartReturn ?? pendingLearn?.returnContext else {

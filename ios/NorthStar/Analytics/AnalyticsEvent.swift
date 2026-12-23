@@ -322,6 +322,16 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreCuriosityBookmark = "explore_curiosity_bookmark"
     /// Explore curiosity dismissed / farewell closed (NS-121).
     case exploreCuriosityDismiss = "explore_curiosity_dismiss"
+    /// Explore dual-theme bridge card opened (NS-148).
+    case exploreBridgeOpen = "explore_bridge_open"
+    /// Explore bridge dual panels painted / finite complete (NS-148).
+    case exploreBridgeComplete = "explore_bridge_complete"
+    /// Explore bridge primary chart handoff / system toggle (NS-148).
+    case exploreBridgeChartToggle = "explore_bridge_chart_toggle"
+    /// Explore bridge adjacent nudge after explicit close (NS-148).
+    case exploreBridgeNudgeShown = "explore_bridge_nudge_shown"
+    /// Explore bridge soft return to Daily (NS-148).
+    case exploreBridgeDailyReturn = "explore_bridge_daily_return"
     /// Mid-onboarding draft persisted past Welcome (NS-122); property `step` only.
     case onboardingDraftSaved = "onboarding_draft_saved"
     /// Cold-launch resume surface shown for in-progress draft (NS-122).
@@ -600,6 +610,11 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreCuriosityShown: return "顯示下一個好奇"
         case .exploreCuriosityBookmark: return "記下明天好奇"
         case .exploreCuriosityDismiss: return "略過下一個好奇"
+        case .exploreBridgeOpen: return "開啟同一件事橋接"
+        case .exploreBridgeComplete: return "完成雙說法面板"
+        case .exploreBridgeChartToggle: return "從橋接切換命盤"
+        case .exploreBridgeNudgeShown: return "顯示橋接下一個好奇"
+        case .exploreBridgeDailyReturn: return "從橋接回每日"
         case .onboardingDraftSaved: return "保存導覽草稿"
         case .onboardingResumeShown: return "顯示接著排盤"
         case .onboardingResumeContinued: return "繼續接著排盤"
