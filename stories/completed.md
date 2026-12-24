@@ -872,3 +872,11 @@
 - Files: DualThemeBridge.swift; DualThemeBridgeView.swift; ExploreHomeView; ChartExploreHandoffStore.prepareChartReturn; AnalyticsEvent/Service; DualThemeBridgeTests; AnalyticsTests; test_dual_theme_bridge_ns148.py; stories sync/backlog
 - Notes: Finite 4 theme cards (事業/財運/感情/身心); 白話 dual panels ≤60 words; 「想學再說」 natal-tied 術語 (NS-134); primary 「在你的盤上看看」 NS-69 handoff; secondary Daily; post-close optional nudge; analytics explore_bridge_*; ban ranking/FOMO/不合注定. Linux smoke **7** NS-148 (+ related Explore → **22**) green. Synced NS-340–341. Next → NS-149.
 
+
+
+## NS-149: Explore — 「這一頁夠了」 finite micro-lesson close
+- Completed: 2026-12-24T16:03:08Z
+- Branch: feat/NS-149 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/151
+- Files: ExploreSessionClose.swift; ExploreSessionFooter.swift; DailyTermExplainSheet; GlossaryAcademyView; DualThemeBridgeView; ExploreLessonView; ExploreHomeView; DailyTermChip; DualThemeBridge SoftCopy; AnalyticsEvent/Service; ExploreSessionCloseTests; AnalyticsTests; test_explore_session_close_ns149.py; stories sync/backlog
+- Notes: Shared primary 「這一頁夠了」 on glossary / Daily term / bridge / lesson; entry-context return; mid-path NS-106 resume; optional nudge accept telemetry; no XP/FOMO. Linux smoke **6** NS-149 (+ related Explore → **52**) green. Synced — no new Notion stories beyond NS-341. Next → NS-150.
