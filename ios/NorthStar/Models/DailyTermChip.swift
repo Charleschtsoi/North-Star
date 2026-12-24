@@ -72,7 +72,8 @@ enum DailyTermChipL10n {
         DailyTermChipKeys.groundingLabel: "在你盤上",
         DailyTermChipKeys.learnMore: "學多一點",
         DailyTermChipKeys.learnMoreEn: "Learn a bit more",
-        DailyTermChipKeys.dismiss: "知道了",
+        // NS-149 — shared finite close (replaces 「知道了」).
+        DailyTermChipKeys.dismiss: ExploreSessionClose.SoftCopy.enoughZh,
         DailyTermChipKeys.missingStub: "之後會補上",
         DailyTermChipKeys.a11yChipFormat: "這是什麼：%@",
     ]
@@ -82,7 +83,7 @@ enum DailyTermChipL10n {
         DailyTermChipKeys.groundingLabel: "On your chart",
         DailyTermChipKeys.learnMore: "學多一點",
         DailyTermChipKeys.learnMoreEn: "Learn a bit more",
-        DailyTermChipKeys.dismiss: "Got it",
+        DailyTermChipKeys.dismiss: ExploreSessionClose.SoftCopy.enoughEn,
         DailyTermChipKeys.missingStub: "We'll fill this in later",
         DailyTermChipKeys.a11yChipFormat: "What is this: %@",
     ]

@@ -116,6 +116,11 @@ struct ExploreHomeView: View {
                                         next: nudge,
                                         language: preferences.language,
                                         onOpen: {
+                                            // NS-149 — nudge accept after explicit close (never chains next).
+                                            AnalyticsService.shared.trackExplorePageNudgeAccept(
+                                                surface: ExploreSessionClose.Surface.bridge.analyticsValue,
+                                                nextId: nudge.themeId.rawValue
+                                            )
                                             showBridgeNudge = false
                                             openBridgeCard(nudge)
                                         },

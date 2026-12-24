@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Finite Explore path lesson detail (NS-68 / NS-106 resume / NS-107 locate / NS-121 curiosity).
+/// Finite Explore path lesson detail (NS-68 / NS-106 resume / NS-107 locate / NS-121 / NS-149).
 ///
 /// Opens with my-chart grounding, optional locate practice, ends at 「學完了」—
-/// no autoplay of the next module. Mid-leave persists step index (+ optional scroll)
+/// no autoplay of the next module. Mid-leave / 「這一頁夠了」 persists step index
 /// for 「接著上次」. After complete: one 「下一個好奇」 nudge (bookmark tomorrow, never chain).
 struct ExploreLessonView: View {
     let lesson: ExplorePathLesson
@@ -31,6 +31,7 @@ struct ExploreLessonView: View {
     @State private var curiosityNudge: ExploreNextCuriosityNudge?
     @State private var showCuriosity: Bool
     @State private var didTrackCuriosityShown = false
+    @State private var openedAt = Date()
 
     init(
         lesson: ExplorePathLesson,
@@ -180,7 +181,7 @@ struct ExploreLessonView: View {
                         )
                         .accessibilityIdentifier("exploreLesson.chartQA")
 
-                        // Primary finite end — no autoplay next lesson.
+                        // NS-68 path graduation — separate from page-level NS-149 close.
                         // Always available even if locate was skipped (NS-107).
                         Button(action: handleDone) {
                             Text(
@@ -205,6 +206,14 @@ struct ExploreLessonView: View {
                             .transition(.opacity.combined(with: .move(edge: .bottom)))
                             .onAppear { trackCuriosityShownIfNeeded(curiosityNudge) }
                         }
+
+                        // NS-149 — page-level 「這一頁夠了」: ends this page, updates NS-106
+                        // resume when mid-path, returns to Explore — never auto-opens next.
+                        ExploreSessionFooter(
+                            language: language,
+                            onEnough: completed ? handlePageEnoughAfterComplete : handlePageEnough,
+                            enoughAccessibilityId: "exploreLesson.enoughCTA"
+                        )
 
                         // Optional peek / return to 命盤 — secondary, user-initiated (NS-68 / NS-69).
                         Button(action: handleSeeOnChart) {
@@ -240,6 +249,7 @@ struct ExploreLessonView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("exploreLesson.screen")
         .onAppear {
+            openedAt = Date()
             guard !didTrackOpen else { return }
             didTrackOpen = true
             onOpen()
@@ -283,6 +293,29 @@ struct ExploreLessonView: View {
         presentCuriosityIfNeeded()
     }
 
+    /// NS-149 — mid-path page close: update NS-106 resume, return to Explore landing.
+    private func handlePageEnough() {
+        AnalyticsService.shared.trackExplorePageClose(
+            surface: ExploreSessionClose.Surface.lesson.analyticsValue,
+            entryContext: ExploreSessionClose.EntryContext.lesson.analyticsValue,
+            secondsOpen: ExploreSessionClose.elapsedSeconds(since: openedAt),
+            glossaryKey: lesson.id.rawValue
+        )
+        persistIfNeeded()
+        dismiss()
+    }
+
+    /// NS-149 — after 「學完了」, 「這一頁夠了」 simply leaves (resume already cleared).
+    private func handlePageEnoughAfterComplete() {
+        AnalyticsService.shared.trackExplorePageClose(
+            surface: ExploreSessionClose.Surface.lesson.analyticsValue,
+            entryContext: ExploreSessionClose.EntryContext.explore.analyticsValue,
+            secondsOpen: ExploreSessionClose.elapsedSeconds(since: openedAt),
+            glossaryKey: lesson.id.rawValue
+        )
+        dismiss()
+    }
+
     private func presentCuriosityIfNeeded() {
         guard !ExploreNextCuriosityStore.wasResolved(lesson.id) else { return }
         let nudge = ExploreNextCuriosityBuilder.make(after: lesson.id, facts: facts)
@@ -310,6 +343,10 @@ struct ExploreLessonView: View {
             moduleId: lesson.id.rawValue,
             nextModuleId: nudge.nextLessonId?.rawValue,
             placementKey: nudge.placementKey
+        )
+        AnalyticsService.shared.trackExplorePageNudgeAccept(
+            surface: ExploreSessionClose.Surface.lesson.analyticsValue,
+            nextId: nudge.nextLessonId?.rawValue
         )
         withAnimation(.easeOut(duration: 0.25)) {
             showCuriosity = false

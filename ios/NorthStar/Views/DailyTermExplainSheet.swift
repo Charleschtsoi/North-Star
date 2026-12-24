@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Finite 「這是什麼」 explain sheet opened from a Daily term chip (NS-95 + NS-134).
+/// Finite 「這是什麼」 explain sheet opened from a Daily term chip (NS-95 + NS-134 + NS-149).
 ///
 /// Defaults to 白話 via ``ProgressiveExplainCard``; 「想學再說」 expands in place.
-/// Always dismissible. No auto-chain to the next term. No paywall on first open.
+/// Primary 「這一頁夠了」 returns to Daily — never auto-chains the next term.
 struct DailyTermExplainSheet: View {
     let explain: DailyTermExplain
     let language: AppPreferencesStore.Language
@@ -11,6 +11,7 @@ struct DailyTermExplainSheet: View {
     let onLearnMore: (() -> Void)?
 
     @ObservedObject private var depthPreference = ProgressiveExplain.DepthPreference.shared
+    @State private var openedAt = Date()
 
     private var progressive: ProgressiveExplain.Content {
         ProgressiveExplain.fromDailyTerm(explain)
@@ -69,14 +70,14 @@ struct DailyTermExplainSheet: View {
                             .accessibilityIdentifier("dailyTerm.sheet.grounding")
                         }
 
-                        // Primary dismiss — keeps morning ritual closable (NS-78).
-                        Button(action: onDismiss) {
-                            Text(DailyTermChipL10n.string(DailyTermChipKeys.dismiss, language: language))
-                        }
-                        .buttonStyle(NorthStarPrimaryButtonStyle())
-                        .accessibilityIdentifier("dailyTerm.sheet.dismiss")
+                        // NS-149 — shared finite close; returns to Daily entry context.
+                        ExploreSessionFooter(
+                            language: language,
+                            onEnough: handleEnough,
+                            enoughAccessibilityId: "dailyTerm.sheet.dismiss"
+                        )
 
-                        // Secondary Explore handoff — never a paywall gate.
+                        // Secondary Explore handoff — never a paywall gate / unread badge.
                         if let onLearnMore {
                             Button(action: {
                                 AnalyticsService.shared.trackExplainReturnExplore24h(
@@ -121,8 +122,8 @@ struct DailyTermExplainSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(DailyTermChipL10n.string(DailyTermChipKeys.dismiss, language: language)) {
-                        onDismiss()
+                    Button(ExploreSessionClose.SoftCopy.enough(language: language)) {
+                        handleEnough()
                     }
                     .accessibilityIdentifier("dailyTerm.sheet.toolbarDismiss")
                 }
@@ -131,5 +132,16 @@ struct DailyTermExplainSheet: View {
         .accessibilityIdentifier("dailyTerm.sheet")
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .onAppear { openedAt = Date() }
+    }
+
+    private func handleEnough() {
+        AnalyticsService.shared.trackExplorePageClose(
+            surface: ExploreSessionClose.Surface.dailyTerm.analyticsValue,
+            entryContext: ExploreSessionClose.EntryContext.daily.analyticsValue,
+            secondsOpen: ExploreSessionClose.elapsedSeconds(since: openedAt),
+            glossaryKey: explain.glossaryKey
+        )
+        onDismiss()
     }
 }

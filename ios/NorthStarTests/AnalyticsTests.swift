@@ -404,6 +404,15 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.exploreBridgeChartToggle.titleZh, "從橋接切換命盤")
         XCTAssertEqual(AnalyticsEvent.exploreBridgeNudgeShown.titleZh, "顯示橋接下一個好奇")
         XCTAssertEqual(AnalyticsEvent.exploreBridgeDailyReturn.titleZh, "從橋接回每日")
+        // NS-149 — 「這一頁夠了」 finite close outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.explorePageClose))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.explorePageNudgeAccept))
+        XCTAssertEqual(AnalyticsEvent.explorePageClose.rawValue, "explore_page_close")
+        XCTAssertEqual(AnalyticsEvent.explorePageNudgeAccept.rawValue, "explore_page_nudge_accept")
+        XCTAssertTrue(all.contains("explore_page_close"))
+        XCTAssertTrue(all.contains("explore_page_nudge_accept"))
+        XCTAssertEqual(AnalyticsEvent.explorePageClose.titleZh, "這一頁夠了")
+        XCTAssertEqual(AnalyticsEvent.explorePageNudgeAccept.titleZh, "接下一個好奇")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))

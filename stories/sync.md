@@ -1,3 +1,16 @@
+## 2026-12-24T16:05:00Z — Daily sync (NS-149 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-149](https://app.notion.com/p/3df7161f12618101ba85ff32aee5dd4d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-149 page last edited:** 2026-09-18T16:21:30.343Z
+- **NS-149 AC vs backlog:** match Notion — shared 「這一頁夠了」 on glossary / Daily 「這是什麼」 / dual-theme bridge / in-lesson; return to entry context; never auto-open next; optional secondary 「下一個好奇」; mid-path updates NS-106 resume; no XP/streak/FOMO; telemetry close vs nudge accept + time-to-close; agency copy
+- **Dependencies:** NS-95 ✅, NS-47 ✅, NS-134 ✅ (soft: NS-121, NS-106, NS-148, NS-68)
+- **New stories in Notion not in backlog:** none (latest still NS-340/NS-341 from 2026-12-23)
+- **Current story:** NS-149
+- **Notion status:** NS-149 → In progress
+- **Inferred files:** ExploreSessionClose; ExploreSessionFooter; DailyTermExplainSheet; GlossaryEntryView; DualThemeBridgeView; ExploreLessonView; ExploreHomeView nudge accept; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-22T16:05:00Z — Daily sync (NS-147 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-147](https://app.notion.com/p/3dd7161f1261812bbd5ddcd0ede704a2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
