@@ -18,6 +18,7 @@ struct DualThemeBridgeView: View {
     @State private var didTrackOpen = false
     @State private var didTrackComplete = false
     @State private var showTermsExpand = false
+    @State private var openedAt = Date()
 
     private var progressive: ProgressiveExplain.Content {
         DualThemeBridge.progressiveContent(for: card, natal: natal)
@@ -34,7 +35,12 @@ struct DualThemeBridgeView: View {
                     complementNote
                     termsDisclosure
                     ctaRow
-                    closeRow
+                    // NS-149 — shared finite close; never auto-opens next theme.
+                    ExploreSessionFooter(
+                        language: language,
+                        onEnough: handleEnough,
+                        enoughAccessibilityId: "exploreBridge.closeCTA"
+                    )
                 }
                 .padding(.horizontal, 22)
                 .padding(.top, 16)
@@ -44,6 +50,7 @@ struct DualThemeBridgeView: View {
         .navigationBarHidden(true)
         .accessibilityIdentifier("exploreBridge.detail")
         .onAppear {
+            openedAt = Date()
             if !didTrackOpen {
                 didTrackOpen = true
                 onOpen()
@@ -55,6 +62,16 @@ struct DualThemeBridgeView: View {
                 onComplete()
             }
         }
+    }
+
+    private func handleEnough() {
+        AnalyticsService.shared.trackExplorePageClose(
+            surface: ExploreSessionClose.Surface.bridge.analyticsValue,
+            entryContext: ExploreSessionClose.EntryContext.explore.analyticsValue,
+            secondsOpen: ExploreSessionClose.elapsedSeconds(since: openedAt),
+            glossaryKey: card.themeId.rawValue
+        )
+        onClose(true)
     }
 
     // MARK: - Sections
@@ -210,20 +227,6 @@ struct DualThemeBridgeView: View {
         }
     }
 
-    private var closeRow: some View {
-        Button {
-            onClose(true)
-        } label: {
-            Text(copy.close)
-                .font(NorthStarType.body(15))
-                .foregroundStyle(Color.northStarParchment.opacity(0.8))
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(NorthStarSecondaryButtonStyle())
-        .accessibilityIdentifier("exploreBridge.closeCTA")
-        .padding(.top, 4)
-    }
-
     private var copy: Copy {
         Copy.resolve(language: language)
     }
@@ -237,7 +240,6 @@ struct DualThemeBridgeView: View {
         let expand: String
         let primaryCTA: String
         let secondaryDaily: String
-        let close: String
 
         static func resolve(language: AppPreferencesStore.Language) -> Copy {
             switch language {
@@ -250,8 +252,7 @@ struct DualThemeBridgeView: View {
                     complementNote: DualThemeBridge.SoftCopy.complementNoteEn,
                     expand: DualThemeBridge.SoftCopy.expandEn,
                     primaryCTA: DualThemeBridge.SoftCopy.primaryCTAEn,
-                    secondaryDaily: DualThemeBridge.SoftCopy.secondaryDailyEn,
-                    close: DualThemeBridge.SoftCopy.closeEn
+                    secondaryDaily: DualThemeBridge.SoftCopy.secondaryDailyEn
                 )
             case .zhHant:
                 return Copy(
@@ -262,8 +263,7 @@ struct DualThemeBridgeView: View {
                     complementNote: DualThemeBridge.SoftCopy.complementNoteZh,
                     expand: DualThemeBridge.SoftCopy.expandZh,
                     primaryCTA: DualThemeBridge.SoftCopy.primaryCTAZh,
-                    secondaryDaily: DualThemeBridge.SoftCopy.secondaryDailyZh,
-                    close: DualThemeBridge.SoftCopy.closeZh
+                    secondaryDaily: DualThemeBridge.SoftCopy.secondaryDailyZh
                 )
             }
         }

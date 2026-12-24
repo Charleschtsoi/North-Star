@@ -66,8 +66,9 @@ enum DualThemeBridge {
         static let primaryCTAEn = "See it on your chart"
         static let secondaryDailyZh = "回每日看看"
         static let secondaryDailyEn = "Back to Daily"
-        static let closeZh = "這一頁夠了"
-        static let closeEn = "This page is enough"
+        // NS-149 — shared finite close copy.
+        static let closeZh = ExploreSessionClose.SoftCopy.enoughZh
+        static let closeEn = ExploreSessionClose.SoftCopy.enoughEn
         static let complementNoteZh = "兩張地圖，同一件事——節奏與領域互補，沒有高下之分。"
         static let complementNoteEn = "Two maps, one life — rhythm and domains complement; neither ranks higher."
         static let freeNoteZh = "免費可讀 · 四則主題"

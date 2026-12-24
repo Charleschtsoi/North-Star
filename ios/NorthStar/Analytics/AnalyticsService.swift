@@ -1877,6 +1877,35 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-149 — primary 「這一頁夠了」; time-to-close for close-rate analytics (no XP UI).
+    func trackExplorePageClose(
+        surface: String,
+        entryContext: String,
+        secondsOpen: Int,
+        glossaryKey: String? = nil
+    ) {
+        var props: [String: String] = [
+            "surface": surface,
+            "entry_context": entryContext,
+            "seconds_open": String(max(0, secondsOpen)),
+        ]
+        if let glossaryKey, !glossaryKey.isEmpty {
+            props["glossary_key"] = glossaryKey
+        }
+        track(.explorePageClose, props)
+    }
+
+    /// NS-149 — optional adjacent curiosity accepted (never auto-opens next lesson).
+    func trackExplorePageNudgeAccept(surface: String, nextId: String?) {
+        var props: [String: String] = [
+            "surface": surface,
+        ]
+        if let nextId, !nextId.isEmpty {
+            props["next_id"] = nextId
+        }
+        track(.explorePageNudgeAccept, props)
+    }
+
     /// NS-122 — draft written after advancing past Welcome (step bucket only; no birth PII).
     func trackOnboardingDraftSaved(step: Int) {
         track(.onboardingDraftSaved, [

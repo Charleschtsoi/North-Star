@@ -131,7 +131,7 @@ struct GlossaryAcademyView: View {
     }
 }
 
-/// Single glossary Markdown entry screen (NS-47 + NS-69 return / dual nudge).
+/// Single glossary Markdown entry screen (NS-47 + NS-69 return / dual nudge + NS-149 close).
 struct GlossaryEntryView: View {
     let entryKey: String
     var titleHint: String = ""
@@ -142,11 +142,21 @@ struct GlossaryEntryView: View {
     @EnvironmentObject private var environment: AppEnvironment
     @EnvironmentObject private var preferences: AppPreferencesStore
     @EnvironmentObject private var handoff: ChartExploreHandoffStore
+    @Environment(\.dismiss) private var dismiss
     @State private var entry: GlossaryEntryDTO?
     @State private var loading = true
     @State private var activeKey: String = ""
     @State private var dualPartnerKey: String?
+    @State private var openedAt = Date()
     @ObservedObject private var depthPreference = ProgressiveExplain.DepthPreference.shared
+
+    private var language: AppPreferencesStore.Language {
+        preferences.language == .en ? .en : .zhHant
+    }
+
+    private var entryContext: ExploreSessionClose.EntryContext {
+        showsReturnToChart ? .chart : .explore
+    }
 
     var body: some View {
         ZStack {
@@ -171,7 +181,7 @@ struct GlossaryEntryView: View {
                                 placementZh: glossaryPlacementHint(for: entry.key),
                                 exploreModuleId: ChartExploreCatalog.term(forKey: entry.key)?.exploreModuleId
                             ),
-                            language: preferences.language == .en ? .en : .zhHant,
+                            language: language,
                             depthPreference: depthPreference,
                             onExpand: { system in
                                 // NS-135 — NS-134 glossary expand marks the term learned.
@@ -237,12 +247,20 @@ struct GlossaryEntryView: View {
                         .padding(.top, 8)
                         .accessibilityIdentifier("explore.handoff.returnToChart")
                     }
+
+                    // NS-149 — primary 「這一頁夠了」 returns to Explore / 命盤 entry context.
+                    ExploreSessionFooter(
+                        language: language,
+                        onEnough: handleEnough,
+                        enoughAccessibilityId: "explore.glossary.enoughCTA"
+                    )
                 }
                 .padding(22)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("explore.glossary.entry")
+        .onAppear { openedAt = Date() }
         .task(id: entryKey) {
             activeKey = entryKey
             dualPartnerKey = nil
@@ -252,6 +270,21 @@ struct GlossaryEntryView: View {
             guard let dualPartnerKey else { return }
             activeKey = dualPartnerKey
             await loadEntry(key: dualPartnerKey)
+        }
+    }
+
+    private func handleEnough() {
+        AnalyticsService.shared.trackExplorePageClose(
+            surface: ExploreSessionClose.Surface.glossary.analyticsValue,
+            entryContext: entryContext.analyticsValue,
+            secondsOpen: ExploreSessionClose.elapsedSeconds(since: openedAt),
+            glossaryKey: activeKey.isEmpty ? entryKey : activeKey
+        )
+        if showsReturnToChart {
+            // Return to 命盤 entry context (NS-69 handoff) — never push next lesson.
+            onReturnToChart?()
+        } else {
+            dismiss()
         }
     }
 

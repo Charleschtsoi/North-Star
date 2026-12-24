@@ -332,6 +332,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case exploreBridgeNudgeShown = "explore_bridge_nudge_shown"
     /// Explore bridge soft return to Daily (NS-148).
     case exploreBridgeDailyReturn = "explore_bridge_daily_return"
+    /// Explore micro-explain 「這一頁夠了」 finite close (NS-149).
+    case explorePageClose = "explore_page_close"
+    /// Explore optional 「下一個好奇」 accepted after close available (NS-149).
+    case explorePageNudgeAccept = "explore_page_nudge_accept"
     /// Mid-onboarding draft persisted past Welcome (NS-122); property `step` only.
     case onboardingDraftSaved = "onboarding_draft_saved"
     /// Cold-launch resume surface shown for in-progress draft (NS-122).
@@ -615,6 +619,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .exploreBridgeChartToggle: return "從橋接切換命盤"
         case .exploreBridgeNudgeShown: return "顯示橋接下一個好奇"
         case .exploreBridgeDailyReturn: return "從橋接回每日"
+        case .explorePageClose: return "這一頁夠了"
+        case .explorePageNudgeAccept: return "接下一個好奇"
         case .onboardingDraftSaved: return "保存導覽草稿"
         case .onboardingResumeShown: return "顯示接著排盤"
         case .onboardingResumeContinued: return "繼續接著排盤"
