@@ -880,3 +880,9 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/151
 - Files: ExploreSessionClose.swift; ExploreSessionFooter.swift; DailyTermExplainSheet; GlossaryAcademyView; DualThemeBridgeView; ExploreLessonView; ExploreHomeView; DailyTermChip; DualThemeBridge SoftCopy; AnalyticsEvent/Service; ExploreSessionCloseTests; AnalyticsTests; test_explore_session_close_ns149.py; stories sync/backlog
 - Notes: Shared primary 「這一頁夠了」 on glossary / Daily term / bridge / lesson; entry-context return; mid-path NS-106 resume; optional nudge accept telemetry; no XP/FOMO. Linux smoke **6** NS-149 (+ related Explore → **52**) green. Synced — no new Notion stories beyond NS-341. Next → NS-150.
+
+## NS-150: Onboarding — 「排盤中」 dual-engine anticipation wait (水墨 staged compute)
+- Completed: 2026-12-25T16:30:00Z
+- Branch: feat/NS-150 → merged to main
+- Files: OnboardingChartBuilding.swift; OnboardingChartBuildingView.swift; OnboardingView.swift; AnalyticsEvent/Service; OnboardingChartBuildingTests.swift; AnalyticsTests; test_onboarding_chart_building_ns150.py; test_onboarding_ns22/dual_lens step bumps; stories sync/backlog
+- Notes: Dedicated 「排盤中」 wait between birth confirm and NS-24 reveal; max 4 staged beats; exit on engine/API ready (never fixed timer); ambient 「還在為你排盤」 + soft retry; city personalization only; no OS/paywall; Reduce Motion + VoiceOver; analytics onboarding_chart_building_*. Linux smoke **10** NS-150 (+ neighbors → **41**) green. Synced NS-342–343. Next → NS-151.
