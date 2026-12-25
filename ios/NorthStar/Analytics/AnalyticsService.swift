@@ -1052,6 +1052,28 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-150 — 「排盤中」 wait painted (outside coreFunnel).
+    func trackOnboardingChartBuildingShown() {
+        track(.onboardingChartBuildingShown, [
+            "surface": "onboarding_chart_building",
+        ])
+    }
+
+    /// NS-150 — engines ready; `ready_ms` is wait duration only (no birth PII).
+    func trackOnboardingChartBuildingReadyMs(_ readyMs: Int) {
+        track(.onboardingChartBuildingReadyMs, [
+            "surface": "onboarding_chart_building",
+            "ready_ms": "\(max(0, readyMs))",
+        ])
+    }
+
+    /// NS-150 — true failure during dual-engine wait (soft retry; no guilt).
+    func trackOnboardingChartBuildingFailed() {
+        track(.onboardingChartBuildingFailed, [
+            "surface": "onboarding_chart_building",
+        ])
+    }
+
     /// NS-136 — primary continue → NS-92 Daily handoff route.
     func trackOnboardingDualLensContinued() {
         track(.onboardingDualLensContinued, [

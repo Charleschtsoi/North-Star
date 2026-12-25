@@ -136,6 +136,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingDualLensPeekZwds = "onboarding_dual_lens_peek_zwds"
     /// Primary 「看看今日指引」 continued from dual-lens → NS-92 (NS-136).
     case onboardingDualLensContinued = "onboarding_dual_lens_continued"
+    /// Onboarding 「排盤中」 anticipation wait shown (NS-150).
+    case onboardingChartBuildingShown = "onboarding_chart_building_shown"
+    /// Charts ready; property `ready_ms` elapsed wait (NS-150).
+    case onboardingChartBuildingReadyMs = "onboarding_chart_building_ready_ms"
+    /// Chart building failed — soft retry offered (NS-150).
+    case onboardingChartBuildingFailed = "onboarding_chart_building_failed"
     /// Optional friends teaser skipped / primary path never forced friends (NS-93).
     case onboardingFriendsSkipped = "onboarding_friends_skipped"
     /// User chose 「邀請好友」 on optional teaser — still no contacts auto-ask (NS-93).
@@ -636,6 +642,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingDualLensPeekBazi: return "先看八字視角"
         case .onboardingDualLensPeekZwds: return "先看紫微視角"
         case .onboardingDualLensContinued: return "從雙視角繼續今日指引"
+        case .onboardingChartBuildingShown: return "顯示排盤中"
+        case .onboardingChartBuildingReadyMs: return "排盤完成耗時"
+        case .onboardingChartBuildingFailed: return "排盤失敗"
         case .morningCueSet: return "設定晨間接續提示"
         case .morningCueCleared: return "清除晨間接續提示"
         case .morningCueHomeTap: return "點擊晨間接續首頁"

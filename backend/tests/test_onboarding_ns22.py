@@ -29,7 +29,7 @@ def test_splash_welcome_birth_data_screens() -> None:
     assert "cityStep" in text
     assert "dingpanStep" in text
     # NS-24 reveal + NS-136 dual-lens + NS-92 climax (Splash…定盤 + 3 beats = 10).
-    assert "totalSteps = 10" in text
+    assert "totalSteps = 11" in text
     assert "DualChartRevealView" in text
     assert "revealStep" in text
     assert "dualLensStep" in text

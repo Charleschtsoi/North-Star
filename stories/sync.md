@@ -1,3 +1,16 @@
+## 2026-12-25T16:05:00Z — Daily sync (NS-150 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-150](https://app.notion.com/p/3e07161f12618161b165e8b5ad9497c2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-150 page last edited:** 2026-09-19T16:04:05.826Z
+- **NS-150 AC vs backlog:** match Notion — dedicated `OnboardingChartBuildingView`; max 4 staged beats; exit on engine/API ready (never fixed timer); slow-path ambient 「還在為你排盤」 + soft retry; light city personalization only; no OS/Apple/friends/paywall; Reduce Motion + VoiceOver; analytics `onboarding_chart_building_shown|ready_ms|failed`
+- **Dependencies:** NS-22 ✅, NS-24 ✅, NS-20 ✅ (soft: NS-23, NS-136, NS-92, NS-50)
+- **New stories in Notion not in backlog:** **NS-342**, **NS-343** appended (Stories DB Name NS-342/NS-343; Story ID column offset +1)
+- **Current story:** NS-150
+- **Notion status:** NS-150 → In progress
+- **Inferred files:** OnboardingChartBuilding (+Controller); OnboardingChartBuildingView; OnboardingView step insert; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-24T16:05:00Z — Daily sync (NS-149 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-149](https://app.notion.com/p/3df7161f12618101ba85ff32aee5dd4d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
