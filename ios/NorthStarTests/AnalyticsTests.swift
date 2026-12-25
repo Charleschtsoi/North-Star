@@ -413,6 +413,28 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("explore_page_nudge_accept"))
         XCTAssertEqual(AnalyticsEvent.explorePageClose.titleZh, "這一頁夠了")
         XCTAssertEqual(AnalyticsEvent.explorePageNudgeAccept.titleZh, "接下一個好奇")
+        // NS-150 — 「排盤中」 anticipation wait outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingChartBuildingShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingChartBuildingReadyMs))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingChartBuildingFailed))
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingChartBuildingShown.rawValue,
+            "onboarding_chart_building_shown"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingChartBuildingReadyMs.rawValue,
+            "onboarding_chart_building_ready_ms"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.onboardingChartBuildingFailed.rawValue,
+            "onboarding_chart_building_failed"
+        )
+        XCTAssertTrue(all.contains("onboarding_chart_building_shown"))
+        XCTAssertTrue(all.contains("onboarding_chart_building_ready_ms"))
+        XCTAssertTrue(all.contains("onboarding_chart_building_failed"))
+        XCTAssertEqual(AnalyticsEvent.onboardingChartBuildingShown.titleZh, "顯示排盤中")
+        XCTAssertEqual(AnalyticsEvent.onboardingChartBuildingReadyMs.titleZh, "排盤完成耗時")
+        XCTAssertEqual(AnalyticsEvent.onboardingChartBuildingFailed.titleZh, "排盤失敗")
         // NS-136 — 「兩種視角」 dual-lens beat outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.onboardingDualLensPeekBazi))

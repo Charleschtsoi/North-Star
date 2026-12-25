@@ -35,6 +35,8 @@ struct OnboardingView: View {
     @State private var validationHint: String?
     @State private var dingpanRequest: ChartGenerateRequest?
     @StateObject private var revealController = DualChartRevealController()
+    /// NS-150 — 「排盤中」 anticipation wait before NS-24 reveal.
+    @StateObject private var chartBuildingController = OnboardingChartBuildingController()
     /// Draft profile held through the dual-chart reveal before marking onboarding complete (NS-24).
     @State private var pendingProfile: LocalUserProfile?
     /// NS-136 — dual-lens beat payload after reveal (before NS-92 climax).
@@ -54,12 +56,14 @@ struct OnboardingView: View {
     /// NS-137 — fire `onboarding_city_skipped` at most once per capture.
     @State private var didTrackCitySkipped = false
 
-    /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 雙盤揭示 · 8 兩種視角 · 9 今日指引 climax
-    /// NS-123 — birth date precedes 「排盤用性別」; NS-136 inserts dual-lens before climax.
-    private let totalSteps = 10
-    private let revealStep = 7
-    private let dualLensStep = 8
-    private let climaxStep = 9
+    /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 排盤中 · 8 雙盤揭示 · 9 兩種視角 · 10 今日指引 climax
+    /// NS-123 — birth date precedes 「排盤用性別」; NS-150 inserts 「排盤中」; NS-136 dual-lens before climax.
+    private let totalSteps = 11
+    private let dingpanStepIndex = 6
+    private let buildingChartsStep = 7
+    private let revealStep = 8
+    private let dualLensStep = 9
+    private let climaxStep = 10
     private let genderStepIndex = OnboardingGenderWhy.onboardingStepIndex
     private let birthDateStepIndex = OnboardingGenderWhy.birthDateStepIndex
     private let cityStepIndex = OnboardingCityWhy.onboardingStepIndex
@@ -122,10 +126,28 @@ struct OnboardingView: View {
                     progress
                         .padding(.top, 16)
                         .opacity(step <= 1 ? 0 : 1)
-                    if step == revealStep {
+                    if step == buildingChartsStep {
+                        // NS-150 — dedicated 「排盤中」 wait; exit only when engines ready.
+                        OnboardingChartBuildingView(
+                            controller: chartBuildingController,
+                            reduceMotion: reduceMotion,
+                            language: preferences.language,
+                            onRetry: {
+                                Task { await runRevealGeneration(forceRetry: true) }
+                            }
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .transition(.opacity)
+                    } else if step == revealStep {
                         DualChartRevealView(
                             controller: revealController,
-                            onRetry: { Task { await runRevealGeneration(forceRetry: true) } },
+                            onRetry: {
+                                // Re-enter branded wait so failure recovery stays anticipation, not bare spinner.
+                                withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+                                    step = buildingChartsStep
+                                }
+                                Task { await runRevealGeneration(forceRetry: true) }
+                            },
                             onContinue: { advanceToDualLens() }
                         )
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -250,8 +272,8 @@ struct OnboardingView: View {
 
     private var progress: some View {
         GeometryReader { geo in
-            // Progress covers birth steps only (Welcome…定盤); reveal is a climax beat.
-            let birthSteps = CGFloat(revealStep - 1)
+            // Progress covers birth steps only (Welcome…定盤); 排盤中 / reveal / dual-lens / climax are climax beats.
+            let birthSteps = CGFloat(dingpanStepIndex)
             let t = CGFloat(max(step - 1, 1)) / birthSteps
             ZStack(alignment: .leading) {
                 Rectangle().fill(Color.northStarParchment.opacity(0.08))
@@ -263,7 +285,10 @@ struct OnboardingView: View {
         }
         .frame(height: 2)
         .padding(.horizontal, 24)
-        .opacity((step == revealStep || step == dualLensStep || step == climaxStep) ? 0 : 1)
+        .opacity(
+            (step == buildingChartsStep || step == revealStep || step == dualLensStep || step == climaxStep)
+                ? 0 : 1
+        )
     }
 
     // MARK: - Steps
@@ -664,7 +689,7 @@ struct OnboardingView: View {
     private var primaryLabel: String {
         switch step {
         case 0: return "開始"
-        case revealStep - 1: return "確認此盤"
+        case dingpanStepIndex: return "確認此盤"
         default: return "繼續"
         }
     }
@@ -736,8 +761,8 @@ struct OnboardingView: View {
             validationHint = OnboardingGenderWhy.validationHintZh
             return
         }
-        // After 定盤 → dual chart reveal (NS-24), not yet Home.
-        if step == revealStep - 1 {
+        // After 定盤 → 「排盤中」(NS-150) → dual chart reveal (NS-24), not yet Home.
+        if step == dingpanStepIndex {
             Task { await beginReveal() }
             return
         }
@@ -759,9 +784,9 @@ struct OnboardingView: View {
             Task { await beginReveal() }
             return
         }
-        if step < revealStep - 1 {
+        if step < dingpanStepIndex {
             validationHint = nil
-            if step + 1 == revealStep - 1 {
+            if step + 1 == dingpanStepIndex {
                 dingpanRequest = draftGenerateRequest
             }
             let next = step + 1
@@ -923,7 +948,7 @@ struct OnboardingView: View {
         AnalyticsService.shared.trackOnboardingDraftSaved(step: stepIndex)
     }
 
-    /// Persist draft profile (onboarding incomplete), then enter reveal + generate charts.
+    /// Persist draft profile (onboarding incomplete), then 「排盤中」 + generate charts (NS-150 → NS-24).
     @MainActor
     private func beginReveal() async {
         guard OnboardingBirthValidation.isGenderSelected(gender) else {
@@ -952,7 +977,13 @@ struct OnboardingView: View {
             precision: timePrecision.rawValue
         )
 
-        withAnimation(.easeInOut(duration: 0.28)) { step = revealStep }
+        let cityHint = BirthPlaceHonestyPolicy.requiresHonesty(placePrecision)
+            ? nil
+            : (city.isUnknown ? nil : city.nameZh)
+        chartBuildingController.start(cityNameZh: cityHint)
+        withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+            step = buildingChartsStep
+        }
         await runRevealGeneration(forceRetry: false)
     }
 
@@ -960,9 +991,15 @@ struct OnboardingView: View {
     private func runRevealGeneration(forceRetry: Bool) async {
         guard let profile = pendingProfile else { return }
         if forceRetry {
-            revealController.retryLoading()
-        } else {
-            revealController.beginLoading()
+            let cityHint = BirthPlaceHonestyPolicy.requiresHonesty(placePrecision)
+                ? nil
+                : (city.isUnknown ? nil : city.nameZh)
+            chartBuildingController.retry(cityNameZh: cityHint)
+            if step != buildingChartsStep {
+                withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+                    step = buildingChartsStep
+                }
+            }
         }
 
         let ok = await environment.generateChart(for: profile)
@@ -974,7 +1011,11 @@ struct OnboardingView: View {
             natal: natal,
             precision: timePrecision
         ) {
+            await chartBuildingController.markReady(reduceMotion: reduceMotion)
             revealController.present(content: content)
+            withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+                step = revealStep
+            }
             return
         }
 
@@ -986,9 +1027,15 @@ struct OnboardingView: View {
             natal: natal,
             precision: timePrecision
         ) {
+            await chartBuildingController.markReady(reduceMotion: reduceMotion)
             revealController.present(content: offline)
+            withAnimation(.easeInOut(duration: reduceMotion ? 0.01 : 0.28)) {
+                step = revealStep
+            }
             return
         }
+        chartBuildingController.markFailed(message: message)
+        // Keep DualChartRevealController in sync if the host later lands on reveal error.
         revealController.fail(message)
     }
 

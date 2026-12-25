@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-24T16:03:08Z",
+  "synced_at": "2026-12-25T16:06:47Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB. NS-342\u2013343 appended 2026-12-25 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5683,7 +5683,18 @@
         "NS-24",
         "NS-20"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/OnboardingChartBuilding.swift",
+        "ios/NorthStar/Views/OnboardingChartBuildingView.swift",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingChartBuildingTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_chart_building_ns150.py",
+        "backend/tests/test_onboarding_ns22.py",
+        "backend/tests/test_onboarding_dual_lens_ns136.py"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -5693,7 +5704,7 @@
         "Engine"
       ],
       "notion_url": "https://app.notion.com/p/3e07161f12618161b165e8b5ad9497c2",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-151",
@@ -11756,6 +11767,72 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/43f7161f126181bcadfddba8b0b48f90",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-342",
+      "title": "\u5408\u76e4 \u2014 \u300c\u9583\u4e5f\u5b89\u975c\u300d Dim Flashing Lights \u5408\u76e4 body (no shimmer/strobe on \u76f8\u8655\u7bc0\u594f \u00b7 talk \u00b7 invite)",
+      "description": "As someone who enables Accessibility \u2192 Motion \u2192 Dim Flashing Lights, I want \u5408\u76e4 weather glimmer, decorative \u6c34\u58a8 wash pulses, and invite / \u76f8\u8655\u5361 preview shimmer to stay calm and non-strobing.",
+      "acceptance": [
+        "Observe @Environment(\\.accessibilityDimFlashingLights) (iOS 17+); when true, \u5408\u76e4 decorative media / \u76f8\u8655\u7bc0\u594f weather glimmer / invite sheet shimmer / \u76f8\u8655\u5361 preview shimmer / ink-wash pulses must not run rapid luminance loops (>3\u00d7/sec bright/dark)",
+        "Prefer static parchment/ink plate or freeze on first frame \u2014 \u76f8\u8655\u7bc0\u594f + talk-line agency hierarchy unchanged (NS-105 / NS-118 / NS-174)",
+        "Invite / accept / \u300c\u5148\u4e0d\u8981\u300d / withdraw / talk pass / lens / \u76f8\u8655\u5361 CTAs remain \u226544pt and equally discoverable; no flash \u201cpunish\u201d by hiding exits",
+        "Do not blanket-disable all animation app-wide \u2014 \u5408\u76e4-tab body decorative loops only",
+        "Snapshot / UI tests: Dim Flashing on/off on \u5408\u76e4 list\u2192detail\u2192\u4eca\u65e5\u76f8\u8655\u2192talk \u2014 weather still agency-framed; no fear \u4e0d\u5408 chrome when loops stop",
+        "Analytics: compat_dim_flashing_active boolean only (no friend PII / birth)",
+        "Ban: flash-gated friend unlock; \u201cturn off Dim Flashing to unlock \u5408\u76e4\u201d; fear \u7843\u7d05 strobe \u4e0d\u5408 walls; casino neon fate-% pulses; FOMO shimmer; network-FOMO empty strobing slots"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-118",
+        "NS-174",
+        "NS-217",
+        "NS-328",
+        "NS-315"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4407161f1261814cb0dcd76d7d4da35d",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-343",
+      "title": "\u5408\u76e4 \u2014 \u300c\u8072\u63a7\u4e5f\u5408\u300d Voice Control \u5408\u76e4 CTAs (Show Names \u00b7 input labels \u00b7 invite \u00b7 talk \u00b7 lens)",
+      "description": "As someone who uses Accessibility \u2192 Voice Control, I want \u5408\u76e4 invite / accept\u00b7decline / talk / lens / \u76f8\u8655\u5361 CTAs to expose clear spoken names and short input-label aliases so I can finish the finite social ritual by voice alone.",
+      "acceptance": [
+        "\u5408\u76e4 interactive controls expose Voice Control\u2013usable names; visible \u7e41\u4e2d title matches spoken name where possible; icon-only controls get explicit .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short \u7e41\u4e2d (+ English where shipped) aliases \u2014 e.g. \u300c\u9080\u8acb\u300d/\u300c\u5408\u76e4\u300d; \u300c\u63a5\u53d7\u300d; \u300c\u5148\u4e0d\u8981\u300d/\u300c\u62d2\u7d55\u300d; \u300c\u6536\u56de\u300d/\u300c\u64a4\u56de\u300d; \u300c\u9019\u53e5\u300d/\u300c\u8a71\u984c\u300d; \u300c\u8df3\u904e\u300d/\u300c\u63db\u4e00\u53e5\u300d; \u300c\u93e1\u982d\u300d/\u300c\u95dc\u4fc2\u300d; \u300c\u76f8\u8655\u5361\u300d/\u300c\u5206\u4eab\u5361\u300d; \u300c\u5f53\u9762\u540c\u770b\u300d/\u300c\u540c\u770b\u300d",
+        "Voice Control Show Names lists every tappable on \u5408\u76e4 list\u2192detail\u2192\u4eca\u65e5\u76f8\u8655\u2192talk / invite sheets; decorative meter art / ink washes are not numbered as false targets",
+        "Common task completable by voice only: open \u5408\u76e4 \u2192 open one friend or invite sheet \u2192 activate invite / accept / \u300c\u5148\u4e0d\u8981\u300d / talk pass / \u76f8\u8655\u5361 without touch",
+        "Distinct from NS-301 VoiceOver; this owns Voice Control Show Names + input-label QA",
+        "Distinct from NS-336 / NS-339 / NS-341: Morning / Push / Daily Voice Control \u2260 \u5408\u76e4-tab",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: compat_voice_control_action enum invite|accept|decline|withdraw|talk|pass|lens|card|collocated|other only (no transcript / friend PII)",
+        "Ban: voice-gated friend unlock; \u201csay the magic word to unlock destiny\u201d; numbered FOMO teasers; casino \u201cspeak \u4e0d\u5408 to reveal\u201d; Spoken commands that imply complete-your-circle guilt; in-app DM entry"
+      ],
+      "depends_on": [
+        "NS-90",
+        "NS-174",
+        "NS-91",
+        "NS-217",
+        "NS-301",
+        "NS-314"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4407161f1261812b9d04feb6daf52373",
       "status": "not_started"
     }
   ]

@@ -31,8 +31,8 @@ def test_beat_inserted_after_reveal_before_climax():
     assert "dualLensStep" in onboarding
     assert "advanceToDualLens" in onboarding
     assert "onContinue: { advanceToDualLens() }" in onboarding
-    assert "totalSteps = 10" in onboarding
-    assert "climaxStep = 9" in onboarding
+    assert "totalSteps = 11" in onboarding
+    assert "climaxStep = 10" in onboarding
     assert "trackOnboardingDualLensContinued" in onboarding
     assert "advanceToClimax()" in onboarding
 
