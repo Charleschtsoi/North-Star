@@ -886,3 +886,9 @@
 - Branch: feat/NS-150 → merged to main
 - Files: OnboardingChartBuilding.swift; OnboardingChartBuildingView.swift; OnboardingView.swift; AnalyticsEvent/Service; OnboardingChartBuildingTests.swift; AnalyticsTests; test_onboarding_chart_building_ns150.py; test_onboarding_ns22/dual_lens step bumps; stories sync/backlog
 - Notes: Dedicated 「排盤中」 wait between birth confirm and NS-24 reveal; max 4 staged beats; exit on engine/API ready (never fixed timer); ambient 「還在為你排盤」 + soft retry; city personalization only; no OS/paywall; Reduce Motion + VoiceOver; analytics onboarding_chart_building_*. Linux smoke **10** NS-150 (+ neighbors → **41**) green. Synced NS-342–343. Next → NS-151.
+
+## NS-151: Onboarding — 西曆/農曆 「為何要選曆法」 why-first + 閏月 honesty
+- Completed: 2026-12-26T16:09:16Z
+- Branch: feat/NS-151 → merged to main
+- Files: OnboardingCalendarWhy.swift; LunarCalendarTable.swift; lunar_calendar_1900_2100.json; OnboardingView.swift; AnalyticsEvent/Service; OnboardingCalendarWhyTests.swift; AnalyticsTests; test_onboarding_calendar_why_ns151.py; stories sync/backlog/ideas
+- Notes: Why-first 曆法 step; leap-aware month list stores is_leap; soft 立春 「了解更多」; honest 西曆↔農曆 remap confirm; no GPS/notif/account gate; analytics onboarding_calendar_system_selected|leap_month_used|lichun_note_expanded. Linux smoke **10** NS-151 (+ neighbors/lunar → **91**) green. Synced NS-344–347. Next → NS-152.
