@@ -2,6 +2,10 @@
 
 Improvements noticed during implementation that are out of story scope.
 
+## NS-151 follow-ups (2026-12-26)
+- Offline `NatalBaZiCaster` / `FourPillarsCalculator` still treat profile Y/M/D as civil solar and ignore `calendarKind` / `isLeapMonth` — online `POST /charts/generate` is correct. Consider a thin offline lunar→solar via `LunarCalendarTable` when an offline-parity story lands.
+- Profile `BirthDataEditorView` still lacks 西曆/農曆 + 閏月 edit UI (onboarding now has why-first); share `OnboardingCalendarWhy` + leap picker when a Profile edit story expands files.
+
 ## NS-58 follow-ups (2026-10-05)
 - Wire `POST /api/v1/ai/ziwei/strategy` (Notion technical task) — backlog `files` for NS-58 only allowed the agent module + tests; HTTP schema/router/iOS client still needed.
 - Optional: live LLM path behind the same prompt (composer is deterministic for CI today).

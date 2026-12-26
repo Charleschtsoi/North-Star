@@ -5711,16 +5711,30 @@
       "title": "Onboarding \u2014 \u897f\u66c6/\u8fb2\u66c6 \u300c\u70ba\u4f55\u8981\u9078\u66c6\u6cd5\u300d why-first + \u958f\u6708 honesty",
       "description": "As a new user entering my birthday, I want a clear why-first choice between \u897f\u66c6 and \u8fb2\u66c6 (including \u958f\u6708) so the \u547d\u76e4 matches my real record.",
       "acceptance": [
-        "Date step shows \u897f\u66c6|\u8fb2\u66c6 control before/with picker",
-        "Why-first microcopy; \u8fb2\u66c6 marks \u958f\u6708; leap flag in birth payload",
-        "Soft \u7acb\u6625 vs \u751f\u8096\u5e74 note; engine converts lunar(+leap) before pillars",
-        "Switching systems re-maps date honestly; no GPS/notification/account gate",
-        "Analytics calendar_system_selected / leap_month_used; QA leap + \u7acb\u6625 fixtures"
+        "Date step shows explicit \u897f\u66c6|\u8fb2\u66c6 control before or with the picker \u2014 not buried after confirm",
+        "Why-first microcopy (\u7e41\u4e2d primary / EN secondary): e.g. \u300c\u4f9d\u4f60\u6236\u7c4d\uff0f\u51fa\u751f\u8b49\u660e\u4e0a\u7684\u7d00\u9304\u9078\u300d \u2014 no fear, no wrong-calendar-ruins-destiny",
+        "\u8fb2\u66c6 mode: month list marks \u958f\u6708 when applicable; selecting \u958fX\u6708 stores leap flag in birth payload",
+        "Soft callout (one sentence + optional \u300c\u4e86\u89e3\u66f4\u591a\u300d): \u516b\u5b57\u5e74\u67f1\u4ee5\u7acb\u6625\u70ba\u754c\uff0c\u53ef\u80fd\u8207\u751f\u8096\u5e74\u76f4\u89ba\u4e0d\u540c \u2014 never blocks continue",
+        "Engine path converts \u8fb2\u66c6(+\u958f\u6708) \u2192 civil instant before pillars; do not treat \u8fb2\u66c6\u6708 as \u6708\u67f1",
+        "Switching \u897f\u66c6\u2194\u8fb2\u66c6 re-maps the displayed date honestly (confirm if day would change) \u2014 no silent drift",
+        "No GPS, notification, or account gate on this step",
+        "Analytics: onboarding_calendar_system_selected (solar|lunar), onboarding_leap_month_used, onboarding_lichun_note_expanded",
+        "QA: known leap-month fixture + \u7acb\u6625 boundary fixture; VoiceOver reads system + leap state"
       ],
       "depends_on": [
         "NS-22"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/OnboardingCalendarWhy.swift",
+        "ios/NorthStar/Engine/Calendar/LunarCalendarTable.swift",
+        "ios/NorthStar/Resources/lunar_calendar_1900_2100.json",
+        "ios/NorthStar/Views/OnboardingView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/OnboardingCalendarWhyTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_onboarding_calendar_why_ns151.py"
+      ],
       "epic": "4-Auth & Onboarding",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -11833,6 +11847,132 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4407161f1261812b9d04feb6daf52373",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-344",
+      "title": "Explore \u2014 \u300c\u8072\u63a7\u4e5f\u8b58\u300d Voice Control literacy CTAs (Show Names \u00b7 input labels \u00b7 \u9019\u4e00\u9801\u5920\u4e86 \u00b7 \u60f3\u5b78\u518d\u8aaa \u00b7 \u627e\u76e4 \u00b7 \u5c0f\u5323)",
+      "description": "As someone who uses Accessibility \u2192 Voice Control, I want Explore literacy CTAs to expose clear spoken names and short input-label aliases so I can finish one calm curiosity piece by voice alone.",
+      "acceptance": [
+        "Explore literacy interactive controls expose Voice Control\u2013usable names; visible \u7e41\u4e2d title matches spoken name where possible; icon-only controls get explicit .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short \u7e41\u4e2d (+ English where shipped) aliases",
+        "Voice Control Show Names lists every tappable on glossary/explain/path/\u4eca\u65e5\u76e4\u8a9e; decorative ink not numbered",
+        "Common task completable by voice only: open Explore \u2192 open one card \u2192 activate \u9019\u4e00\u9801\u5920\u4e86 or \u60f3\u5b78\u518d\u8aaa or \u627e\u76e4 or \u5c0f\u5323 without touch",
+        "Distinct from NS-288 VoiceOver; this owns Voice Control Show Names + input-label QA",
+        "Distinct from NS-336 / NS-341 / NS-343: Morning / Daily / \u5408\u76e4 \u2260 Explore",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: explore_voice_control_action enum close|learn_more|locate|shelf|skip|lookup|other only",
+        "Ban: voice-gated fate unlock; magic-word destiny; FOMO teasers; streak guilt commands"
+      ],
+      "depends_on": [
+        "NS-149",
+        "NS-134",
+        "NS-107",
+        "NS-219",
+        "NS-288"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4417161f12618173825aeb598a52c94a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-345",
+      "title": "Explore \u2014 \u300c\u807d\u5c4f\u5148\u8b58\u300d Speak Screen glossary/explain reading order (Spoken Content \u00b7 term \u2192 \u767d\u8a71 \u2192 close)",
+      "description": "As someone who uses Speak Screen, I want Explore glossary/explain/path pages to read term \u2192 \u767d\u8a71 \u2192 close so Speak Screen delivers one finishable literacy piece without chrome hijacking the listen.",
+      "acceptance": [
+        "Explore explain a11y tree ordered so Speak Screen\u2019s first content is term + \u767d\u8a71 \u2014 not tab titles or decorative ink",
+        "Decorative \u6c34\u58a8 / shimmer / chip art: accessibilityHidden(true) or empty label",
+        "Secondary chips deferred later or hidden until expand \u2014 no chip dump before \u767d\u8a71",
+        "Coexist with NS-288 VO; this adds Speak Screen order QA",
+        "Distinct from NS-337 Morning Speak Screen",
+        "Manual Speak Screen cold-open: first ~5\u20138s calm term + \u767d\u8a71",
+        "Ban: Speak Screen reading fear FOMO / missed-lesson shame / paywall before \u767d\u8a71"
+      ],
+      "depends_on": [
+        "NS-95",
+        "NS-134",
+        "NS-149",
+        "NS-288"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4417161f1261812a9317dde7d3afd473",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-346",
+      "title": "Retention \u2014 \u300c\u8072\u63a7\u4e5f\u6536\u300d Voice Control interactive widget CTAs (Show Names \u00b7 input labels \u00b7 \u4eca\u65e5\u5df2\u6536)",
+      "description": "As someone who uses Voice Control, I want interactive glance widget CTAs \u2014 especially \u300c\u4eca\u65e5\u5df2\u6536\u300d \u2014 to expose speakable names and short aliases so I can finish today\u2019s glance ritual by voice alone.",
+      "acceptance": [
+        "Interactive WidgetKit / ControlWidget controls expose Voice Control\u2013usable names; icon-only CTAs get .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short aliases for \u4eca\u65e5\u5df2\u6536 / doorway",
+        "Show Names lists every tappable on medium/large + ControlWidget; decorative ink not numbered",
+        "Common task by voice only: glance \u2192 \u4eca\u65e5\u5df2\u6536 without opening app",
+        "Locked-device stays system-correct; privacySensitive never teases hidden sentence",
+        "Distinct from NS-290 VoiceOver; owns Voice Control QA",
+        "Distinct from in-app Voice Control stories (NS-336/341/339/343/344)",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: widget_voice_control_action enum mark_received|doorway|control|other only",
+        "Ban: voice-gated fate unlock; FOMO teasers; streak guilt; Live Activities guilt timers"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-138",
+        "NS-290",
+        "NS-318"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4427161f12618110941adbec2354e095",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-347",
+      "title": "Retention \u2014 \u300c\u5b57\u96a8\u4eba\u770b\u300d Dynamic Type widget glance (no clip \u00b7 AX sizes \u00b7 Home/Lock/StandBy)",
+      "description": "As someone who uses Larger Accessibility Text / Dynamic Type, I want glance widgets to scale \u300c\u4eca\u65e5\u4e00\u53e5\u300d and ritual CTAs without clipping or shrink-to-fit mush so the daily glance stays readable at AX sizes.",
+      "acceptance": [
+        "Widget observes dynamicTypeSize / scalable text \u2014 no fixed-pt primary that ignores content size",
+        "Previews/snapshots: Large, XXXL, AX1, AX3, AX5 for Home small/medium + Lock; sentence not clipped; CTA on-canvas",
+        "At isAccessibilitySize, collapse non-essential chrome before truncating sentence; prefer ViewThatFits / stack over mush",
+        "Coexist with Bold Text (NS-304); weight + size both apply",
+        "privacySensitive redacted face still scales calmly \u2014 no larger-text reveal tease",
+        "Analytics optional: widget_dynamic_type_ax boolean only",
+        "Ban: size-gated fate unlock; fear truncated \u5fcc; streak meters while sentence clips"
+      ],
+      "depends_on": [
+        "NS-62",
+        "NS-138",
+        "NS-304",
+        "NS-215"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4427161f1261814c82a3d6dc9a1c1e4a",
       "status": "not_started"
     }
   ]

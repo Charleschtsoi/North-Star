@@ -55,6 +55,19 @@ struct OnboardingView: View {
     @State private var didTrackCityShown = false
     /// NS-137 — fire `onboarding_city_skipped` at most once per capture.
     @State private var didTrackCitySkipped = false
+    /// NS-151 — soft 立春 「了解更多」 expand.
+    @State private var showLichunMore = false
+    /// NS-151 — pending 西曆↔農曆 remap confirm (avoid silent drift).
+    @State private var showCalendarRemapConfirm = false
+    @State private var pendingCalendarKind: BirthCalendarKind?
+    @State private var pendingRemapSummary = ""
+    @State private var pendingSolarDate: Date?
+    @State private var pendingLunarYear = 1990
+    @State private var pendingLunarMonth = 1
+    @State private var pendingLunarDay = 1
+    @State private var pendingIsLeapMonth = false
+    /// Suppresses remap `onChange` while applying a confirmed switch.
+    @State private var isApplyingCalendarRemap = false
 
     /// 0 Splash · 1 Welcome · 2 Date · 3 Gender · 4 Time · 5 City · 6 定盤輔助 · 7 排盤中 · 8 雙盤揭示 · 9 兩種視角 · 10 今日指引 climax
     /// NS-123 — birth date precedes 「排盤用性別」; NS-150 inserts 「排盤中」; NS-136 dual-lens before climax.
@@ -65,7 +78,7 @@ struct OnboardingView: View {
     private let dualLensStep = 9
     private let climaxStep = 10
     private let genderStepIndex = OnboardingGenderWhy.onboardingStepIndex
-    private let birthDateStepIndex = OnboardingGenderWhy.birthDateStepIndex
+    private let birthDateStepIndex = OnboardingCalendarWhy.onboardingStepIndex
     private let cityStepIndex = OnboardingCityWhy.onboardingStepIndex
 
     private var canContinueFromGender: Bool {
@@ -268,6 +281,20 @@ struct OnboardingView: View {
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
+        // NS-151 — confirm when switching 西曆↔農曆 would change displayed day.
+        .alert(
+            OnboardingCalendarWhy.remapConfirmTitleZh,
+            isPresented: $showCalendarRemapConfirm
+        ) {
+            Button(OnboardingCalendarWhy.remapConfirmCancelZh, role: .cancel) {
+                pendingCalendarKind = nil
+            }
+            Button(OnboardingCalendarWhy.remapConfirmOKZh) {
+                applyPendingCalendarRemap()
+            }
+        } message: {
+            Text(pendingRemapSummary)
+        }
     }
 
     private var progress: some View {
@@ -377,7 +404,15 @@ struct OnboardingView: View {
 
     private var birthDateStep: some View {
         VStack(alignment: .leading, spacing: 18) {
-            stepTitle("你何時出生？", subtitle: "西曆或農曆 · 年份 1900–2100。")
+            // NS-151 — why-first 「為何要選曆法」 before / with the picker.
+            stepTitle(
+                OnboardingCalendarWhy.titleZh,
+                subtitle: OnboardingCalendarWhy.whyZh
+            )
+            Text(OnboardingCalendarWhy.whyEn)
+                .font(NorthStarType.caption(12))
+                .foregroundStyle(Color.northStarParchment.opacity(0.45))
+
             Picker("曆法", selection: $calendarKind) {
                 ForEach(BirthCalendarKind.allCases, id: \.self) { kind in
                     Text(kind.labelZh).tag(kind)
@@ -385,6 +420,17 @@ struct OnboardingView: View {
             }
             .pickerStyle(.segmented)
             .colorScheme(.dark)
+            .accessibilityIdentifier("onboarding.calendarSystem")
+            .accessibilityLabel(
+                OnboardingCalendarWhy.accessibilitySummaryZh(
+                    kind: calendarKind,
+                    isLeapMonth: calendarKind == .lunar && isLeapMonth
+                )
+            )
+            .accessibilityHint(OnboardingCalendarWhy.whyZh)
+            .onChange(of: calendarKind) { oldKind, newKind in
+                handleCalendarKindChange(from: oldKind, to: newKind)
+            }
 
             if calendarKind == .solar {
                 DatePicker(
@@ -397,43 +443,250 @@ struct OnboardingView: View {
                 .labelsHidden()
                 .colorScheme(.dark)
                 .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("onboarding.solarDatePicker")
             } else {
                 lunarPickers
-                Toggle(isOn: $isLeapMonth) {
-                    Text("閏月")
-                        .font(NorthStarType.body(15, weight: .medium))
-                        .foregroundStyle(Color.northStarParchment)
-                }
-                .tint(Color.northStarCinnabar)
             }
+
+            lichunSoftCallout
+
             Spacer()
         }
         .padding(.top, 28)
+        .accessibilityIdentifier("onboarding.birthDateStep")
+    }
+
+    /// Soft 立春 note + optional 「了解更多」 — never blocks continue (NS-151).
+    private var lichunSoftCallout: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(OnboardingCalendarWhy.lichunNoteZh)
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarGold.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("onboarding.lichunNote")
+
+            Button {
+                let willExpand = !showLichunMore
+                showLichunMore = willExpand
+                if willExpand {
+                    AnalyticsService.shared.trackOnboardingLichunNoteExpanded(
+                        step: birthDateStepIndex
+                    )
+                }
+            } label: {
+                Text(
+                    showLichunMore
+                        ? OnboardingCalendarWhy.collapseZh
+                        : OnboardingCalendarWhy.expandZh
+                )
+                .font(NorthStarType.caption(13))
+                .foregroundStyle(Color.northStarGold.opacity(0.9))
+                .underline()
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("onboarding.lichunExpand")
+
+            if showLichunMore {
+                Text(OnboardingCalendarWhy.lichunMoreZh)
+                    .font(NorthStarType.caption(12))
+                    .foregroundStyle(Color.northStarParchment.opacity(0.65))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("onboarding.lichunMore")
+            }
+        }
     }
 
     private var lunarPickers: some View {
-        HStack {
+        let options = LunarCalendarTable.monthOptions(year: lunarYear)
+        let maxDay = LunarCalendarTable.monthDays(
+            year: lunarYear,
+            month: lunarMonth,
+            isLeap: isLeapMonth
+        ) ?? 30
+        return HStack {
             Picker("年", selection: $lunarYear) {
                 ForEach(OnboardingBirthValidation.minYear...OnboardingBirthValidation.maxYear, id: \.self) { y in
                     Text("\(y)").tag(y)
                 }
             }
             .pickerStyle(.wheel)
-            Picker("月", selection: $lunarMonth) {
-                ForEach(1...12, id: \.self) { m in
-                    Text("\(m)月").tag(m)
+            .accessibilityLabel("農曆年")
+            .onChange(of: lunarYear) { _, newYear in
+                sanitizeLunarMonthSelection(forYear: newYear)
+            }
+
+            Picker("月", selection: lunarMonthOptionBinding(options: options)) {
+                ForEach(options) { option in
+                    Text(option.labelZh)
+                        .tag(option)
+                        .accessibilityLabel(option.accessibilityLabelZh)
                 }
             }
             .pickerStyle(.wheel)
+            .accessibilityLabel(
+                isLeapMonth
+                    ? "農曆月，閏月"
+                    : "農曆月"
+            )
+            .accessibilityIdentifier("onboarding.lunarMonth")
+
             Picker("日", selection: $lunarDay) {
-                ForEach(1...30, id: \.self) { d in
+                ForEach(1...maxDay, id: \.self) { d in
                     Text("\(d)").tag(d)
                 }
             }
             .pickerStyle(.wheel)
+            .accessibilityLabel("農曆日")
         }
         .frame(height: 160)
         .colorScheme(.dark)
+        .accessibilityIdentifier("onboarding.lunarPickers")
+    }
+
+    private func lunarMonthOptionBinding(
+        options: [LunarMonthOption]
+    ) -> Binding<LunarMonthOption> {
+        Binding(
+            get: {
+                let current = LunarMonthOption(month: lunarMonth, isLeap: isLeapMonth)
+                if options.contains(current) { return current }
+                return options.first ?? LunarMonthOption(month: 1, isLeap: false)
+            },
+            set: { option in
+                lunarMonth = option.month
+                let wasLeap = isLeapMonth
+                isLeapMonth = option.isLeap
+                let maxDay = LunarCalendarTable.monthDays(
+                    year: lunarYear,
+                    month: option.month,
+                    isLeap: option.isLeap
+                ) ?? 30
+                if lunarDay > maxDay { lunarDay = maxDay }
+                if option.isLeap, !wasLeap {
+                    AnalyticsService.shared.trackOnboardingLeapMonthUsed(
+                        step: birthDateStepIndex,
+                        year: lunarYear,
+                        month: option.month
+                    )
+                }
+            }
+        )
+    }
+
+    private func sanitizeLunarMonthSelection(forYear year: Int) {
+        let options = LunarCalendarTable.monthOptions(year: year)
+        let current = LunarMonthOption(month: lunarMonth, isLeap: isLeapMonth)
+        if !options.contains(current) {
+            let fallback = options.first { $0.month == lunarMonth && !$0.isLeap }
+                ?? options.first
+                ?? LunarMonthOption(month: 1, isLeap: false)
+            lunarMonth = fallback.month
+            isLeapMonth = fallback.isLeap
+        }
+        let maxDay = LunarCalendarTable.monthDays(
+            year: year,
+            month: lunarMonth,
+            isLeap: isLeapMonth
+        ) ?? 30
+        if lunarDay > maxDay { lunarDay = maxDay }
+    }
+
+    /// NS-151 — intercept system switch; remap honestly or confirm before drift.
+    private func handleCalendarKindChange(from oldKind: BirthCalendarKind, to newKind: BirthCalendarKind) {
+        guard oldKind != newKind, !isApplyingCalendarRemap else { return }
+        // Revert segmented control until the user confirms (or apply silently if unchanged).
+        isApplyingCalendarRemap = true
+        calendarKind = oldKind
+        isApplyingCalendarRemap = false
+
+        switch newKind {
+        case .lunar:
+            let parts = Calendar.current.dateComponents([.year, .month, .day], from: birthDate)
+            let sy = parts.year ?? 1990
+            let sm = parts.month ?? 1
+            let sd = parts.day ?? 1
+            guard let lunar = LunarCalendarTable.solarToLunar(year: sy, month: sm, day: sd) else {
+                return
+            }
+            pendingCalendarKind = .lunar
+            pendingLunarYear = lunar.year
+            pendingLunarMonth = lunar.month
+            pendingLunarDay = lunar.day
+            pendingIsLeapMonth = lunar.isLeap
+            pendingRemapSummary = OnboardingCalendarWhy.remapSummaryZh(
+                kind: .lunar,
+                year: lunar.year,
+                month: lunar.month,
+                day: lunar.day,
+                isLeap: lunar.isLeap
+            )
+            // Same civil day always remaps numbers — confirm when display would change.
+            let numbersChanged = lunar.year != sy || lunar.month != sm || lunar.day != sd || lunar.isLeap
+            if numbersChanged {
+                showCalendarRemapConfirm = true
+            } else {
+                applyPendingCalendarRemap()
+            }
+        case .solar:
+            guard let solar = LunarCalendarTable.lunarToSolar(
+                year: lunarYear,
+                month: lunarMonth,
+                day: lunarDay,
+                isLeap: isLeapMonth
+            ) else { return }
+            var comps = DateComponents()
+            comps.year = solar.year
+            comps.month = solar.month
+            comps.day = solar.day
+            guard let date = Calendar.current.date(from: comps) else { return }
+            pendingCalendarKind = .solar
+            pendingSolarDate = date
+            pendingRemapSummary = OnboardingCalendarWhy.remapSummaryZh(
+                kind: .solar,
+                year: solar.year,
+                month: solar.month,
+                day: solar.day,
+                isLeap: false
+            )
+            let numbersChanged =
+                solar.year != lunarYear || solar.month != lunarMonth || solar.day != lunarDay
+            if numbersChanged {
+                showCalendarRemapConfirm = true
+            } else {
+                applyPendingCalendarRemap()
+            }
+        }
+    }
+
+    private func applyPendingCalendarRemap() {
+        guard let kind = pendingCalendarKind else { return }
+        isApplyingCalendarRemap = true
+        calendarKind = kind
+        switch kind {
+        case .lunar:
+            lunarYear = pendingLunarYear
+            lunarMonth = pendingLunarMonth
+            lunarDay = pendingLunarDay
+            isLeapMonth = pendingIsLeapMonth
+            if isLeapMonth {
+                AnalyticsService.shared.trackOnboardingLeapMonthUsed(
+                    step: birthDateStepIndex,
+                    year: lunarYear,
+                    month: lunarMonth
+                )
+            }
+        case .solar:
+            if let date = pendingSolarDate {
+                birthDate = date
+            }
+            isLeapMonth = false
+        }
+        isApplyingCalendarRemap = false
+        pendingCalendarKind = nil
+        AnalyticsService.shared.trackOnboardingCalendarSystemSelected(
+            step: birthDateStepIndex,
+            value: kind.rawValue
+        )
     }
 
     private var birthTimeStep: some View {

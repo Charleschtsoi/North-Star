@@ -364,6 +364,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case onboardingCityGPSTapped = "onboarding_city_gps_tapped"
     /// OS Location denied / unavailable for optional GPS fill (NS-137).
     case onboardingCityGPSDenied = "onboarding_city_gps_denied"
+    /// Birth-date calendar system selected (NS-151); property `value` = solar|lunar.
+    case onboardingCalendarSystemSelected = "onboarding_calendar_system_selected"
+    /// 閏月 selected on 農曆 date step (NS-151); year/month only — no full birth PII.
+    case onboardingLeapMonthUsed = "onboarding_leap_month_used"
+    /// Soft 立春 note 「了解更多」 expanded (NS-151).
+    case onboardingLichunNoteExpanded = "onboarding_lichun_note_expanded"
     /// Optional morning cue set in Settings or soft sheet (NS-126); no raw free-text.
     case morningCueSet = "morning_cue_set"
     /// Morning cue cleared — Home line removed (NS-126).
@@ -637,6 +643,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .onboardingCitySelected: return "選擇出生城市"
         case .onboardingCitySkipped: return "略過出生地"
         case .onboardingCityGPSTapped: return "點擊目前位置填入"
+        case .onboardingCalendarSystemSelected: return "選擇曆法"
+        case .onboardingLeapMonthUsed: return "選用閏月"
+        case .onboardingLichunNoteExpanded: return "展開立春說明"
         case .onboardingCityGPSDenied: return "拒絕目前位置填入"
         case .onboardingDualLensShown: return "顯示兩種視角"
         case .onboardingDualLensPeekBazi: return "先看八字視角"

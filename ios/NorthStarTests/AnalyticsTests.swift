@@ -591,6 +591,32 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertNil(memory.events[1].properties["longitude"])
     }
 
+    func testOnboardingCalendarWhyAnalyticsHelpers() {
+        AnalyticsService.shared.trackOnboardingCalendarSystemSelected(step: 2, value: "lunar")
+        AnalyticsService.shared.trackOnboardingLeapMonthUsed(step: 2, year: 2020, month: 4)
+        AnalyticsService.shared.trackOnboardingLichunNoteExpanded(step: 2)
+        XCTAssertEqual(memory.count(of: .onboardingCalendarSystemSelected), 1)
+        XCTAssertEqual(memory.count(of: .onboardingLeapMonthUsed), 1)
+        XCTAssertEqual(memory.count(of: .onboardingLichunNoteExpanded), 1)
+        XCTAssertEqual(AnalyticsEvent.onboardingCalendarSystemSelected.rawValue, "onboarding_calendar_system_selected")
+        XCTAssertEqual(AnalyticsEvent.onboardingLeapMonthUsed.rawValue, "onboarding_leap_month_used")
+        XCTAssertEqual(AnalyticsEvent.onboardingLichunNoteExpanded.rawValue, "onboarding_lichun_note_expanded")
+        XCTAssertEqual(AnalyticsEvent.onboardingCalendarSystemSelected.titleZh, "選擇曆法")
+        XCTAssertEqual(AnalyticsEvent.onboardingLeapMonthUsed.titleZh, "選用閏月")
+        XCTAssertEqual(AnalyticsEvent.onboardingLichunNoteExpanded.titleZh, "展開立春說明")
+        XCTAssertEqual(memory.events[0].properties["value"], "lunar")
+        XCTAssertEqual(memory.events[0].properties["step"], "2")
+        XCTAssertEqual(memory.events[1].properties["year"], "2020")
+        XCTAssertEqual(memory.events[1].properties["month"], "4")
+        // No full birth day / name PII on leap event.
+        XCTAssertNil(memory.events[1].properties["day"])
+        XCTAssertNil(memory.events[1].properties["display_name"])
+        let all = AnalyticsEvent.allCases.map(\.rawValue)
+        XCTAssertTrue(all.contains("onboarding_calendar_system_selected"))
+        XCTAssertTrue(all.contains("onboarding_leap_month_used"))
+        XCTAssertTrue(all.contains("onboarding_lichun_note_expanded"))
+    }
+
     func testOnboardingWowAnalyticsHelpers() {
         AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
         AnalyticsService.shared.trackOnboardingToDailyTap()
