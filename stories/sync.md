@@ -1,3 +1,16 @@
+## 2026-12-26T16:05:00Z — Daily sync (NS-151 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-151](https://app.notion.com/p/3e07161f1261818a95c8c332c1facf9b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-151 page last edited:** 2026-09-19T16:04:05.826Z
+- **NS-151 AC vs backlog:** match Notion — why-first 西曆|農曆; 閏月 marked in month list + leap flag in payload; soft 立春 note + 「了解更多」; engine lunar(+leap)→civil; honest remap confirm; no GPS/notif/account gate; analytics `onboarding_calendar_system_selected` / `onboarding_leap_month_used` / `onboarding_lichun_note_expanded`; QA leap + 立春 fixtures + VoiceOver
+- **Dependencies:** NS-22 ✅ (soft: calendar APIs, NS-122, NS-108, NS-50)
+- **New stories in Notion not in backlog:** **NS-344**, **NS-345** (from 2026-12-25), **NS-346**, **NS-347** (from 2026-12-26) appended
+- **Current story:** NS-151
+- **Notion status:** NS-151 → In progress
+- **Inferred files:** OnboardingCalendarWhy; LunarCalendarTable + JSON pack; OnboardingView birthDateStep; AnalyticsEvent/Service; XCTest + Linux smoke
+
+---
 ## 2026-12-25T16:05:00Z — Daily sync (NS-150 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-150](https://app.notion.com/p/3e07161f12618161b165e8b5ad9497c2) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

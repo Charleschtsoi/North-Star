@@ -2020,6 +2020,33 @@ final class AnalyticsService {
             "step": "\(step)",
         ])
     }
+
+    /// NS-151 — 西曆 / 農曆 system selected (`solar` / `lunar`); no birth YMD PII.
+    func trackOnboardingCalendarSystemSelected(step: Int, value: String) {
+        track(.onboardingCalendarSystemSelected, [
+            "surface": "onboarding",
+            "step": "\(step)",
+            "value": value,
+        ])
+    }
+
+    /// NS-151 — 閏月 used; year + month only (no day / name).
+    func trackOnboardingLeapMonthUsed(step: Int, year: Int, month: Int) {
+        track(.onboardingLeapMonthUsed, [
+            "surface": "onboarding",
+            "step": "\(step)",
+            "year": "\(year)",
+            "month": "\(month)",
+        ])
+    }
+
+    /// NS-151 — soft 立春 note expanded via 「了解更多」.
+    func trackOnboardingLichunNoteExpanded(step: Int) {
+        track(.onboardingLichunNoteExpanded, [
+            "surface": "onboarding",
+            "step": "\(step)",
+        ])
+    }
 }
 
 extension Bundle {
