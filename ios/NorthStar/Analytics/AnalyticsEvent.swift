@@ -452,6 +452,16 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyLineBookmarkCleared = "daily_line_bookmark_cleared"
     /// Kept line painted once on same-day calm glance (NS-145).
     case dailyLineBookmarkReshown = "daily_line_bookmark_reshown"
+    /// Quiet user crossed a new 節氣 — invite eligible (NS-152).
+    case jieqiReinviteEligible = "jieqi_reinvite_eligible"
+    /// In-app 「節氣新氣」 banner/sheet shown (NS-152).
+    case jieqiReinviteShown = "jieqi_reinvite_shown"
+    /// Passive 節氣 re-invite push scheduled/sent (NS-152).
+    case jieqiReinvitePushSent = "jieqi_reinvite_push_sent"
+    /// User opened Daily from 節氣 invite (sheet or push) (NS-152).
+    case jieqiReinviteOpened = "jieqi_reinvite_opened"
+    /// User dismissed 「節氣新氣」 invite (NS-152).
+    case jieqiReinviteDismissed = "jieqi_reinvite_dismissed"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -695,6 +705,11 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyLineBookmarkSet: return "留下今日一句"
         case .dailyLineBookmarkCleared: return "清除留下的一句"
         case .dailyLineBookmarkReshown: return "再看留下的一句"
+        case .jieqiReinviteEligible: return "節氣新氣符合邀請"
+        case .jieqiReinviteShown: return "顯示節氣新氣"
+        case .jieqiReinvitePushSent: return "發送節氣新氣推播"
+        case .jieqiReinviteOpened: return "開啟節氣新氣"
+        case .jieqiReinviteDismissed: return "關閉節氣新氣"
         }
     }
 }

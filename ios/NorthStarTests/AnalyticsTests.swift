@@ -617,6 +617,38 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("onboarding_lichun_note_expanded"))
     }
 
+    func testJieQiReinviteAnalyticsHelpers() {
+        AnalyticsService.shared.trackJieQiReinviteEligible(termId: "2026-02-18#4", quietDays: 10)
+        AnalyticsService.shared.trackJieQiReinviteShown(termId: "2026-02-18#4", quietDays: 10)
+        AnalyticsService.shared.trackJieQiReinvitePushSent(termId: "2026-02-18#4")
+        AnalyticsService.shared.trackJieQiReinviteOpened(termId: "2026-02-18#4", source: "push")
+        AnalyticsService.shared.trackJieQiReinviteDismissed(termId: "2026-02-18#4")
+        XCTAssertEqual(memory.count(of: .jieqiReinviteEligible), 1)
+        XCTAssertEqual(memory.count(of: .jieqiReinviteShown), 1)
+        XCTAssertEqual(memory.count(of: .jieqiReinvitePushSent), 1)
+        XCTAssertEqual(memory.count(of: .jieqiReinviteOpened), 1)
+        XCTAssertEqual(memory.count(of: .jieqiReinviteDismissed), 1)
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteEligible.rawValue, "jieqi_reinvite_eligible")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteShown.rawValue, "jieqi_reinvite_shown")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinvitePushSent.rawValue, "jieqi_reinvite_push_sent")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteOpened.rawValue, "jieqi_reinvite_opened")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteDismissed.rawValue, "jieqi_reinvite_dismissed")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteEligible.titleZh, "節氣新氣符合邀請")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteShown.titleZh, "顯示節氣新氣")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinvitePushSent.titleZh, "發送節氣新氣推播")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteOpened.titleZh, "開啟節氣新氣")
+        XCTAssertEqual(AnalyticsEvent.jieqiReinviteDismissed.titleZh, "關閉節氣新氣")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.jieqiReinviteShown))
+        XCTAssertEqual(memory.events[0].properties["term_id"], "2026-02-18#4")
+        XCTAssertEqual(memory.events[3].properties["source"], "push")
+        let all = AnalyticsEvent.allCases.map(\.rawValue)
+        XCTAssertTrue(all.contains("jieqi_reinvite_eligible"))
+        XCTAssertTrue(all.contains("jieqi_reinvite_shown"))
+        XCTAssertTrue(all.contains("jieqi_reinvite_push_sent"))
+        XCTAssertTrue(all.contains("jieqi_reinvite_opened"))
+        XCTAssertTrue(all.contains("jieqi_reinvite_dismissed"))
+    }
+
     func testOnboardingWowAnalyticsHelpers() {
         AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
         AnalyticsService.shared.trackOnboardingToDailyTap()

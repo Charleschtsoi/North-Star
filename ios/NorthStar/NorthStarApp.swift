@@ -99,6 +99,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                     slot: slot,
                     payloadSource: source
                 )
+                // NS-152 — open from 「節氣新氣」 Passive push.
+                if slot == "jieqi_reinvite" {
+                    let termId = userInfo["term_id"] as? String
+                    AnalyticsService.shared.trackJieQiReinviteOpened(
+                        termId: termId,
+                        source: "push"
+                    )
+                }
                 // Opening from push is engagement — resets ignore streak / cooldown.
                 if MorningPushSuppression.isMorningDailyNudge(
                     userInfo: userInfo,

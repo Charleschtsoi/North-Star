@@ -477,6 +477,53 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-152 — quiet + new 節氣 eligibility (term id only; no birth PII).
+    func trackJieQiReinviteEligible(termId: String, quietDays: Int) {
+        track(.jieqiReinviteEligible, [
+            "term_id": termId,
+            "quiet_days": String(quietDays),
+            "threshold": String(JieQiReinvitePolicy.quietDaysDefault),
+        ])
+    }
+
+    /// NS-152 — in-app 「節氣新氣」 sheet shown.
+    func trackJieQiReinviteShown(termId: String, quietDays: Int) {
+        track(.jieqiReinviteShown, [
+            "term_id": termId,
+            "quiet_days": String(quietDays),
+            "surface": "root",
+        ])
+    }
+
+    /// NS-152 — Passive push scheduled for this 節氣 (opt-in only).
+    func trackJieQiReinvitePushSent(termId: String) {
+        track(.jieqiReinvitePushSent, [
+            "term_id": termId,
+            "slot": "jieqi_reinvite",
+        ])
+    }
+
+    /// NS-152 — CTA / push open → Daily.
+    func trackJieQiReinviteOpened(termId: String?, source: String) {
+        var props: [String: String] = [
+            "destination": "daily",
+            "source": source,
+        ]
+        if let termId, !termId.isEmpty {
+            props["term_id"] = termId
+        }
+        track(.jieqiReinviteOpened, props)
+    }
+
+    /// NS-152 — dismiss / 「稍後」 (still lands on Daily without nag).
+    func trackJieQiReinviteDismissed(termId: String?) {
+        var props: [String: String] = ["surface": "root"]
+        if let termId, !termId.isEmpty {
+            props["term_id"] = termId
+        }
+        track(.jieqiReinviteDismissed, props)
+    }
+
     /// NS-77 — cold/warm open daypart landed on 每日 (not via notification).
     func trackColdOpenLandedDaily(daypart: String, viaNotification: Bool = false) {
         track(.coldOpenLandedDaily, [
