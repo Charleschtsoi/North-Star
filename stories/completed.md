@@ -892,3 +892,10 @@
 - Branch: feat/NS-151 → merged to main
 - Files: OnboardingCalendarWhy.swift; LunarCalendarTable.swift; lunar_calendar_1900_2100.json; OnboardingView.swift; AnalyticsEvent/Service; OnboardingCalendarWhyTests.swift; AnalyticsTests; test_onboarding_calendar_why_ns151.py; stories sync/backlog/ideas
 - Notes: Why-first 曆法 step; leap-aware month list stores is_leap; soft 立春 「了解更多」; honest 西曆↔農曆 remap confirm; no GPS/notif/account gate; analytics onboarding_calendar_system_selected|leap_month_used|lichun_note_expanded. Linux smoke **10** NS-151 (+ neighbors/lunar → **91**) green. Synced NS-344–347. Next → NS-152.
+
+## NS-152: Retention — 「節氣新氣」 solar-term soft re-invite (calendar milestone, quiet users)
+- Completed: 2026-12-27T16:30:00Z
+- Branch: feat/NS-152 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/152
+- Files: solar_terms.py (current_solar_term / new_solar_term_since); jieqi_reinvite.py; JieQiCalendar.currentSolarTerm; JieQiReinvite + Sheet; RootView prefer-over-gap; DailyReminderScheduler Passive push; NorthStarApp open; AnalyticsEvent/Service; JieQiReinviteTests; test_jieqi_reinvite_ns152.py; stories sync/backlog
+- Notes: Quiet ≥7 + 節氣 crossed → one soft invite/term; Pause excluded; no morning-nudge stack; 「{節氣}到了 · 今日新氣」 → Daily; analytics jieqi_reinvite_*. Linux smoke **13** NS-152 (+ neighbors/solar → **55**) green. Synced NS-348–349. Next → NS-153.
