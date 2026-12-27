@@ -18,6 +18,8 @@ enum DailyReminderScheduler {
     static let defaultMinute = PushCadenceSettings.defaultMorningMinute
     static let notificationID = "northstar.daily.morning"
     static let eveningNotificationID = "northstar.daily.evening"
+    /// NS-152 — Passive 「節氣新氣」 re-invite (≤1 per term; never stacks with morning).
+    static let jieqiReinviteNotificationID = "northstar.daily.jieqi_reinvite"
     private static let enabledKey = "northstar.daily.remindersEnabled"
 
     static var isEnabled: Bool {
@@ -67,6 +69,7 @@ enum DailyReminderScheduler {
         center.removePendingNotificationRequests(withIdentifiers: [
             notificationID,
             eveningNotificationID,
+            jieqiReinviteNotificationID,
         ])
 
         let morningOn = isEnabled
@@ -84,6 +87,11 @@ enum DailyReminderScheduler {
         // NS-61 short mute OR NS-70 intentional Pause — both suppress locals.
         if PushCadenceSettings.isMuted { return }
         if GuidancePauseSettings.isPaused { return }
+
+        // NS-152 — when quiet + new 節氣, prefer one Passive 「節氣新氣」 over morning nudge
+        // (never stack both same day). Evaluated with morningNudgeSameDay=false so we can
+        // take the morning slot; morning enqueue is skipped when this schedules.
+        let jieqiPrefer = JieQiReinvitePolicy.shouldSchedulePush(morningNudgeSameDay: false)
 
         // NS-114 — before next window, count prior delivery-without-open as ignore.
         await MainActor.run {
@@ -147,8 +155,22 @@ enum DailyReminderScheduler {
                     } else if let next = cal.date(byAdding: .day, value: 1, to: cal.date(from: comps) ?? fireDate) {
                         fireDate = next
                     }
-                    // Still quiet after defer → do not enqueue; defer marker already logged.
-                    if !UserLocalTime.shouldDeferFire(date: fireDate).defer {
+                }
+                // Still quiet after defer → do not enqueue; defer marker already logged.
+                let stillQuiet = UserLocalTime.shouldDeferFire(date: fireDate).defer
+                if !stillQuiet {
+                    // NS-152 — never stack 節氣 invite with same-day morning Daily nudge.
+                    if jieqiPrefer.schedule, let term = jieqiPrefer.term {
+                        await enqueueJieQiReinvite(
+                            fireDate: fireDate,
+                            fireHour: fireHour,
+                            fireMinute: fireMinute,
+                            term: term,
+                            profile: profile,
+                            center: center,
+                            provisionalQuietTrial: provisionalTrial
+                        )
+                    } else {
                         await enqueueMorning(
                             fireDate: fireDate,
                             fireHour: fireHour,
@@ -158,15 +180,6 @@ enum DailyReminderScheduler {
                             provisionalQuietTrial: provisionalTrial
                         )
                     }
-                } else {
-                    await enqueueMorning(
-                        fireDate: fireDate,
-                        fireHour: fireHour,
-                        fireMinute: fireMinute,
-                        profile: profile,
-                        center: center,
-                        provisionalQuietTrial: provisionalTrial
-                    )
                 }
             }
         }
@@ -585,6 +598,75 @@ enum DailyReminderScheduler {
     }
 
     /// Enqueue one morning local + emit schedule / ritual-day analytics (NS-128 / NS-129).
+    /// NS-152 — Passive 「節氣新氣」 push (今日一句-class body + Daily deep-link).
+    private static func enqueueJieQiReinvite(
+        fireDate: Date,
+        fireHour: Int,
+        fireMinute: Int,
+        term: JieQiCalendar.SolarTermBoundary,
+        profile: LocalUserProfile,
+        center: UNUserNotificationCenter,
+        provisionalQuietTrial: Bool = false
+    ) async {
+        let guidance = DailyGuidanceLibrary.guidance(profile: profile)
+        let lead = guidance.headline.trimmingCharacters(in: .whitespacesAndNewlines)
+        let calm = JieQiReinviteCopy.calmLine(termNameZh: term.nameZh)
+        let bodySource = lead.isEmpty ? calm : lead
+        let payload = PushPayloadBuilder.buildMorning(
+            jinYiJu: bodySource,
+            dayMaster: nil,
+            dayKey: dayKey(fireDate)
+        )
+        let content = UNMutableNotificationContent()
+        content.title = "\(Brand.appName) · \(term.nameZh)"
+        content.body = payload.body
+        if provisionalQuietTrial {
+            content.sound = nil
+            content.badge = nil
+        } else {
+            content.sound = .default
+        }
+        content.categoryIdentifier = PushCadenceSettings.categoryId
+        var info = payload.userInfo
+        info["slot"] = "jieqi_reinvite"
+        info["term_id"] = term.termId
+        info["type"] = "jieqi_reinvite"
+        content.userInfo = info
+        let interruption = PushInterruptionPolicy.apply(
+            to: content,
+            category: PushCadenceSettings.categoryId,
+            slot: "jieqi_reinvite"
+        )
+
+        let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+        let cal = UserLocalTime.calendar(iana: iana)
+        let comps = cal.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: fireDate
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: jieqiReinviteNotificationID,
+            content: content,
+            trigger: trigger
+        )
+        try? await center.add(request)
+
+        let key = dayKey(fireDate)
+        await MainActor.run {
+            JieQiReinvitePolicy.markPushSent(termId: term.termId)
+            AnalyticsService.shared.trackJieQiReinvitePushSent(termId: term.termId)
+            AnalyticsService.shared.trackPushScheduledAt(
+                hour: fireHour,
+                minute: fireMinute,
+                dayKey: key,
+                slot: "jieqi_reinvite",
+                interruptionLevel: interruption.rawValue
+            )
+            UserLocalTime.trackRitualDayKey(dayKey: key, iana: iana)
+        }
+    }
+
     private static func enqueueMorning(
         fireDate: Date,
         fireHour: Int,

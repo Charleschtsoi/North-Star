@@ -256,3 +256,64 @@ def _as_beijing(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=BEIJING_TZ)
     return dt.astimezone(BEIJING_TZ)
+
+
+def _iter_all_terms_around(year: int) -> Iterable[SolarTerm]:
+    """Yield all 24 節氣 from the previous, current, and next solar years."""
+    for y in (year - 1, year, year + 1):
+        if y < YEAR_MIN or y > YEAR_MAX:
+            continue
+        yield from solar_terms_for_year(y)
+    if year >= YEAR_MAX - 1:
+        raw = sxtwl.getJieQiByYear(YEAR_MAX)
+        if len(raw) >= 25:
+            yield _from_info(raw[24])
+
+
+def current_solar_term(dt: datetime) -> SolarTerm:
+    """Return the most recent of the 24 節氣 at or before ``dt`` (NS-06 / NS-152).
+
+    Unlike :func:`month_pillar_jie`, this includes 中氣 (雨水、春分, …) so
+    retention can detect any seasonal boundary crossing — not only 节 that
+    open 八字 months.
+    """
+    instant = _as_beijing(dt)
+    probe_year = min(max(instant.year, YEAR_MIN), YEAR_MAX)
+    terms = sorted(_iter_all_terms_around(probe_year), key=lambda t: t.at)
+    if not terms:
+        raise SolarTermError(f"No 節氣 available near {instant!r}")
+
+    current: SolarTerm | None = None
+    for term in terms:
+        if term.at <= instant:
+            current = term
+        else:
+            break
+
+    if current is None:
+        raise SolarTermError(
+            f"No 節氣 on or before {instant.isoformat()} in supported range"
+        )
+    return current
+
+
+def term_id(term: SolarTerm) -> str:
+    """Stable invite key for one 節氣 instant (``YYYY-MM-DD#index``)."""
+    return f"{term.at.date().isoformat()}#{term.index}"
+
+
+def new_solar_term_since(
+    last_open: datetime,
+    now: datetime | None = None,
+) -> SolarTerm | None:
+    """Return the current 節氣 when a boundary crossed since ``last_open``.
+
+    Used by NS-152 「節氣新氣」 soft re-invite. Returns ``None`` when the user
+    is still inside the same term that was current at last open.
+    """
+    instant = _as_beijing(now or datetime.now(tz=BEIJING_TZ))
+    previous = current_solar_term(last_open)
+    current = current_solar_term(instant)
+    if term_id(previous) == term_id(current):
+        return None
+    return current

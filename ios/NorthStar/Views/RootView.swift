@@ -19,6 +19,10 @@ struct RootView: View {
     @State private var showMidQuiet = false
     /// Tracks whether the mid-quiet primary CTA already fired (avoid double dismiss analytics).
     @State private var midQuietDidContinue = false
+    /// NS-152 — 「節氣新氣」 soft re-invite (prefers over mid/long gap when eligible).
+    @State private var jieqiReinviteContent: JieQiReinviteContent?
+    @State private var showJieQiReinvite = false
+    @State private var jieqiReinviteDidContinue = false
     @State private var pauseResumeContent: PauseResumeContent?
     @State private var showPauseResume = false
     /// Tracks whether the Pause-resume primary CTA already fired (avoid double dismiss analytics).
@@ -180,6 +184,31 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
             }
         }
+        .sheet(isPresented: $showJieQiReinvite, onDismiss: {
+            if !jieqiReinviteDidContinue {
+                AnalyticsService.shared.trackJieQiReinviteDismissed(
+                    termId: jieqiReinviteContent?.termId
+                )
+                navigation.selectedTab = .daily
+            }
+            jieqiReinviteContent = nil
+            jieqiReinviteDidContinue = false
+        }) {
+            if let content = jieqiReinviteContent {
+                JieQiReinviteSheet(
+                    content: content,
+                    language: preferences.language,
+                    onContinue: {
+                        handleJieQiReinviteContinue()
+                    },
+                    onDismissLater: {
+                        handleJieQiReinviteDismissLater()
+                    }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
+        }
         .sheet(isPresented: $showPauseResume, onDismiss: {
             if !pauseResumeDidContinue {
                 AnalyticsService.shared.trackPauseResumeDismiss()
@@ -232,15 +261,47 @@ struct RootView: View {
         }
     }
 
-    /// NS-65 / NS-139 / NS-71 / NS-124 — route Pause-resume vs quiet-gap re-entry (never broken-streak chrome).
+    /// NS-65 / NS-139 / NS-71 / NS-124 / NS-152 — route Pause-resume, 節氣 invite, or quiet-gap re-entry.
     ///
     /// While Pause is still active (`isPaused`), do not present a resume sheet.
+    /// When a new 節氣 invite applies, prefer it over generic mid/long/short gap sheets.
     private func evaluateReentry(profile: LocalUserProfile) {
         // Keep NS-70 paused UI during an active Pause window — no premature resume.
         guard !GuidancePauseSettings.isPaused else { return }
 
         let pendingPause = GuidancePauseSettings.showPauseResume
         let band = ReentryPolicy.evaluate(pendingPauseWelcome: pendingPause)
+
+        let todayKey = WelcomeBackPolicy.dayKey()
+        let lastOpen = WelcomeBackPolicy.lastDailyOpenDay()
+        let guidance = DailyGuidanceLibrary.guidance(
+            profile: profile,
+            cachedChart: environment.chart
+        )
+
+        // NS-152 — 節氣-framed welcome prefers over mid/long/short gap when eligible.
+        // NS-124 Pause-resume still wins when pending.
+        let jieqi = JieQiReinvitePolicy.shouldShowInApp()
+        if band != .pauseResume,
+           jieqi.show,
+           let term = jieqi.term,
+           JieQiReinvitePolicy.preferOverGapBand(band) || band == .none
+        {
+            AnalyticsService.shared.trackJieQiReinviteEligible(
+                termId: term.termId,
+                quietDays: jieqi.quietDays
+            )
+            WelcomeBackPolicy.markShown(forReturnDay: todayKey)
+            MorningConsecutiveBridge.markReentryClaimed(forDay: todayKey)
+            presentJieQiReinvite(
+                profile: profile,
+                guidance: guidance,
+                term: term,
+                quietDays: jieqi.quietDays
+            )
+            return
+        }
+
         guard band != .none else { return }
 
         // Consume one-shot Pause resume when we actually show a sheet.
@@ -248,8 +309,6 @@ struct RootView: View {
             _ = GuidancePauseSettings.consumePendingWelcome()
         }
 
-        let todayKey = WelcomeBackPolicy.dayKey()
-        let lastOpen = WelcomeBackPolicy.lastDailyOpenDay()
         let silence = ReentryPolicy.silenceDays() ?? {
             switch band {
             case .longGap: return ReentryPolicy.longGapDays
@@ -257,11 +316,6 @@ struct RootView: View {
             default: return ReentryPolicy.shortGapDays
             }
         }()
-
-        let guidance = DailyGuidanceLibrary.guidance(
-            profile: profile,
-            cachedChart: environment.chart
-        )
 
         switch band {
         case .pauseResume:
@@ -453,6 +507,47 @@ struct RootView: View {
     private func handleMidQuietDismissLater() {
         // onDismiss will emit mid_quiet_reentry_dismiss once.
         showMidQuiet = false
+    }
+
+    private func presentJieQiReinvite(
+        profile: LocalUserProfile,
+        guidance: DailyGuidance,
+        term: JieQiCalendar.SolarTermBoundary,
+        quietDays: Int
+    ) {
+        let identity = DualIdentitySummary.resolve(
+            chart: environment.chart,
+            natal: NatalBaZiCaster.resolve(for: profile, cachedChart: environment.chart),
+            profile: profile
+        )?.summary
+        let content = JieQiReinviteCopy.build(
+            term: term,
+            identityLine: identity,
+            guidance: guidance,
+            quietDays: quietDays,
+            language: preferences.language
+        )
+        JieQiReinvitePolicy.markShown(termId: term.termId)
+        jieqiReinviteDidContinue = false
+        jieqiReinviteContent = content
+        showJieQiReinvite = true
+        AnalyticsService.shared.trackJieQiReinviteShown(
+            termId: term.termId,
+            quietDays: quietDays
+        )
+    }
+
+    private func handleJieQiReinviteContinue() {
+        jieqiReinviteDidContinue = true
+        let termId = jieqiReinviteContent?.termId
+        AnalyticsService.shared.trackJieQiReinviteOpened(termId: termId, source: "sheet")
+        showJieQiReinvite = false
+        navigation.selectedTab = .daily
+    }
+
+    private func handleJieQiReinviteDismissLater() {
+        // onDismiss will emit jieqi_reinvite_dismissed once.
+        showJieQiReinvite = false
     }
 
     private func handlePauseResumeContinue() {

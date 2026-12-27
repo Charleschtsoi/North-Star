@@ -5751,17 +5751,34 @@
       "title": "Retention \u2014 \u300c\u7bc0\u6c23\u65b0\u6c23\u300d solar-term soft re-invite (calendar milestone, quiet users)",
       "description": "As someone who drifted away, I want a gentle \u7bc0\u6c23 milestone invite back to today\u2019s guidance \u2014 seasonal weather, not guilt.",
       "acceptance": [
-        "Detect newSolarTermSinceLastOpen via NS-06 + last daily_open",
-        "Eligibility: quiet \u22657 days and \u7bc0\u6c23 crossed; Pause users excluded",
-        "Cap \u22641 outbound invite per \u7bc0\u6c23; Passive push and/or once-per-term banner \u2192 Daily",
-        "Copy bans missed-day counts / fear \u5fcc / paywall-first",
-        "Analytics jieqi_reinvite_* events"
+        "Detect newSolarTermSinceLastOpen via NS-06 boundaries + last daily_open",
+        "Eligibility: quiet \u22657 days (configurable) and \u7bc0\u6c23 crossed; Pause (NS-70) excluded",
+        "Cap \u22641 outbound invite per \u7bc0\u6c23; never stack with same-day morning Daily nudge",
+        "In-app once-per-term soft banner/sheet \u2014 \u300c{\u7bc0\u6c23}\u5230\u4e86 \u00b7 \u4eca\u65e5\u65b0\u6c23\u300d + CTA \u2192 Daily; dismissible",
+        "Push (opt-in): Passive; \u4eca\u65e5\u4e00\u53e5-class; deep-link Daily; quiet hours / TZ honored",
+        "Copy bans: missed-day counts, streak loss, fear \u5fcc, medical/financial, superstition upsells",
+        "Prefer \u7bc0\u6c23-framed welcome over generic mid/long gap sheet when both apply",
+        "Analytics: jieqi_reinvite_eligible / shown / push_sent / opened / dismissed"
       ],
       "depends_on": [
         "NS-06",
         "NS-32"
       ],
-      "files": [],
+      "files": [
+        "backend/engine/calendar/solar_terms.py",
+        "backend/app/services/jieqi_reinvite.py",
+        "backend/tests/test_jieqi_reinvite_ns152.py",
+        "ios/NorthStar/Engine/BaZi/JieQiCalendar.swift",
+        "ios/NorthStar/Models/JieQiReinvite.swift",
+        "ios/NorthStar/Views/JieQiReinviteSheet.swift",
+        "ios/NorthStar/Views/RootView.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/NorthStarApp.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/JieQiReinviteTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 2",
       "priority": "P2",
@@ -5771,7 +5788,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e17161f1261814fbe6cfbbdb3a33260",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-153",
@@ -11973,6 +11990,72 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4427161f1261814c82a3d6dc9a1c1e4a",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-348",
+      "title": "Onboarding \u2014 \u300c\u8072\u63a7\u4e5f\u6392\u300d Voice Control Welcome\u2192wow CTAs (Show Names \u00b7 input labels \u00b7 birth\u2192Daily)",
+      "description": "As a first-time user who uses Voice Control, I want Welcome\u2192birth\u2192wow CTAs to expose speakable names and short aliases so I can finish activation to first Daily by voice alone.",
+      "acceptance": [
+        "Welcome\u2192birth\u2192\u6392\u76e4\u4e2d\u2192wow\u2192identity\u2192Daily interactive controls expose Voice Control\u2013usable names; icon-only get .accessibilityLabel",
+        "Primary CTAs provide .accessibilityInputLabels short \u7e41\u4e2d (+ EN) aliases",
+        "Show Names lists every tappable on activation path; decorative ink not numbered",
+        "Common task by voice only: Welcome \u2192 birth confirm \u2192 wow \u2192 Daily Stage-A",
+        "Distinct from NS-279 VoiceOver; owns Voice Control Show Names + input labels",
+        "Distinct from Morning/Push/Daily/\u5408\u76e4/Explore/widget Voice Control stories",
+        "Snapshot / manual Voice Control checklist; no fear chrome",
+        "Analytics: onboarding_voice_control_complete boolean only",
+        "Ban: voice-gated fate unlock; FOMO teasers; mid-flow OS permission burn"
+      ],
+      "depends_on": [
+        "NS-22",
+        "NS-24",
+        "NS-92",
+        "NS-150",
+        "NS-279"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4437161f12618102b5f2c63317122552",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-349",
+      "title": "Onboarding \u2014 \u300c\u807d\u5c4f\u5148\u609f\u300d Speak Screen Welcome\u2192wow reading order (Spoken Content \u00b7 identity before chrome)",
+      "description": "As a first-time user who uses Speak Screen, I want Welcome\u2192\u6392\u76e4\u4e2d\u2192wow to read \u65e5\u4e3b\u00b7\u547d\u5bae / dual-lens meaning first so Speak Screen delivers the first wow without decorative chrome hijacking the listen.",
+      "acceptance": [
+        "Wow (and key Welcome/\u6392\u76e4\u4e2d beats) a11y tree ordered so Speak Screen first content is identity / dual-lens",
+        "Decorative \u6c34\u58a8/shimmer/\u592a\u6975: accessibilityHidden or empty label",
+        "Secondary chips deferred or absent on first wow \u2014 no clutter before identity",
+        "Informational beats sound informational (not actionable) under Speak Screen",
+        "Coexist with NS-279 VO; owns Speak Screen order QA",
+        "Distinct from NS-337 / NS-345 Morning/Explore Speak Screen",
+        "Manual Speak Screen test: first ~5\u20138s calm identity / dual-lens",
+        "Ban: Speak Screen reading fear FOMO / paywall before identity"
+      ],
+      "depends_on": [
+        "NS-92",
+        "NS-136",
+        "NS-150",
+        "NS-250",
+        "NS-279",
+        "NS-348"
+      ],
+      "files": [],
+      "epic": "4-Auth & Onboarding",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4437161f12618198874ae78b4d572282",
       "status": "not_started"
     }
   ]

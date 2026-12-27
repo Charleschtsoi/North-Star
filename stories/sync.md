@@ -1,3 +1,16 @@
+## 2026-12-27T16:05:00Z — Daily sync (NS-152 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-152](https://app.notion.com/p/3e17161f1261814fbe6cfbbdb3a33260) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-152 page last edited:** 2026-09-20T16:02:45.369Z
+- **NS-152 AC vs backlog:** refreshed to match Notion — `newSolarTermSinceLastOpen` via NS-06 + last `daily_open`; quiet ≥7 + 節氣 crossed; Pause excluded; ≤1 invite/term; no morning-nudge stack; in-app 「{節氣}到了 · 今日新氣」 → Daily; Passive push + 今日一句 + deep-link; copy bans; prefer over mid/long gap; analytics `jieqi_reinvite_*`
+- **Dependencies:** NS-06 ✅, NS-32 ✅ (soft: NS-61/70/101/110/114/128/142/65/139/71)
+- **New stories in Notion not in backlog:** **NS-348**, **NS-349** appended (Stories DB Name NS-348/NS-349; Story ID column offset +1)
+- **Current story:** NS-152
+- **Notion status:** NS-152 → In progress
+- **Inferred files:** solar_terms helpers; jieqi_reinvite service; JieQiCalendar currentSolarTerm; JieQiReinvite + Sheet; RootView prefer; DailyReminderScheduler Passive push; Analytics; XCTest + Linux smoke
+
+---
 ## 2026-12-26T16:05:00Z — Daily sync (NS-151 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-151](https://app.notion.com/p/3e07161f1261818a95c8c332c1facf9b) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
