@@ -45,6 +45,35 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         let categoryId = response.notification.request.content.categoryIdentifier
         Task { @MainActor in
             let env = AppEnvironment.bootstrap()
+            // NS-153 — dismissed reactivation touch (e.g. 節氣) → quiet streak (not morning).
+            if ReactivationQuietSettings.isReactivationDismiss(
+                actionIdentifier: action,
+                userInfo: userInfo,
+                categoryIdentifier: categoryId
+            ) {
+                let touchId = (userInfo["term_id"] as? String)
+                    ?? (userInfo["northstar_day"] as? String)
+                    ?? (userInfo["reading_date"] as? String)
+                    ?? "reactivation-\(ReactivationQuietSettings.TouchType.jieqiReinvite.rawValue)"
+                let result = ReactivationQuietSettings.recordIgnore(touchId: touchId)
+                if !result.alreadyCounted {
+                    AnalyticsService.shared.trackReactivationIgnoreCount(streak: result.streak)
+                }
+                if result.enteredQuiet, !result.alreadyCounted {
+                    AnalyticsService.shared.trackReactivationQuietEntered(streak: result.streak)
+                    DailyReminderScheduler.cancelPendingReactivationForQuiet()
+                    await PushNotificationService.syncReactivationQuiet(
+                        apiClient: env.apiClient,
+                        accessToken: env.authSessionStore.bearerToken,
+                        quietActive: true,
+                        ignoreStreak: result.streak,
+                        signal: "dismissed",
+                        touchId: touchId
+                    )
+                }
+                completionHandler()
+                return
+            }
             // NS-114 — dismissed morning nudge counts toward ignore streak / cooldown.
             if PushCooldownSettings.isMorningDismiss(
                 actionIdentifier: action,
@@ -106,6 +135,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                         termId: termId,
                         source: "push"
                     )
+                    // NS-153 — opening a reactivation touch exits quiet (no backlog blast).
+                    let exitedQuiet = ReactivationQuietSettings.recordMeaningfulOpen(
+                        reason: .dailyOpen
+                    )
+                    if exitedQuiet {
+                        AnalyticsService.shared.trackReactivationQuietExited(reason: "daily_open")
+                        await PushNotificationService.syncReactivationQuiet(
+                            apiClient: env.apiClient,
+                            accessToken: env.authSessionStore.bearerToken,
+                            quietActive: false,
+                            ignoreStreak: 0,
+                            signal: "daily_open",
+                            touchId: termId
+                        )
+                    }
                 }
                 // Opening from push is engagement — resets ignore streak / cooldown.
                 if MorningPushSuppression.isMorningDailyNudge(

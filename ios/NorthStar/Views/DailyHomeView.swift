@@ -281,6 +281,13 @@ struct DailyHomeView: View {
                 if exitedCooldown {
                     AnalyticsService.shared.trackPushCooldownExited(reason: "daily_open")
                 }
+                // NS-153 — meaningful open exits reactivation quiet; reset counter; no backlog blast.
+                let exitedReactivationQuiet = ReactivationQuietSettings.recordMeaningfulOpen(
+                    reason: .dailyOpen
+                )
+                if exitedReactivationQuiet {
+                    AnalyticsService.shared.trackReactivationQuietExited(reason: "daily_open")
+                }
                 // NS-100 — ritual-done (daily_open) cancels today's pending morning nudge.
                 if let profile {
                     Task {
@@ -300,6 +307,15 @@ struct DailyHomeView: View {
                             )
                             // Resume at NS-87 clock once — no catch-up multi-push.
                             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+                        }
+                        if exitedReactivationQuiet {
+                            await PushNotificationService.syncReactivationQuiet(
+                                apiClient: environment.apiClient,
+                                accessToken: environment.authSessionStore.bearerToken,
+                                quietActive: false,
+                                ignoreStreak: 0,
+                                signal: "daily_open"
+                            )
                         }
                     }
                 }

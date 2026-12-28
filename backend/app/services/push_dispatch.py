@@ -115,6 +115,9 @@ class PushTarget:
     # NS-114 — auto-cooldown after consecutive morning ignores.
     cooldown_active: bool = False
     morning_ignore_streak: int = 0
+    # NS-153 — reactivation quiet after ignored 節氣 / dormant touches.
+    reactivation_quiet_active: bool = False
+    reactivation_ignore_streak: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -185,6 +188,14 @@ class PushDeviceRepository(Protocol):
         user_id: UUID,
         cooldown_active: bool,
         morning_ignore_streak: int = 0,
+    ) -> PushTarget | None: ...
+
+    def set_reactivation_quiet(
+        self,
+        *,
+        user_id: UUID,
+        quiet_active: bool,
+        ignore_streak: int = 0,
     ) -> PushTarget | None: ...
 
 
@@ -385,6 +396,26 @@ class MemoryPushDeviceRepository:
             current,
             cooldown_active=bool(cooldown_active),
             morning_ignore_streak=max(0, int(morning_ignore_streak)),
+        )
+        self._by_token[token] = updated
+        return updated
+
+    def set_reactivation_quiet(
+        self,
+        *,
+        user_id: UUID,
+        quiet_active: bool,
+        ignore_streak: int = 0,
+    ) -> PushTarget | None:
+        """Set reactivation quiet state (NS-153). Keeps daily_push_enabled."""
+        token = self._by_user.get(user_id)
+        if not token:
+            return None
+        current = self._by_token[token]
+        updated = replace(
+            current,
+            reactivation_quiet_active=bool(quiet_active),
+            reactivation_ignore_streak=max(0, int(ignore_streak)),
         )
         self._by_token[token] = updated
         return updated

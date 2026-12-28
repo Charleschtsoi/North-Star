@@ -186,9 +186,19 @@ struct RootView: View {
         }
         .sheet(isPresented: $showJieQiReinvite, onDismiss: {
             if !jieqiReinviteDidContinue {
-                AnalyticsService.shared.trackJieQiReinviteDismissed(
-                    termId: jieqiReinviteContent?.termId
-                )
+                let termId = jieqiReinviteContent?.termId
+                AnalyticsService.shared.trackJieQiReinviteDismissed(termId: termId)
+                // NS-153 — in-app 「稍後」 counts as ignored reactivation touch.
+                if let termId, !termId.isEmpty {
+                    let result = ReactivationQuietSettings.recordIgnore(touchId: termId)
+                    if !result.alreadyCounted {
+                        AnalyticsService.shared.trackReactivationIgnoreCount(streak: result.streak)
+                    }
+                    if result.enteredQuiet, !result.alreadyCounted {
+                        AnalyticsService.shared.trackReactivationQuietEntered(streak: result.streak)
+                        DailyReminderScheduler.cancelPendingReactivationForQuiet()
+                    }
+                }
                 navigation.selectedTab = .daily
             }
             jieqiReinviteContent = nil
@@ -528,6 +538,8 @@ struct RootView: View {
             language: preferences.language
         )
         JieQiReinvitePolicy.markShown(termId: term.termId)
+        // NS-153 — start 48h ignore window for this reactivation touch.
+        ReactivationQuietSettings.noteSent(touchId: term.termId, type: .jieqiReinvite)
         jieqiReinviteDidContinue = false
         jieqiReinviteContent = content
         showJieQiReinvite = true
@@ -541,6 +553,11 @@ struct RootView: View {
         jieqiReinviteDidContinue = true
         let termId = jieqiReinviteContent?.termId
         AnalyticsService.shared.trackJieQiReinviteOpened(termId: termId, source: "sheet")
+        // NS-153 — opening the invite exits quiet / resets ignore streak.
+        let exited = ReactivationQuietSettings.recordMeaningfulOpen(reason: .dailyOpen)
+        if exited {
+            AnalyticsService.shared.trackReactivationQuietExited(reason: "daily_open")
+        }
         showJieQiReinvite = false
         navigation.selectedTab = .daily
     }

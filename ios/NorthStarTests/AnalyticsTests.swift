@@ -649,6 +649,28 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("jieqi_reinvite_dismissed"))
     }
 
+    func testReactivationQuietAnalyticsHelpers() {
+        AnalyticsService.shared.trackReactivationIgnoreCount(streak: 1)
+        AnalyticsService.shared.trackReactivationQuietEntered(streak: 2)
+        AnalyticsService.shared.trackReactivationQuietExited(reason: "daily_open")
+        XCTAssertEqual(memory.count(of: .reactivationIgnoreCount), 1)
+        XCTAssertEqual(memory.count(of: .reactivationQuietEntered), 1)
+        XCTAssertEqual(memory.count(of: .reactivationQuietExited), 1)
+        XCTAssertEqual(AnalyticsEvent.reactivationIgnoreCount.rawValue, "reactivation_ignore_count")
+        XCTAssertEqual(AnalyticsEvent.reactivationQuietEntered.rawValue, "reactivation_quiet_entered")
+        XCTAssertEqual(AnalyticsEvent.reactivationQuietExited.rawValue, "reactivation_quiet_exited")
+        XCTAssertEqual(AnalyticsEvent.reactivationIgnoreCount.titleZh, "再啟忽略次數")
+        XCTAssertEqual(AnalyticsEvent.reactivationQuietEntered.titleZh, "進入再啟安靜")
+        XCTAssertEqual(AnalyticsEvent.reactivationQuietExited.titleZh, "結束再啟安靜")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.reactivationQuietEntered))
+        XCTAssertEqual(memory.events[0].properties["streak"], "1")
+        XCTAssertEqual(memory.events[2].properties["reason"], "daily_open")
+        let all = AnalyticsEvent.allCases.map(\.rawValue)
+        XCTAssertTrue(all.contains("reactivation_ignore_count"))
+        XCTAssertTrue(all.contains("reactivation_quiet_entered"))
+        XCTAssertTrue(all.contains("reactivation_quiet_exited"))
+    }
+
     func testOnboardingWowAnalyticsHelpers() {
         AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
         AnalyticsService.shared.trackOnboardingToDailyTap()

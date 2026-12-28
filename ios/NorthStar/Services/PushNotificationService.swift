@@ -334,6 +334,31 @@ enum PushNotificationService {
             NSLog("POST /push/cooldown failed: \(error.localizedDescription)")
         }
     }
+
+    /// NS-153 — sync reactivation quiet so dormant outbound stays suppressed.
+    static func syncReactivationQuiet(
+        apiClient: APIClient,
+        accessToken: String?,
+        quietActive: Bool,
+        ignoreStreak: Int,
+        signal: String,
+        touchId: String? = nil,
+        timezone: String = TimeZone.current.identifier
+    ) async {
+        guard let accessToken else { return }
+        do {
+            _ = try await apiClient.syncReactivationQuiet(
+                accessToken: accessToken,
+                quietActive: quietActive,
+                ignoreStreak: ignoreStreak,
+                touchId: touchId,
+                signal: signal,
+                timezone: timezone
+            )
+        } catch {
+            NSLog("POST /push/reactivation-quiet failed: \(error.localizedDescription)")
+        }
+    }
 }
 
 // MARK: - API payloads (NS-34 / NS-61)
@@ -523,6 +548,35 @@ struct CooldownSyncResponse: Decodable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case cooldownActive = "cooldown_active"
         case morningIgnoreStreak = "morning_ignore_streak"
+        case dailyPushEnabled = "daily_push_enabled"
+    }
+}
+
+/// NS-153 — sync reactivation quiet after ignored 節氣 / dormant touches.
+struct ReactivationQuietSyncRequest: Encodable, Sendable {
+    let quietActive: Bool
+    let ignoreStreak: Int
+    let touchId: String?
+    let signal: String
+    let timezone: String
+
+    enum CodingKeys: String, CodingKey {
+        case quietActive = "quiet_active"
+        case ignoreStreak = "ignore_streak"
+        case touchId = "touch_id"
+        case signal
+        case timezone
+    }
+}
+
+struct ReactivationQuietSyncResponse: Decodable, Equatable, Sendable {
+    let quietActive: Bool
+    let ignoreStreak: Int
+    let dailyPushEnabled: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case quietActive = "quiet_active"
+        case ignoreStreak = "ignore_streak"
         case dailyPushEnabled = "daily_push_enabled"
     }
 }

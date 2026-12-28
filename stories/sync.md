@@ -1,3 +1,15 @@
+## 2026-12-28T16:10:00Z — Daily sync (NS-153 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-153](https://app.notion.com/p/3e17161f12618140967bc5b51759e10f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-153 page last edited:** 2026-09-20T16:02:45.369Z
+- **NS-153 AC vs backlog:** refreshed to match Notion — reactivation_touch types; M=2 → quiet; 48h ignore window; cancel reactivation only; precedence Pause→mute→quiet→節氣→NS-114; calm notice; analytics reactivation_*; no NS-114 swallow
+- **Dependencies:** NS-152 ✅, NS-114 ✅, NS-61 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** none (Stories DB max Name NS-349 / Story ID 350)
+- **Current story:** NS-153
+- **Notion status:** NS-153 → In progress
+- **Inferred files:** ReactivationQuiet; jieqi gate; scheduler cancel; Root/Daily/Profile wire; Analytics; API /push/reactivation-quiet; XCTest + Linux smoke
+
 ## 2026-12-27T16:05:00Z — Daily sync (NS-152 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-152](https://app.notion.com/p/3e17161f1261814fbe6cfbbdb3a33260) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

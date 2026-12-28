@@ -20,6 +20,8 @@ from app.schemas.push import (
     PausePushResponse,
     PushPreferencesRequest,
     PushPreferencesResponse,
+    ReactivationQuietSyncRequest,
+    ReactivationQuietSyncResponse,
     RitualDoneRequest,
     RitualDoneResponse,
 )
@@ -358,5 +360,45 @@ def sync_cooldown(
     return CooldownSyncResponse(
         cooldown_active=target.cooldown_active,
         morning_ignore_streak=target.morning_ignore_streak,
+        daily_push_enabled=target.daily_push_enabled,
+    )
+
+
+@router.post(
+    "/reactivation-quiet",
+    response_model=ReactivationQuietSyncResponse,
+    summary="Sync reactivation quiet after ignored touches (NS-153)",
+)
+def sync_reactivation_quiet(
+    body: ReactivationQuietSyncRequest,
+    user: Annotated[AuthUser, Depends(require_user)],
+    repo: Annotated[MemoryPushDeviceRepository, Depends(get_push_device_repo)],
+) -> ReactivationQuietSyncResponse:
+    """Persist reactivation quiet so dormant outbound (節氣) stays suppressed.
+
+    Does **not** clear ``daily_push_enabled``. Morning ritual cadence remains
+    governed by NS-114 cooldown independently.
+    """
+    target = repo.set_reactivation_quiet(
+        user_id=user.id,
+        quiet_active=body.quiet_active,
+        ignore_streak=body.ignore_streak,
+    )
+    if target is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No APNs device registered — call PUT /push/device first",
+        )
+    logger.info(
+        "reactivation_quiet user=%s active=%s streak=%s signal=%s touch=%s",
+        user.id,
+        body.quiet_active,
+        body.ignore_streak,
+        body.signal,
+        body.touch_id,
+    )
+    return ReactivationQuietSyncResponse(
+        quiet_active=target.reactivation_quiet_active,
+        ignore_streak=target.reactivation_ignore_streak,
         daily_push_enabled=target.daily_push_enabled,
     )
