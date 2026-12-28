@@ -462,6 +462,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case jieqiReinviteOpened = "jieqi_reinvite_opened"
     /// User dismissed 「節氣新氣」 invite (NS-152).
     case jieqiReinviteDismissed = "jieqi_reinvite_dismissed"
+    /// Consecutive ignored reactivation touches toward quiet (NS-153).
+    case reactivationIgnoreCount = "reactivation_ignore_count"
+    /// Entered reactivation quiet after M ignored touches (NS-153).
+    case reactivationQuietEntered = "reactivation_quiet_entered"
+    /// Exited reactivation quiet on meaningful return (NS-153).
+    case reactivationQuietExited = "reactivation_quiet_exited"
 
     /// Stable ordered list matching the NS-50 acceptance criterion.
     ///
@@ -710,6 +716,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .jieqiReinvitePushSent: return "發送節氣新氣推播"
         case .jieqiReinviteOpened: return "開啟節氣新氣"
         case .jieqiReinviteDismissed: return "關閉節氣新氣"
+        case .reactivationIgnoreCount: return "再啟忽略次數"
+        case .reactivationQuietEntered: return "進入再啟安靜"
+        case .reactivationQuietExited: return "結束再啟安靜"
         }
     }
 }

@@ -88,12 +88,8 @@ enum DailyReminderScheduler {
         if PushCadenceSettings.isMuted { return }
         if GuidancePauseSettings.isPaused { return }
 
-        // NS-152 — when quiet + new 節氣, prefer one Passive 「節氣新氣」 over morning nudge
-        // (never stack both same day). Evaluated with morningNudgeSameDay=false so we can
-        // take the morning slot; morning enqueue is skipped when this schedules.
-        let jieqiPrefer = JieQiReinvitePolicy.shouldSchedulePush(morningNudgeSameDay: false)
-
-        // NS-114 — before next window, count prior delivery-without-open as ignore.
+        // NS-114 — before next window, count prior morning delivery-without-open as ignore.
+        // NS-153 — count prior reactivation send with no open within 48h as ignore.
         await MainActor.run {
             if let result = PushCooldownSettings.evaluateDeliveryIgnoreBeforeNextWindow() {
                 AnalyticsService.shared.trackPushIgnoreStreak(streak: result.streak)
@@ -101,7 +97,21 @@ enum DailyReminderScheduler {
                     AnalyticsService.shared.trackPushCooldownEntered(streak: result.streak)
                 }
             }
+            if let result = ReactivationQuietSettings.evaluateDeliveryIgnore() {
+                if !result.alreadyCounted {
+                    AnalyticsService.shared.trackReactivationIgnoreCount(streak: result.streak)
+                }
+                if result.enteredQuiet, !result.alreadyCounted {
+                    AnalyticsService.shared.trackReactivationQuietEntered(streak: result.streak)
+                    cancelPendingReactivationForQuiet()
+                }
+            }
         }
+
+        // NS-152 — when quiet + new 節氣, prefer one Passive 「節氣新氣」 over morning nudge
+        // (never stack both same day). NS-153 gates via reactivation_quiet inside policy.
+        let jieqiPrefer = JieQiReinvitePolicy.shouldSchedulePush(morningNudgeSameDay: false)
+        let skipReactivationQuiet = ReactivationQuietSettings.shouldSkipReactivationOutbound()
 
         await MainActor.run {
             PushNotificationService.registerEthicalCategories()
@@ -116,7 +126,7 @@ enum DailyReminderScheduler {
             let fireHour = clamped.minutes / 60
             let fireMinute = clamped.minutes % 60
 
-            // NS-114 — cooldown skips morning only (evening independent).
+            // NS-114 — cooldown skips morning ritual only (evening + 節氣 independent).
             let skipMorningForCooldown = PushCooldownSettings.shouldSkipMorningSend()
 
             // NS-100 — if ritual already done today, never re-queue today's morning;
@@ -129,7 +139,11 @@ enum DailyReminderScheduler {
                     nextFire = tomorrow
                 }
             }
-            if !skipMorningForCooldown {
+
+            // Shared fire-time / quiet-hours defer for morning OR 節氣 slot.
+            let wantsJieQi = jieqiPrefer.schedule && !skipReactivationQuiet && jieqiPrefer.term != nil
+            let wantsMorning = !skipMorningForCooldown && !wantsJieQi
+            if wantsJieQi || wantsMorning {
                 // NS-128 — evaluate quiet hours in stored IANA; defer (never fire-through).
                 var fireDate = nextFire
                 let deferCheck = UserLocalTime.shouldDeferFire(date: fireDate)
@@ -160,7 +174,8 @@ enum DailyReminderScheduler {
                 let stillQuiet = UserLocalTime.shouldDeferFire(date: fireDate).defer
                 if !stillQuiet {
                     // NS-152 — never stack 節氣 invite with same-day morning Daily nudge.
-                    if jieqiPrefer.schedule, let term = jieqiPrefer.term {
+                    // NS-153 — 節氣 may still fire while NS-114 morning cooldown is active.
+                    if wantsJieQi, let term = jieqiPrefer.term {
                         await enqueueJieQiReinvite(
                             fireDate: fireDate,
                             fireHour: fireHour,
@@ -170,7 +185,7 @@ enum DailyReminderScheduler {
                             center: center,
                             provisionalQuietTrial: provisionalTrial
                         )
-                    } else {
+                    } else if wantsMorning {
                         await enqueueMorning(
                             fireDate: fireDate,
                             fireHour: fireHour,
@@ -195,6 +210,12 @@ enum DailyReminderScheduler {
     static func cancelPendingMorningForCooldown() {
         UNUserNotificationCenter.current()
             .removePendingNotificationRequests(withIdentifiers: [notificationID])
+    }
+
+    /// NS-153 — cancel pending reactivation (節氣) sends only when entering quiet.
+    static func cancelPendingReactivationForQuiet() {
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [jieqiReinviteNotificationID])
     }
 
     private static func scheduleEveningWindDown(profile: LocalUserProfile, relativeTo morning: Date) async {
@@ -655,6 +676,11 @@ enum DailyReminderScheduler {
         let key = dayKey(fireDate)
         await MainActor.run {
             JieQiReinvitePolicy.markPushSent(termId: term.termId)
+            // NS-153 — start 48h ignore window for this reactivation touch.
+            ReactivationQuietSettings.noteSent(
+                touchId: term.termId,
+                type: .jieqiReinvite
+            )
             AnalyticsService.shared.trackJieQiReinvitePushSent(termId: term.termId)
             AnalyticsService.shared.trackPushScheduledAt(
                 hour: fireHour,

@@ -152,3 +152,29 @@ class CooldownSyncResponse(BaseModel):
     cooldown_active: bool
     morning_ignore_streak: int
     daily_push_enabled: bool = True
+
+
+class ReactivationQuietSyncRequest(BaseModel):
+    """NS-153 — sync reactivation quiet after ignored 節氣 / dormant touches."""
+
+    quiet_active: bool
+    ignore_streak: int = Field(default=0, ge=0, le=365)
+    touch_id: str | None = Field(
+        default=None,
+        max_length=128,
+        description="Stable reactivation touch id (e.g. 節氣 term_id).",
+    )
+    signal: str | None = Field(
+        default=None,
+        max_length=64,
+        description=(
+            "dismissed | no_open | enter | exit | daily_open | resume_cta"
+        ),
+    )
+    timezone: str | None = Field(default=None, max_length=64)
+
+
+class ReactivationQuietSyncResponse(BaseModel):
+    quiet_active: bool
+    ignore_streak: int
+    daily_push_enabled: bool = True

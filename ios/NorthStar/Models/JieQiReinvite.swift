@@ -148,7 +148,7 @@ enum JieQiReinvitePolicy {
         return current
     }
 
-    /// Core eligibility (quiet ≥ N + term crossed + not Pause + not already invited).
+    /// Core eligibility (quiet ≥ N + term crossed + not Pause + not reactivation-quiet + not already invited).
     static func evaluate(
         lastOpenDayKey: String?,
         todayKey: String,
@@ -158,10 +158,15 @@ enum JieQiReinvitePolicy {
         alreadyInvitedTermId: String? = nil,
         quietDays: Int = quietDaysDefault,
         morningNudgeSameDay: Bool = false,
+        reactivationQuietActive: Bool = false,
         calendar: Calendar = .current
     ) -> (eligible: Bool, term: JieQiCalendar.SolarTermBoundary?, quietDays: Int, reason: String) {
         if isPaused {
             return (false, nil, 0, "paused")
+        }
+        // NS-153 — after ignored re-activation touches, suppress 節氣 outbound.
+        if reactivationQuietActive {
+            return (false, nil, 0, "reactivation_quiet")
         }
         guard let lastOpenDayKey, !lastOpenDayKey.isEmpty, let lastOpenAt else {
             return (false, nil, 0, "no_prior_open")
@@ -265,6 +270,7 @@ enum JieQiReinvitePolicy {
             alreadyInvitedTermId: invitedTermId(defaults: defaults),
             quietDays: quietDays,
             morningNudgeSameDay: morningNudgeSameDay,
+            reactivationQuietActive: ReactivationQuietSettings.shouldSkipReactivationOutbound(),
             calendar: calendar
         )
     }

@@ -120,6 +120,7 @@ def evaluate(
     already_invited_term_id: str | None = None,
     quiet_days_threshold: int = QUIET_DAYS_DEFAULT,
     morning_nudge_same_day: bool = False,
+    reactivation_quiet_active: bool = False,
 ) -> JieQiReinviteDecision:
     """Decide whether a 「節氣新氣」 invite may fire.
 
@@ -137,6 +138,8 @@ def evaluate(
         Prior outbound invite term key (cap ≤1 per 節氣).
     morning_nudge_same_day:
         When True, skip push/outbound stacking with the morning Daily nudge.
+    reactivation_quiet_active:
+        NS-153 — after ignored re-activation touches, suppress 節氣 outbound.
     """
     instant = now or datetime.now(tz=BEIJING_TZ)
     if is_paused:
@@ -146,6 +149,14 @@ def evaluate(
             term_key=None,
             quiet_days=0,
             reason="paused",
+        )
+    if reactivation_quiet_active:
+        return JieQiReinviteDecision(
+            eligible=False,
+            term=None,
+            term_key=None,
+            quiet_days=0,
+            reason="reactivation_quiet",
         )
     if not last_open_day_key or last_open_at is None:
         return JieQiReinviteDecision(

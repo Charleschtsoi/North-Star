@@ -32,6 +32,9 @@ struct ProfileView: View {
     /// NS-114 — auto-cooldown after consecutive morning ignores.
     @State private var isPushCooldown = PushCooldownSettings.isInCooldown
     @State private var cooldownNotice: String?
+    /// NS-153 — reactivation quiet after ignored 節氣 / dormant touches.
+    @State private var isReactivationQuiet = ReactivationQuietSettings.isQuiet
+    @State private var reactivationQuietNotice: String?
     /// NS-86 — Settings recovery when OS notifications are denied.
     @State private var showSettingsRecovery = false
     /// NS-129 — honest OS auth status (通知中心試用中 / 鎖屏提醒已開 / 已關閉).
@@ -215,6 +218,36 @@ struct ProfileView: View {
                                         .font(NorthStarType.caption(12))
                                         .foregroundStyle(Color.northStarParchment.opacity(0.8))
                                         .accessibilityIdentifier("profile.pushCooldownNotice")
+                                }
+
+                                // NS-153 — soft line while reactivation quiet (agency, not guilt).
+                                if isReactivationQuiet {
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        Text(preferences.language == .en
+                                              ? ReactivationQuietSettings.profileStatusEn
+                                              : ReactivationQuietSettings.profileStatusZh)
+                                            .font(NorthStarType.caption(13))
+                                            .foregroundStyle(Color.northStarGold.opacity(0.9))
+                                            .accessibilityIdentifier("profile.reactivationQuietStatus")
+                                        Button {
+                                            Task { await resumeReactivationQuiet(profile: profile) }
+                                        } label: {
+                                            Text(preferences.language == .en
+                                                  ? ReactivationQuietSettings.resumeCTAEn
+                                                  : ReactivationQuietSettings.resumeCTAZh)
+                                                .font(NorthStarType.body(15, weight: .medium))
+                                                .foregroundStyle(Color.northStarCinnabar)
+                                        }
+                                        .accessibilityIdentifier("profile.reactivationQuietResume")
+                                    }
+                                    .padding(.vertical, 4)
+                                }
+
+                                if let reactivationQuietNotice {
+                                    Text(reactivationQuietNotice)
+                                        .font(NorthStarType.caption(12))
+                                        .foregroundStyle(Color.northStarParchment.opacity(0.8))
+                                        .accessibilityIdentifier("profile.reactivationQuietNotice")
                                 }
 
                                 if remindersOn {
@@ -753,6 +786,10 @@ struct ProfileView: View {
         if cooldownNotice == nil {
             cooldownNotice = PushCooldownSettings.consumeCooldownNotice()
         }
+        isReactivationQuiet = ReactivationQuietSettings.isQuiet
+        if reactivationQuietNotice == nil {
+            reactivationQuietNotice = ReactivationQuietSettings.consumeQuietNotice()
+        }
     }
 
     /// NS-129 — refresh Profile 「通知中心試用中 / 鎖屏提醒已開 / 已關閉」.
@@ -810,6 +847,29 @@ struct ProfileView: View {
         statusMessage = preferences.language == .en
             ? "Morning reminders resumed"
             : "已恢復晨間提醒"
+    }
+
+    /// NS-153 — optional 「恢復季節提醒」 exits reactivation quiet (agency).
+    @MainActor
+    private func resumeReactivationQuiet(profile: LocalUserProfile) async {
+        let exited = ReactivationQuietSettings.recordMeaningfulOpen(reason: .resumeCTA)
+        isReactivationQuiet = ReactivationQuietSettings.isQuiet
+        if exited {
+            AnalyticsService.shared.trackReactivationQuietExited(reason: "resume_cta")
+        }
+        await PushNotificationService.syncReactivationQuiet(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken,
+            quietActive: false,
+            ignoreStreak: 0,
+            signal: "resume_cta"
+        )
+        if remindersOn || eveningWindDownOn {
+            await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
+        }
+        statusMessage = preferences.language == .en
+            ? "Seasonal reminders resumed"
+            : "已恢復季節提醒"
     }
 
     @MainActor

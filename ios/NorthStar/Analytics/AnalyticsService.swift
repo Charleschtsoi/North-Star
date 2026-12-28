@@ -524,6 +524,29 @@ final class AnalyticsService {
         track(.jieqiReinviteDismissed, props)
     }
 
+    /// NS-153 — consecutive ignored reactivation touches (toward quiet).
+    func trackReactivationIgnoreCount(streak: Int) {
+        track(.reactivationIgnoreCount, [
+            "streak": String(streak),
+            "threshold": String(ReactivationQuietSettings.ignoreThreshold),
+        ])
+    }
+
+    /// NS-153 — entered reactivation quiet after M ignores.
+    func trackReactivationQuietEntered(streak: Int) {
+        track(.reactivationQuietEntered, [
+            "streak": String(streak),
+            "threshold": String(ReactivationQuietSettings.ignoreThreshold),
+        ])
+    }
+
+    /// NS-153 — exited quiet on meaningful return (no backlog blast).
+    func trackReactivationQuietExited(reason: String) {
+        track(.reactivationQuietExited, [
+            "reason": reason,
+        ])
+    }
+
     /// NS-77 — cold/warm open daypart landed on 每日 (not via notification).
     func trackColdOpenLandedDaily(daypart: String, viaNotification: Bool = false) {
         track(.coldOpenLandedDaily, [

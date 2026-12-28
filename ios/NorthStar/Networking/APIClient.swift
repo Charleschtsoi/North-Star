@@ -319,6 +319,38 @@ final class APIClient: @unchecked Sendable {
         }
     }
 
+    /// NS-153 — sync reactivation quiet for dormant outbound skip.
+    func syncReactivationQuiet(
+        accessToken: String,
+        quietActive: Bool,
+        ignoreStreak: Int,
+        touchId: String?,
+        signal: String,
+        timezone: String
+    ) async throws -> ReactivationQuietSyncResponse {
+        let url = baseURL.appending(path: "push/reactivation-quiet")
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try encoder.encode(
+            ReactivationQuietSyncRequest(
+                quietActive: quietActive,
+                ignoreStreak: ignoreStreak,
+                touchId: touchId,
+                signal: signal,
+                timezone: timezone
+            )
+        )
+        let data = try await perform(request)
+        do {
+            return try decoder.decode(ReactivationQuietSyncResponse.self, from: data)
+        } catch {
+            throw APIClientError.decoding
+        }
+    }
+
     // MARK: - 命理學堂 glossary (NS-47)
 
     func fetchGlossaryCatalog() async throws -> GlossaryCatalogDTO {
