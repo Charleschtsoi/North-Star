@@ -899,3 +899,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/152
 - Files: solar_terms.py (current_solar_term / new_solar_term_since); jieqi_reinvite.py; JieQiCalendar.currentSolarTerm; JieQiReinvite + Sheet; RootView prefer-over-gap; DailyReminderScheduler Passive push; NorthStarApp open; AnalyticsEvent/Service; JieQiReinviteTests; test_jieqi_reinvite_ns152.py; stories sync/backlog
 - Notes: Quiet ≥7 + 節氣 crossed → one soft invite/term; Pause excluded; no morning-nudge stack; 「{節氣}到了 · 今日新氣」 → Daily; analytics jieqi_reinvite_*. Linux smoke **13** NS-152 (+ neighbors/solar → **55**) green. Synced NS-348–349. Next → NS-153.
+
+## NS-153: Retention — 「先安靜一陣子」 re-activation quiet exit (after ignored kind outbound)
+- Completed: 2026-12-28T16:07:50Z
+- Branch: feat/NS-153 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/153
+- Files: ReactivationQuiet.swift; jieqi gate; DailyReminderScheduler cancel; NorthStarApp/Root/Daily/Profile wire; Analytics; API /push/reactivation-quiet; reactivation_quiet.py; ReactivationQuietTests; test_reactivation_quiet_ns153.py; stories sync/backlog
+- Notes: M=2 ignored reactivation touches → quiet; 48h ignore window; cancel 節氣 only; no urgency escalation; exit on daily_open; NS-114 independent; analytics reactivation_*. Linux smoke **13** NS-153 (+ neighbors → **38**) green. Next → NS-154.
