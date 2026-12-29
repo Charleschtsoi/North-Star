@@ -15,6 +15,8 @@ struct MorningLeadView: View {
     var showsLead: Bool = true
     /// NS-141 Stage A — hide 「八字 · 紫微」 peek until Stage B.
     var showsDualPeek: Bool = true
+    /// NS-154 Stage A — hide 「今日已讀」 while 「今天先到這」 is the primary done path.
+    var showsMarkDone: Bool = true
     /// NS-112 — at most one soft micro-intent adjacent to 「今日已讀」.
     var microIntent: MorningMicroIntentCandidate? = nil
     var microIntentOutcome: MorningMicroIntentOutcome = .pending
@@ -55,7 +57,7 @@ struct MorningLeadView: View {
                     onShown: { onMicroIntentShown?() }
                 )
             }
-            if !ritualComplete {
+            if showsMarkDone, !ritualComplete {
                 markDoneButton
             }
         }

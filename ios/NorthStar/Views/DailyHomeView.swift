@@ -1009,7 +1009,9 @@ struct DailyHomeView: View {
         }
     }
 
-    /// NS-141 Stage A soft CTA — 「展開今日」 (one control, not a feed).
+    /// NS-141 / NS-154 Stage A CTA cluster — primary 「今天先到這」, secondary 「展開今日」.
+    ///
+    /// Ink-wash rectangle controls (not casino pills). No progress bar / streak.
     private var morningStageAExpandCluster: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(MorningRevealCoordinator.Copy.softClusterHint(language: preferences.language))
@@ -1017,6 +1019,21 @@ struct DailyHomeView: View {
                 .foregroundStyle(Color.northStarGold.opacity(0.75))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("morningReveal.stageA.hint")
+
+            // NS-154 — calm primary early close (Stage-A-sufficient).
+            Button {
+                performMorningEarlyClose()
+            } label: {
+                Text(MorningRevealCoordinator.Copy.earlyCloseCTA(language: preferences.language))
+                    .font(NorthStarType.body(15, weight: .medium))
+                    .foregroundStyle(Color.northStarInk)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(Color.northStarParchment.opacity(0.92))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("morningReveal.stageA.earlyClose")
+            .accessibilityLabel(MorningEarlyClose.Copy.earlyCloseEn)
 
             Button {
                 expandMorningStageB(via: .tap)
@@ -1057,6 +1074,8 @@ struct DailyHomeView: View {
         case .scroll:
             AnalyticsService.shared.trackMorningStageBScroll(dayKey: day)
         }
+        // NS-154 — if already early-closed (edge: expand then complete race), latch once.
+        trackEarlyCloseThenExpandIfNeeded(dayKey: day, via: via == .tap ? "stage_b_tap" : "stage_b_scroll")
     }
 
     /// Scroll ~50% past Stage A → Stage B (NS-141).
@@ -1294,6 +1313,8 @@ struct DailyHomeView: View {
                 reduceMotion: accessibilityReduceMotion,
                 showsLead: false,
                 showsDualPeek: stageBReady,
+                // NS-154 — Stage A uses 「今天先到這」 as primary; hide 「今日已讀」 until Stage B / full layout.
+                showsMarkDone: stageBReady,
                 microIntent: microCandidate,
                 microIntentOutcome: microIntentOutcome,
                 showsMicroIntent: showMicro,
@@ -2262,6 +2283,11 @@ struct DailyHomeView: View {
             forcedSectionActive = false
         }
         AnalyticsService.shared.trackSameDayReopenGlance(expanded: true)
+        // NS-154 — expand after early close keeps complete; no undo-done guilt sheet.
+        trackEarlyCloseThenExpandIfNeeded(
+            dayKey: localCalendarDay.boundDay,
+            via: "glance_expand"
+        )
         // Soft surfaces may still run after intentional expand (not mid-glance).
         Task { await considerWidgetInstallEducation(trigger: "ritual_already_complete") }
     }
@@ -2309,13 +2335,49 @@ struct DailyHomeView: View {
         }
     }
 
-    /// NS-78 — mark morning ritual complete via explicit 「今日已讀」 (or check-in path).
-    private func performMorningRitualComplete(usedExplicitDone: Bool, usedCheckIn: Bool = false) {
+    /// NS-154 — Stage A 「今天先到這」 → same NS-78 complete day-key + done chrome.
+    private func performMorningEarlyClose() {
+        guard MorningEarlyClose.shouldOfferEarlyClose(
+            stagingActive: morningStagingActive,
+            stageBExpanded: morningStageBExpanded,
+            ritualComplete: ritualComplete
+        ) else { return }
+
+        let day = localCalendarDay.boundDay
+        let already = MorningRitualStore.isComplete(dayKey: day)
+        performMorningRitualComplete(usedExplicitDone: true, usedEarlyClose: true)
+        guard MorningRitualStore.isComplete(dayKey: day) else { return }
+
+        MorningEarlyClose.markEarlyClose(dayKey: day)
+        if !already {
+            AnalyticsService.shared.trackMorningEarlyClose(
+                dayKey: day,
+                durationSec: MorningRitualStore.durationSeconds()
+            )
+        }
+        // End staging for this paint — NS-98 glance / done chrome takes over.
+        morningStagingActive = false
+        morningStageBExpanded = true
+    }
+
+    /// Fire `morning_early_close_then_expand` once when depth opens after early close.
+    private func trackEarlyCloseThenExpandIfNeeded(dayKey: String, via: String) {
+        guard MorningEarlyClose.shouldFireThenExpand(dayKey: dayKey) else { return }
+        MorningEarlyClose.markThenExpandFired(dayKey: dayKey)
+        AnalyticsService.shared.trackMorningEarlyCloseThenExpand(dayKey: dayKey, via: via)
+    }
+
+    /// NS-78 — mark morning ritual complete via explicit 「今日已讀」 (or check-in / early-close path).
+    private func performMorningRitualComplete(
+        usedExplicitDone: Bool,
+        usedCheckIn: Bool = false,
+        usedEarlyClose: Bool = false
+    ) {
         var condition = MorningRitualCompleteCondition(
             identityVisible: identityVisible,
             primaryInsightSeen: primaryInsightSeen,
             usedCheckIn: usedCheckIn,
-            usedExplicitDone: usedExplicitDone
+            usedExplicitDone: usedExplicitDone || usedEarlyClose
         )
         // Skim surfaces already appeared — treat as seen when user taps done.
         if !condition.identityVisible { condition.identityVisible = true }

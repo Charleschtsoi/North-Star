@@ -1629,6 +1629,25 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-154 — Stage A 「今天先到這」; includes `duration_sec` (same day-key as NS-78).
+    func trackMorningEarlyClose(dayKey: String, durationSec: Int) {
+        track(.morningEarlyClose, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "duration_sec": String(max(0, durationSec)),
+            "via": "stage_a",
+        ])
+    }
+
+    /// NS-154 — user expanded depth after early close (once per day).
+    func trackMorningEarlyCloseThenExpand(dayKey: String, via: String) {
+        track(.morningEarlyCloseThenExpand, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "via": via,
+        ])
+    }
+
     /// NS-126 — cue set (preset id or custom length/hash only — never raw free-text).
     func trackMorningCueSet(cue: String, surface: String) {
         track(.morningCueSet, MorningStackCue.analyticsProps(cue: cue, surface: surface))
