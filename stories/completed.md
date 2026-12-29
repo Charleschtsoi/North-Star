@@ -906,3 +906,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/153
 - Files: ReactivationQuiet.swift; jieqi gate; DailyReminderScheduler cancel; NorthStarApp/Root/Daily/Profile wire; Analytics; API /push/reactivation-quiet; reactivation_quiet.py; ReactivationQuietTests; test_reactivation_quiet_ns153.py; stories sync/backlog
 - Notes: M=2 ignored reactivation touches → quiet; 48h ignore window; cancel 節氣 only; no urgency escalation; exit on daily_open; NS-114 independent; analytics reactivation_*. Linux smoke **13** NS-153 (+ neighbors → **38**) green. Next → NS-154.
+
+## NS-154: Morning — 「今天先到這」 Stage-A-sufficient early close (low-capacity mornings)
+- Completed: 2026-12-29T16:03:31Z
+- Branch: feat/NS-154 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/154
+- Files: MorningEarlyClose.swift; MorningRevealCoordinator; DailyHomeView Stage A cluster; MorningLeadView showsMarkDone; AnalyticsEvent/Service; MorningEarlyCloseTests; AnalyticsTests; test_morning_early_close_ns154.py; stories sync/backlog
+- Notes: Stage A primary 「今天先到這」 writes same NS-78 morning_ritual_complete day-key; 「展開今日」 secondary; expand-after-close keeps complete + morning_early_close_then_expand; staging OFF keeps 「今日已讀」; agency bans; duration_sec logged. Linux smoke **7** NS-154 (+ NS-141 → **14**) green. Synced NS-350–351. Next → NS-155.
