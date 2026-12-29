@@ -1,3 +1,15 @@
+## 2026-12-29T16:05:00Z — Daily sync (NS-154 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-154](https://app.notion.com/p/3e27161f1261819fa5eddebcb8b7e81f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-154 page last edited:** 2026-09-21T16:04:50.354Z
+- **NS-154 AC vs backlog:** match Notion — Stage A primary 「今天先到這」; same morning_ritual_complete day-key as NS-78; Stage B not required; expand-after-close keeps complete; staging OFF collapses to 「今日已讀」; agency bans; analytics morning_early_close / morning_early_close_then_expand + duration_sec; offline day-key
+- **Dependencies:** NS-78 ✅, NS-141 ✅, NS-99 ✅, NS-63 ✅
+- **New stories in Notion not in backlog:** **NS-350**, **NS-351** appended (Stories DB Name NS-350/NS-351; Story ID column offset +1)
+- **Current story:** NS-154
+- **Notion status:** NS-154 → In progress
+- **Inferred files:** MorningEarlyClose; MorningRevealCoordinator copy; DailyHomeView Stage A CTA cluster; MorningLeadView hide mark-done on Stage A; Analytics; XCTest + Linux smoke
+
 ## 2026-12-28T16:10:00Z — Daily sync (NS-153 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-153](https://app.notion.com/p/3e17161f12618140967bc5b51759e10f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

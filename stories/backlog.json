@@ -5862,7 +5862,17 @@
         "NS-99",
         "NS-63"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/MorningEarlyClose.swift",
+        "ios/NorthStar/Models/MorningRevealCoordinator.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/MorningLeadView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/MorningEarlyCloseTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_morning_early_close_ns154.py"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -12080,6 +12090,65 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4437161f12618198874ae78b4d572282",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-350",
+      "title": "Morning \u2014 \u300c\u6de1\u5165\u898b\u53e5\u300d Prefer Cross-Fade Stage-A navigational slides (no slide theater)",
+      "description": "As a half-awake user with Accessibility \u2192 Motion \u2192 Prefer Cross-Fade Transitions on (with Reduce Motion), I want Home \u2192 Daily and Stage-A \u2192 Stage-B moves to cross-fade instead of slide/push theater \u2014 so today\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d arrives without vestibular slide noise.",
+      "acceptance": [
+        "Read @Environment(\\.accessibilityPrefersCrossFadeTransitions) (fallback: UIAccessibility.prefersCrossFadeTransitions on older SDKs if still shipping below 26.4)",
+        "When true: Home Morning one-tap \u2192 Daily Stage-A transition is cross-fade/opacity \u2014 not slide/push/cover",
+        "When true: Stage-A \u2192 Stage-B / expand uses cross-fade or static reveal \u2014 no slide theater before guidance",
+        "Coexist with NS-211: Reduce Motion alone still quiets decorative shimmer; this story owns Prefer Cross-Fade navigational slides specifically",
+        "Preference OFF keeps existing \u6c34\u58a8 navigational language; do not delete brand motion globally",
+        "Manual QA: Settings \u2192 Accessibility \u2192 Motion \u2192 Reduce Motion + Prefer Cross-Fade Transitions ON \u2192 cold-open Home \u2192 Daily; confirm no slide",
+        "Ban: \u201cturn off Prefer Cross-Fade to unlock full destiny animation\u201d; motion-gated fortune; casino celebrate slides as engagement bait"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-77",
+        "NS-99",
+        "NS-141"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4447161f1261816aabfcdefcd72bc20e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-351",
+      "title": "Morning \u2014 \u300c\u653e\u5927\u4e5f\u8b80\u300d Large Content Viewer Stage-A CTAs (\u4eca\u65e5\u5df2\u8b80 \u00b7 Home one-tap)",
+      "description": "As someone using Larger Accessibility Text sizes, I want Morning Stage-A \u300c\u4eca\u65e5\u5df2\u8b80\u300d and Chart Home ritual CTAs to support the Large Content Viewer (long-press magnifier) whenever custom \u6c34\u58a8 controls constrain on-screen type \u2014 so I can finish the finite morning ritual without squinting or missing the primary action.",
+      "acceptance": [
+        "Stage-A \u300c\u4eca\u65e5\u5df2\u8b80\u300d (and any sibling Stage-A primary CTA) uses .accessibilityShowsLargeContentViewer with the same spoken/visible label users expect",
+        "Chart Home Morning one-tap CTA likewise supports Large Content Viewer when custom styling constrains Dynamic Type",
+        "If a control already scales fully with Dynamic Type without clipping through AX sizes, LCV may be omitted for that control \u2014 document which path; prefer LCV whenever text is capped",
+        "When accessibilityLargeContentViewerEnabled is true and a competing long-press exists, increase minimumDuration so users can read the viewer first (Apple guidance)",
+        "Coexist with NS-215 (size) and NS-295 (Bold weight) \u2014 this story owns LCV only",
+        "Manual QA: Larger Text \u2192 Accessibility sizes \u2192 long-press Stage-A CTA; confirm viewer label + action on release",
+        "Ban: LCV-gated fate unlock; \u201cenable Larger Text to unlock destiny\u201d; fear FOMO labels inside the viewer; timed auto-dismiss while viewer is up"
+      ],
+      "depends_on": [
+        "NS-60",
+        "NS-78",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4447161f1261819a8b60c7736d56f44c",
       "status": "not_started"
     }
   ]

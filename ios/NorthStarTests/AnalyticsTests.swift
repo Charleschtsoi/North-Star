@@ -671,6 +671,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("reactivation_quiet_exited"))
     }
 
+    func testMorningEarlyCloseAnalyticsHelpers() {
+        AnalyticsService.shared.trackMorningEarlyClose(dayKey: "2026-12-29", durationSec: 42)
+        AnalyticsService.shared.trackMorningEarlyCloseThenExpand(
+            dayKey: "2026-12-29",
+            via: "glance_expand"
+        )
+        XCTAssertEqual(memory.count(of: .morningEarlyClose), 1)
+        XCTAssertEqual(memory.count(of: .morningEarlyCloseThenExpand), 1)
+        XCTAssertEqual(AnalyticsEvent.morningEarlyClose.rawValue, "morning_early_close")
+        XCTAssertEqual(
+            AnalyticsEvent.morningEarlyCloseThenExpand.rawValue,
+            "morning_early_close_then_expand"
+        )
+        XCTAssertEqual(AnalyticsEvent.morningEarlyClose.titleZh, "今天先到這")
+        XCTAssertEqual(AnalyticsEvent.morningEarlyCloseThenExpand.titleZh, "先到這後展開")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningEarlyClose))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningEarlyCloseThenExpand))
+        XCTAssertEqual(memory.events[0].properties["duration_sec"], "42")
+        XCTAssertEqual(memory.events[0].properties["via"], "stage_a")
+        XCTAssertEqual(memory.events[1].properties["via"], "glance_expand")
+        let all = AnalyticsEvent.allCases.map(\.rawValue)
+        XCTAssertTrue(all.contains("morning_early_close"))
+        XCTAssertTrue(all.contains("morning_early_close_then_expand"))
+    }
+
     func testOnboardingWowAnalyticsHelpers() {
         AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
         AnalyticsService.shared.trackOnboardingToDailyTap()

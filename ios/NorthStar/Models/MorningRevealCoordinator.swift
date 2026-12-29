@@ -208,6 +208,9 @@ enum MorningRevealCoordinator {
     enum Copy {
         static let expandZh = "展開今日"
         static let expandEn = "Expand today"
+        /// NS-154 — Stage A primary early-close CTA (delegates to MorningEarlyClose).
+        static let earlyCloseZh = MorningEarlyClose.Copy.earlyCloseZh
+        static let earlyCloseEn = MorningEarlyClose.Copy.earlyCloseEn
         static let settingsToggleZh = "醒神漸顯"
         static let settingsToggleEn = "Gentle morning reveal"
         static let settingsHintZh = "早晨第一次打開時，先看一句再展開深度。"
@@ -217,6 +220,10 @@ enum MorningRevealCoordinator {
 
         static func expandCTA(language: AppPreferencesStore.Language) -> String {
             language == .en ? expandEn : expandZh
+        }
+
+        static func earlyCloseCTA(language: AppPreferencesStore.Language) -> String {
+            MorningEarlyClose.Copy.earlyCloseCTA(language: language)
         }
 
         static func settingsToggle(language: AppPreferencesStore.Language) -> String {
