@@ -446,6 +446,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case morningEarlyClose = "morning_early_close"
     /// Expanded depth after early close same day (NS-154).
     case morningEarlyCloseThenExpand = "morning_early_close_then_expand"
+    /// Same-morning mid-ritual Stage B resume (NS-155).
+    case morningMidResume = "morning_mid_resume"
+    /// 「接著剛才」 chip dismissed — tap or auto-fade (NS-155).
+    case morningMidResumeDismiss = "morning_mid_resume_dismiss"
     /// Daily 「難日天氣」 hard-day composition shown (NS-144).
     case dailyHardDayShown = "daily_hard_day_shown"
     /// User tapped the hard-day 「可選」 gentle move (NS-144).
@@ -712,6 +716,8 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .morningStageBScroll: return "展開今日（捲動）"
         case .morningEarlyClose: return "今天先到這"
         case .morningEarlyCloseThenExpand: return "先到這後展開"
+        case .morningMidResume: return "接著剛才"
+        case .morningMidResumeDismiss: return "關閉接著剛才"
         case .dailyHardDayShown: return "顯示難日天氣"
         case .dailyHardDayOptionalMoveTapped: return "點擊難日可選"
         case .dailyLineBookmarkSet: return "留下今日一句"

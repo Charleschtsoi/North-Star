@@ -2348,3 +2348,15 @@
 - **Notion status:** NS-148 → In progress
 - **Inferred files:** DualThemeBridge; DualThemeBridgeView; ExploreHomeView entry; ChartExploreHandoffStore prepare; Analytics; XCTest + Linux smoke
 
+
+## 2026-12-30T16:02:13Z — Daily sync (NS-155 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-155](https://app.notion.com/p/3e27161f126181b6b082daf31475aab6) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-155 page last edited:** 2026-09-21T16:04:50.354Z
+- **NS-155 AC vs backlog:** match Notion story page — persist ritual_phase ∈ {stage_a, stage_b, complete} + optional scroll_y + updated_at; same-day Stage B resume + soft 「接著剛才」 chip (≤4s / tap dismiss); no Stage A settle replay; Stage A-only stays Stage A; complete → NS-98; day rollover clears; ban guilt copy; analytics morning_mid_resume*; Reduce Motion skips chip animation
+- **Dependencies:** NS-141 ✅, NS-78 ✅, NS-98 ✅, NS-113 ✅
+- **New stories in Notion not in backlog:** **NS-352**, **NS-353** appended (Stories DB Name NS-352/353; Story ID column offset +1)
+- **Current story:** NS-155
+- **Notion status:** NS-155 → In progress
+- **Inferred files:** MorningMidResume + Chip; MorningRevealCoordinator/DailyHomeView wire; Analytics; XCTest + Linux smoke

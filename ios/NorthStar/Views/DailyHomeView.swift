@@ -54,6 +54,12 @@ struct DailyHomeView: View {
     @State private var morningInkSettled = true
     /// NS-141 — Stage A height for scroll-threshold expand.
     @State private var morningStageAHeight: CGFloat = 0
+    /// NS-155 — soft 「接著剛才」 chip after same-day Stage B mid-ritual resume.
+    @State private var showMorningMidResumeChip = false
+    /// NS-155 — pending scroll restore (nil → Stage B top / no offset).
+    @State private var morningResumeScrollY: Double? = nil
+    /// NS-155 — fire `morning_mid_resume` once per resume appear.
+    @State private var morningMidResumeAnalyticsFired = false
     /// NS-127 — consecutive-day soft bridge 「昨日已收 · 今日新氣」 (once per fresh day).
     @State private var showConsecutiveBridge = false
     /// NS-95 — 「這是什麼」 term explain sheet (finite; no auto-chain).
@@ -93,6 +99,8 @@ struct DailyHomeView: View {
     @State private var ritualPaywallHighlight: PremiumFeature = .fullTimelines
     @EnvironmentObject private var chartExploreHandoff: ChartExploreHandoffStore
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    /// NS-155 — persist scroll / phase when leaving mid-ritual.
+    @Environment(\.scenePhase) private var scenePhase
 
     private var profile: LocalUserProfile? { activeProfileStore.resolve(from: profiles) }
 
@@ -114,6 +122,7 @@ struct DailyHomeView: View {
                     if prefersSameDayGlance {
                         sameDayGlanceContent(profile: profile, guidance: guidance)
                     } else {
+                        ScrollViewReader { scrollProxy in
                         ScrollView(showsIndicators: false) {
                             // NS-99 — first viewport = brand + identity + 「今日一句」 skim;
                             // scores / 宜忌 / depth start below the fold.
@@ -122,6 +131,19 @@ struct DailyHomeView: View {
                                 if ritualComplete && (dailyExpandedFromGlance || forcedSectionActive) {
                                     sameDayCollapseBar
                                         .padding(.bottom, 8)
+                                }
+                                // NS-155 — soft mid-ritual resume chip (never on completed days).
+                                if showMorningMidResumeChip, !ritualComplete {
+                                    MorningMidResumeChip(
+                                        isPresented: $showMorningMidResumeChip,
+                                        language: preferences.language,
+                                        reduceMotion: accessibilityReduceMotion,
+                                        onDismiss: { via in
+                                            handleMorningMidResumeDismiss(via: via)
+                                        }
+                                    )
+                                    .padding(.bottom, 8)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                                 // NS-127 — one-breath consecutive bridge before today’s skim (not NS-98).
                                 if showConsecutiveBridge, !prefersSameDayGlance {
@@ -212,6 +234,9 @@ struct DailyHomeView: View {
                                 // —— Below first fold (optional depth) ——
                                 // NS-141 Stage B — scores / 宜忌 / depth after expand.
                                 if !morningStagingActive || morningStageBExpanded {
+                                    Color.clear
+                                        .frame(height: 0)
+                                        .id("morningStageBTop")
                                     depthBelowFold(profile: profile, guidance: guidance)
                                         .transition(.opacity)
                                 }
@@ -220,6 +245,10 @@ struct DailyHomeView: View {
                             .padding(.top, 12)
                         }
                         .coordinateSpace(name: "dailyScroll")
+                        .onAppear {
+                            restoreMorningMidResumeScroll(proxy: scrollProxy)
+                        }
+                        } // ScrollViewReader
                     }
                 }
             }
@@ -355,6 +384,12 @@ struct DailyHomeView: View {
             // NS-113 — new local day ⇒ unread morning path (no yesterday complete/glance/intent).
             .onChange(of: localCalendarDay.boundDay) { _, _ in
                 applyDayRolloverRefresh()
+            }
+            // NS-155 — persist mid-ritual phase/scroll when backgrounding.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background || phase == .inactive {
+                    persistMorningMidResumeOnBackground()
+                }
             }
             .sheet(isPresented: $showSoftAsk) {
                 NotificationSoftAskSheet(
@@ -972,40 +1007,153 @@ struct DailyHomeView: View {
         AnalyticsService.shared.trackDailyLineBookmarkReshown(line: line, dayKey: dayKey)
     }
 
-    /// NS-141 — gate 「醒神漸顯」 Stage A for first unread morning open.
+    /// NS-141 / NS-155 — gate 「醒神漸顯」 and same-morning mid-ritual resume.
     private func beginMorningStagedReveal() {
         let day = localCalendarDay.boundDay
         let done = MorningRitualStore.isComplete(dayKey: day) || ritualComplete
         let hour = MorningRevealCoordinator.localHour()
-        let stage = MorningRevealCoordinator.beginSession(
+        let inWindow = MorningRevealCoordinator.isInMorningWindow(hour: hour)
+        let stagingOn = MorningRevealCoordinator.isEnabled()
+        let opened = MorningRevealCoordinator.hasOpenedToday(dayKey: day)
+
+        let decision = MorningMidResume.resolveAppear(
+            dayKey: day,
             ritualComplete: done,
-            hour: hour,
-            dayKey: day
+            stagingEnabled: stagingOn,
+            inMorningWindow: inWindow,
+            hasOpenedToday: opened
         )
-        morningStagingActive = stage
-        morningStageBExpanded = !stage
+
+        showMorningMidResumeChip = false
+        morningResumeScrollY = nil
+        morningMidResumeAnalyticsFired = false
         morningStagedOpenFired = false
-        if stage {
-            let settle = MorningRevealCoordinator.inkSettleDuration(
-                reduceMotion: accessibilityReduceMotion
+
+        switch decision {
+        case .completed:
+            morningStagingActive = false
+            morningStageBExpanded = true
+            morningInkSettled = true
+            MorningRevealCoordinator.markOpened(dayKey: day)
+
+        case .resumeStageB(let scrollY):
+            // Restore Stage B without Stage A settle replay.
+            morningStagingActive = true
+            morningStageBExpanded = true
+            morningInkSettled = true
+            morningResumeScrollY = scrollY
+            MorningRevealCoordinator.markOpened(dayKey: day)
+            MorningRevealCoordinator.markExpanded(dayKey: day)
+            if MorningMidResume.shouldShowResumeChip(
+                decision: decision,
+                ritualComplete: done,
+                dayKey: day
+            ) {
+                showMorningMidResumeChip = true
+                if !morningMidResumeAnalyticsFired {
+                    morningMidResumeAnalyticsFired = true
+                    AnalyticsService.shared.trackMorningMidResume(
+                        dayKey: day,
+                        hasScroll: scrollY != nil
+                    )
+                }
+            }
+
+        case .resumeStageA:
+            // Only Stage A was seen — stay Stage A; no chip; no settle replay.
+            morningStagingActive = true
+            morningStageBExpanded = false
+            morningInkSettled = true
+            MorningRevealCoordinator.markOpened(dayKey: day)
+            MorningMidResume.save(dayKey: day, phase: .stageA)
+
+        case .firstStageA:
+            // Consume first-open latch via NS-141 beginSession.
+            let stage = MorningRevealCoordinator.beginSession(
+                ritualComplete: done,
+                hour: hour,
+                dayKey: day
             )
-            if settle <= 0 {
-                morningInkSettled = true
+            morningStagingActive = stage
+            morningStageBExpanded = !stage
+            if stage {
+                MorningMidResume.save(dayKey: day, phase: .stageA)
+                let settle = MorningRevealCoordinator.inkSettleDuration(
+                    reduceMotion: accessibilityReduceMotion
+                )
+                if settle <= 0 {
+                    morningInkSettled = true
+                } else {
+                    morningInkSettled = false
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: UInt64(settle * 1_000_000_000))
+                        withAnimation(accessibilityReduceMotion ? nil : .easeOut(duration: 0.35)) {
+                            morningInkSettled = true
+                        }
+                    }
+                }
+                if !morningStagedOpenFired {
+                    morningStagedOpenFired = true
+                    AnalyticsService.shared.trackMorningStagedOpen(dayKey: day)
+                }
             } else {
-                morningInkSettled = false
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: UInt64(settle * 1_000_000_000))
-                    withAnimation(accessibilityReduceMotion ? nil : .easeOut(duration: 0.35)) {
-                        morningInkSettled = true
+                // Expanded earlier today via legacy latch → treat as Stage B resume.
+                morningInkSettled = true
+                if MorningRevealCoordinator.hasExpandedToday(dayKey: day) {
+                    MorningMidResume.save(dayKey: day, phase: .stageB)
+                    morningStagingActive = true
+                    morningStageBExpanded = true
+                    showMorningMidResumeChip = true
+                    if !morningMidResumeAnalyticsFired {
+                        morningMidResumeAnalyticsFired = true
+                        AnalyticsService.shared.trackMorningMidResume(
+                            dayKey: day,
+                            hasScroll: false
+                        )
                     }
                 }
             }
-            if !morningStagedOpenFired {
-                morningStagedOpenFired = true
-                AnalyticsService.shared.trackMorningStagedOpen(dayKey: day)
-            }
-        } else {
+
+        case .fullLayout:
+            MorningRevealCoordinator.markOpened(dayKey: day)
+            morningStagingActive = false
+            morningStageBExpanded = true
             morningInkSettled = true
+        }
+    }
+
+    /// NS-155 — restore Stage B scroll (or top) after mid-ritual resume.
+    private func restoreMorningMidResumeScroll(proxy: ScrollViewProxy) {
+        guard morningStageBExpanded, !ritualComplete else { return }
+        // Always land at Stage B top when resuming depth; optional scrollY is persisted
+        // for contracts / future fine restore (LazyVStack lacks stable point offset).
+        if morningResumeScrollY != nil || showMorningMidResumeChip {
+            DispatchQueue.main.async {
+                proxy.scrollTo("morningStageBTop", anchor: .top)
+            }
+        }
+    }
+
+    /// NS-155 — chip dismiss (tap or auto-fade); no content payloads.
+    private func handleMorningMidResumeDismiss(via: String) {
+        let day = localCalendarDay.boundDay
+        MorningMidResume.markChipDismissed(dayKey: day)
+        showMorningMidResumeChip = false
+        AnalyticsService.shared.trackMorningMidResumeDismiss(dayKey: day, via: via)
+    }
+
+    /// NS-155 — persist scroll/phase when backgrounding mid-ritual.
+    private func persistMorningMidResumeOnBackground() {
+        let day = localCalendarDay.boundDay
+        guard !MorningRitualStore.isComplete(dayKey: day), !ritualComplete else {
+            MorningMidResume.save(dayKey: day, phase: .complete)
+            return
+        }
+        if morningStageBExpanded || MorningRevealCoordinator.hasExpandedToday(dayKey: day) {
+            let scroll = morningResumeScrollY ?? Double(max(0, morningStageAHeight))
+            MorningMidResume.save(dayKey: day, phase: .stageB, scrollY: scroll)
+        } else if morningStagingActive {
+            MorningMidResume.save(dayKey: day, phase: .stageA)
         }
     }
 
@@ -1065,6 +1213,10 @@ struct DailyHomeView: View {
         guard morningStagingActive, !morningStageBExpanded else { return }
         let day = localCalendarDay.boundDay
         MorningRevealCoordinator.markExpanded(dayKey: day)
+        // NS-155 — persist Stage B mid-ritual phase (+ scroll threshold proxy).
+        let scrollProxy = Double(max(0, morningStageAHeight) * Double(MorningRevealCoordinator.scrollExpandFraction))
+        MorningMidResume.save(dayKey: day, phase: .stageB, scrollY: scrollProxy)
+        showMorningMidResumeChip = false
         withAnimation(accessibilityReduceMotion ? nil : .easeInOut(duration: 0.35)) {
             morningStageBExpanded = true
         }
@@ -1174,6 +1326,12 @@ struct DailyHomeView: View {
 
     /// NS-113 — after midnight / foreground rollover, reset session ritual UI to unread today.
     private func applyDayRolloverRefresh() {
+        // NS-155 — resume is day-keyed; new bound day won't load yesterday’s phase.
+        // Clear any stale latch for the new day and drop chip chrome with freshness.
+        MorningMidResume.clear(dayKey: localCalendarDay.boundDay)
+        showMorningMidResumeChip = false
+        morningResumeScrollY = nil
+        morningMidResumeAnalyticsFired = false
         ritualComplete = MorningRitualStore.isComplete()
         eveningComplete = EveningCompleteStore.isComplete()
         microIntentOutcome = MorningMicroIntentStore.outcome()
@@ -1194,7 +1352,7 @@ struct DailyHomeView: View {
         dailyAppearAt = Date()
         refreshMorningSeed()
         refreshDailyLineBookmark()
-        // NS-141 — new local day may re-qualify for Stage A.
+        // NS-141 / NS-155 — new local day may re-qualify for Stage A (resume cleared).
         beginMorningStagedReveal()
         MorningRitualStore.markSessionStarted()
         applySameDayReopenRouting()
@@ -2349,6 +2507,8 @@ struct DailyHomeView: View {
         guard MorningRitualStore.isComplete(dayKey: day) else { return }
 
         MorningEarlyClose.markEarlyClose(dayKey: day)
+        MorningMidResume.save(dayKey: day, phase: .complete)
+        showMorningMidResumeChip = false
         if !already {
             AnalyticsService.shared.trackMorningEarlyClose(
                 dayKey: day,
@@ -2386,6 +2546,10 @@ struct DailyHomeView: View {
         let day = localCalendarDay.boundDay
         let already = MorningRitualStore.isComplete(dayKey: day)
         guard MorningRitualStore.markComplete(condition: condition) else { return }
+
+        // NS-155 — complete ends resume; chip never shows on completed days.
+        MorningMidResume.save(dayKey: day, phase: .complete)
+        showMorningMidResumeChip = false
 
         // NS-112 — 「今日已讀」 without a prior choose is a first-class skip.
         if MorningMicroIntentStore.outcome(dayKey: day) == .pending {

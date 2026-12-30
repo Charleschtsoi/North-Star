@@ -696,6 +696,27 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("morning_early_close_then_expand"))
     }
 
+    func testMorningMidResumeAnalyticsHelpers() {
+        AnalyticsService.shared.trackMorningMidResume(dayKey: "2026-12-30", hasScroll: true)
+        AnalyticsService.shared.trackMorningMidResumeDismiss(dayKey: "2026-12-30", via: "auto_fade")
+        XCTAssertEqual(memory.count(of: .morningMidResume), 1)
+        XCTAssertEqual(memory.count(of: .morningMidResumeDismiss), 1)
+        XCTAssertEqual(AnalyticsEvent.morningMidResume.rawValue, "morning_mid_resume")
+        XCTAssertEqual(AnalyticsEvent.morningMidResumeDismiss.rawValue, "morning_mid_resume_dismiss")
+        XCTAssertEqual(AnalyticsEvent.morningMidResume.titleZh, "接著剛才")
+        XCTAssertEqual(AnalyticsEvent.morningMidResumeDismiss.titleZh, "關閉接著剛才")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningMidResume))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.morningMidResumeDismiss))
+        XCTAssertEqual(memory.events[0].properties["has_scroll"], "true")
+        XCTAssertEqual(memory.events[0].properties["day_key"], "2026-12-30")
+        XCTAssertNil(memory.events[0].properties["headline"])
+        XCTAssertNil(memory.events[0].properties["content"])
+        XCTAssertEqual(memory.events[1].properties["via"], "auto_fade")
+        let all = AnalyticsEvent.allCases.map(\.rawValue)
+        XCTAssertTrue(all.contains("morning_mid_resume"))
+        XCTAssertTrue(all.contains("morning_mid_resume_dismiss"))
+    }
+
     func testOnboardingWowAnalyticsHelpers() {
         AnalyticsService.shared.trackOnboardingWowShown(identity: "壬水 · 紫微天府")
         AnalyticsService.shared.trackOnboardingToDailyTap()

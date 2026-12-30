@@ -6,6 +6,10 @@ import Foundation
 /// (identity + 「今日一句」 + soft CTAs) before scores / 宜忌 / dual peek /
 /// micro-intent. Expansion is intentional — scroll past Stage A or tap
 /// 「展開今日」 — never a game level or streak unlock.
+///
+/// NS-155 — mid-ritual same-day resume (phase / scroll / 「接著剛才」 chip)
+/// lives in ``MorningMidResume``; this coordinator still owns first-open
+/// gating, ink settle, and expand latches.
 enum MorningRevealCoordinator {
     /// Settings toggle — default ON when key absent.
     static let enabledKey = "northstar.morningReveal.enabled"
