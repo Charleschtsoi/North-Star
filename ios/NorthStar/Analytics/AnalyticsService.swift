@@ -1648,6 +1648,24 @@ final class AnalyticsService {
         ])
     }
 
+    /// NS-155 — same-morning Stage B mid-ritual resume (no content payloads).
+    func trackMorningMidResume(dayKey: String, hasScroll: Bool) {
+        track(.morningMidResume, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "has_scroll": hasScroll ? "true" : "false",
+        ])
+    }
+
+    /// NS-155 — 「接著剛才」 chip dismissed (`tap` or `auto_fade`).
+    func trackMorningMidResumeDismiss(dayKey: String, via: String) {
+        track(.morningMidResumeDismiss, [
+            "surface": "daily",
+            "day_key": dayKey,
+            "via": via,
+        ])
+    }
+
     /// NS-126 — cue set (preset id or custom length/hash only — never raw free-text).
     func trackMorningCueSet(cue: String, surface: String) {
         track(.morningCueSet, MorningStackCue.analyticsProps(cue: cue, surface: surface))
