@@ -913,3 +913,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/154
 - Files: MorningEarlyClose.swift; MorningRevealCoordinator; DailyHomeView Stage A cluster; MorningLeadView showsMarkDone; AnalyticsEvent/Service; MorningEarlyCloseTests; AnalyticsTests; test_morning_early_close_ns154.py; stories sync/backlog
 - Notes: Stage A primary 「今天先到這」 writes same NS-78 morning_ritual_complete day-key; 「展開今日」 secondary; expand-after-close keeps complete + morning_early_close_then_expand; staging OFF keeps 「今日已讀」; agency bans; duration_sec logged. Linux smoke **7** NS-154 (+ NS-141 → **14**) green. Synced NS-350–351. Next → NS-155.
+
+## NS-155: Morning — 「接著剛才」 same-morning mid-ritual resume (life interrupt)
+- Completed: 2026-12-30T16:10:00Z
+- Branch: feat/NS-155 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/155
+- Files: MorningMidResume.swift; MorningMidResumeChip.swift; MorningRevealCoordinator; DailyHomeView; AnalyticsEvent/Service; MorningMidResumeTests; AnalyticsTests; test_morning_mid_resume_ns155.py; stories sync/backlog
+- Notes: Persist ritual_phase/scroll per day-key; Stage B resume + soft 「接著剛才」 chip (≤4s); Stage A-only stays Stage A without settle replay; complete → NS-98; day rollover clears; analytics morning_mid_resume*. Linux smoke **8** NS-155 (+ NS-154/141 → **22**) green. Synced NS-352–353. Next → NS-156.
