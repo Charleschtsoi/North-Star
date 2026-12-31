@@ -269,6 +269,49 @@ def sends_on_day(
 DEFAULT_IGNORE_THRESHOLD = 3
 
 
+def next_ritual_instant_after(
+    *,
+    when: datetime,
+    timezone_name: str,
+    morning_send_hour: int = MORNING_HOUR,
+    morning_send_minute: int = 0,
+) -> datetime:
+    """Return the next ritual clock instant strictly after ``when`` (NS-156).
+
+    If today's ritual clock is still in the future, returns today; otherwise
+    tomorrow (e.g. grant at 07:05 with ritual 07:00 → tomorrow 07:00).
+    """
+    tz_name = _normalize_tz(timezone_name)
+    local = when.astimezone(ZoneInfo(tz_name))
+    today_fire = local.replace(
+        hour=morning_send_hour,
+        minute=morning_send_minute,
+        second=0,
+        microsecond=0,
+    )
+    if today_fire > local:
+        return today_fire
+    return today_fire + timedelta(days=1)
+
+
+def parse_iso_instant(value: str | None) -> datetime | None:
+    """Parse an ISO-8601 instant; returns aware UTC datetime or None."""
+    if not value:
+        return None
+    raw = value.strip()
+    if not raw:
+        return None
+    try:
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        parsed = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
 def may_send_slot(
     *,
     slot: PushSlot,
@@ -286,12 +329,13 @@ def may_send_slot(
     morning_send_hour: int = MORNING_HOUR,
     ritual_done_on: str | None = None,
     cooldown_active: bool = False,
+    first_guidance_eligible_at: str | None = None,
 ) -> tuple[bool, str]:
     """Decide whether a slot may fire. Returns (allowed, skip_reason).
 
-    Precedence (NS-100 / NS-114): Pause → mute → quiet hours → already-done
-    → cooldown → send. Evening wind-down is independent of morning ritual-done
-    and of morning auto-cooldown.
+    Precedence (NS-100 / NS-114 / NS-156): Pause → mute → quiet hours →
+    before_first_guidance → already-done → cooldown → send. Evening wind-down
+    is independent of morning ritual-done and of morning auto-cooldown.
     """
     if not daily_push_enabled:
         return False, "opted_out"
@@ -302,6 +346,13 @@ def may_send_slot(
     quiet = QuietHours(start_hour=quiet_start_hour, end_hour=quiet_end_hour)
     if in_quiet_hours(timezone_name, when, quiet=quiet):
         return False, "quiet_hours"
+    # NS-156 — after Allow, refuse morning until the next ritual window.
+    if slot == "morning":
+        eligible = parse_iso_instant(first_guidance_eligible_at)
+        if eligible is not None:
+            when_aware = when if when.tzinfo is not None else when.replace(tzinfo=timezone.utc)
+            if when_aware < eligible:
+                return False, "before_first_guidance"
     # NS-100 — re-check ritual-done at send time (do not trust enrollment alone).
     if slot == "morning" and ritual_done_on == day_key:
         return False, "already_done"
@@ -357,8 +408,10 @@ __all__ = [
     "local_hour",
     "may_send_slot",
     "mute_until_iso",
+    "next_ritual_instant_after",
     "parse_hhmm",
     "parse_hour",
+    "parse_iso_instant",
     "pause_until_iso",
     "sends_on_day",
     "slot_hour",

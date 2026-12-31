@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2026-12-30T16:04:16Z",
+  "synced_at": "2026-12-31T16:06:58Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB. NS-342\u2013343 appended 2026-12-25 from Notion Stories DB. NS-352\u2013353 appended 2026-12-30 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB. NS-342\u2013343 appended 2026-12-25 from Notion Stories DB. NS-352\u2013353 appended 2026-12-30 from Notion Stories DB. NS-354\u2013355 appended 2026-12-30 from Notion Stories DB. NS-356\u2013357 appended 2026-12-31 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -5949,7 +5949,25 @@
         "NS-129",
         "NS-50"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/PostAllowConfirm.swift",
+        "ios/NorthStar/Views/NotificationPostAllowConfirmSheet.swift",
+        "ios/NorthStar/Services/NotificationPermissionCoordinator.swift",
+        "ios/NorthStar/Services/DailyReminderScheduler.swift",
+        "ios/NorthStar/Services/PushNotificationService.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/ProfileView.swift",
+        "ios/NorthStar/Networking/APIClient.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/NotificationPostAllowConfirmTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/app/schemas/push.py",
+        "backend/app/api/push.py",
+        "backend/app/services/push_cadence.py",
+        "backend/app/services/push_dispatch.py",
+        "backend/tests/test_push_post_allow_ns156.py"
+      ],
       "epic": "9-Notifications",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -5959,7 +5977,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e37161f126181be80b5f7e4c216461d",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-157",
@@ -12229,6 +12247,128 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4457161f126181e5b6a3fa976fd41dbc",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-354",
+      "title": "Daily \u2014 \u300c\u807d\u5c4f\u5148\u884c\u300d Speak Screen Daily-tab reading order (Spoken Content \u00b7 \u4eca\u65e5\u4e00\u53e5 before \u5b9c\u5fcc)",
+      "description": "As someone who uses Accessibility \u2192 Spoken Content \u2192 Speak Screen, I want the Daily tab to read \u300c\u4eca\u65e5\u4e00\u53e5\u300d first in a calm order \u2014 then agency \u5b9c\u5fcc / weather meaning \u2014 so Speak Screen delivers today\u2019s life guidance without dumping meter lists or decorative chrome first.",
+      "acceptance": [
+        "Daily-tab accessibility tree ordered so Speak Screen\u2019s first spoken content unit is \u300c\u4eca\u65e5\u4e00\u53e5\u300d (or identity crumb + sentence as one combined element)",
+        "Decorative \u6c34\u58a8 / shimmer / meter art: accessibilityHidden(true) or empty label; weather meaning uses agency soft-explain strings",
+        "\u5b9c\u5fcc columns speak as \u300c\u53ef\u9078 / \u7de9\u4e00\u7de9\u300d agency labels after the sentence",
+        "Soft-share / bookmark / \u4eca\u65e5\u5df2\u8b80 / terminus CTAs remain later in the tree but speakable; no invented paywall or streak-guilt copy",
+        "Distinct from NS-299 VoiceOver; owns Speak Screen / Spoken Content linear read QA",
+        "Distinct from NS-337 / NS-349 / NS-345 / NS-352 (other surfaces \u2260 Daily-tab body)",
+        "Manual test: Speak Screen on Daily cold-open; first ~5\u20138 seconds are calm guidance",
+        "Analytics optional: daily_speak_screen_order_ok=true (no transcript / PII)",
+        "Ban: fear FOMO / missed-yesterday / paywall teaser before the sentence; inventing spoken doom; casino meter-grade narration"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-89",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4467161f12618151b33fdfc1565ee672",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-355",
+      "title": "Daily \u2014 \u300c\u5c11\u52d5\u4e5f\u884c\u300d Reduce Motion quiet Daily-tab body (no decorative delay on \u4eca\u65e5\u4e00\u53e5 \u00b7 weather \u00b7 \u5b9c\u5fcc)",
+      "description": "As someone with Reduce Motion on, I want the Daily tab\u2019s \u300c\u4eca\u65e5\u4e00\u53e5\u300d, weather meters, and \u5b9c\u5fcc columns to appear without decorative ink-wash / shimmer / scale delays \u2014 so the daily ritual stays glanceable, finite, and kind.",
+      "acceptance": [
+        "If accessibilityReduceMotion is true, Daily-tab does not play ink-wash dissolve, star shimmer loops, meter scale/spin, or ongoing decorative parallax that delay \u300c\u4eca\u65e5\u4e00\u53e5\u300d / \u5b9c\u5fcc",
+        "Sentence + agency \u5b9c\u5fcc remain visible per NS-99 / NS-89 \u2014 motion preference never blocks content",
+        "Weather meters / soft-share preview: static or \u2264150\u2013200ms opacity cross-fade when Reduce Motion is on",
+        "Coexist with NS-340 Dim Flashing",
+        "Distinct from NS-211 (Morning) and NS-333 (widget)",
+        "Distinct from NS-350 Prefer Cross-Fade",
+        "UI test / snapshot: Reduce Motion on \u2192 no long-running animation tokens on Daily first viewport / \u5b9c\u5fcc / soft-share",
+        "Analytics optional: daily_reduce_motion_quiet=true",
+        "Ban: enable-motion-for-full-fortune upsell; motion-gated fate unlock; casino celebrate loops on \u5fcc"
+      ],
+      "depends_on": [
+        "NS-32",
+        "NS-88",
+        "NS-89",
+        "NS-99"
+      ],
+      "files": [],
+      "epic": "6-Daily Fortune",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4467161f12618157841fd2fe96aa4379",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-356",
+      "title": "\u5408\u76e4 \u2014 \u300c\u807d\u5c4f\u5148\u5408\u300d Speak Screen \u5408\u76e4 reading order (Spoken Content \u00b7 \u76f8\u8655\u7bc0\u594f before chrome)",
+      "description": "As someone who uses Speak Screen, I want Tab 3 \u5408\u76e4 to read \u76f8\u8655\u7bc0\u594f / \u300c\u4eca\u65e5\u76f8\u8655\u300d / \u300c\u4eca\u5929\u9019\u53e5\u300d in a calm finite order \u2014 so Speak Screen delivers the social life-guidance ritual before dumping meter lists or invite chrome.",
+      "acceptance": [
+        "Friend-detail accessibility tree: friend identity \u2192 \u76f8\u8655\u7bc0\u594f agency meaning \u2192 \u300c\u4eca\u65e5\u76f8\u8655\u300d \u2192 \u300c\u4eca\u5929\u9019\u53e5\u300d before decorative ink / raw meters / unread FOMO chrome",
+        "\u5408\u76e4 list rows: one combined speakable element per friend; decorative meter art accessibilityHidden",
+        "Weather meaning uses agency soft strings \u2014 never spoken fate-% or fear \u300c\u4e0d\u5408\u300d walls before guidance",
+        "Invite / accept / \u300c\u5148\u4e0d\u8981\u300d sheets: calm promise / agency exit before secondary chrome",
+        "Distinct from NS-301 VoiceOver; owns Speak Screen linear read QA",
+        "Distinct from NS-337 / NS-345 / NS-349 / NS-352 / NS-354",
+        "Manual test: Speak Screen on friend detail; first ~5\u20138 seconds calm social guidance",
+        "Analytics optional: compat_speak_screen_order_ok=true (no friend PII)",
+        "Ban: fear FOMO / they-viewed-you / soulmate % / unread shame before guidance; inventing spoken doom; in-app DM prompts"
+      ],
+      "depends_on": [
+        "NS-105",
+        "NS-118"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4477161f126181ab96d3f887c00eb6e1",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-357",
+      "title": "\u5408\u76e4 \u2014 \u300c\u6de1\u5165\u4e5f\u5408\u300d Prefer Cross-Fade \u5408\u76e4 navigational slides (list\u2192detail \u00b7 invite \u00b7 no slide theater)",
+      "description": "As someone with Prefer Cross-Fade Transitions on (with Reduce Motion), I want \u5408\u76e4 list \u2192 friend detail, invite sheets, and talk/lens sheets to cross-fade instead of slide/push theater \u2014 so the social ritual arrives without vestibular slide noise.",
+      "acceptance": [
+        "Read @Environment(\\.accessibilityPrefersCrossFadeTransitions) (UIKit fallback if needed)",
+        "When true: \u5408\u76e4 list \u2192 friend detail is cross-fade/opacity \u2014 not slide/push/cover",
+        "When true: invite / accept / \u300c\u5148\u4e0d\u8981\u300d / talk or lens sheets use cross-fade or static reveal",
+        "Coexist with NS-342 Dim Flashing; owns Prefer Cross-Fade navigational slides specifically",
+        "Distinct from NS-350 Morning Prefer Cross-Fade",
+        "Preference OFF keeps existing \u6c34\u58a8 navigational language",
+        "Manual QA: Reduce Motion + Prefer Cross-Fade ON \u2192 open \u5408\u76e4 \u2192 friend detail + invite; confirm no slide",
+        "Ban: turn-off-Prefer-Cross-Fade-to-unlock destiny animation; motion-gated friend depth; casino celebrate slides; fear FOMO slide-ins"
+      ],
+      "depends_on": [
+        "NS-35",
+        "NS-90"
+      ],
+      "files": [],
+      "epic": "7-Compatibility",
+      "phase": "Phase 1 MVP",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4477161f12618130a066cd0b260a595e",
       "status": "not_started"
     }
   ]

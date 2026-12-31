@@ -48,6 +48,14 @@ class PushPreferencesRequest(BaseModel):
         default=None,
         description="Local morning ritual clock HH:MM (default 08:00; NS-87).",
     )
+    first_guidance_eligible_at: str | None = Field(
+        default=None,
+        max_length=64,
+        description=(
+            "NS-156 — ISO-8601 instant; morning APNs must not fire before this "
+            "(next ritual window after Allow)."
+        ),
+    )
     opt_out_reason: str | None = Field(
         default=None,
         max_length=128,
@@ -63,6 +71,7 @@ class PushPreferencesResponse(BaseModel):
     quiet_hours_start: str = "22:00"
     quiet_hours_end: str = "07:00"
     morning_send_time: str = "08:00"
+    first_guidance_eligible_at: str | None = None
     mute_until: str | None = None
     pause_until: str | None = None
     opt_out_reason: str | None = None

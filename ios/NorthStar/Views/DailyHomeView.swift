@@ -23,6 +23,8 @@ struct DailyHomeView: View {
     @State private var softAskMockTitle = NotificationSoftAskCopy.mockTitleFallbackZh
     @State private var softAskMockBody = ""
     @State private var softAskMode: NotificationPermissionGateway.SoftAskMode = .firstAllow
+    /// NS-156 — post-Allow 「就這樣提醒你」 expectation confirm (≤1 / install).
+    @State private var showPostAllowConfirm = false
     /// NS-109 — soft Sign in with Apple after first Daily value (try-before-account).
     @State private var showAuthSoftAsk = false
     @StateObject private var appleSignIn = AppleSignInCoordinator()
@@ -404,6 +406,18 @@ struct DailyHomeView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+            .sheet(isPresented: $showPostAllowConfirm) {
+                NotificationPostAllowConfirmSheet(
+                    language: preferences.language,
+                    reduceMotion: accessibilityReduceMotion,
+                    windowLabelZh: PushCadenceSettings.morningWindowLabelZh,
+                    onGotIt: { handlePostAllowGotIt() },
+                    onOpenPrefs: { handlePostAllowOpenPrefs() },
+                    onDisableGuidance: { Task { await handlePostAllowDisableGuidance() } }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
             .sheet(isPresented: $showAuthSoftAsk) {
                 AuthSoftAskSheet(
                     language: preferences.language,
@@ -607,13 +621,75 @@ struct DailyHomeView: View {
         )
         if granted, let profile {
             DailyReminderScheduler.isEnabled = true
+            // NS-156 — stamp firstGuidanceEligibleAt before schedule so Allow
+            // never enqueues a same-morning catch-up / welcome blast.
+            let eligible = PostAllowConfirm.stampFirstGuidanceEligibleAtIfNeeded()
             await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
             await PushNotificationService.enableRemotePush(
                 apiClient: environment.apiClient,
                 accessToken: environment.authSessionStore.bearerToken
             )
+            await PushNotificationService.syncFirstGuidanceEligibleAt(
+                apiClient: environment.apiClient,
+                accessToken: environment.authSessionStore.bearerToken
+            )
+            presentPostAllowConfirmIfNeeded(
+                osStatus: after,
+                eligibleAt: eligible
+            )
         }
         // NS-109 → NS-96 — after push soft-ask settles, maybe invite Apple sync.
+        // Wait until post-Allow confirm finishes (or was skipped).
+        if ritualComplete, !showPostAllowConfirm {
+            Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
+        }
+    }
+
+    /// NS-156 — show 「就這樣提醒你」 once when entering authorized (never on denied).
+    @MainActor
+    private func presentPostAllowConfirmIfNeeded(
+        osStatus: UNAuthorizationStatus,
+        eligibleAt: Date
+    ) {
+        guard PostAllowConfirm.shouldShow(osStatus: osStatus) else { return }
+        PostAllowConfirm.markShown()
+        let iana = UserLocalTime.storedIANA() ?? TimeZone.current.identifier
+        let tz = TimeZone(identifier: iana) ?? .current
+        let dayKey = UserLocalTime.ritualLocalDate(for: eligibleAt, timeZone: tz)
+        AnalyticsService.shared.trackPushPostAllowConfirmShown(eligibleDayKey: dayKey)
+        showPostAllowConfirm = true
+    }
+
+    @MainActor
+    private func handlePostAllowGotIt() {
+        showPostAllowConfirm = false
+        AnalyticsService.shared.trackPushPostAllowConfirmDismissed()
+        if ritualComplete {
+            Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
+        }
+    }
+
+    @MainActor
+    private func handlePostAllowOpenPrefs() {
+        showPostAllowConfirm = false
+        AnalyticsService.shared.trackPushPostAllowConfirmOpenPrefs()
+        navigation.selectedTab = .profile
+        if ritualComplete {
+            Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
+        }
+    }
+
+    @MainActor
+    private func handlePostAllowDisableGuidance() async {
+        showPostAllowConfirm = false
+        AnalyticsService.shared.trackPushPostAllowConfirmDisableGuidance()
+        // 「先不要」 — morning category off; OS permission stays (NS-115).
+        DailyReminderScheduler.disableMorningCategory()
+        await PushNotificationService.disableRemotePush(
+            apiClient: environment.apiClient,
+            accessToken: environment.authSessionStore.bearerToken,
+            reason: "post_allow_disable_guidance"
+        )
         if ritualComplete {
             Task { await considerAuthSoftAsk(trigger: "after_soft_ask") }
         }
@@ -643,7 +719,7 @@ struct DailyHomeView: View {
     /// Stagger: after NS-86, before NS-96 / NS-97 / NS-104.
     @MainActor
     private func considerAuthSoftAsk(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
             return
         }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
@@ -658,7 +734,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else {
             return
         }
         guard AuthSoftAsk.evaluate(
@@ -713,7 +789,7 @@ struct DailyHomeView: View {
     /// After skip/dismiss, may chain NS-97 evening soft-enable.
     @MainActor
     private func considerWidgetInstallEducation(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         guard let profile else { return }
         // Prefer NS-78 ritual complete as the Daily value moment.
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
@@ -722,7 +798,7 @@ struct DailyHomeView: View {
         // Brief pause so the sheet never races the first paint / soft-ask.
         let delayNs: UInt64 = accessibilityReduceMotion ? 400_000_000 : 1_100_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk else { return }
 
         let hasWidget = await WidgetInstallEducation.fetchHasActiveWidget()
         // Optional later analytics — fire at most once when configuration detectable.
@@ -773,7 +849,7 @@ struct DailyHomeView: View {
     /// When skipped / settled, may chain NS-104 合盤 soft invite.
     @MainActor
     private func considerEveningSoftEnable(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
         guard ritualDone else { return }
         guard EveningSoftEnable.evaluate(ritualComplete: true) else {
@@ -783,7 +859,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showHepanSoftInvite else { return }
         guard EveningSoftEnable.evaluate(ritualComplete: true) else {
             await considerHepanSoftInvite(trigger: trigger)
             return
@@ -834,7 +910,7 @@ struct DailyHomeView: View {
     /// Contacts permission.
     @MainActor
     private func considerHepanSoftInvite(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable, !showHepanSoftInvite else { return }
         let ritualDone = MorningRitualStore.isComplete() || ritualComplete
         guard ritualDone else { return }
 
@@ -846,7 +922,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu, !showEveningSoftEnable else { return }
         guard HepanSoftInvite.evaluate(
             ritualComplete: true,
             acceptedFriendshipCount: acceptedCount
@@ -882,7 +958,7 @@ struct DailyHomeView: View {
     /// NS-126 — one-time soft cue offer after ≥1 「今日已讀」; never mid-onboarding.
     @MainActor
     private func considerMorningStackCueOffer(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu,
               !showEveningSoftEnable, !showHepanSoftInvite,
               !showMorningStackCue, !showMorningSeedSheet else {
             return
@@ -896,7 +972,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu,
               !showEveningSoftEnable, !showHepanSoftInvite,
               !showMorningStackCue, !showMorningSeedSheet else {
             return
@@ -929,7 +1005,7 @@ struct DailyHomeView: View {
     /// NS-140 — one-time soft 「昨夜所念」 offer after first 「今日已讀」.
     @MainActor
     private func considerMorningSeedOffer(trigger: String) async {
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu,
               !showEveningSoftEnable, !showHepanSoftInvite,
               !showMorningStackCue, !showMorningSeedSheet else {
             return
@@ -939,7 +1015,7 @@ struct DailyHomeView: View {
 
         let delayNs: UInt64 = accessibilityReduceMotion ? 350_000_000 : 900_000_000
         try? await Task.sleep(nanoseconds: delayNs)
-        guard !showSoftAsk, !showAuthSoftAsk, !showWidgetEdu,
+        guard !showSoftAsk, !showPostAllowConfirm, !showAuthSoftAsk, !showWidgetEdu,
               !showEveningSoftEnable, !showHepanSoftInvite,
               !showMorningStackCue, !showMorningSeedSheet else {
             return

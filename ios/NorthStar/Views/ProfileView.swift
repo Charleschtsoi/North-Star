@@ -1079,8 +1079,14 @@ struct ProfileView: View {
                     )
                 }
                 DailyReminderScheduler.isEnabled = true
+                // NS-156 — intentional Profile grant also defers first send to next ritual.
+                _ = PostAllowConfirm.stampFirstGuidanceEligibleAtIfNeeded()
                 await DailyReminderScheduler.scheduleMorningReminder(profile: profile)
                 await PushNotificationService.enableRemotePush(
+                    apiClient: environment.apiClient,
+                    accessToken: environment.authSessionStore.bearerToken
+                )
+                await PushNotificationService.syncFirstGuidanceEligibleAt(
                     apiClient: environment.apiClient,
                     accessToken: environment.authSessionStore.bearerToken
                 )

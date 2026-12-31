@@ -118,6 +118,8 @@ class PushTarget:
     # NS-153 — reactivation quiet after ignored 節氣 / dormant touches.
     reactivation_quiet_active: bool = False
     reactivation_ignore_streak: int = 0
+    # NS-156 — ISO-8601 instant; morning APNs wait until next ritual after Allow.
+    first_guidance_eligible_at: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,6 +164,7 @@ class PushDeviceRepository(Protocol):
         pause_until: str | None = None,
         clear_pause: bool = False,
         opt_out_reason: str | None = None,
+        first_guidance_eligible_at: str | None = None,
     ) -> PushTarget | None: ...
 
     def get_preferences(self, user_id: UUID) -> PushTarget | None: ...
@@ -256,6 +259,15 @@ class MemoryPushDeviceRepository:
             morning_ignore_streak=(
                 existing.morning_ignore_streak if existing else 0
             ),
+            reactivation_quiet_active=(
+                existing.reactivation_quiet_active if existing else False
+            ),
+            reactivation_ignore_streak=(
+                existing.reactivation_ignore_streak if existing else 0
+            ),
+            first_guidance_eligible_at=(
+                existing.first_guidance_eligible_at if existing else None
+            ),
         )
         old_token = self._by_user.get(user_id)
         if old_token and old_token != apns_token:
@@ -278,6 +290,7 @@ class MemoryPushDeviceRepository:
         pause_until: str | None = None,
         clear_pause: bool = False,
         opt_out_reason: str | None = None,
+        first_guidance_eligible_at: str | None = None,
     ) -> PushTarget | None:
         token = self._by_user.get(user_id)
         if not token:
@@ -325,6 +338,11 @@ class MemoryPushDeviceRepository:
                     if daily_push_enabled is True
                     else current.opt_out_reason
                 )
+            ),
+            first_guidance_eligible_at=(
+                current.first_guidance_eligible_at
+                if first_guidance_eligible_at is None
+                else first_guidance_eligible_at
             ),
         )
         self._by_token[token] = updated
@@ -496,6 +514,7 @@ def dispatch_timezone_pushes(
             morning_send_hour=target.morning_send_hour,
             ritual_done_on=target.ritual_done_on,
             cooldown_active=target.cooldown_active,
+            first_guidance_eligible_at=target.first_guidance_eligible_at,
         )
         decision = evaluate_send_path(
             tz_name=target.timezone,

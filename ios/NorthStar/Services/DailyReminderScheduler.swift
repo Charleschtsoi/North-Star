@@ -140,6 +140,14 @@ enum DailyReminderScheduler {
                 }
             }
 
+            // NS-156 — after Allow, never schedule before firstGuidanceEligibleAt
+            // (no same-morning catch-up when grant is past today's ritual clock).
+            nextFire = PostAllowConfirm.clampFireDate(
+                nextFire,
+                hour: fireHour,
+                minute: fireMinute
+            )
+
             // Shared fire-time / quiet-hours defer for morning OR 節氣 slot.
             let wantsJieQi = jieqiPrefer.schedule && !skipReactivationQuiet && jieqiPrefer.term != nil
             let wantsMorning = !skipMorningForCooldown && !wantsJieQi

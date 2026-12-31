@@ -632,6 +632,29 @@ final class AnalyticsService {
         track(.pushUpgradeSoftAskDeclined, ["surface": "daily"])
     }
 
+    /// NS-156 — post-Allow expectation confirm shown (once per install).
+    func trackPushPostAllowConfirmShown(eligibleDayKey: String) {
+        track(.pushPostAllowConfirmShown, [
+            "eligible_day_key": eligibleDayKey,
+            "surface": "daily",
+        ])
+    }
+
+    /// NS-156 — 「知道了」 dismiss.
+    func trackPushPostAllowConfirmDismissed() {
+        track(.pushPostAllowConfirmDismissed, ["surface": "daily"])
+    }
+
+    /// NS-156 — 「調整提醒」 → Profile 通知.
+    func trackPushPostAllowConfirmOpenPrefs() {
+        track(.pushPostAllowConfirmOpenPrefs, ["surface": "daily"])
+    }
+
+    /// NS-156 — 「先不要」 disables morning guidance category (OS permission stays).
+    func trackPushPostAllowConfirmDisableGuidance() {
+        track(.pushPostAllowConfirmDisableGuidance, ["surface": "daily"])
+    }
+
     /// NS-87 — user chose morning ritual send time (hour bucket for dashboards).
     func trackPushSendTimeSet(hour: Int, minute: Int, clamped: Bool) {
         track(.pushSendTimeSet, [
