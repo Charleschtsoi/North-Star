@@ -165,6 +165,31 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("push_upgrade_soft_ask_shown"))
         XCTAssertTrue(all.contains("push_upgrade_soft_ask_accepted"))
         XCTAssertTrue(all.contains("push_upgrade_soft_ask_declined"))
+        // NS-156 — post-Allow 「就這樣提醒你」 outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushPostAllowConfirmShown))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushPostAllowConfirmDismissed))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushPostAllowConfirmOpenPrefs))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushPostAllowConfirmDisableGuidance))
+        XCTAssertEqual(
+            AnalyticsEvent.pushPostAllowConfirmShown.rawValue,
+            "push_post_allow_confirm_shown"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.pushPostAllowConfirmDismissed.rawValue,
+            "push_post_allow_confirm_dismissed"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.pushPostAllowConfirmOpenPrefs.rawValue,
+            "push_post_allow_confirm_open_prefs"
+        )
+        XCTAssertEqual(
+            AnalyticsEvent.pushPostAllowConfirmDisableGuidance.rawValue,
+            "push_post_allow_confirm_disable_guidance"
+        )
+        XCTAssertTrue(all.contains("push_post_allow_confirm_shown"))
+        XCTAssertTrue(all.contains("push_post_allow_confirm_dismissed"))
+        XCTAssertTrue(all.contains("push_post_allow_confirm_open_prefs"))
+        XCTAssertTrue(all.contains("push_post_allow_confirm_disable_guidance"))
         // NS-130 — 「今天我關心」 focus lens outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyFocusLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyFocusLensChanged))
@@ -715,6 +740,23 @@ final class AnalyticsTests: XCTestCase {
         let all = AnalyticsEvent.allCases.map(\.rawValue)
         XCTAssertTrue(all.contains("morning_mid_resume"))
         XCTAssertTrue(all.contains("morning_mid_resume_dismiss"))
+    }
+
+    func testPushPostAllowConfirmAnalyticsHelpers() {
+        AnalyticsService.shared.trackPushPostAllowConfirmShown(eligibleDayKey: "2027-01-01")
+        AnalyticsService.shared.trackPushPostAllowConfirmDismissed()
+        AnalyticsService.shared.trackPushPostAllowConfirmOpenPrefs()
+        AnalyticsService.shared.trackPushPostAllowConfirmDisableGuidance()
+        XCTAssertEqual(memory.count(of: .pushPostAllowConfirmShown), 1)
+        XCTAssertEqual(memory.count(of: .pushPostAllowConfirmDismissed), 1)
+        XCTAssertEqual(memory.count(of: .pushPostAllowConfirmOpenPrefs), 1)
+        XCTAssertEqual(memory.count(of: .pushPostAllowConfirmDisableGuidance), 1)
+        XCTAssertEqual(AnalyticsEvent.pushPostAllowConfirmShown.titleZh, "顯示就這樣提醒你")
+        XCTAssertEqual(AnalyticsEvent.pushPostAllowConfirmDismissed.titleZh, "關閉就這樣提醒你")
+        XCTAssertEqual(AnalyticsEvent.pushPostAllowConfirmOpenPrefs.titleZh, "從就這樣提醒你開通知設定")
+        XCTAssertEqual(AnalyticsEvent.pushPostAllowConfirmDisableGuidance.titleZh, "先不要晨間指引")
+        XCTAssertEqual(memory.events[0].properties["eligible_day_key"], "2027-01-01")
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushPostAllowConfirmShown))
     }
 
     func testOnboardingWowAnalyticsHelpers() {

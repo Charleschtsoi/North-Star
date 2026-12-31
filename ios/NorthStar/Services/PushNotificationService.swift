@@ -196,10 +196,34 @@ enum PushNotificationService {
                 quietHoursStart: start,
                 quietHoursEnd: end,
                 morningSendTime: PushCadenceSettings.morningSendTimeAPI,
-                optOutReason: nil
+                optOutReason: nil,
+                firstGuidanceEligibleAt: PostAllowConfirm.firstGuidanceEligibleAtISO()
             )
         } catch {
             NSLog("Push cadence sync failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// NS-156 — sync first-guidance eligible-at so remote APNs honors ritual deferral.
+    static func syncFirstGuidanceEligibleAt(
+        apiClient: APIClient,
+        accessToken: String?
+    ) async {
+        guard let accessToken else { return }
+        guard let iso = PostAllowConfirm.firstGuidanceEligibleAtISO() else { return }
+        do {
+            _ = try await apiClient.updatePushPreferences(
+                accessToken: accessToken,
+                dailyPushEnabled: nil,
+                eveningWindDownEnabled: nil,
+                quietHoursStart: nil,
+                quietHoursEnd: nil,
+                morningSendTime: nil,
+                optOutReason: nil,
+                firstGuidanceEligibleAt: iso
+            )
+        } catch {
+            NSLog("Push first_guidance_eligible_at sync failed: \(error.localizedDescription)")
         }
     }
 
@@ -397,6 +421,8 @@ struct PushPreferencesRequest: Encodable, Sendable {
     /// Local morning ritual clock ``HH:MM`` (NS-87); default 08:00.
     var morningSendTime: String?
     var optOutReason: String?
+    /// NS-156 — ISO-8601 UTC instant; remote morning sends wait until this.
+    var firstGuidanceEligibleAt: String?
 
     enum CodingKeys: String, CodingKey {
         case dailyPushEnabled = "daily_push_enabled"
@@ -405,6 +431,7 @@ struct PushPreferencesRequest: Encodable, Sendable {
         case quietHoursEnd = "quiet_hours_end"
         case morningSendTime = "morning_send_time"
         case optOutReason = "opt_out_reason"
+        case firstGuidanceEligibleAt = "first_guidance_eligible_at"
     }
 
     func encode(to encoder: Encoder) throws {
@@ -415,6 +442,7 @@ struct PushPreferencesRequest: Encodable, Sendable {
         try container.encodeIfPresent(quietHoursEnd, forKey: .quietHoursEnd)
         try container.encodeIfPresent(morningSendTime, forKey: .morningSendTime)
         try container.encodeIfPresent(optOutReason, forKey: .optOutReason)
+        try container.encodeIfPresent(firstGuidanceEligibleAt, forKey: .firstGuidanceEligibleAt)
     }
 }
 

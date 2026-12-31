@@ -394,6 +394,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushUpgradeSoftAskAccepted = "push_upgrade_soft_ask_accepted"
     /// User declined provisional upgrade soft-ask (NS-129).
     case pushUpgradeSoftAskDeclined = "push_upgrade_soft_ask_declined"
+    /// NS-156 — post-Allow 「就這樣提醒你」 confirmation shown once per install.
+    case pushPostAllowConfirmShown = "push_post_allow_confirm_shown"
+    /// NS-156 — user dismissed with 「知道了」.
+    case pushPostAllowConfirmDismissed = "push_post_allow_confirm_dismissed"
+    /// NS-156 — user tapped 「調整提醒」 → Profile 通知 prefs.
+    case pushPostAllowConfirmOpenPrefs = "push_post_allow_confirm_open_prefs"
+    /// NS-156 — user tapped 「先不要」 (morning guidance category off; OS permission stays).
+    case pushPostAllowConfirmDisableGuidance = "push_post_allow_confirm_disable_guidance"
     /// Daily 「今天我關心」 picker painted (NS-130); property `daily_focus_lens_domain`.
     case dailyFocusLensShown = "daily_focus_lens_shown"
     /// User changed the day-bound focus lens (NS-130); property `daily_focus_lens_domain`.
@@ -690,6 +698,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushUpgradeSoftAskShown: return "顯示鎖屏升級軟詢問"
         case .pushUpgradeSoftAskAccepted: return "接受鎖屏升級"
         case .pushUpgradeSoftAskDeclined: return "稍後鎖屏升級"
+        case .pushPostAllowConfirmShown: return "顯示就這樣提醒你"
+        case .pushPostAllowConfirmDismissed: return "關閉就這樣提醒你"
+        case .pushPostAllowConfirmOpenPrefs: return "從就這樣提醒你開通知設定"
+        case .pushPostAllowConfirmDisableGuidance: return "先不要晨間指引"
         case .dailyFocusLensShown: return "顯示今天我關心"
         case .dailyFocusLensChanged: return "切換今天我關心"
         case .dailyStoriesShareRender: return "產生限時動態分享卡"

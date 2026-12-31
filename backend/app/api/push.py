@@ -65,6 +65,9 @@ def _prefs_response(target) -> PushPreferencesResponse:
         quiet_hours_start=format_hour(target.quiet_hours_start),
         quiet_hours_end=format_hour(target.quiet_hours_end),
         morning_send_time=format_hhmm(getattr(target, "morning_send_hour", MORNING_HOUR)),
+        first_guidance_eligible_at=getattr(
+            target, "first_guidance_eligible_at", None
+        ),
         mute_until=target.mute_until,
         pause_until=target.pause_until,
         opt_out_reason=target.opt_out_reason,
@@ -174,6 +177,7 @@ def patch_preferences(
         morning_send_hour=morning_hour,
         opt_out_reason=opt_out_reason if body.daily_push_enabled is False else None,
         clear_mute=body.daily_push_enabled is True,
+        first_guidance_eligible_at=body.first_guidance_eligible_at,
     )
     if target is None:
         raise HTTPException(

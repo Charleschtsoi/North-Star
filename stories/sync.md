@@ -1,3 +1,15 @@
+## 2026-12-31T16:10:00Z — Daily sync (NS-156 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-156](https://app.notion.com/p/3e37161f126181be80b5f7e4c216461d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-156 page last edited:** 2026-09-22T16:10:53.336Z
+- **NS-156 AC vs backlog:** match Notion — post-Allow ≤1 「就這樣提醒你」 confirm; 繁中 benefit 晨間今日指引 + ritual window; CTAs 知道了 / 調整提醒 / 先不要; no immediate welcome push; first send = next ritual day-key (07:05 grant + 07:00 ritual → tomorrow); analytics push_post_allow_confirm_*; soft-ask / denied regression
+- **Dependencies:** NS-34 ✅, NS-61 ✅, NS-86 ✅, NS-87 ✅, NS-100 ✅, NS-115 ✅, NS-128 ✅, NS-129 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** **NS-354**, **NS-355** (2026-12-30), **NS-356**, **NS-357** (2026-12-31) appended
+- **Current story:** NS-156
+- **Notion status:** NS-156 → In progress
+- **Inferred files:** PostAllowConfirm; NotificationPostAllowConfirmSheet; DailyReminderScheduler clamp; DailyHomeView / ProfileView wire; Analytics; push prefs `first_guidance_eligible_at`; may_send_slot gate; XCTest + Linux smoke
+
 ## 2026-12-29T16:05:00Z — Daily sync (NS-154 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-154](https://app.notion.com/p/3e27161f1261819fa5eddebcb8b7e81f) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
