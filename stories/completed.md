@@ -920,3 +920,10 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/155
 - Files: MorningMidResume.swift; MorningMidResumeChip.swift; MorningRevealCoordinator; DailyHomeView; AnalyticsEvent/Service; MorningMidResumeTests; AnalyticsTests; test_morning_mid_resume_ns155.py; stories sync/backlog
 - Notes: Persist ritual_phase/scroll per day-key; Stage B resume + soft 「接著剛才」 chip (≤4s); Stage A-only stays Stage A without settle replay; complete → NS-98; day rollover clears; analytics morning_mid_resume*. Linux smoke **8** NS-155 (+ NS-154/141 → **22**) green. Synced NS-352–353. Next → NS-156.
+
+## NS-156: Push — post-Allow 「就這樣提醒你」 expectation confirm + first send waits for ritual
+- Completed: 2026-12-31T16:15:00Z
+- Branch: feat/NS-156 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/156
+- Files: PostAllowConfirm.swift; NotificationPostAllowConfirmSheet.swift; DailyReminderScheduler; DailyHomeView; ProfileView; PushNotificationService; APIClient; AnalyticsEvent/Service; push schemas/api/cadence/dispatch; NotificationPostAllowConfirmTests; AnalyticsTests; test_push_post_allow_ns156.py; stories sync/backlog
+- Notes: Once-per-install post-Allow confirm (知道了 / 調整提醒 / 先不要); stamp firstGuidanceEligibleAt so first guidance waits for next ritual (07:05+07:00→tomorrow); remote may_send_slot before_first_guidance; analytics push_post_allow_confirm_*. Linux smoke **14** NS-156 (+ NS-86 → **23**) green; neighbor cadence **57** green. Synced NS-354–357. Next → NS-157.
