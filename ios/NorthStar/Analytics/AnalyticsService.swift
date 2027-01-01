@@ -655,6 +655,30 @@ final class AnalyticsService {
         track(.pushPostAllowConfirmDisableGuidance, ["surface": "daily"])
     }
 
+    /// NS-157 — emit tone-lint fail / rewrite / fallback (+ optional alert).
+    ///
+    /// Correlate ``push_tone_lint_fallback`` rate with ``push_opt_out`` (NS-50).
+    func trackPushToneLint(
+        events: [String],
+        dayKey: String,
+        resolution: String,
+        banClass: String? = nil
+    ) {
+        guard !events.isEmpty else { return }
+        var props: [String: String] = [
+            "day_key": dayKey,
+            "resolution": resolution,
+            "surface": "push",
+        ]
+        if let banClass, !banClass.isEmpty {
+            props["ban_class"] = banClass
+        }
+        for name in events {
+            guard let event = AnalyticsEvent(rawValue: name) else { continue }
+            track(event, props)
+        }
+    }
+
     /// NS-87 — user chose morning ritual send time (hour bucket for dashboards).
     func trackPushSendTimeSet(hour: Int, minute: Int, clamped: Bool) {
         track(.pushSendTimeSet, [

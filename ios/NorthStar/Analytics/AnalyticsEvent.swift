@@ -402,6 +402,14 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case pushPostAllowConfirmOpenPrefs = "push_post_allow_confirm_open_prefs"
     /// NS-156 — user tapped 「先不要」 (morning guidance category off; OS permission stays).
     case pushPostAllowConfirmDisableGuidance = "push_post_allow_confirm_disable_guidance"
+    /// NS-157 — lock-screen tone lint rejected the candidate 「今日一句」.
+    case pushToneLintFail = "push_tone_lint_fail"
+    /// NS-157 — one constrained agency rewrite accepted.
+    case pushToneLintRewrite = "push_tone_lint_rewrite"
+    /// NS-157 — dated NS-61 sample fallback used (never send failing string).
+    case pushToneLintFallback = "push_tone_lint_fallback"
+    /// NS-157 — ops alert when fail→fallback rate exceeds threshold (correlate NS-50).
+    case pushToneLintFallbackAlert = "push_tone_lint_fallback_alert"
     /// Daily 「今天我關心」 picker painted (NS-130); property `daily_focus_lens_domain`.
     case dailyFocusLensShown = "daily_focus_lens_shown"
     /// User changed the day-bound focus lens (NS-130); property `daily_focus_lens_domain`.
@@ -702,6 +710,10 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .pushPostAllowConfirmDismissed: return "關閉就這樣提醒你"
         case .pushPostAllowConfirmOpenPrefs: return "從就這樣提醒你開通知設定"
         case .pushPostAllowConfirmDisableGuidance: return "先不要晨間指引"
+        case .pushToneLintFail: return "語氣守門未過"
+        case .pushToneLintRewrite: return "語氣守門改寫"
+        case .pushToneLintFallback: return "語氣守門後備句"
+        case .pushToneLintFallbackAlert: return "語氣守門後備偏高"
         case .dailyFocusLensShown: return "顯示今天我關心"
         case .dailyFocusLensChanged: return "切換今天我關心"
         case .dailyStoriesShareRender: return "產生限時動態分享卡"

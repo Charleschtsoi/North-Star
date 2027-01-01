@@ -1,3 +1,15 @@
+## 2027-01-01T16:20:00Z — Daily sync (NS-157 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-157](https://app.notion.com/p/3e37161f126181b5b80aef8f41d4f1dc) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-157 page last edited:** 2026-09-22T16:10:53.336Z
+- **NS-157 AC vs backlog:** match Notion — `PushToneLint` ban classes (insult / shame / relationship sabotage / medical-financial / doom / casino); §4.2 allowlist; lint fail → 1 grounded rewrite else dated NS-61 fallback; APNs + local; ≥15 pass / ≥10 fail fixtures; analytics `push_tone_lint_fail` (+ rewrite/fallback/alert); regress NS-101 + NS-142 Passive
+- **Dependencies:** NS-34 ✅, NS-40 ✅, NS-61 ✅, NS-75 ✅, NS-101 ✅, NS-51 ✅, NS-50 ✅
+- **New stories in Notion not in backlog:** none (Stories DB max Name NS-357 already synced 2026-12-31)
+- **Current story:** NS-157
+- **Notion status:** NS-157 → In progress
+- **Inferred files:** push_tone_lint.py; push_payload.py wire; PushToneLint.swift; PushPayloadBuilder / DailyGuidanceLibrary / DailyReminderScheduler; Analytics; XCTest + Linux smoke
+
 ## 2026-12-31T16:10:00Z — Daily sync (NS-156 run)
 
 - **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-156](https://app.notion.com/p/3e37161f126181be80b5f7e4c216461d) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)

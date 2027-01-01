@@ -99,7 +99,8 @@ enum DailyGuidanceLibrary {
             on: date,
             defaults: defaults
         ) {
-            return existing.body
+            // NS-157 — re-gate stored copy so lock-screen never re-sends a failing string.
+            return PushPayloadBuilder.sanitizeAndTruncate(existing.body)
         }
         if record {
             NotificationCopyStore.record(
@@ -136,11 +137,15 @@ enum DailyGuidanceLibrary {
             dayKey: day
         )
         // Prefer the recorded/stable body (same-day idempotency).
+        // Keep NS-157 tone metadata from the fresh gate pass.
         payload = PushPayloadBuilder.Payload(
             title: payload.title,
             body: body,
             userInfo: payload.userInfo,
-            payloadSource: payload.payloadSource
+            payloadSource: payload.payloadSource,
+            toneResolution: payload.toneResolution,
+            toneAnalyticsEvents: payload.toneAnalyticsEvents,
+            toneBanClass: payload.toneBanClass
         )
         return payload
     }
