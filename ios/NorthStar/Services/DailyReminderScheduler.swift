@@ -756,6 +756,12 @@ enum DailyReminderScheduler {
 
         let key = dayKey(fireDate)
         await MainActor.run {
+            AnalyticsService.shared.trackPushToneLint(
+                events: payload.toneAnalyticsEvents,
+                dayKey: key,
+                resolution: payload.toneResolution,
+                banClass: payload.toneBanClass
+            )
             AnalyticsService.shared.trackPushScheduledAt(
                 hour: fireHour,
                 minute: fireMinute,

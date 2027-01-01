@@ -190,6 +190,26 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertTrue(all.contains("push_post_allow_confirm_dismissed"))
         XCTAssertTrue(all.contains("push_post_allow_confirm_open_prefs"))
         XCTAssertTrue(all.contains("push_post_allow_confirm_disable_guidance"))
+        // NS-157 — 「語氣守門」 tone lint outside coreFunnel.
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushToneLintFail))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushToneLintRewrite))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushToneLintFallback))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.pushToneLintFallbackAlert))
+        XCTAssertEqual(AnalyticsEvent.pushToneLintFail.rawValue, "push_tone_lint_fail")
+        XCTAssertEqual(AnalyticsEvent.pushToneLintRewrite.rawValue, "push_tone_lint_rewrite")
+        XCTAssertEqual(AnalyticsEvent.pushToneLintFallback.rawValue, "push_tone_lint_fallback")
+        XCTAssertEqual(
+            AnalyticsEvent.pushToneLintFallbackAlert.rawValue,
+            "push_tone_lint_fallback_alert"
+        )
+        XCTAssertTrue(all.contains("push_tone_lint_fail"))
+        XCTAssertTrue(all.contains("push_tone_lint_rewrite"))
+        XCTAssertTrue(all.contains("push_tone_lint_fallback"))
+        XCTAssertTrue(all.contains("push_tone_lint_fallback_alert"))
+        XCTAssertEqual(AnalyticsEvent.pushToneLintFail.titleZh, "語氣守門未過")
+        XCTAssertEqual(AnalyticsEvent.pushToneLintRewrite.titleZh, "語氣守門改寫")
+        XCTAssertEqual(AnalyticsEvent.pushToneLintFallback.titleZh, "語氣守門後備句")
+        XCTAssertEqual(AnalyticsEvent.pushToneLintFallbackAlert.titleZh, "語氣守門後備偏高")
         // NS-130 — 「今天我關心」 focus lens outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyFocusLensShown))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyFocusLensChanged))

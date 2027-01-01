@@ -1,10 +1,11 @@
 import Foundation
 
-/// Shared morning push 「今日一句」 contract (NS-101).
+/// Shared morning push 「今日一句」 contract (NS-101 + NS-157 tone gate).
 ///
 /// Lock-screen body is the same calm lead line NS-99 shows in 每日 — never a
-/// paywall tease, fear cliffhanger, or upsell. Remote (NS-34) and local (NS-75)
-/// both build through this helper.
+/// paywall tease, fear cliffhanger, upsell, or interpersonal cruelty.
+/// Remote (NS-34) and local (NS-75) both build through this helper; NS-157
+/// 「語氣守門」 runs after marketing lint (rewrite → dated fallback).
 enum PushPayloadBuilder {
     /// Analytics / deep-link marker — body sourced from 「今日一句」.
     static let payloadSource = "jin_yi_ju"
@@ -58,18 +59,37 @@ enum PushPayloadBuilder {
         jinYiJu: String,
         dayMaster: String? = nil,
         dayKey: String,
-        appName: String = Brand.appName
+        appName: String = Brand.appName,
+        liuriPalace: String? = nil
     ) -> Payload {
-        let body = sanitizeAndTruncate(jinYiJu)
+        let gated = PushToneLint.gate(
+            jinYiJu,
+            dayKey: dayKey,
+            dayMaster: dayMaster,
+            liuriPalace: liuriPalace
+        )
+        let body = sanitizeAndTruncate(gated.body)
         let title = softTitle(appName: appName, dayMaster: dayMaster)
-        let userInfo: [String: String] = [
+        var userInfo: [String: String] = [
             "northstar_day": dayKey,
             "slot": "morning",
             "payload_source": payloadSource,
             "deep_link": deepLinkURL(dayKey: dayKey).absoluteString,
             "from": fromQueryValue,
+            "tone_resolution": gated.resolution.rawValue,
         ]
-        return Payload(title: title, body: body, userInfo: userInfo, payloadSource: payloadSource)
+        if let ban = gated.banClass {
+            userInfo["tone_ban_class"] = ban.rawValue
+        }
+        return Payload(
+            title: title,
+            body: body,
+            userInfo: userInfo,
+            payloadSource: payloadSource,
+            toneResolution: gated.resolution.rawValue,
+            toneAnalyticsEvents: gated.analyticsEvents,
+            toneBanClass: gated.banClass?.rawValue
+        )
     }
 
     /// Soft brand / identity title — never a second contradictory claim.
@@ -82,9 +102,12 @@ enum PushPayloadBuilder {
     }
 
     /// Strip banned fragments; truncate ≤50 grapheme clusters faithfully.
+    ///
+    /// NS-157 tone classes are gated before this helper; this keeps the NS-101
+    /// marketing / fear safety net for any residual string.
     static func sanitizeAndTruncate(_ raw: String) -> String {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !containsBanned(trimmed) else {
+        guard !trimmed.isEmpty, !containsBanned(trimmed), PushToneLint.lint(trimmed).ok else {
             return truncateFaithfully(safeFallbackZh, maxChars: maxBodyChars)
         }
         return truncateFaithfully(trimmed, maxChars: maxBodyChars)
@@ -187,5 +210,11 @@ enum PushPayloadBuilder {
         let body: String
         let userInfo: [String: String]
         let payloadSource: String
+        /// NS-157 — `pass` / `rewrite` / `fallback`.
+        var toneResolution: String = "pass"
+        /// NS-157 — analytics event names to emit at schedule/send time.
+        var toneAnalyticsEvents: [String] = []
+        /// NS-157 — primary ban class when lint failed.
+        var toneBanClass: String? = nil
     }
 }

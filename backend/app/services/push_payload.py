@@ -1,7 +1,8 @@
-"""Push 「今日一句」 payload contract (NS-101).
+"""Push 「今日一句」 payload contract (NS-101 + NS-157 tone gate).
 
 Lock-screen body must be the same calm lead line users see in 每日 (NS-99),
 never a paywall tease, fear cliffhanger, or upsell disguised as guidance.
+NS-157 adds interpersonal 「語氣守門」 after the marketing / fear lint.
 Local (NS-75) and remote (NS-34) share this builder.
 """
 
@@ -126,13 +127,19 @@ def build_jin_yi_ju_payload(
     if isinstance(transit_data, Mapping):
         day_master = str(transit_data.get("day_master") or "").strip()
 
+    # NS-157 — tone gate after 「今日一句」 resolution (rewrite → dated fallback).
+    from app.services.push_tone_lint import gate_push_tone
+
     raw = (jin_yi_ju or "").strip()
-    if not raw or contains_payload_banned(raw):
+    gated = gate_push_tone(
+        raw,
+        transit_data=transit_data,
+        day_key=day_key,
+    )
+    body = truncate_faithfully(sanitize_push_text(gated.body))
+    # Absolute safety: if sanitize somehow re-introduces bans, use soft fallback.
+    if not body or contains_payload_banned(body):
         body = truncate_faithfully(sanitize_push_text(_SAFE_FALLBACK))
-    else:
-        body = truncate_faithfully(sanitize_push_text(raw))
-        if contains_payload_banned(body):
-            body = truncate_faithfully(sanitize_push_text(_SAFE_FALLBACK))
 
     deep_link = "northstar://tab/daily?from=push&payload_source=jin_yi_ju"
     if day_key:
