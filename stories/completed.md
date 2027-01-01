@@ -927,3 +927,11 @@
 - PR: https://github.com/Charleschtsoi/North-Star/pull/156
 - Files: PostAllowConfirm.swift; NotificationPostAllowConfirmSheet.swift; DailyReminderScheduler; DailyHomeView; ProfileView; PushNotificationService; APIClient; AnalyticsEvent/Service; push schemas/api/cadence/dispatch; NotificationPostAllowConfirmTests; AnalyticsTests; test_push_post_allow_ns156.py; stories sync/backlog
 - Notes: Once-per-install post-Allow confirm (知道了 / 調整提醒 / 先不要); stamp firstGuidanceEligibleAt so first guidance waits for next ritual (07:05+07:00→tomorrow); remote may_send_slot before_first_guidance; analytics push_post_allow_confirm_*. Linux smoke **14** NS-156 (+ NS-86 → **23**) green; neighbor cadence **57** green. Synced NS-354–357. Next → NS-157.
+
+## NS-157: Push — 「語氣守門」 lock-screen tone lint (agency, never cruelty / judgment)
+- Completed: 2027-01-01T16:45:00Z
+- Branch: feat/NS-157 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/157
+- Files: push_tone_lint.py; push_payload.py; PushToneLint.swift; PushPayloadBuilder.swift; DailyGuidanceLibrary.swift; DailyReminderScheduler.swift; AnalyticsEvent/Service; PushToneLintTests.swift; AnalyticsTests.swift; test_push_tone_lint_ns157.py; stories sync/backlog
+- Notes: Shared tone gate (insult/shame/relationship/doom/casino + NS-101 marketing); rewrite once grounded in chart facts else dated NS-61 fallback; APNs + local; analytics push_tone_lint_*; ≥15 pass / ≥10 fail fixtures; NS-144 hard-day stays in-app; Passive interruption unchanged. Linux smoke **49** NS-157 (+ NS-101/142 → **79**) green. Next → NS-158.
+
