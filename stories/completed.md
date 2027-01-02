@@ -935,3 +935,11 @@
 - Files: push_tone_lint.py; push_payload.py; PushToneLint.swift; PushPayloadBuilder.swift; DailyGuidanceLibrary.swift; DailyReminderScheduler.swift; AnalyticsEvent/Service; PushToneLintTests.swift; AnalyticsTests.swift; test_push_tone_lint_ns157.py; stories sync/backlog
 - Notes: Shared tone gate (insult/shame/relationship/doom/casino + NS-101 marketing); rewrite once grounded in chart facts else dated NS-61 fallback; APNs + local; analytics push_tone_lint_*; ≥15 pass / ≥10 fail fixtures; NS-144 hard-day stays in-app; Passive interruption unchanged. Linux smoke **49** NS-157 (+ NS-101/142 → **79**) green. Next → NS-158.
 
+
+
+## NS-158: Daily — 「今日落實」 pick one 可選 as soft day carry (insight→practice)
+- Completed: 2027-01-02T16:08:41Z
+- Branch: feat/NS-158 → merged to main
+- PR: https://github.com/Charleschtsoi/North-Star/pull/158
+- Files: DailyCarry.swift; DailyCarryControl.swift; DailyAgencyOptionsView; DailyHomeView; SameDayReopenGlanceView; AnalyticsEvent/Service; DailyCarryTests; AnalyticsTests; test_daily_carry_ns158.py; stories sync/backlog
+- Notes: Cap-1 day-keyed soft carry on 「可選」 only (never 緩一緩); invitation copy 「今天可以試試」; 「先不帶」 clear; mid-day + NS-98 glance; hard-day optional move wire-in; analytics daily_carry_*; free tier. Linux smoke **6** NS-158 (+ neighbors → **48**) green. Synced NS-358–359. Next → NS-159.
