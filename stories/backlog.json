@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source": "https://app.notion.com/p/3ab7161f126180bdbbaaea9e398f99e9",
-  "synced_at": "2027-01-01T16:45:00Z",
+  "synced_at": "2027-01-02T16:08:06Z",
   "notion_spec_last_edited": "2026-08-10T07:49:09.840Z",
-  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB. NS-342\u2013343 appended 2026-12-25 from Notion Stories DB. NS-352\u2013353 appended 2026-12-30 from Notion Stories DB. NS-354\u2013355 appended 2026-12-30 from Notion Stories DB. NS-356\u2013357 appended 2026-12-31 from Notion Stories DB.",
+  "build_order_note": "Ordered per Notion Story page recommended build order (engines first). NS-53\u201358 appended 2026-07-30 as dual-engine vertical slices; suggested after NS-06 calendar path: NS-53\u2192NS-54 \u2225 NS-56\u2192NS-57 \u2192 NS-20 \u2192 NS-55+NS-58 (still respect depends_on; NS-07 remains next after NS-06). NS-112\u2013113 appended 2026-08-31 from Notion Stories DB. NS-114\u2013115 appended 2026-09-01 from Notion Stories DB. NS-116\u2013117 appended 2026-09-02 from Notion Stories DB. NS-132\u2013133 appended 2026-09-10 from Notion Stories DB. NS-134\u2013135 appended 2026-09-11 from Notion Stories DB. NS-142\u2013143 appended 2026-09-14 from Notion Stories DB. NS-144\u2013145 appended 2026-09-16 from Notion Stories DB. NS-146\u2013153 appended 2026-09-21 from Notion Stories DB. NS-154\u2013155 appended 2026-09-22 from Notion Stories DB. NS-156\u2013159 appended 2026-09-25 from Notion Stories DB. NS-160\u2013163 appended 2026-09-26 from Notion Stories DB. NS-172\u2013175 appended 2026-10-01 from Notion Stories DB. NS-176\u2013177 appended 2026-10-03 from Notion Stories DB. NS-178\u2013179 appended 2026-10-04 from Notion Stories DB. NS-188\u2013189 appended 2026-10-09 from Notion Stories DB. NS-190\u2013191 appended 2026-10-10 from Notion Stories DB. NS-192\u2013193 appended 2026-10-11 from Notion Stories DB. NS-194\u2013195 appended 2026-10-12 from Notion Stories DB. NS-208\u2013209 appended 2026-10-19 from Notion Stories DB. NS-210\u2013213 appended 2026-10-20 from Notion Stories DB. NS-214\u2013215 appended 2026-10-21 from Notion Stories DB. NS-216\u2013217 appended 2026-10-22 from Notion Stories DB. NS-218\u2013219 appended 2026-10-23 from Notion Stories DB. NS-220\u2013221 appended 2026-10-25 from Notion Stories DB. NS-222\u2013223 appended 2026-10-26 from Notion Stories DB. NS-234\u2013235 appended 2026-11-01 from Notion Stories DB. NS-242\u2013243 appended 2026-11-05 from Notion Stories DB. NS-244\u2013245 appended 2026-11-06 from Notion Stories DB. NS-248\u2013249 appended 2026-11-08 from Notion Stories DB. NS-250\u2013251 appended 2026-11-09 from Notion Stories DB. NS-260\u2013261 appended 2026-11-14 from Notion Stories DB. NS-262\u2013263 appended 2026-11-15 from Notion Stories DB. NS-264\u2013265 appended 2026-11-15 from Notion Stories DB. NS-266\u2013267 appended 2026-11-16 from Notion Stories DB. NS-270\u2013271 appended 2026-11-19 from Notion Stories DB. NS-276\u2013277 appended 2026-11-22 from Notion Stories DB. NS-278\u2013279 appended 2026-11-23 from Notion Stories DB. NS-282\u2013283 appended 2026-11-25 from Notion Stories DB. NS-285\u2013287 appended 2026-11-27 from Notion Stories DB. NS-288\u2013289 appended 2026-11-28 from Notion Stories DB. NS-290\u2013291 appended 2026-11-29 from Notion Stories DB. NS-292, NS-293, NS-294, NS-295 appended 2026-11-30 from Notion Stories DB. NS-306\u2013307 appended 2026-12-07 from Notion Stories DB. NS-308\u2013309 appended 2026-12-08 from Notion Stories DB. NS-310\u2013311 appended 2026-12-09 from Notion Stories DB. NS-312\u2013313 appended 2026-12-10 from Notion Stories DB. NS-314\u2013315 appended 2026-12-11 from Notion Stories DB. NS-316\u2013317 appended 2026-12-12 from Notion Stories DB. NS-318\u2013319 appended 2026-12-13 from Notion Stories DB. NS-320\u2013321 appended 2026-12-13 from Notion Stories DB. NS-322\u2013323 appended 2026-12-14 from Notion Stories DB. NS-324\u2013325 appended 2026-12-16 from Notion Stories DB. NS-326\u2013327 appended 2026-12-17 from Notion Stories DB. NS-332\u2013335 appended 2026-12-20 from Notion Stories DB. NS-336\u2013337 appended 2026-12-21 from Notion Stories DB. NS-340\u2013341 appended 2026-12-23 from Notion Stories DB. NS-342\u2013343 appended 2026-12-25 from Notion Stories DB. NS-352\u2013353 appended 2026-12-30 from Notion Stories DB. NS-354\u2013355 appended 2026-12-30 from Notion Stories DB. NS-356\u2013357 appended 2026-12-31 from Notion Stories DB. NS-358\u2013359 appended 2027-01-02 from Notion Stories DB.",
   "stories": [
     {
       "id": "NS-01",
@@ -6047,7 +6047,20 @@
         "NS-32",
         "NS-74"
       ],
-      "files": [],
+      "files": [
+        "ios/NorthStar/Models/DailyCarry.swift",
+        "ios/NorthStar/Views/DailyCarryControl.swift",
+        "ios/NorthStar/Views/DailyAgencyOptionsView.swift",
+        "ios/NorthStar/Views/DailyHomeView.swift",
+        "ios/NorthStar/Views/SameDayReopenGlanceView.swift",
+        "ios/NorthStar/Analytics/AnalyticsEvent.swift",
+        "ios/NorthStar/Analytics/AnalyticsService.swift",
+        "ios/NorthStarTests/DailyCarryTests.swift",
+        "ios/NorthStarTests/AnalyticsTests.swift",
+        "backend/tests/test_daily_carry_ns158.py",
+        "stories/backlog.json",
+        "stories/sync.md"
+      ],
       "epic": "6-Daily Fortune",
       "phase": "Phase 1 MVP",
       "priority": "P1",
@@ -6056,7 +6069,7 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/3e47161f12618151901ed5ec107b80ee",
-      "status": "not_started"
+      "status": "in_progress"
     },
     {
       "id": "NS-159",
@@ -12382,6 +12395,65 @@
         "Design"
       ],
       "notion_url": "https://app.notion.com/p/4477161f12618130a066cd0b260a595e",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-358",
+      "title": "Explore \u2014 \u300c\u5c11\u52d5\u4e5f\u8b58\u300d Reduce Motion quiet glossary/explain/path (no decorative delay on literacy)",
+      "description": "As someone with Reduce Motion on, I want Explore glossary explains, path micro-pages, and term chips to appear without decorative ink-wash / shimmer / scale delays \u2014 so one curiosity piece stays glanceable, finite, and kind.",
+      "acceptance": [
+        "If accessibilityReduceMotion is true, Explore literacy surfaces do not play ink-wash dissolve, star shimmer loops, chip scale/spin, or ongoing decorative parallax that delay or obscure term + \u767d\u8a71",
+        "Term + \u767d\u8a71 + \u300c\u9019\u4e00\u9801\u5920\u4e86\u300d remain visible per NS-149 / NS-134 \u2014 motion preference must never block or postpone content availability",
+        "Hub \u2192 explain / path module open: static or \u2264150\u2013200ms opacity when Reduce Motion is on; no multi-second decorative sequence before the lesson body",
+        "Coexist with NS-331 Dim Flashing: both preferences can be on; Dim Flashing still freezes strobe even if Reduce Motion is off, and vice versa for decorative motion",
+        "Distinct from NS-211 / NS-333 / NS-355 (Morning / widget / Daily \u2260 Explore literacy)",
+        "Distinct from Prefer Cross-Fade navigational slides (sibling NS-359 / NS-350)",
+        "UI test / snapshot: Reduce Motion on \u2192 no long-running animation tokens on glossary explain / path micro-page first viewport",
+        "Analytics optional: explore_reduce_motion_quiet=true (NS-50)",
+        "Ban: enable motion for full lesson; motion-gated glossary unlock; casino celebrate loops on lesson complete; fear FOMO while animating chips; streak-shame pulse"
+      ],
+      "depends_on": [
+        "NS-94",
+        "NS-95"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P1",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4487161f12618165a578ca3b0b56b2b3",
+      "status": "not_started"
+    },
+    {
+      "id": "NS-359",
+      "title": "Explore \u2014 \u300c\u6de1\u5165\u4e5f\u8b58\u300d Prefer Cross-Fade literacy navigational slides (hub\u2192explain \u00b7 path \u00b7 no slide theater)",
+      "description": "As someone with Prefer Cross-Fade Transitions on (with Reduce Motion), I want Explore hub \u2192 glossary explain, path module \u2192 micro-page, and \u300c\u627e\u627e\u4f60\u7684\u76e4\u300d / shelf sheets to cross-fade instead of slide/push theater \u2014 so one curiosity piece arrives without vestibular slide noise.",
+      "acceptance": [
+        "Read @Environment(\\.accessibilityPrefersCrossFadeTransitions) (fallback: UIAccessibility.prefersCrossFadeTransitions on older SDKs if still shipping below 26.4)",
+        "When true: Explore hub \u2192 glossary explain / path micro-page transition is cross-fade/opacity \u2014 not slide/push/cover",
+        "When true: \u5c0f\u5323 shelf, \u300c\u627e\u627e\u4f60\u7684\u76e4\u300d locate, progressive jargon sheets use cross-fade or static reveal \u2014 no slide theater before the \u767d\u8a71",
+        "Coexist with NS-331 Dim Flashing and sibling NS-358 decorative Reduce Motion: this story owns Prefer Cross-Fade navigational slides specifically",
+        "Distinct from NS-350 / NS-357: Morning / \u5408\u76e4 Prefer Cross-Fade \u2260 Explore-tab routes",
+        "Preference OFF keeps existing \u6c34\u58a8 navigational language; do not delete brand motion globally",
+        "Manual QA: Settings \u2192 Accessibility \u2192 Motion \u2192 Reduce Motion + Prefer Cross-Fade ON \u2192 Explore hub \u2192 open a term + a path module; confirm no slide",
+        "Ban: turn off Prefer Cross-Fade to unlock destiny animation; motion-gated lesson depth; casino celebrate slides on \u300c\u6211\u6703\u4e86\u300d; fear FOMO slide-ins for unread lessons / streak catch-up"
+      ],
+      "depends_on": [
+        "NS-94",
+        "NS-95"
+      ],
+      "files": [],
+      "epic": "12-Design System",
+      "phase": "Phase 2",
+      "priority": "P2",
+      "layers": [
+        "SwiftUI",
+        "Design"
+      ],
+      "notion_url": "https://app.notion.com/p/4487161f12618172b8f6cb9369c9f108",
       "status": "not_started"
     }
   ]

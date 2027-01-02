@@ -476,6 +476,12 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
     case dailyLineBookmarkCleared = "daily_line_bookmark_cleared"
     /// Kept line painted once on same-day calm glance (NS-145).
     case dailyLineBookmarkReshown = "daily_line_bookmark_reshown"
+    /// User set soft 「今日落實」 from one 「可選」 (NS-158).
+    case dailyCarrySet = "daily_carry_set"
+    /// User cleared soft day-carry with 「先不帶」 (NS-158).
+    case dailyCarryCleared = "daily_carry_cleared"
+    /// Soft day-carry painted once on same-day glance / mid-day (NS-158).
+    case dailyCarryGlanceShown = "daily_carry_glance_shown"
     /// Quiet user crossed a new 節氣 — invite eligible (NS-152).
     case jieqiReinviteEligible = "jieqi_reinvite_eligible"
     /// In-app 「節氣新氣」 banner/sheet shown (NS-152).
@@ -747,6 +753,9 @@ enum AnalyticsEvent: String, CaseIterable, Sendable {
         case .dailyLineBookmarkSet: return "留下今日一句"
         case .dailyLineBookmarkCleared: return "清除留下的一句"
         case .dailyLineBookmarkReshown: return "再看留下的一句"
+        case .dailyCarrySet: return "設定今日落實"
+        case .dailyCarryCleared: return "清除今日落實"
+        case .dailyCarryGlanceShown: return "顯示今日落實一瞥"
         case .jieqiReinviteEligible: return "節氣新氣符合邀請"
         case .jieqiReinviteShown: return "顯示節氣新氣"
         case .jieqiReinvitePushSent: return "發送節氣新氣推播"
