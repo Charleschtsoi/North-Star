@@ -44,6 +44,10 @@ struct DailyHomeView: View {
     @State private var morningSeedText: String? = nil
     /// NS-145 — whether today’s 「今日一句」 is privately kept.
     @State private var dailyLineBookmarked = false
+    /// NS-158 — soft 「今日落實」 item id for the bound ritual day (nil = none).
+    @State private var dailyCarryItemId: String? = nil
+    /// NS-158 — soft 「今日落實」 phrase snapshot for glance / mid-day crumb.
+    @State private var dailyCarryPhrase: String? = nil
     /// NS-143 — soft 「稍後再看」 after open-from-push (hidden when ritual-done / already snoozed).
     @State private var showMorningSnoozeOffer = false
     /// NS-141 — 「醒神漸顯」 active Stage A session (unread first morning open).
@@ -286,6 +290,8 @@ struct DailyHomeView: View {
                 refreshMorningSeed()
                 // NS-145 — sync private 「這句留下」 chrome for bound day.
                 refreshDailyLineBookmark()
+                // NS-158 — sync soft 「今日落實」 chrome for bound day.
+                refreshDailyCarry()
                 // NS-141 — evaluate 「醒神漸顯」 before other morning chrome.
                 beginMorningStagedReveal()
                 MorningRitualStore.markSessionStarted()
@@ -380,6 +386,8 @@ struct DailyHomeView: View {
                 eveningComplete = EveningCompleteStore.isComplete()
                 microIntentOutcome = MorningMicroIntentStore.outcome()
                 refreshFocusLensOverride()
+                refreshDailyLineBookmark()
+                refreshDailyCarry()
                 applySameDayReopenRouting()
                 considerConsecutiveBridge()
             }
@@ -1083,6 +1091,48 @@ struct DailyHomeView: View {
         AnalyticsService.shared.trackDailyLineBookmarkReshown(line: line, dayKey: dayKey)
     }
 
+    /// NS-158 — sync soft day-carry chrome with day-keyed store.
+    private func refreshDailyCarry() {
+        let day = localCalendarDay.boundDay
+        DailyCarry.purgeIfRolledOver(today: day)
+        if let carry = DailyCarry.load(today: day) {
+            dailyCarryItemId = carry.itemId
+            dailyCarryPhrase = carry.phraseZh
+        } else {
+            dailyCarryItemId = nil
+            dailyCarryPhrase = nil
+        }
+    }
+
+    /// NS-158 — set soft 「今日落實」 from one 「可選」 (replaces any same-day pick).
+    private func handleDailyCarrySet(item: DailyAgencyOptionItem, dayKey: String) {
+        guard item.column == .choose else { return }
+        guard let carry = DailyCarry.set(item: item, dayKey: dayKey) else { return }
+        dailyCarryItemId = carry.itemId
+        dailyCarryPhrase = carry.phraseZh
+        AnalyticsService.shared.trackDailyCarrySet(itemId: carry.itemId, dayKey: dayKey)
+    }
+
+    /// NS-158 — clear soft day-carry with 「先不帶」 (no guilt sheet).
+    private func handleDailyCarryClear(dayKey: String, surface: String = "daily") {
+        DailyCarry.clear()
+        dailyCarryItemId = nil
+        dailyCarryPhrase = nil
+        AnalyticsService.shared.trackDailyCarryCleared(dayKey: dayKey, surface: surface)
+    }
+
+    /// NS-158 — one calm glance impression of today’s carry.
+    private func handleDailyCarryGlanceShown(dayKey: String, surface: String = "glance") {
+        guard DailyCarry.shouldShowGlance(today: dayKey) else { return }
+        guard let carry = DailyCarry.load(today: dayKey) else { return }
+        DailyCarry.markGlanceShown(today: dayKey)
+        AnalyticsService.shared.trackDailyCarryGlanceShown(
+            itemId: carry.itemId,
+            dayKey: dayKey,
+            surface: surface
+        )
+    }
+
     /// NS-141 / NS-155 — gate 「醒神漸顯」 and same-morning mid-ritual resume.
     private func beginMorningStagedReveal() {
         let day = localCalendarDay.boundDay
@@ -1428,6 +1478,7 @@ struct DailyHomeView: View {
         dailyAppearAt = Date()
         refreshMorningSeed()
         refreshDailyLineBookmark()
+        refreshDailyCarry()
         // NS-141 / NS-155 — new local day may re-qualify for Stage A (resume cleared).
         beginMorningStagedReveal()
         MorningRitualStore.markSessionStarted()
@@ -2181,6 +2232,21 @@ struct DailyHomeView: View {
                     AnalyticsService.shared.trackDailyHardDayOptionalMoveTapped(
                         trigger: composition.trigger.rawValue
                     )
+                    // NS-158 — hard-day gentle 「可選」 may also become the soft day-carry.
+                    let day = localCalendarDay.boundDay
+                    let prefer = DailyFocusLens.effectiveDomainID(
+                        from: guidance,
+                        userOverrideID: focusLensOverrideID
+                    )
+                    let pair = DailyAgencyOptionMapper.items(
+                        from: guidance,
+                        preferDomainID: prefer
+                    )
+                    if let match = pair.choose.first(where: {
+                        $0.phraseZh == composition.optionalMoveZh
+                    }) ?? pair.choose.first {
+                        handleDailyCarrySet(item: match, dayKey: day)
+                    }
                 }
             )
             .opacity(appear ? 1 : 0)
@@ -2227,7 +2293,9 @@ struct DailyHomeView: View {
     }
 
     /// NS-89 — 宜忌 as 「今日可選 / 今日緩一緩」 agency options (not 黃曆 doom).
+    /// NS-158 — optional 「落實」 on 可選 + mid-day 「今日落實」 glance crumb.
     private func yiJi(_ guidance: DailyGuidance) -> some View {
+        let day = localCalendarDay.boundDay
         let prefer = DailyFocusLens.effectiveDomainID(
             from: guidance,
             userOverrideID: focusLensOverrideID
@@ -2236,17 +2304,37 @@ struct DailyHomeView: View {
             from: guidance,
             preferDomainID: prefer
         )
-        return DailyAgencyOptionsView(
-            chooseItems: pair.choose,
-            easeItems: pair.ease,
-            language: preferences.language,
-            onTap: { item in
-                AnalyticsService.shared.trackDailyAgencyTap(
-                    column: item.column.rawValue,
-                    itemId: item.id
+        return VStack(alignment: .leading, spacing: 12) {
+            if let phrase = dailyCarryPhrase, !phrase.isEmpty {
+                DailyCarryCrumb(
+                    phrase: phrase,
+                    language: preferences.language,
+                    onClear: { handleDailyCarryClear(dayKey: day, surface: "daily") },
+                    onAppearGlance: {
+                        handleDailyCarryGlanceShown(dayKey: day, surface: "daily")
+                    }
                 )
+                .accessibilityIdentifier("dailyCarry.surface.midDay")
             }
-        )
+            DailyAgencyOptionsView(
+                chooseItems: pair.choose,
+                easeItems: pair.ease,
+                language: preferences.language,
+                onTap: { item in
+                    AnalyticsService.shared.trackDailyAgencyTap(
+                        column: item.column.rawValue,
+                        itemId: item.id
+                    )
+                },
+                carriedItemId: dailyCarryItemId,
+                onCarry: { item in
+                    handleDailyCarrySet(item: item, dayKey: day)
+                },
+                onClearCarry: {
+                    handleDailyCarryClear(dayKey: day, surface: "daily")
+                }
+            )
+        }
         .opacity(appear ? 1 : 0)
         .offset(y: appear ? 0 : 8)
         .accessibilityIdentifier("dailyAgency.surface.daily")
@@ -2462,6 +2550,8 @@ struct DailyHomeView: View {
         )
         // NS-145 — private kept line on calm glance (not a second Daily gen).
         let keptLine = DailyLineBookmark.keptLine(today: day)
+        // NS-158 — soft 「今日落實」 on calm glance (day-bound; never guilt).
+        let carryPhrase = DailyCarry.carriedPhrase(today: day)
         SameDayReopenGlanceView(
             identityLine: identity,
             takeaway: takeaway,
@@ -2470,7 +2560,10 @@ struct DailyHomeView: View {
             onExpand: { expandSameDayGlance() },
             chosenMicroIntentLine: chosenLine,
             keptDailyLine: keptLine,
-            onKeptLineAppeared: { handleDailyLineBookmarkReshown(dayKey: day) }
+            onKeptLineAppeared: { handleDailyLineBookmarkReshown(dayKey: day) },
+            carriedPhrase: carryPhrase,
+            onCarryAppeared: { handleDailyCarryGlanceShown(dayKey: day, surface: "glance") },
+            onClearCarry: { handleDailyCarryClear(dayKey: day, surface: "glance") }
         )
         .opacity(appear ? 1 : 0)
         .onAppear { trackSameDayGlanceShownIfNeeded() }

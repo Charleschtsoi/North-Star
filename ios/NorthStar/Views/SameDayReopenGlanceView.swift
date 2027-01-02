@@ -16,6 +16,10 @@ struct SameDayReopenGlanceView: View {
     /// NS-145 — optional private kept 「今日一句」 crumb (same-day calm glance).
     var keptDailyLine: String? = nil
     var onKeptLineAppeared: (() -> Void)? = nil
+    /// NS-158 — optional soft 「今日落實」 carry crumb (same-day calm glance).
+    var carriedPhrase: String? = nil
+    var onCarryAppeared: (() -> Void)? = nil
+    var onClearCarry: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -51,6 +55,17 @@ struct SameDayReopenGlanceView: View {
                 )
                 .padding(.top, 12)
                 .accessibilityIdentifier("sameDayGlance.keptLine")
+            }
+
+            if let carriedPhrase, !carriedPhrase.isEmpty {
+                DailyCarryCrumb(
+                    phrase: carriedPhrase,
+                    language: language,
+                    onClear: onClearCarry,
+                    onAppearGlance: { onCarryAppeared?() }
+                )
+                .padding(.top, 12)
+                .accessibilityIdentifier("sameDayGlance.dailyCarry")
             }
 
             if let chosenMicroIntentLine, !chosenMicroIntentLine.isEmpty {

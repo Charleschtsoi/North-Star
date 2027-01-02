@@ -920,6 +920,30 @@ final class AnalyticsService {
         )
     }
 
+    /// NS-158 — soft 「今日落實」 set (item id + day only; never raw phrase).
+    func trackDailyCarrySet(itemId: String, dayKey: String, surface: String = "daily") {
+        track(
+            .dailyCarrySet,
+            DailyCarry.analyticsProps(itemId: itemId, dayKey: dayKey, surface: surface)
+        )
+    }
+
+    /// NS-158 — soft day-carry cleared (「先不帶」).
+    func trackDailyCarryCleared(dayKey: String, surface: String = "daily") {
+        track(
+            .dailyCarryCleared,
+            DailyCarry.analyticsProps(itemId: nil, dayKey: dayKey, surface: surface)
+        )
+    }
+
+    /// NS-158 — carry crumb painted once on NS-98 / mid-day glance.
+    func trackDailyCarryGlanceShown(itemId: String, dayKey: String, surface: String = "glance") {
+        track(
+            .dailyCarryGlanceShown,
+            DailyCarry.analyticsProps(itemId: itemId, dayKey: dayKey, surface: surface)
+        )
+    }
+
     /// NS-90 — opaque invite minted / shared (token prefix only; never birth data).
     func trackHepanInviteSent(tokenPrefix: String) {
         track(.hepanInviteSent, [

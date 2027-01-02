@@ -2384,3 +2384,15 @@
 - **Current story:** NS-155
 - **Notion status:** NS-155 → In progress
 - **Inferred files:** MorningMidResume + Chip; MorningRevealCoordinator/DailyHomeView wire; Analytics; XCTest + Linux smoke
+
+## 2027-01-02T16:08:13Z — Daily sync (NS-158 run)
+
+- **Source:** [Product Spec](https://app.notion.com/p/3ab7161f12618079bb2cff26f24207c1) + [NS-158](https://app.notion.com/p/3e47161f12618151901ed5ec107b80ee) + [Stories DB](collection://3ab7161f-1261-8003-ab0f-000bb8f0ac2c)
+- **Notion last edited (spec page):** 2026-08-10T07:49:09.840Z (unchanged vs backlog)
+- **NS-158 page last edited:** 2026-09-23T16:05:09.725Z
+- **NS-158 AC vs backlog:** match Notion story page — 「落實」 on 可選 only; cap 1/day; ban 記得完成/錯過宜事/打卡; day-key rollover; 「先不帶」; free tier; analytics daily_carry_set|cleared|glance_shown; hard-day still allows gentle 可選 carry
+- **Dependencies:** NS-89 ✅, NS-32 ✅, NS-74 ✅
+- **New stories in Notion not in backlog:** **NS-358**, **NS-359** appended (Stories DB Name NS-358/NS-359; Story ID column offset +1)
+- **Current story:** NS-158
+- **Notion status:** NS-158 → In progress
+- **Inferred files:** DailyCarry + DailyCarryChip/Crumb; DailyAgencyOptionsView; DailyHomeView/SameDayReopenGlanceView wire; Analytics; XCTest + Linux smoke

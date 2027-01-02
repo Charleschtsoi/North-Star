@@ -407,6 +407,19 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkSet.titleZh, "留下今日一句")
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkCleared.titleZh, "清除留下的一句")
         XCTAssertEqual(AnalyticsEvent.dailyLineBookmarkReshown.titleZh, "再看留下的一句")
+        // NS-158 — soft 「今日落實」 outside coreFunnel (no completion streak).
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarrySet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarryCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarryGlanceShown))
+        XCTAssertEqual(AnalyticsEvent.dailyCarrySet.rawValue, "daily_carry_set")
+        XCTAssertEqual(AnalyticsEvent.dailyCarryCleared.rawValue, "daily_carry_cleared")
+        XCTAssertEqual(AnalyticsEvent.dailyCarryGlanceShown.rawValue, "daily_carry_glance_shown")
+        XCTAssertTrue(all.contains("daily_carry_set"))
+        XCTAssertTrue(all.contains("daily_carry_cleared"))
+        XCTAssertTrue(all.contains("daily_carry_glance_shown"))
+        XCTAssertEqual(AnalyticsEvent.dailyCarrySet.titleZh, "設定今日落實")
+        XCTAssertEqual(AnalyticsEvent.dailyCarryCleared.titleZh, "清除今日落實")
+        XCTAssertEqual(AnalyticsEvent.dailyCarryGlanceShown.titleZh, "顯示今日落實一瞥")
         // NS-146 — 解除合盤 soft revoke outside coreFunnel.
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeOpened))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.hepanRevokeConfirmed))
@@ -1168,6 +1181,29 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkSet))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkCleared))
         XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyLineBookmarkReshown))
+    }
+
+    func testDailyCarryAnalyticsHelpers() {
+        AnalyticsService.shared.trackDailyCarrySet(itemId: "choose-0", dayKey: "2027-01-02")
+        AnalyticsService.shared.trackDailyCarryCleared(dayKey: "2027-01-02")
+        AnalyticsService.shared.trackDailyCarryGlanceShown(
+            itemId: "choose-0",
+            dayKey: "2027-01-02"
+        )
+        XCTAssertEqual(memory.count(of: .dailyCarrySet), 1)
+        XCTAssertEqual(memory.count(of: .dailyCarryCleared), 1)
+        XCTAssertEqual(memory.count(of: .dailyCarryGlanceShown), 1)
+        let setEvent = memory.events.first {
+            $0.name == AnalyticsEvent.dailyCarrySet.rawValue
+        }
+        XCTAssertEqual(setEvent?.properties["item_id"], "choose-0")
+        XCTAssertEqual(setEvent?.properties["day_key"], "2027-01-02")
+        XCTAssertEqual(setEvent?.properties["surface"], "daily")
+        XCTAssertNil(setEvent?.properties["phrase"])
+        XCTAssertNil(setEvent?.properties["completion_rate"])
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarrySet))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarryCleared))
+        XCTAssertFalse(AnalyticsEvent.coreFunnel.contains(.dailyCarryGlanceShown))
     }
 
     func testCallSitesReferenceAnalyticsHelpers() throws {
